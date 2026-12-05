@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Bodoni Moda';src:url(../fonts/bodoni.woff2) format('woff2');font-weight:400 900}
+@font-face{font-family:'Inter Tight';src:url(../fonts/inter-tight.woff2) format('woff2');font-weight:300 600}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 35%,#2a2622 0,#0d0c0b 70%)}canvas{width:100vw;height:100vh;display:block}
+#ui{position:fixed;left:10px;top:10px;color:#fff;font:12px sans-serif}</style></head><body><canvas id="c" tabindex="0"></canvas><div id="ui"></div>
+<script src="../../assets/watch3d.js"></script><script>
+const q=new URLSearchParams(location.search);
+window.api=Ghatika3D.mount(document.getElementById('c'),{mode:q.get('mode')||'config',model:q.get('m')||'prahar',dial:q.get('d')||'pichola',metal:q.get('metal')||'steel',strap:q.get('s')||'cognac',hdr:'../hdri/studio.hdr',wheelZoom:true});
+api.ready.then(()=>{ if(q.get('p')) api.setProgress(+q.get('p')); if(q.get('w')) api.setMode('wrist'); document.title='ready'; });
+</script></body></html>

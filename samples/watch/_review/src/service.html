@@ -1,0 +1,48 @@
+<!--meta {"title": "Care and service · Request a service or track a ticket · Ghatika", "og": "Care for your Ghatika", "desc": "How to wind, wear and look after a Ghatika, and a service request with free courier collection from anywhere in India, plus live ticket tracking.", "scripts": ["care.js"], "motion": false, "nav": ""} -->
+<main id="main" class="paper">
+<header class="phead"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Ghatika</a><span aria-hidden="true">/</span><span>Care and service</span></nav>
+  <h1 class="disp">Look after it, and it will outlast you.</h1><p class="muted">A few habits keep a mechanical watch happy for decades. When it needs us, we collect it from your door and send it back regulated, polished and pressure-tested.</p></header>
+<section class="sec" style="padding-top:0" aria-labelledby="care-h">
+  <h2 id="care-h" class="sr">Everyday care</h2>
+  <div class="care">
+    <article><p class="k br">Every morning</p><h3>Wind it, off the wrist</h3><p>About thirty turns of the crown, clockwise, until you feel it resist. Prahar holds 72 hours; Nimisha and Yantra wind themselves as you move, and like a few turns after a quiet weekend.</p></article>
+    <article><p class="k br">Water</p><h3>Push the crown home</h3><p>Fine for rain, hand-washing and a swim in the case of Yantra. Never pull the crown when wet, and keep leather straps out of the water: they’ll thank you.</p></article>
+    <article><p class="k br">Magnets and knocks</p><h3>Keep it off the speaker</h3><p>Phone cases, laptop lids and speakers can magnetise a hairspring and make a watch run fast. If it suddenly gains minutes a day, we demagnetise it for free.</p></article>
+  </div>
+  <p class="hint" style="margin-top:var(--s6)">A full service every five to seven years. Not sure? Book a free check in any <a class="ul" href="boutiques.html?p=service#book">boutique</a>.</p>
+</section>
+
+<section class="sec bone" aria-labelledby="req-h">
+  <div class="twocol">
+    <div>
+      <span class="ring" data-n="I" aria-hidden="true"></span>
+      <h2 id="req-h" class="h2" style="margin:12px 0 20px">Send it home.</h2>
+      <p style="color:var(--muted-p);max-width:44ch">Tell us what’s wrong and how you’d like to send it. We collect from anywhere in India in an insured, tamper-proof box, and send a written quote before any work begins.</p>
+      <ol class="timeline" style="margin-top:var(--s6)" aria-label="How a service works">
+        <li class="done"><span>Request and collection</span><span>Day 1–2</span></li><li><span>Diagnosis and written quote</span><span>Day 3–5</span></li><li><span>Service: strip, clean, oil, regulate</span><span>2–3 weeks</span></li><li><span>72-hour run and pressure test</span><span>3 days</span></li><li><span>Insured return</span><span>2 days</span></li>
+      </ol>
+    </div>
+    <div>
+      <form id="sReq" class="card-pane" novalidate>
+        <div class="grid2"><div class="field"><label for="sM">Model</label><select class="inp" id="sM"><option value="prahar">Prahar</option><option value="nimisha">Nimisha</option><option value="yantra">Yantra</option></select></div>
+          <div class="field"><label for="sS">Serial <span style="text-transform:none;letter-spacing:0">(if you have it)</span></label><input class="inp" id="sS" placeholder="GH01-0128" style="text-transform:uppercase" autocomplete="off"><p class="err" id="eSS"></p></div></div>
+        <div class="field"><span class="lbl" id="sI-l">What’s happening?</span><div class="seg" role="radiogroup" aria-labelledby="sI-l" id="sI"></div><p class="err" id="eSI"></p></div>
+        <div class="field"><label for="sD">Tell us more</label><textarea class="inp" id="sD" placeholder="Loses about a minute a day since a flight. Wound every morning."></textarea><p class="err" id="eSD"></p></div>
+        <div class="field"><span class="lbl" id="sL-l">How will it reach us?</span><div class="seg" role="radiogroup" aria-labelledby="sL-l"><label><input type="radio" name="sl" value="Courier pick-up" checked>Free courier pick-up</label><label><input type="radio" name="sl" value="Boutique drop-off">Drop at a boutique</label></div></div>
+        <div class="grid2"><div class="field"><label for="sN">Your name</label><input class="inp" id="sN" autocomplete="name"><p class="err" id="eSN"></p></div>
+          <div class="field"><label for="sE">Email</label><input class="inp" id="sE" type="email" autocomplete="email"><p class="err" id="eSE"></p></div></div>
+        <div><button class="btn" type="submit">Request a service <span class="ar" aria-hidden="true">→</span></button></div>
+      </form>
+      <div id="sOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="track" aria-labelledby="trk-h">
+  <div class="twocol">
+    <div><span class="ring" data-n="II" aria-hidden="true"></span>
+      <h2 id="trk-h" class="h2" style="margin:12px 0 20px">Where is my watch?</h2><p style="color:var(--muted-p);max-width:44ch">Enter your ticket number and the email you used.</p></div>
+    <div><form id="tF" class="card-pane" novalidate><div class="grid2"><div class="field"><label for="tI">Ticket number</label><input class="inp" id="tI" placeholder="GH-S-880" style="text-transform:uppercase" autocomplete="off"><p class="err" id="eTI"></p></div><div class="field"><label for="tE">Email</label><input class="inp" id="tE" type="email" autocomplete="email"><p class="err" id="eTE"></p></div></div><div><button class="btn" type="submit">Track</button></div></form><div id="tOut" aria-live="polite" style="margin-top:var(--s5)"></div></div>
+  </div>
+</section>
+</main>

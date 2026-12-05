@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0f11">
+<title>From elevation to 3D · abBytes</title>
+<style>
+  :root{--bg:#0e0f11;--ink:#eceae6;--dim:#aaa7a1;--line:rgba(236,234,230,.18);color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 36px max(16px,env(safe-area-inset-left,0px))}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  .back{color:var(--dim);font-size:13px;text-decoration:none}
+  .back:hover{color:var(--ink)}
+  .viewport{position:relative;margin-top:16px;width:100%;height:min(76vh,860px);min-height:420px;background:#16171a center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
+  .viewport canvas{display:block;width:100%;height:100%}
+  .viewport:fullscreen,.viewport:-webkit-full-screen{width:100vw;height:100vh;max-height:none;border:0}
+  .loading{position:absolute;inset:0;display:grid;place-content:center;padding:20px;text-align:center;font-size:14px;color:var(--dim);pointer-events:none}
+  .start{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap}
+  .hud{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:28px 12px 12px;background:linear-gradient(to top,rgba(5,6,8,.8),transparent)}
+  .ctrl{padding:9px 14px;font:600 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(14,15,17,.82);border:1px solid var(--line);cursor:pointer}
+  .ctrl:hover{border-color:var(--ink)}
+  .ctrl[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .ctrl:focus-visible,.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  [hidden]{display:none!important}
+  /* embedded in another page: chrome off, model edge to edge */
+  html.embed,html.embed body{height:100%;overflow:hidden;background:#000}
+  html.embed .wrap{max-width:none;margin:0;padding:0;height:100%}
+  html.embed .top,html.embed p.caption,html.embed p.help,html.embed noscript{display:none}
+  html.embed .viewport{margin:0;width:100%;height:100%;max-height:none;min-height:0;border:0}
+  @media(max-width:700px){html.embed .viewport{aspect-ratio:auto;height:100%}}
+  p.caption{margin:14px 0 0;max-width:68ch;font-size:14.5px;line-height:1.6;color:var(--ink)}
+  p.help{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
+  @media(max-width:700px){
+    .viewport{height:auto;aspect-ratio:3/4;min-height:0}
+    .ctrl{padding:9px 9px;font-size:10px;letter-spacing:.08em}
+  }
+  @media(max-width:950px) and (orientation:landscape){
+    .viewport{height:86vh;aspect-ratio:auto;min-height:260px}
+  }
+</style>
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.className="embed";</script>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <h1>From elevation to 3D</h1>
+    <a class="back" href="../../index.html">&larr; abBytes</a>
+  </div>
+
+  <div class="viewport" id="vp">
+    <div class="loading" id="loading" role="status" hidden>Building the model&hellip;</div>
+    <button class="ctrl start" id="btnStart" type="button" hidden>Load 3D model</button>
+    <div class="hud" id="hud" hidden>
+      <button class="ctrl" id="btnFull" type="button">Fullscreen</button>
+    </div>
+  </div>
+
+  <p class="caption">Rebuilt for the web from an architect&rsquo;s 2D elevation drawings. Real floor levels, real proportions, drag to orbit.</p>
+  <p class="caption">An ongoing project, still being built out. Happy to go through how it is made, and what it would take for yours, on the call.</p>
+  <p class="help">Drag to turn the building. Scroll or pinch to zoom.</p>
+  <noscript><p class="help">This model needs JavaScript.</p></noscript>
+</main>
+
+<script>
+(function(){
+  var vp=document.getElementById("vp"), loading=document.getElementById("loading"),
+      start=document.getElementById("btnStart"), hud=document.getElementById("hud");
+  var time="dusk";
+  var phone=!!(window.matchMedia&&matchMedia("(pointer:coarse) and (max-width:950px), (max-width:700px)").matches);
+
+  function fail(msg){ loading.hidden=false; loading.textContent=msg; hud.hidden=true; }
+  function script(src,next){
+    var s=document.createElement("script"); s.src=src;
+    s.onload=next||null;
+    s.onerror=function(){ fail("The model failed to load."); };
+    document.body.appendChild(s);
+  }
+  function load(){
+    start.hidden=true; loading.hidden=false; vp.style.backgroundImage="none";
+    window.addEventListener("error",function(){
+      if(!loading.hidden) fail("This browser could not start the 3D view.");
+    });
+    var model=function(){
+      new MutationObserver(function(m,o){
+        if(loading.style.display==="none"){ loading.hidden=true; hud.hidden=false; o.disconnect(); }
+      }).observe(loading,{attributes:true,attributeFilter:["style"]});
+      setTimeout(function(){ script("model.js"); },30);
+    };
+    script("three.bundle.js",function(){
+      if(location.protocol==="file:") script("assets-file.js",model); else model();
+    });
+  }
+
+  var embed=/[?&]embed\b/.test(location.search);
+  if(phone&&!embed){
+    vp.style.backgroundImage='url("poster.jpg")';
+    start.hidden=false;
+    start.addEventListener("click",load);
+  } else load();
+})();
+</script>
+</body>
+</html>

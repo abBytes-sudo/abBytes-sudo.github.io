@@ -1,0 +1,47 @@
+<!--meta {"title": "Boutiques and private viewings · Udaipur, Mumbai, New Delhi, Bengaluru · Ghatika", "og": "Come and wind one", "desc": "Visit a Ghatika boutique in Udaipur, Mumbai, New Delhi or Bengaluru and book a private viewing, a bench tour or a service drop-off online.", "scripts": ["book.js"], "nav": "Boutiques"} -->
+<main id="main" class="paper">
+<header class="phead"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Ghatika</a><span aria-hidden="true">/</span><span>Boutiques</span></nav>
+  <h1 class="disp" data-settle>Four rooms. One hour each.</h1><p class="muted">No counters and no queues. Book an hour with a watchmaker or advisor, try every dial in daylight, and leave without buying anything if you like.</p></header>
+<section class="sec" style="padding-top:0" aria-label="Our boutiques"><div class="bq-grid" id="bqGrid"><!--BQ--></div></section>
+
+<section class="sec bone" id="book" aria-labelledby="book-h">
+  <div class="book">
+    <div>
+      <span class="ring" data-n="I" aria-hidden="true"></span>
+      <h2 id="book-h" class="h2" style="margin:12px 0 24px">Book an hour.</h2>
+      <p style="max-width:42ch;color:var(--muted-p)">Tell us which watch you’d like to see and we’ll have it on the table, in your size, when you arrive. Confirmations come from a real person, usually within two working hours.</p>
+      <div class="summary" id="bkSummary" style="margin-top:var(--s6)" aria-live="polite"></div>
+    </div>
+    <div>
+      <ol class="book-steps" id="bkSteps"><li aria-current="step">Where</li><li>When</li><li>You</li></ol>
+      <form id="bk" novalidate>
+        <fieldset class="bk-step" data-step="1" style="border:0;margin:0;padding:0;display:grid;gap:var(--s5)">
+          <legend class="sr">Step 1: boutique and purpose</legend>
+          <div class="field"><span class="lbl" id="bk-b-l">Boutique</span><div class="seg" role="radiogroup" aria-labelledby="bk-b-l" id="bkB"></div></div>
+          <div class="field"><span class="lbl" id="bk-p-l">What would you like to do?</span><div class="seg" role="radiogroup" aria-labelledby="bk-p-l" id="bkP"></div></div>
+          <div class="field"><label for="bkM">Watch you’d like to see <span style="text-transform:none;letter-spacing:0">(optional)</span></label><select class="inp" id="bkM"><option value="">Not sure yet: show me all three</option><option value="prahar">Prahar · hand-wound</option><option value="nimisha">Nimisha · moon</option><option value="yantra">Yantra · GMT</option></select></div>
+          <p class="err" id="e1" role="alert"></p>
+          <div><button class="btn" type="button" data-next="2">Choose a time <span class="ar" aria-hidden="true">→</span></button></div>
+        </fieldset>
+        <fieldset class="bk-step" data-step="2" hidden style="border:0;margin:0;padding:0;display:grid;gap:var(--s5)">
+          <legend class="sr">Step 2: date and time</legend>
+          <div><div class="calnav"><button type="button" id="calPrev" aria-label="Previous month">‹</button><h3 id="calH" aria-live="polite"></h3><button type="button" id="calNext" aria-label="Next month">›</button></div><div class="cal" id="cal" role="group" aria-labelledby="calH"></div><p class="hint" style="margin-top:8px">A dot means two or fewer hours left that day. Closed days are greyed out.</p></div>
+          <div class="field"><span class="lbl" id="sl-l">Time</span><div class="slots" id="slots" role="group" aria-labelledby="sl-l"><p class="hint">Pick a day first.</p></div></div>
+          <p class="err" id="e2" role="alert"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" data-next="1">Back</button><button class="btn" type="button" data-next="3">Your details <span class="ar" aria-hidden="true">→</span></button></div>
+        </fieldset>
+        <fieldset class="bk-step" data-step="3" hidden style="border:0;margin:0;padding:0;display:grid;gap:var(--s4)">
+          <legend class="sr">Step 3: your details</legend>
+          <div class="grid2"><div class="field"><label for="bkN">Full name</label><input class="inp" id="bkN" autocomplete="name" required><p class="err" id="eN"></p></div>
+          <div class="field"><label for="bkE">Email</label><input class="inp" id="bkE" type="email" autocomplete="email" required><p class="err" id="eE"></p></div></div>
+          <div class="grid2"><div class="field"><label for="bkT">Mobile <span style="text-transform:none;letter-spacing:0">(optional, for a reminder)</span></label><input class="inp" id="bkT" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91"><p class="err" id="eT"></p></div>
+          <div class="field"><label for="bkG">Guests, including you</label><select class="inp" id="bkG"><option>1</option><option selected>2</option><option>3</option></select></div></div>
+          <div class="field"><label for="bkX">Anything we should know?</label><textarea class="inp" id="bkX" placeholder="My wrist is 15.5 cm · I’d like to compare with the watch I wear · Hindi or Marwari, please"></textarea></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" data-next="2">Back</button><button class="btn" type="submit">Request this hour <span class="ar" aria-hidden="true">→</span></button></div>
+        </fieldset>
+      </form>
+      <div id="bkDone" hidden></div>
+    </div>
+  </div>
+</section>
+</main>

@@ -1,0 +1,53 @@
+<!--meta {"title": "Checkout · Ghatika", "og": "Checkout · Ghatika", "desc": "Review your Ghatika, choose insured delivery or boutique pick-up, and pay.", "scripts": ["checkout.js"], "motion": false, "nav": ""} -->
+<main id="main" class="paper">
+<div class="co-wrap">
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Ghatika</a><span aria-hidden="true">/</span><span>Checkout</span></nav>
+    <h1 class="disp" id="coH" style="font-size:clamp(2.6rem,5vw,4.6rem);margin:20px 0 28px">Your Ghatika</h1>
+    <ol class="co-steps" id="coSteps"><li data-s="bag" aria-current="step">1 · Bag</li><li data-s="delivery">2 · Delivery</li><li data-s="pay">3 · Payment</li><li data-s="done">4 · Confirmed</li></ol>
+
+    <section id="s-bag" aria-labelledby="sb-h"><h2 id="sb-h" class="sr">Your bag</h2><div id="coBag"></div></section>
+
+    <section id="s-delivery" hidden aria-labelledby="sd-h">
+      <h2 id="sd-h" class="h3" style="margin-bottom:20px">Where should it go?</h2>
+      <form id="fDel" novalidate style="display:grid;gap:var(--s4)">
+        <div class="field"><span class="lbl" id="dm-l">Delivery</span><div class="seg" role="radiogroup" aria-labelledby="dm-l"><label><input type="radio" name="dm" value="courier" checked>Insured delivery · free</label><label><input type="radio" name="dm" value="boutique">Collect from a boutique</label></div></div>
+        <div class="grid2"><div class="field"><label for="dN">Full name</label><input class="inp" id="dN" autocomplete="name"><p class="err" id="eDN"></p></div>
+          <div class="field"><label for="dE">Email for the receipt</label><input class="inp" id="dE" type="email" autocomplete="email"><p class="err" id="eDE"></p></div></div>
+        <div class="field"><label for="dT">Mobile (the courier will call before arriving)</label><input class="inp" id="dT" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91"><p class="err" id="eDT"></p></div>
+        <div id="addrBox" style="display:grid;gap:var(--s4)">
+          <div class="field"><label for="dA">Address</label><textarea class="inp" id="dA" autocomplete="street-address" style="min-height:84px" placeholder="Flat, building, street, area"></textarea><p class="err" id="eDA"></p></div>
+          <div class="grid2"><div class="field"><label for="dP">Pincode</label><input class="inp" id="dP" inputmode="numeric" maxlength="6" autocomplete="postal-code" aria-describedby="pinMsg"><p class="hint" id="pinMsg" aria-live="polite">We deliver to 19,000 pincodes with a signature on arrival.</p></div>
+            <div class="field"><label for="dC">City</label><input class="inp" id="dC" autocomplete="address-level2"><p class="err" id="eDC"></p></div></div>
+        </div>
+        <div id="pickBox" hidden class="field"><label for="dB">Boutique</label><select class="inp" id="dB"></select><p class="hint">We’ll message you when it is ready to collect, usually the day after it leaves Udaipur.</p></div>
+        <label style="display:flex;gap:12px;align-items:flex-start;min-height:44px"><input type="checkbox" id="dGift" style="width:20px;height:20px;margin-top:2px;accent-color:var(--brass-d)"><span>This is a gift: hide prices, add a hand-written card<br><span class="hint">Your message goes on a card written by our calligrapher.</span></span></label>
+        <div class="field" id="giftBox" hidden><label for="dMsg">Card message</label><textarea class="inp" id="dMsg" maxlength="180" style="min-height:84px"></textarea></div>
+        <div class="field"><label for="dG">GSTIN for a business invoice <span style="text-transform:none;letter-spacing:0">(optional)</span></label><input class="inp" id="dG" maxlength="15" style="text-transform:uppercase" placeholder="27ABCDE1234F1Z5"><p class="err" id="eDG"></p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" data-go="bag">Back to bag</button><button class="btn" type="submit">Continue to payment <span class="ar" aria-hidden="true">→</span></button></div>
+      </form>
+    </section>
+
+    <section id="s-pay" hidden aria-labelledby="sp-h">
+      <h2 id="sp-h" class="h3" style="margin-bottom:20px">How would you like to pay?</h2>
+      <div class="paybox">
+        <div class="paychoices" role="radiogroup" aria-labelledby="sp-h">
+          <label class="paychoice"><input type="radio" name="pm" value="upi" checked><span class="pc-t">UPI</span><span class="pc-d">Approve in your UPI app. Instant.</span></label>
+          <label class="paychoice"><input type="radio" name="pm" value="card"><span class="pc-t">Card</span><span class="pc-d">Credit or debit card</span></label>
+          <label class="paychoice"><input type="radio" name="pm" value="emi"><span class="pc-t">No-cost EMI</span><span class="pc-d">We pay the interest. Choose a tenure below.</span></label>
+          <label class="paychoice"><input type="radio" name="pm" value="btq"><span class="pc-t">Pay at a boutique</span><span class="pc-d">We reserve the watch for seven days; try it on first.</span></label>
+        </div>
+        <div class="field" id="emiBox" hidden><span class="lbl" id="emi-l">EMI tenure</span><div class="seg" role="radiogroup" aria-labelledby="emi-l" id="emiT"></div></div>
+        <div class="paygo">
+          <button class="btn ghost" type="button" data-go="delivery">Back</button>
+          <button class="btn" type="button" id="payBtn"><span id="payLbl">Pay</span> <span id="payAmt"></span></button>
+        </div>
+        <p class="paynote">Portfolio project: no payment is taken.</p>
+      </div>
+    </section>
+
+    <section id="s-done" hidden aria-labelledby="sx-h" tabindex="-1"></section>
+  </div>
+  <aside class="co-sum" id="coSum" aria-label="Order summary"></aside>
+</div>
+</main>

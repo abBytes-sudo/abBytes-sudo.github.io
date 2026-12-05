@@ -1,0 +1,1 @@
+cd "/Users/macbook16/Personal/Cyberpunk Repo/site-src/lab" && npx esbuild src/samples/watch3d.js --bundle --format=iife --minify --target=es2020 --legal-comments=eof --outfile=../../site/samples/assets/watch3d.js --log-level=warning

@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aaranya Residences brochure</title>
+<link rel="stylesheet" href="../launch.css">
+<style>
+@page{size:A4 landscape;margin:0}
+html,body{background:#0E1A14;color:#ECE6D9}
+.pg{width:297mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;padding:16mm 18mm;display:grid}
+.pg.dark{background:#15271D;color:#ECE6D9}.pg.bone{background:#ECE6D9;color:#0E1A14;--ink:#0E1A14;--ink-2:#2B3A31;--muted:#5A6157}
+.pg h1{font:320 64pt/.9 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.03em}
+.pg h2{font:330 34pt/.95 var(--serif);font-variation-settings:"opsz" 144;letter-spacing:-.02em;margin-bottom:6mm}
+.pg p{font-size:10.5pt;line-height:1.55}
+.k{font-size:7.5pt}
+.cover{grid-template-rows:auto 1fr auto;padding:0}
+.cover img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover}
+.cover .t{position:relative;padding:16mm 18mm;color:#ECE6D9;background:#0E1A14;width:42%;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.two{grid-template-columns:1fr 1fr;gap:12mm;align-items:start}
+.ph2{height:150mm;overflow:hidden}.ph2 img{width:100%;height:100%;object-fit:cover}
+.plans{grid-template-columns:repeat(4,1fr);gap:6mm;align-content:start}
+.plans h3{font:400 18pt var(--serif);margin:3mm 0 1mm}
+.plans p{font-size:8.5pt;color:#596158}.pg:not(.bone) .k{color:#9AA699}
+.plans .uplan .lbl{font-size:.5px}
+.plans svg{background:#FBF8F2;border:1px solid rgba(22,32,26,.12)}
+table.pl{width:100%;border-collapse:collapse;font-size:10pt}
+table.pl th,table.pl td{border-bottom:1px solid rgba(22,32,26,.15);padding:3mm 2mm;text-align:left}
+table.pl th{font:500 7.5pt var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#596158}.pg:not(.bone) .k{color:#9AA699}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:8mm}
+.stats b{display:block;font:300 30pt/1 var(--sans);color:#E8B65A;font-variant-numeric:tabular-nums}
+.stats span{font-size:8.5pt;opacity:.75}
+.foot{position:absolute;left:18mm;right:18mm;bottom:8mm;display:flex;justify-content:space-between;font:500 7pt var(--mono);opacity:.6}
+.specs{grid-template-columns:repeat(3,1fr);gap:6mm 10mm}
+.specs h3{font:400 16pt var(--serif);margin-bottom:2mm}
+.specs p{font-size:9pt;opacity:.8}
+.demo,.to-home{display:none!important}
+</style></head><body>
+<section class="pg cover"><img src="../photos/poster.webp" alt=""><div class="t"><p class="k">Saptaparni Developers · Sector 109, Dwarka Expressway, Gurugram</p><div><h1>Aaranya<br>Residences</h1><p style="max-width:110mm;margin-top:6mm;font-size:12pt">612 homes in three towers of 42 to 46 floors, with a Sky Club on the roof. 2, 3 and 4 BHK.</p></div><p class="k">RERA registration shown at launch</p></div></section>
+<section class="pg two"><div><p class="k">01 · The height</p><h2>Gurugram, from the 40th floor.</h2><p>We started with the view. Three towers of 42, 44 and 46 floors, set well apart on 4.6 acres, so every home looks past its neighbour to the skyline and the afternoon sun reaches the living room. The club is on the roof, the gardens are on the podium, and the Expressway is minutes away.</p><div class="stats"><div><b>4.6</b><span>acres in all</span></div><div><b>79%</b><span>left open</span></div><div><b>155 m</b><span>to the roof of Tower A</span></div><div><b>3</b><span>towers: A, B, C</span></div><div><b>612</b><span>residences</span></div><div><b>42,000</b><span>sq ft Podium Club</span></div></div></div><div class="ph2"><img src="../photos/r-aerial-s.webp" alt=""></div><p class="foot"><span>Aaranya Residences</span><span>02</span></p></section>
+<section class="pg plans bone" id="plans"><div style="grid-column:1/-1"><p class="k">02 · Residences</p><h2>Four plans, all facing the light.</h2></div><p class="foot"><span>Carpet areas are RERA carpet. Plans are indicative.</span><span>03</span></p></section>
+<section class="pg dark specs"><div style="grid-column:1/-1"><p class="k" style="color:rgba(239,233,221,.7)">03 · Specifications</p><h2>What's in every home.</h2></div>
+<div><h3>Structure</h3><p>RCC frame for seismic zone IV, 3.25 m floor to floor, 2.9 m clear in living rooms.</p></div><div><h3>Windows</h3><p>Thermally broken aluminium, double-glazed low-e units, full-height sliding wall to the balcony.</p></div><div><h3>Floors</h3><p>800 × 1600 mm porcelain in living and dining; engineered oak in the main bedroom.</p></div><div><h3>Kitchen</h3><p>Quartz counter, provision for hob, chimney, RO and dishwasher; utility balcony.</p></div><div><h3>Bathrooms</h3><p>Wall-hung WCs, thermostatic mixers, glass shower partitions, a window in every bath.</p></div><div><h3>Comfort</h3><p>VRV air-conditioning, 100% power back-up, piped gas, fibre to the home.</p></div>
+<p class="foot"><span>Aaranya Residences</span><span>04</span></p></section>
+<section class="pg bone"><div><p class="k">04 · Price list</p><h2>From, all-inclusive.</h2><table class="pl" id="pl"></table><p style="margin-top:6mm;font-size:9pt;color:#596158">All-inclusive = basic, location premiums, parking, club membership, IFMS and GST at 5%. Stamp duty and registration extra. Indicative until signed, generated <span id="gen"></span>.</p></div><p class="foot"><span>Aaranya Residences</span><span>05</span></p></section>
+<section class="pg dark two"><div><p class="k" style="color:rgba(239,233,221,.7)">05 · Visit</p><h2>Come and stand in it.</h2><p>The sales lounge and show apartment are open daily, 10:00 to 19:00, at Sector 109 on the Dwarka Expressway. We pick you up from Dwarka Sector 21 metro, or walk you through on video from anywhere.</p><div class="stats"><div><b>7 min</b><span>to Dwarka Expressway</span></div><div><b>24 min</b><span>to IGI Airport T3</span></div><div><b>32 min</b><span>to Cyber City</span></div></div><p style="margin-top:10mm;font-size:9pt;opacity:.75">Images are artistic impressions. © Aaranya Residences. A portfolio project by Abhishek.</p></div><div class="ph2"><img src="../photos/a-lobby-s.webp" alt=""></div><p class="foot"><span>RERA registration shown at launch</span><span>06</span></p></section>
+<script src="../data.js"></script><script src="../plan.js"></script><script src="brochure-print.js"></script>
+</body></html>
