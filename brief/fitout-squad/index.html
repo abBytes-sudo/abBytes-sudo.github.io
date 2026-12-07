@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ==========================================================================
+     CLIENT BRIEF TEMPLATE. This page is reused for every prospect.
+     To make one for someone new: copy this folder, rename it, then work through
+     the blocks marked "CLIENT" below. Everything not marked is yours and stays
+     (the sample sites' frame, the 3D model block, the brief's wording, the footer).
+
+       CLIENT 1  Title, description and link-preview tags (name, folder in 4 URLs, alt text) + og.jpg
+       CLIENT 2  Top bar: "For ..."
+       CLIENT 3  Opening: the two pills and the two paragraphs
+       CLIENT 4  The four observations
+       CLIENT 5  Which three sample sites to show (the first card, the live client site, is yours)
+       CLIENT 6  The three design mock-ups: logo files in preview/marks/, headlines,
+                 service names, numbers, the caption under each, and each card's link
+                 to its prototype in preview/ (with the page count on its button)
+       CLIENT 7  Brief questions 2 and 3: their services, their places, their areas.
+                 Question 4 counts and names its pages from those answers by itself
+       CLIENT 8  The estimate: their name in the heading and on the ticket, the small print
+                 under the list, the line under the figure, and their name inside the WhatsApp
+                 link (the encoded message after ?text=). The WhatsApp number is yours and stays.
+                 There is no name or email field: the page is sent to one firm, so
+                 brief.js sends CLIENT.name with the answers.
+       CLIENT 9  Footer line
+       brief.js  The CLIENT block (with their time zone, for the call picker), the PRICING block, the LOCAL block (how many districts
+                 each place has), and the lines marked OFFER COPY
+
+     Rules that travel with the template: every fact about the prospect comes from
+     their deal file; every observation is an opening, never a fault; no phone
+     numbers, except your own inside the WhatsApp link of section 05; keep the
+     noindex tag.
+     ========================================================================== -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file:; font-src 'self' file: data:; script-src 'self' file:; connect-src https://api.web3forms.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- CLIENT 1 · from here to the last twitter: tag -->
+<title>A brief for Fitout Squad</title>
+<meta name="description" content="Three design directions and a three-minute brief, prepared for Fitout Squad.">
+<meta name="theme-color" content="#101114">
+<!-- Link preview. WhatsApp is the surface that matters: Meta's documented limits are a file
+     under 600 KB, at least 300px wide and 4:1 or narrower. og.jpg is 1200x630 and ~70 KB.
+     The description is kept under ~75 characters so nothing is cut in the chat bubble. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="abBytes">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="A brief for Fitout Squad">
+<meta property="og:description" content="Three design directions, and a three-minute brief with a live estimate.">
+<meta property="og:url" content="https://abbytes-sudo.github.io/brief/fitout-squad/">
+<meta property="og:image" content="https://abbytes-sudo.github.io/brief/fitout-squad/og.jpg">
+<meta property="og:image:secure_url" content="https://abbytes-sudo.github.io/brief/fitout-squad/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three designs. A short brief. Your estimate. Prepared for Fitout Squad, Dubai.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A brief for Fitout Squad">
+<meta name="twitter:description" content="Three design directions, and a three-minute brief with a live estimate.">
+<meta name="twitter:image" content="https://abbytes-sudo.github.io/brief/fitout-squad/og.jpg">
+<!-- end CLIENT 1 -->
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="brief.css">
+<!-- The portfolio's black hole, on the estimate section and the footer (data-bh there), never on the brief. A shared module: nothing of it lives in this folder. -->
+<link rel="stylesheet" href="../../assets/blackhole.css?v=1">
+<script src="brief.js" defer></script>
+<script src="../../assets/blackhole.js?v=1" defer></script>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="bar-top" id="top">
+  <a class="who" href="https://abbytes-sudo.github.io/" target="_blank" rel="noopener">Abhishek M</a>
+  <nav class="jump" aria-label="On this page">
+    <a href="#noticed">Noticed</a><a href="#built">Work</a><a href="#directions">Designs</a><a href="#brief">Brief</a>
+  </nav>
+  <!-- CLIENT 2 -->
+  <p class="for"><span>For</span> Fitout Squad</p>
+</header>
+
+<main>
+
+<!-- 1 · Opening -->
+<section class="open" aria-labelledby="open-h">
+  <span class="hfr" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <svg class="stars" viewBox="0 0 760 520" aria-hidden="true" focusable="false">
+    <path d="M60 90 170 40 250 150zM250 150 380 70 470 180 400 270zM380 70 590 60 700 150 470 180M700 150 640 280 520 330 400 270 300 360 180 300 250 150M180 300 90 400M300 360 430 440 520 330M430 440H600L640 280M600 440 720 380 640 280M170 40 380 70M470 180 640 280" fill="none" stroke="#f3f0ea" stroke-opacity=".13"/>
+    <g fill="#f3f0ea" fill-opacity=".55"><circle cx="60" cy="90" r="2"/><circle cx="170" cy="40" r="2"/><circle cx="380" cy="70" r="2"/><circle cx="700" cy="150" r="2"/><circle cx="520" cy="330" r="2"/><circle cx="90" cy="400" r="2"/><circle cx="430" cy="440" r="2"/><circle cx="720" cy="380" r="2"/></g>
+    <g class="tw"><circle cx="250" cy="150" r="9" fill="#f4b556" fill-opacity=".22"/><circle cx="250" cy="150" r="4" fill="#f4b556"/></g>
+    <g class="tw"><circle cx="640" cy="280" r="9" fill="#f4b556" fill-opacity=".22"/><circle cx="640" cy="280" r="4" fill="#f4b556"/></g>
+    <g class="tw"><circle cx="470" cy="180" r="8" fill="#4be3c1" fill-opacity=".2"/><circle cx="470" cy="180" r="3.500" fill="#4be3c1"/></g>
+    <g class="tw"><circle cx="400" cy="270" r="8" fill="#ff4fd8" fill-opacity=".2"/><circle cx="400" cy="270" r="3.500" fill="#ff4fd8"/></g>
+    <g class="tw"><circle cx="590" cy="60" r="8" fill="#9d8cff" fill-opacity=".22"/><circle cx="590" cy="60" r="3.500" fill="#9d8cff"/></g>
+    <g class="tw"><circle cx="180" cy="300" r="8" fill="#9d8cff" fill-opacity=".22"/><circle cx="180" cy="300" r="3.500" fill="#9d8cff"/></g>
+    <g class="tw"><circle cx="300" cy="360" r="9" fill="#f4b556" fill-opacity=".22"/><circle cx="300" cy="360" r="4" fill="#f4b556"/></g>
+    <g class="tw"><circle cx="600" cy="440" r="8" fill="#4be3c1" fill-opacity=".2"/><circle cx="600" cy="440" r="3.500" fill="#4be3c1"/></g>
+  </svg>
+  <div class="wrap wide">
+    <div class="open-a">
+      <!-- CLIENT 3 · the two pills, then the two paragraphs. Every fact traces to the deal file. -->
+      <p class="kick fx"><span>Prepared for Fitout Squad</span><span>Dubai</span></p>
+      <h1 class="fx f1" id="open-h">Before you judge the price, <em>judge this page.</em></h1>
+      <!-- The opening scene: a wireframe room that brief.js draws on the canvas, refits and lets the reader turn.
+           Hidden until the script runs; without JavaScript the constellation above shows instead.
+           CLIENT 3b · the three buttons are three of this prospect's own services (see the scenes in brief.js). -->
+      <div class="stage fx f2" id="stage" hidden>
+        <canvas id="room" aria-hidden="true"></canvas>
+        <div class="refit" role="group" aria-label="Fit the room out as">
+          <button type="button" aria-pressed="true">Office</button>
+          <button type="button" aria-pressed="false">Restaurant</button>
+          <button type="button" aria-pressed="false">Retail</button>
+        </div>
+        <p class="stage-c">One room, three fit-outs. Drag to turn it.</p>
+      </div>
+      <!-- Yours: one line of who you are, the same for every prospect -->
+      <p class="by fx f2">Abhishek M <span>abBytes · over four years building websites and CRMs, and managing each project end to end</span></p>
+      <p class="lede fx f2">You asked what a website and SEO would cost. First I went through your pages and your brochure: nine services listed, work across all seven emirates, MEP, HVAC and civil work, and a twelve-step process that deserves to be seen.</p>
+      <p class="lede fx f3">I run a build the way you run a fit-out: in stages, with sign-offs and a date. Below is what I noticed, three ways your new site could look, and a short brief that builds an estimate as you tap.</p>
+      <!-- end CLIENT 3 -->
+      <p class="cta fx f3"><a class="btn g" href="#directions">See the three designs <span aria-hidden="true">↓</span></a><a class="btn" href="#brief">Start the brief</a></p>
+    </div>
+    <nav class="toc fx f4" aria-label="What is in this brief">
+      <p class="toc-k">In this brief</p>
+      <ol>
+        <li><a href="#noticed"><b>Four openings</b><span>What I noticed on your site</span></a></li>
+        <li><a href="#built"><b>Work already built</b><span>Live sites, a CRM and a building in 3D</span></a></li>
+        <li><a href="#directions"><b>Three designs</b><span>Your homepage, drawn three ways</span></a></li>
+        <li><a href="#brief"><b>The brief</b><span>Ten questions, answered in taps</span></a></li>
+        <li><a href="#brief"><b>Your estimate</b><span>It builds as you answer</span></a></li>
+      </ol>
+      <p class="toc-f">The brief takes about three minutes</p>
+    </nav>
+  </div>
+</section>
+
+<!-- 2 · What I noticed -->
+<section class="sec noticed" id="noticed" aria-labelledby="noticed-h">
+  <div class="wrap wide">
+    <div class="sec-h">
+      <p class="eyebrow"><b>01</b> What I noticed</p>
+      <h2 id="noticed-h">Four openings <em>worth taking.</em></h2>
+    </div>
+    <!-- CLIENT 4 · four observations. Each one traces to the deal file and reads as an opening, never a fault. -->
+    <ol class="obs">
+      <li>
+        <h3>Your MEP and civil work can be found on its own</h3>
+        <p>Your Services page gives MEP (HVAC included), civil works and refurbishment a paragraph each. A page apiece gives someone searching for exactly that a place to land.</p>
+      </li>
+      <li>
+        <h3>Seven emirates, room to appear in each</h3>
+        <p>You take enquiries across all seven, and your service pages are written around Dubai. A page for each area gives Google a reason to put your company forward when someone looks for an office fit-out in Sharjah or a restaurant in Abu Dhabi &mdash; not only when they already know your name.</p>
+      </li>
+      <li>
+        <h3>Every finished job can be a page</h3>
+        <p>Your sitemap lists three project pages. Give each job its own, with photographs, sector and location, and the work you have already done can be found by the next client looking for the same thing.</p>
+      </li>
+      <li>
+        <h3>One quick win, yours either way</h3>
+        <p>In the FAQ on your Services page, the reply under “average duration of a commercial fit-out” answers the question above it. Fix that and you can tell clients what they most want to know: how long it takes.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 2b · Work I have built -->
+<section class="sec built" id="built" aria-labelledby="built-h">
+  <div class="wrap wide">
+    <div class="sec-h">
+      <p class="eyebrow"><b>02</b> Work</p>
+      <h2 id="built-h">Work I have <em>already built.</em></h2>
+      <p class="intro">Not mockups. A live client site, sample sites you can scroll, a CRM you can click through and a building you can turn, in trades close to yours.</p>
+    </div>
+
+    <h3 class="sub"><b>A</b>Websites</h3>
+    <!-- The first card is yours and stays: a live client site, linked to its case study.
+         The thumbnail is cropped in brief.css (.pc-live) to the floor plan alone, so the client is not named here.
+         CLIENT 5 · the three sample sites after it: the ones closest to this prospect's trade -->
+    <div class="collage">
+      <a class="pc pc-live" href="../../projects/design-studio-website.html" target="_blank" rel="noopener">
+        <span class="shotwrap"><img src="../../next-home/img/studio-c.webp" width="760" height="475" alt="A cutaway 3D floor plan of a home, from a design-and-build studio's website" loading="lazy" decoding="async"><i class="pc-tag">Live client site</i></span>
+        <span class="pc-t"><b>A design-and-build studio</b><u>Live for a paying client. Its 3D floor plan is the same craft as the model below</u></span>
+      </a>
+      <a class="pc pc-1" href="../../samples/build/" target="_blank" rel="noopener">
+        <span class="shotwrap"><img src="../../next-home/img/build-c.webp" width="760" height="475" alt="Sthira Design-Build, a design-and-build studio site" loading="lazy" decoding="async"></span>
+        <span class="pc-t"><b>Sthira Design-Build</b><u>Drawn once, built exactly</u></span>
+      </a>
+      <a class="pc pc-2" href="../../samples/interior/" target="_blank" rel="noopener">
+        <span class="shotwrap"><img src="../../next-home/img/interior-c.webp" width="760" height="475" alt="Atelier Nori, an interior design studio site" loading="lazy" decoding="async"></span>
+        <span class="pc-t"><b>Atelier Nori</b><u>Interior design studio</u></span>
+      </a>
+      <a class="pc pc-3" href="../../samples/masonry/" target="_blank" rel="noopener">
+        <span class="shotwrap"><img src="../../next-home/img/masonry-c.webp" width="760" height="475" alt="Ashlar and Co., a stonemasonry site" loading="lazy" decoding="async"></span>
+        <span class="pc-t"><b>Ashlar &amp; Co.</b><u>Stone, laid slowly</u></span>
+      </a>
+    </div>
+    <p class="built-note">Twenty more at <a href="https://abbytes-sudo.github.io/" target="_blank" rel="noopener">abbytes-sudo.github.io</a> &mdash; every one of them opens.</p>
+
+    <h3 class="sub"><b>B</b>The system behind the site</h3>
+    <!-- CLIENT 5b · the system demo closest to this prospect's trade (link, screenshot, the words beside it).
+         The two tiles under it are yours and stay: the CRM builder on the portfolio, and the back-office demo. -->
+    <div class="sys">
+      <a class="sys-shot" href="../../samples/crm/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <span class="sys-bar"><i></i><i></i><i></i><u>Lumen CRM &middot; sample data</u></span>
+        <span class="sys-view"><img src="../../next-home/img/crm.webp" width="760" height="1425" alt="" loading="lazy" decoding="async"></span>
+      </a>
+      <div class="sys-t">
+        <p class="sys-k">CRM &middot; sample data throughout</p>
+        <h4>Every enquiry in <em>one place.</em></h4>
+        <p class="sys-d">A working CRM for an interiors and fit-out firm. Website forms, WhatsApp and missed calls land in one lead inbox, then move through site visit, design and proposal on a board the whole team can see.</p>
+        <ul class="sys-l"><li>Lead inbox</li><li>Deal pipeline</li><li>WhatsApp conversations</li><li>Quotes</li><li>Reports by source</li></ul>
+        <p class="sys-a"><a class="btn k" href="../../samples/crm/" target="_blank" rel="noopener">Open the CRM <span aria-hidden="true">&#8599;</span><span class="sr">, opens in a new tab</span></a></p>
+      </div>
+    </div>
+    <div class="more">
+      <a class="tile v" href="../../index.html#build" target="_blank" rel="noopener">
+        <span><b>Shape your own in the CRM builder</b><span>Pick a trade, the modules and a look. A working CRM follows every choice.</span></span>
+        <i aria-hidden="true">&#8599;</i><span class="sr">, opens in a new tab</span>
+      </a>
+      <a class="tile" href="../../samples/quotes/" target="_blank" rel="noopener">
+        <span><b>The back office after the sale</b><span>Quotes, projects, site logs and invoices for an interiors and fit-out firm.</span></span>
+        <i aria-hidden="true">&#8599;</i><span class="sr">, opens in a new tab</span>
+      </a>
+    </div>
+
+    <h3 class="sub"><b>C</b>A building in 3D</h3>
+    <!-- 3D model. Yours, not the prospect's: it stays the same on every brief.
+         Never name the studio, the project or the city here.
+         It plays inside this box. Nothing of the model is fetched until the button is pressed (about 7 MB). -->
+    <div class="model">
+      <div class="model-s" id="model-box">
+        <img src="../../samples/elevation/facade-s.webp" srcset="../../samples/elevation/facade-s.webp 760w, ../../samples/elevation/facade.webp 1520w" sizes="(min-width:900px) 56vw, 100vw" width="1520" height="890" alt="A low-rise residential building with planted balconies, at dusk." loading="lazy" decoding="async">
+        <span class="model-k">3D model</span>
+        <span class="model-play" id="model-play" hidden>
+          <button class="model-go" id="model-load" type="button" data-src="../../samples/elevation/index.html?embed">Load the 3D model</button>
+          <span class="model-n">About 7 MB. If you can open it on a laptop, it is best seen there.</span>
+        </span>
+      </div>
+      <div class="model-t">
+        <h4>A building you can <em>orbit.</em></h4>
+        <p class="model-d">I rebuilt this one for the web from an architect&rsquo;s 2D elevation drawings. Load it, then drag to turn it and pinch or scroll to zoom.</p>
+        <p class="model-d">It is an ongoing project and still being built out. On the call I can take you through how it is made, and what the same would take for one of your projects.</p>
+        <p class="model-alt"><a href="../../samples/elevation/index.html" target="_blank" rel="noopener">Or open it full width in a new tab &#8599;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Three directions -->
+<section class="directions" id="directions" aria-labelledby="dir-h">
+  <div class="wrap wide">
+    <div class="sec-h">
+      <p class="eyebrow"><b>03</b> Three designs</p>
+      <h2 id="dir-h">Which one <em>sounds like you?</em></h2>
+      <p class="intro">Your homepage and one service page, drawn three ways for a phone. Tap any one to open the full sample in a new tab, then pick the one that feels closest to you. The words are drafts, and your own photographs fill every picture space.</p>
+    </div>
+    <!-- What the three are, said once. Yours: it stays the same on every brief. -->
+    <div class="path-w">
+      <p class="path-h">Three samples, drawn before we have even spoken. <em>The real design starts with you.</em></p>
+      <ol class="path">
+        <li><b>Now</b><span><strong>Three first samples.</strong> Made to show you direction and taste. They are a first look, not finished designs.</span></li>
+        <li><b>If we go ahead</b><span><strong>Full prototypes, built around you.</strong> Your content, your projects and your requirements, worked through properly.</span></li>
+        <li><b>Then</b><span><strong>One direction, finalised.</strong> You choose from those prototypes, and only then is the design settled.</span></li>
+      </ol>
+    </div>
+    <!-- Device note. Shown below laptop width only: an invitation, not an apology. -->
+    <p class="device">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.500h14v9.500H5zM2.500 18.500h19" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Fill this in on your phone if that is easiest. It is built for it.</b> If you can open it on a laptop, the three designs are worth seeing side by side on a bigger screen.</span>
+    </p>
+    <!-- CLIENT 6 · the three mock-ups (each .cover), the logo files in preview/marks/, and the caption under each -->
+
+    <fieldset class="dirs" id="dirs">
+      <legend class="sr">Choose a design direction</legend>
+
+      <!-- A -->
+      <div class="dir da">
+        <input type="radio" name="direction" value="The Monograph" class="sr" id="dir-a" aria-label="Choose The Monograph">
+        <a class="dir-open" href="preview/drawn/index.html" target="_blank" rel="noopener" aria-labelledby="da-n da-go" aria-describedby="da-d da-c">
+        <span class="head">
+          <span class="cap-i" aria-hidden="true">01</span>
+          <span class="cap-n" id="da-n">The Monograph</span>
+          <span class="cap-d" id="da-d">For a firm that wants to be chosen for its judgement: calm, typographic, drawing-led.</span>
+        </span>
+        <span class="frame">
+          <span class="screen"><span class="cover mono" aria-hidden="true">
+            <span class="part m-home">
+              <span class="m-top"><img class="lk" src="preview/marks/drawn-lockup.svg" width="158" height="40" alt=""><i>Menu</i></span>
+              <span class="m-k">Interior fit-out · Business Bay, Dubai</span>
+              <span class="m-head">Dubai interiors, <em>drawn before they are built.</em></span>
+              <svg class="m-plan" viewBox="0 0 320 156" fill="none" stroke="currentColor">
+                <path d="M224 132H6V12H314V132H248" stroke-width="3.2"/>
+                <path d="M112 12V76M112 100V132M214 12V42M214 66V132" stroke-width="2.2"/>
+                <g stroke="none" fill="#efe8da"><rect x="24" y="9" width="68" height="6"/><rect x="128" y="9" width="70" height="6"/><rect x="232" y="9" width="66" height="6"/></g>
+                <path d="M24 10.4h68M24 13.6h68M128 10.4h70M128 13.6h70M232 10.4h66M232 13.6h66M24 9v6M92 9v6M128 9v6M198 9v6M232 9v6M298 9v6" stroke-width=".8"/>
+                <path d="M112 76a24 24 0 0 1 24 24M214 42a24 24 0 0 0-24 24M224 108a24 24 0 0 1 24 24" stroke-width=".7"/>
+                <path d="M112 100h24M214 66h-24M224 132v-24" stroke-width="1.2"/>
+                <g stroke-width=".9">
+                  <path d="M22 28h62v13H22zM22 68h62v13H22z"/>
+                  <path d="M32 31.5h12M62 31.5h12M32 77.5h12M62 77.5h12" stroke-width=".7"/>
+                  <circle cx="38" cy="49" r="4.5"/><circle cx="68" cy="49" r="4.5"/><circle cx="38" cy="60" r="4.5"/><circle cx="68" cy="60" r="4.5"/>
+                  <circle cx="98" cy="24" r="5"/><circle cx="98" cy="24" r="2"/>
+                  <ellipse cx="160" cy="60" rx="26" ry="14"/>
+                  <circle cx="144" cy="38" r="4"/><circle cx="160" cy="37" r="4"/><circle cx="176" cy="38" r="4"/><circle cx="144" cy="82" r="4"/><circle cx="160" cy="83" r="4"/><circle cx="176" cy="82" r="4"/>
+                  <path d="M232 28h64v13h-51v28h-13z"/>
+                  <circle cx="262" cy="56" r="5.5"/>
+                  <path d="M270 86h30v14h-30zM270 90.5h30"/>
+                  <circle cx="258" cy="93" r="7"/><circle cx="258" cy="93" r="2.5"/>
+                </g>
+                <path d="M6 140H314M6 136.500v7M112 136.500v7M214 136.500v7M314 136.500v7" stroke-width=".6"/>
+                <g stroke="none" fill="currentColor" font-size="13.500" font-style="italic">
+                  <text x="20" y="123">Open office</text><text x="124" y="123">Boardroom</text><text x="256" y="124">Reception</text>
+                  <g font-size="12.500" text-anchor="middle" opacity=".75"><text x="59" y="153">5.3 m</text><text x="163" y="153">5.1 m</text><text x="264" y="153">5.0 m</text></g>
+                </g>
+              </svg>
+              <span class="m-fig">Fig. 1 · A typical office plan, 1:100</span>
+              <span class="m-row"><span class="m-btn">Begin a project →</span><span class="m-alt">The twelve steps</span></span>
+            </span>
+            <span class="split"><span>Then a service page</span></span>
+            <span class="part m-page">
+              <span class="m-k">Services · 04</span>
+              <span class="m-title">Office Fit Out</span>
+              <span class="m-body">Workplaces planned on paper first, then approved, built and handed over.</span>
+              <span class="shot m-plate"><svg viewBox="0 0 288 138" preserveAspectRatio="xMidYMid slice">
+                <rect width="288" height="98" fill="#dccfb6"/><rect y="98" width="288" height="40" fill="#b09a78"/>
+                <rect x="184" y="14" width="88" height="70" fill="#f4eee0"/>
+                <path d="M184 14h88v70h-88zM213.300 14v70M242.600 14v70M184 46h88" fill="none" stroke="#8d7757" stroke-width="1.300"/>
+                <path d="M184 98h88l-40 40H92z" fill="#f4eee0" opacity=".32"/>
+                <rect x="16" y="18" width="74" height="66" fill="#cbbb9c"/>
+                <path d="M16 18h74v66H16zM16 40h74M16 62h74M53 18v22" fill="none" stroke="#8d7757" stroke-width="1.200"/>
+                <path d="M22 39v-13h4v13zM27 39v-16h4v16zM32 39v-11h5v11zM60 39v-8h18v8zM24 61v-9h14v9zM66 61v-14h4v14zM71 61v-12h4v12zM76 61v-15h4v15zM22 83v-12h20v12z" fill="#8d7757"/>
+                <circle cx="50" cy="55" r="6" fill="#a4431f"/><path d="M62 83c-6-5-4-15 4-16 8 1 10 11 4 16z" fill="#a4431f"/>
+                <path d="M0 98h288" stroke="#8d7757"/>
+                <path d="M138 0v30" stroke="#3a342a"/><path d="M120 42a18 13 0 0 1 36 0z" fill="#3a342a"/><ellipse cx="138" cy="42.500" rx="12" ry="2.200" fill="#f6f1e6"/>
+                <path d="M88 102h104l12 20H76z" fill="#a4431f" opacity=".2"/>
+                <rect x="98" y="72" width="82" height="5" fill="#5f4d36"/><path d="M103 77v29M175 77v29" stroke="#5f4d36" stroke-width="2.600"/>
+                <path d="M112 72v-9h16v9z" fill="#3a342a"/><path d="M152 72c0-5 9-5 9 0z" fill="#a4431f"/>
+                <rect x="124" y="88" width="26" height="4" rx="2" fill="#3a342a"/><path d="M149 89l2.500-21" stroke="#3a342a" stroke-width="2.400" stroke-linecap="round"/><rect x="148.500" y="61" width="5" height="14" rx="2.500" fill="#3a342a"/><path d="M127 92l-2 18M147 92l2 18" stroke="#3a342a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M258 108V92h18v16z" fill="#a4431f"/>
+                <path d="M267 92c-2-14-12-18-16-20 2 8 6 16 16 20zM267 92c0-16 6-24 12-28 0 10-4 20-12 28zM267 92c4-10 12-12 18-12-4 6-10 10-18 12z" fill="#7a7350"/>
+              </svg></span>
+              <span class="m-fig">Plate 1 · Your photograph goes here</span>
+              <span class="m-index">
+                <span><i>01</i>Authority Approvals<u>DM · DCD · DEWA</u></span>
+                <span><i>02</i>Joinery Services<u>Made to measure</u></span>
+                <span><i>03</i>Turnkey Solutions<u>One contract</u></span>
+              </span>
+            </span>
+          </span></span>
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="go" id="da-go"><b>Open the concept</b><i>5 pages &#8599;</i><span class="sr">, opens in a new tab</span></span>
+        </span>
+        <span class="dna" aria-hidden="true"><span class="sw"><i></i><i></i><i></i><i></i></span><span class="ty"><b>Aa</b>Fraunces &amp; Instrument Serif</span></span>
+        <span class="idn idn-drawn">
+          <span class="idn-p"><img src="preview/marks/drawn-lockup.svg" width="158" height="40" alt=""><img src="preview/marks/drawn-mark.svg" width="32" height="32" alt=""></span>
+          <span class="idn-c" id="da-c"><b>Proposed mark</b>Shown with this direction: a doorway and the wall behind it, drawn as one line. Your current logo sits here just as well.</span>
+        </span>
+        </a>
+        <label class="cap-b" for="dir-a"></label>
+      </div>
+
+      <!-- B -->
+      <div class="dir db">
+        <input type="radio" name="direction" value="After Hours" class="sr" id="dir-b" aria-label="Choose After Hours">
+        <a class="dir-open" href="preview/night/index.html" target="_blank" rel="noopener" aria-labelledby="db-n db-go" aria-describedby="db-d db-c">
+        <span class="head">
+          <span class="cap-i" aria-hidden="true">02</span>
+          <span class="cap-n" id="db-n">After Hours</span>
+          <span class="cap-d" id="db-d">For restaurant, retail and residential clients who decide with their eyes: dark, photo-first.</span>
+        </span>
+        <span class="frame">
+          <span class="screen"><span class="cover night" aria-hidden="true">
+            <span class="part n-home">
+              <img class="n-scene" src="preview/night/img/hero-s.webp" width="640" height="853" alt="" loading="lazy" decoding="async">
+              <span class="n-top"><img class="lk" src="preview/marks/night-lockup.svg" width="155" height="40" alt=""><i><u></u><u></u></i></span>
+              <span class="n-copy">
+                <span class="n-k">Interior fit-out · Dubai</span>
+                <span class="n-head">Dubai rooms <em>people stay in.</em></span>
+                <span class="n-row"><b>Plan your space</b><span>See the work</span></span>
+              </span>
+            </span>
+            <span class="split"><span>Then a service page</span></span>
+            <span class="part n-page">
+              <span class="n-title">Restaurant &amp; Cafe <em>Fit Outs</em></span>
+              <span class="n-body">Dining rooms, counters and lighting, planned around your opening date.</span>
+              <span class="n-band">
+                <span class="shot s1"><img src="preview/night/img/columns-s.webp" width="640" height="427" alt="" loading="lazy" decoding="async"><i>Dining room</i></span>
+                <span class="shot s2"><img src="preview/night/img/marble-bar-s.webp" width="640" height="960" alt="" loading="lazy" decoding="async"><i>Counter</i></span>
+                <span class="shot s3"><img src="preview/night/img/lamp-table-s.webp" width="640" height="960" alt="" loading="lazy" decoding="async"><i>Lighting</i></span>
+              </span>
+              <span class="n-link">Enquire about your venue →</span>
+            </span>
+          </span></span>
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="go" id="db-go"><b>Open the concept</b><i>4 pages &#8599;</i><span class="sr">, opens in a new tab</span></span>
+        </span>
+        <span class="dna" aria-hidden="true"><span class="sw"><i></i><i></i><i></i><i></i></span><span class="ty"><b>Aa</b>Instrument Serif &amp; Inter Tight</span></span>
+        <span class="idn idn-night">
+          <span class="idn-p"><img src="preview/marks/night-lockup.svg" width="155" height="40" alt=""><img src="preview/marks/night-mark.svg" width="32" height="32" alt=""></span>
+          <span class="idn-c" id="db-c"><b>Proposed mark</b>Shown with this direction: three material samples, stone, timber and lacquer. Your current logo sits here just as well.</span>
+        </span>
+        </a>
+        <label class="cap-b" for="dir-b"></label>
+      </div>
+
+      <!-- C -->
+      <div class="dir dc">
+        <input type="radio" name="direction" value="Open Plan" class="sr" id="dir-c" aria-label="Choose Open Plan">
+        <a class="dir-open" href="preview/structured/index.html" target="_blank" rel="noopener" aria-labelledby="dc-n dc-go" aria-describedby="dc-d dc-c">
+        <span class="head">
+          <span class="cap-i" aria-hidden="true">03</span>
+          <span class="cap-n" id="dc-n">Open Plan</span>
+          <span class="cap-d" id="dc-d">For commercial buyers in a hurry: bright, structured, every service one tap away.</span>
+        </span>
+        <span class="frame">
+          <span class="screen"><span class="cover plan" aria-hidden="true">
+            <span class="part p-home">
+              <span class="p-top"><img class="lk" src="preview/marks/structured-lockup.svg" width="140" height="40" alt=""><u>Menu</u></span>
+              <span class="p-head">Dubai fit-out, approvals to handover. <em>One team.</em></span>
+              <span class="p-btn">Get an estimate →</span>
+              <span class="p-stats"><span><b>9</b>services</span><span><b>7</b>emirates</span><span><b>12</b>steps to handover</span></span>
+              <span class="p-grid">
+                <span><i>01</i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14l2.500 2.500L16 12"/></svg>Authority Approvals</span>
+                <span><i>02</i><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6"/></svg>Residential Fit Outs</span>
+                <span class="hot"><i>03</i><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg>Commercial Fit Out</span>
+                <span><i>04</i><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l9-2v18M14 9h5v12M8 8h3M8 12h3M8 16h3"/></svg>Office Fit Out</span>
+                <span><i>05</i><svg viewBox="0 0 24 24"><path d="M4 10v11h16V10M3 10l2-6h14l2 6zM9 21v-6h6v6"/></svg>Retail Fit Outs</span>
+                <span><i>06</i><svg viewBox="0 0 24 24"><path d="M5 9h12v5a6 6 0 0 1-12 0zM17 10h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M12 3v3M4 21h15"/></svg>Restaurant &amp; Cafe</span>
+                <span><i>07</i><svg viewBox="0 0 24 24"><path d="M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM10.800 12.200 20 3M16 7l3 3M13.500 9.500l2 2"/></svg>Turnkey Solutions</span>
+                <span><i>08</i><svg viewBox="0 0 24 24"><path d="M4 20V6l14 14zM8 20v-4h4"/></svg>Joinery Services</span>
+                <span><i>09</i><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg>Design &amp; PM</span>
+              </span>
+            </span>
+            <span class="split"><span>Then a service page</span></span>
+            <span class="part p-page">
+              <span class="p-crumb">Services / 03 Commercial</span>
+              <span class="p-title">Commercial Fit Out</span>
+              <span class="p-body">Scope, approvals, build and handover for working businesses.</span>
+              <span class="shot p-photo"><svg viewBox="0 0 304 132" preserveAspectRatio="xMidYMid slice">
+                <rect width="304" height="132" fill="#e4e9ff"/><rect y="92" width="304" height="40" fill="#c3cbf2"/>
+                <g fill="#fff"><rect x="24" y="10" width="70" height="4" rx="2"/><rect x="118" y="10" width="70" height="4" rx="2"/><rect x="212" y="10" width="70" height="4" rx="2"/></g>
+                <rect x="196" y="26" width="108" height="66" fill="#fff"/>
+                <path d="M200 92V70h10V60h8v32zM236 92V52h6V40h2v12h6v40zM272 92V66h12v-8h8v34z" fill="#cdd5fb"/>
+                <path d="M196 26v66M232 26v66M268 26v66M196 58h108M196 26h108" fill="none" stroke="#9aa6dc" stroke-width="1.500"/>
+                <path d="M196 92h108v40H156z" fill="#fff" opacity=".32"/>
+                <rect x="14" y="30" width="96" height="62" fill="#d3dbff"/>
+                <path d="M14 92V30h96v62M46 30v62M78 30v62" fill="none" stroke="#9aa6dc" stroke-width="1.500"/>
+                <rect x="30" y="72" width="62" height="4" fill="#18214d"/><path d="M36 76v16M86 76v16" stroke="#18214d" stroke-width="2"/>
+                <path d="M74 58v9" stroke="#18214d" stroke-width="1.600" stroke-linecap="round"/>
+                <rect x="126" y="28" width="56" height="24" rx="2" fill="#fff" stroke="#9aa6dc" stroke-width="1.200"/>
+                <path d="M132 34h20v12h-20zM152 40h8M160 34h16v12h-16zM166 46v-5" fill="none" stroke="#2447f9" stroke-width="1.100"/>
+                <path d="M0 92h304" stroke="#9aa6dc"/>
+                <path d="M113 98V86h11v12z" fill="#18214d"/><path d="M118.500 86c-1-12-8-16-11-17 1 7 4 14 11 17zM118.500 86c0-13 4-20 9-23 0 9-3 17-9 23z" fill="#5d78ff"/>
+                <ellipse cx="156" cy="115" rx="40" ry="3.500" fill="#18214d" opacity=".1"/><ellipse cx="248" cy="113" rx="44" ry="3.500" fill="#18214d" opacity=".1"/>
+                <rect x="124" y="74" width="64" height="4" fill="#18214d"/><path d="M129 78v22M183 78v22" stroke="#18214d" stroke-width="2.200"/>
+                <rect x="134" y="58" width="20" height="13" rx="1.500" fill="#18214d"/><rect x="160" y="60" width="18" height="11" rx="1.500" fill="#2447f9"/><path d="M144 71v3M169 71v3" stroke="#18214d" stroke-width="2"/>
+                <rect x="162" y="80" width="5" height="19" rx="2.500" fill="#2447f9"/><rect x="144" y="98" width="23" height="5" rx="2.500" fill="#2447f9"/><path d="M155 103v10M146 114h18" stroke="#18214d" stroke-width="2" stroke-linecap="round"/><circle cx="146" cy="115.500" r="1.600" fill="#18214d"/><circle cx="164" cy="115.500" r="1.600" fill="#18214d"/>
+                <rect x="212" y="84" width="72" height="4" fill="#18214d"/><path d="M217 88v24M279 88v24" stroke="#18214d" stroke-width="2.200"/>
+                <rect x="226" y="68" width="22" height="13" rx="1.500" fill="#18214d"/><path d="M237 81v3" stroke="#18214d" stroke-width="2"/>
+              </svg><i>Your photograph</i></span>
+              <span class="p-spec">
+                <span><b>Where</b><u>All seven emirates</u></span>
+                <span><b>Approvals</b><u>DM · DCD · DEWA</u></span>
+                <span><b>Also</b><u>Joinery · MEP · HVAC</u></span>
+              </span>
+              <span class="p-steps">
+                <span class="p-steps-h"><b>Twelve steps</b><u>Enquiry to handover</u></span>
+                <span class="p-track"><i>01</i><i>02</i><i>03</i><i>04</i><i>05</i><i>06</i><i>07</i><i class="on">08</i><i>09</i><i>10</i><i>11</i><i>12</i></span>
+                <span class="p-steps-f"><b>08</b>All approvals: DM, DCD &amp; DEWA</span>
+              </span>
+            </span>
+          </span></span>
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="go" id="dc-go"><b>Open the concept</b><i>One long page &#8599;</i><span class="sr">, opens in a new tab</span></span>
+        </span>
+        <span class="dna" aria-hidden="true"><span class="sw"><i></i><i></i><i></i><i></i></span><span class="ty"><b>Aa</b>Mona Sans</span></span>
+        <span class="idn idn-plan">
+          <span class="idn-p"><img src="preview/marks/structured-lockup.svg" width="140" height="40" alt=""><img src="preview/marks/structured-mark.svg" width="32" height="32" alt=""></span>
+          <span class="idn-c" id="dc-c"><b>Proposed mark</b>Shown with this direction: an F built on a drafting grid, with one compass arc through it. Your current logo sits here just as well.</span>
+        </span>
+        </a>
+        <label class="cap-b" for="dir-c"></label>
+      </div>
+
+      <label class="dir-none">
+        <input type="radio" name="direction" value="Not sure yet - suggest one" class="sr">
+        <span>Not sure yet. Suggest one for me.</span>
+      </label>
+    </fieldset>
+    <p class="picked" id="picked" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 4 · The brief -->
+<section class="sec brief" id="brief" aria-labelledby="brief-h">
+  <div class="wrap wide two">
+    <div class="sec-h stick">
+      <p class="eyebrow"><b>04</b> The brief</p>
+      <h2 id="brief-h">The brief, <em>in taps.</em></h2>
+      <p class="intro">Ten questions, under three minutes. Skip anything you would rather talk through.</p>
+      <ol class="how" aria-hidden="true"><li>Tap your answers.</li><li>Watch the estimate move.</li><li>Send it in one go.</li></ol>
+    </div>
+    <div class="two-b">
+    <noscript><p class="nojs">This part needs JavaScript. You can email your brief to <a href="mailto:contact.abbytes@gmail.com">contact.abbytes@gmail.com</a> instead.</p></noscript>
+
+    <div class="stepper" id="stepper" hidden>
+      <div class="prog">
+        <p id="prog-t" aria-live="polite">1 of 10</p>
+        <div class="bar" aria-hidden="true"><i id="prog-b"></i></div>
+      </div>
+
+      <fieldset class="q" data-key="goals" data-label="What the site should do">
+        <legend tabindex="-1">What should the new site do for you?</legend>
+        <p class="hint">Pick all that matter.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="goals" value="Bring better enquiries"><span>Bring better enquiries</span></label>
+          <label><input type="checkbox" name="goals" value="Be found on Google"><span>Be found on Google</span></label>
+          <label><input type="checkbox" name="goals" value="Show our project work"><span>Show our project work</span></label>
+          <label><input type="checkbox" name="goals" value="Look as serious as the work we do"><span>Look as serious as the work we do</span></label>
+          <label><input type="checkbox" name="goals" value="Capture budget and scope up front"><span>Capture budget and scope up front</span></label>
+        </div>
+      </fieldset>
+
+      <!-- CLIENT 7 · their services (this question) and their places and areas (the next one). The "Select all eight" button counts the places itself. -->
+      <fieldset class="q" data-key="services" data-label="Services that matter most" data-required="Pick at least one service, so the estimate has something to work with.">
+        <legend tabindex="-1">Which services matter most commercially?</legend>
+        <p class="hint">The ones that actually earn.</p>
+        <div class="opts chips">
+          <label><input type="checkbox" name="services" value="Office fit-out"><span>Office fit-out</span></label>
+          <label><input type="checkbox" name="services" value="Commercial fit-out"><span>Commercial fit-out</span></label>
+          <label><input type="checkbox" name="services" value="Retail fit-out"><span>Retail fit-out</span></label>
+          <label><input type="checkbox" name="services" value="Restaurant and café"><span>Restaurant &amp; café</span></label>
+          <label><input type="checkbox" name="services" value="Residential fit-out"><span>Residential</span></label>
+          <label><input type="checkbox" name="services" value="Turnkey solutions"><span>Turnkey</span></label>
+          <label><input type="checkbox" name="services" value="Joinery"><span>Joinery</span></label>
+          <label><input type="checkbox" name="services" value="Interior design and project management"><span>Design &amp; PM</span></label>
+          <label><input type="checkbox" name="services" value="Authority approvals"><span>Authority approvals</span></label>
+          <label><input type="checkbox" name="services" value="MEP"><span>MEP</span></label>
+          <label><input type="checkbox" name="services" value="HVAC"><span>HVAC</span></label>
+          <label><input type="checkbox" name="services" value="Civil works"><span>Civil works</span></label>
+          <label><input type="checkbox" name="services" value="Refurbishment and renovation"><span>Refurbishment</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="emirates" data-label="Emirates" data-required="Pick at least one emirate.">
+        <legend tabindex="-1">Where do you want to be found?</legend>
+        <p class="hint">The seven emirates, plus Al Ain as your site lists it. Areas below are optional.</p>
+        <div class="opts chips">
+          <label><input type="checkbox" name="emirates" value="Dubai"><span>Dubai</span></label>
+          <label><input type="checkbox" name="emirates" value="Abu Dhabi"><span>Abu Dhabi</span></label>
+          <label><input type="checkbox" name="emirates" value="Sharjah"><span>Sharjah</span></label>
+          <label><input type="checkbox" name="emirates" value="Al Ain"><span>Al Ain</span></label>
+          <label><input type="checkbox" name="emirates" value="Ajman"><span>Ajman</span></label>
+          <label><input type="checkbox" name="emirates" value="Ras Al Khaimah"><span>Ras Al Khaimah</span></label>
+          <label><input type="checkbox" name="emirates" value="Fujairah"><span>Fujairah</span></label>
+          <label><input type="checkbox" name="emirates" value="Umm Al Quwain"><span>Umm Al Quwain</span></label>
+        </div>
+        <button type="button" class="all" id="all-emirates">Select all eight</button>
+        <p class="sub">Areas that matter</p>
+        <div class="opts chips small">
+          <label><input type="checkbox" name="areas" value="Business Bay"><span>Business Bay</span></label>
+          <label><input type="checkbox" name="areas" value="Downtown"><span>Downtown</span></label>
+          <label><input type="checkbox" name="areas" value="DIFC"><span>DIFC</span></label>
+          <label><input type="checkbox" name="areas" value="JLT / DMCC"><span>JLT / DMCC</span></label>
+          <label><input type="checkbox" name="areas" value="Dubai Marina"><span>Marina</span></label>
+          <label><input type="checkbox" name="areas" value="Al Quoz"><span>Al Quoz</span></label>
+          <label><input type="checkbox" name="areas" value="Deira / Bur Dubai"><span>Deira / Bur Dubai</span></label>
+          <label><input type="checkbox" name="areas" value="Al Barsha"><span>Al Barsha</span></label>
+          <label><input type="checkbox" name="areas" value="Jebel Ali"><span>Jebel Ali</span></label>
+          <label><input type="checkbox" name="areas" value="Dubai Silicon Oasis"><span>Silicon Oasis</span></label>
+        </div>
+      </fieldset>
+
+      <!-- Question 4 moves the estimate most, so each answer says what it means for the reader, in their terms.
+           The values are read by brief.js (CLIENT.programmeAnswer and calc()): change the wording freely, not the values.
+           brief.js fills in the page count, the example page names and the search from questions 2 and 3. -->
+      <fieldset class="q" data-key="scope" data-label="How new clients should find the site">
+        <legend tabindex="-1">How should new clients find you?</legend>
+        <p class="hint">This is the choice that moves the estimate most.</p>
+        <div class="opts rich">
+          <label><input type="radio" name="scope" value="A focused core site"><span>By name<small>A core site of about <b data-n="core">20</b> pages. Right if your work comes from referrals and repeat clients: it is found by people looking for you, not by people looking for the job.</small></span></label>
+          <label><input type="radio" name="scope" value="Core site plus a page for each service in each emirate"><span><i class="tagk">Local SEO</i>By the job, in every place you work<small id="q4-count">Being found by people searching in a particular place. The core site, plus a page for each of your services in each emirate and business district you work in.</small><small class="q4-ex" id="q4-ex" hidden></small></span></label>
+          <label><input type="radio" name="scope" value="Not sure, advise me"><span>Not sure. Advise me<small>A fair answer, and nothing is committed. It is estimated as the core site for now, and we decide together on the call.</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="projects" data-label="Photographed projects ready">
+        <legend tabindex="-1">How many finished projects have photos you can publish?</legend>
+        <p class="hint">Your own jobs, with the originals.</p>
+        <div class="opts">
+          <label><input type="radio" name="projects" value="None ready yet"><span>None ready yet</span></label>
+          <label><input type="radio" name="projects" value="1 to 5"><span>1 to 5</span></label>
+          <label><input type="radio" name="projects" value="6 to 20"><span>6 to 20</span></label>
+          <label><input type="radio" name="projects" value="More than 20"><span>More than 20</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="sources" data-label="How enquiries arrive today">
+        <legend tabindex="-1">How do enquiries reach you today?</legend>
+        <p class="hint">Pick all that apply.</p>
+        <div class="opts chips">
+          <label><input type="checkbox" name="sources" value="Website form"><span>Website form</span></label>
+          <label><input type="checkbox" name="sources" value="WhatsApp"><span>WhatsApp</span></label>
+          <label><input type="checkbox" name="sources" value="Phone calls"><span>Phone calls</span></label>
+          <label><input type="checkbox" name="sources" value="Referrals"><span>Referrals</span></label>
+          <label><input type="checkbox" name="sources" value="Google profile"><span>Google profile</span></label>
+          <label><input type="checkbox" name="sources" value="Social media"><span>Social media</span></label>
+          <label><input type="checkbox" name="sources" value="Tenders"><span>Tenders</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="stored" data-label="Where enquiries end up">
+        <legend tabindex="-1">And where do they end up?</legend>
+        <p class="hint">Pick all that apply. Think of last month’s, and where each one actually went.</p>
+        <div class="opts">
+          <label><input type="checkbox" name="stored" value="An email inbox"><span>An email inbox</span></label>
+          <label><input type="checkbox" name="stored" value="Someone's phone or WhatsApp"><span>Someone’s phone or WhatsApp</span></label>
+          <label><input type="checkbox" name="stored" value="A spreadsheet"><span>A spreadsheet</span></label>
+          <label><input type="checkbox" name="stored" value="A CRM"><span>A CRM</span></label>
+          <label><input type="checkbox" name="stored" value="Not sure" data-exclusive><span>Not sure</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="logins" data-label="Team logins">
+        <legend tabindex="-1">Does your team need to log in?</legend>
+        <div class="opts">
+          <label><input type="radio" name="logins" value="No logins"><span>No, just the website</span></label>
+          <label><input type="radio" name="logins" value="To add projects and posts ourselves"><span>Yes, to add projects and posts ourselves</span></label>
+          <label><input type="radio" name="logins" value="To add content and follow up enquiries"><span>Yes, and to follow up enquiries too</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="seo" data-label="SEO after launch">
+        <legend tabindex="-1">What about SEO after launch?</legend>
+        <p class="hint">Search setup comes with the build either way.</p>
+        <div class="opts">
+          <label><input type="radio" name="seo" value="Monthly SEO"><span>Keep working on it monthly<small>Content, reporting and upkeep</small></span></label>
+          <label><input type="radio" name="seo" value="Setup only"><span>Set it up properly, then leave it with us</span></label>
+          <label><input type="radio" name="seo" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="q" data-key="launch" data-label="Target launch">
+        <legend tabindex="-1">When would you like to launch?</legend>
+        <div class="opts">
+          <label><input type="radio" name="launch" value="As soon as possible"><span>As soon as possible</span></label>
+          <label><input type="radio" name="launch" value="In 1 to 2 months"><span>In 1 to 2 months</span></label>
+          <label><input type="radio" name="launch" value="In 3 months or more"><span>In 3 months or more</span></label>
+          <label><input type="radio" name="launch" value="No fixed date"><span>No fixed date</span></label>
+        </div>
+      </fieldset>
+
+      <div class="qfoot">
+        <p class="err" id="q-err" role="alert" hidden></p>
+        <div class="nav">
+          <button type="button" class="back" id="q-back">← Back</button>
+          <button type="button" class="skipq" id="q-skip">Skip</button>
+          <button type="button" class="next" id="q-next">Next →</button>
+        </div>
+        <!-- The figure sits under the buttons, not over them: Skip and Next belong to the question
+             above them, and the running total reads as the card's footer rather than as a banner
+             pushed between the question and its own controls. -->
+        <a class="live" id="live" href="#estimate" hidden>
+          <span><small id="live-k">Indicative estimate</small><b id="live-v"></b></span>
+          <i>Breakdown ↓</i>
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Estimate and send -->
+<!-- data-bh: the black hole (assets/blackhole.js) plays over this section's heading and on into the
+     footer, both of them dark. The ticket itself is data-bh-still, so the hole lets go over the light
+     card and the gold panel, where the effect read as glitching text rather than as physics. -->
+<section class="estimate" id="estimate" aria-labelledby="est-h" data-bh hidden>
+  <div class="wrap wide">
+    <!-- CLIENT 8 · their name: here in the heading, and on the strip across the top of the ticket -->
+    <div class="sec-h">
+      <p class="eyebrow"><b>05</b> Your estimate</p>
+      <h2 id="est-h">A first figure for <em>Fitout Squad.</em></h2>
+      <p class="intro">It moves with your answers. Read it as the start of a conversation, not the end of one.</p>
+    </div>
+    <p class="sample" id="sample" hidden>Sample figures only. Real prices have not been set on this page yet.</p>
+
+    <!-- One ticket. Across the top: what has happened to the brief. The body: the figure, then everything
+         it buys. Past the tear line: the call. There is no name or email field on purpose: this page goes
+         to one firm, and the brief above is the capture. -->
+    <!-- data-bh-still: the black hole lets go of the whole ticket. It was built for dark ground, and
+         the ticket is the one light thing on this dark section: a white-cored streak and a glow around
+         near-black text read as the text glitching, not as physics. It keeps the dark heading above. -->
+    <div class="ticket" data-bh-still>
+      <!-- The brief sends itself, once, when the last question is answered (brief.js, "sending").
+           This strip says so the moment it happens. Its button is the by-hand path: before the end,
+           for an update after an answer changes, or for a second try if a send fails. -->
+      <form class="t-status" id="send" novalidate data-state="idle" data-bh-still>
+        <i class="st-mark" aria-hidden="true"></i>
+        <div class="st-text" role="status">
+          <p class="st-h" id="st-h">Not sent yet</p>
+          <p class="st-p" id="st-p">Your brief sends itself when you answer the last question. It comes straight to me and is not shared.</p>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div class="st-open" id="missing" hidden></div>
+        <div class="fail" id="fail" role="alert" hidden></div>
+        <p class="st-acts" id="st-acts">
+          <button type="submit" class="st-btn" id="submit">Send it now</button>
+          <button type="button" class="st-btn" id="edit" hidden>Change an answer</button>
+        </p>
+      </form>
+
+      <div class="t-main">
+        <div class="t-top">
+          <p class="t-for"><span>Prepared for</span> Fitout Squad</p>
+          <p class="t-tag">Indicative</p>
+        </div>
+        <!-- The figure is set as a statement, not a headline. The low end leads, because it is the price
+             for the scope as answered; the top of the range is said once, quietly, under it.
+             Build time sits beside it at the same size. -->
+        <div class="t-facts" data-bh-still>
+          <div class="t-fact">
+            <p class="t-k">One-off build</p>
+            <p class="t-fig"><i id="est-from">From</i> <b id="est-build"></b></p>
+            <!-- CLIENT 8 · what the top of the range is for -->
+            <p class="t-s" id="est-up-w">Up to <b id="est-up"></b> if the call adds to the scope.</p>
+          </div>
+          <div class="t-fact" id="est-month-w" hidden>
+            <p class="t-k">Monthly SEO</p>
+            <p class="t-fig" id="est-month"></p>
+            <p class="t-s" id="est-month-s"></p>
+          </div>
+          <div class="t-fact">
+            <p class="t-k">Typical build time</p>
+            <p class="t-fig" id="est-time"></p>
+            <p class="t-s">Built in stages, each one signed off by you.</p>
+          </div>
+        </div>
+        <p class="t-jump">A starting point, not a quote. <a href="#call">How we get to the real number <span aria-hidden="true">&darr;</span></a></p>
+      </div>
+
+      <div class="t-inc">
+        <h3 class="inc-h">What is in it</h3>
+        <div class="inc-cols" id="est-inc"></div>
+        <div id="est-later-w" hidden>
+          <h3 class="inc-h">Talked through first, not in the figure</h3>
+          <ul class="inc later" id="est-later"></ul>
+        </div>
+        <!-- CLIENT 8 · small print: what this offer leaves out -->
+        <p class="fine">Setting up hosting and the domain is in the figure; their yearly fees, and new photography, are not. SEO covers what your site says and how it is built; I do not buy or build links. You own the site and every account once it is paid for.</p>
+      </div>
+
+      <div class="t-stub" id="call">
+        <div class="t-stick">
+        <p class="t-call">Let&rsquo;s set a time and get you a <em>proper quote.</em></p>
+        <p class="t-note">This range is what I could judge from the outside, so it is a starting point and not a quote. Fifteen minutes on a call, with your budget and what the site has to achieve, is enough for a fixed price and a written plan within 48 hours.</p>
+        <!-- Optional: one day, one tap. brief.js fills the row (the next few days, counted in the
+             client's own time zone) and writes the day picked into the WhatsApp message. The time
+             itself is settled in the chat, not here. Nothing picked changes nothing, and the button
+             never waits for a choice. -->
+        <div class="when" id="when" data-bh-still hidden>
+          <p class="when-h">Pick a day <span>Optional</span></p>
+          <div class="when-row" id="when-d" role="group" aria-label="Day"></div>
+          <p class="when-z" id="when-z"></p>
+        </div>
+        <!-- WhatsApp. The number is yours and is written nowhere but inside this href.
+             CLIENT 8 · the prospect's name is inside the encoded message; brief.js rewrites the message
+             with the design they chose, the day they picked, and whether the brief has gone. -->
+        <p class="t-acts" data-bh-still>
+          <a class="btn k" data-wa href="https://wa.me/917303937702?text=Hi%20Abhishek%2C%20this%20is%20Fitout%20Squad.%20I%20have%20been%20through%20the%20brief%20and%20the%20three%20designs.%20A%20good%20time%20for%20a%20Google%20Meet%20would%20be%3A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.500a8.500 8.500 0 0 0-7.300 12.900L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg>Book a time on WhatsApp<span class="sr">, opens WhatsApp</span></a>
+        </p>
+        <p class="t-wa" data-bh-still><span id="wa-say">WhatsApp opens the chat we already have, with the message ready: just add a time.</span></p>
+        <!-- shown once the brief has gone -->
+        <div class="got" id="done" data-bh-still hidden>
+          <details>
+            <summary>See what was sent</summary>
+            <dl id="done-sum"></dl>
+            <p class="done-pitch">What you just used, taps instead of typing and a figure that moves as you answer, is the kind of enquiry tool I would build for your clients. On your own site every enquiry would also be saved to a list your team can see.</p>
+          </details>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yours: the same for every prospect. Your own words, set large. -->
+    <figure class="say">
+      <p class="say-k">How I think about SEO</p>
+      <p class="say-q">You don&rsquo;t need to pay Google to rank. <em>You need to speak its language, and be the most relevant answer.</em></p>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- data-bh: the black hole follows the pointer here and pulls the letters (assets/blackhole.js).
+     data-bh-strong pulls the headline hardest; data-bh-still keeps the button whole.
+     It is on the estimate section above and on this footer, and nowhere else: never on the brief. -->
+<footer class="foot" data-bh>
+  <div class="wrap wide">
+    <p class="foot-q" data-bh-strong>Let&rsquo;s build <em>yours.</em></p>
+    <!-- CLIENT 9 · the sign-off answers the pull quote above it: not paying Google is the method, a
+         steady flow of enquiries is the point. -->
+    <p class="foot-l">And start a steady flow of enquiries you never had to pay Google for.</p>
+    <div class="foot-row">
+      <!-- data-bh-still on the address: the black hole leaves it whole, so it stays readable
+           and can be copied in one piece. -->
+      <p><b>Abhishek M</b> · abBytes<br>Systems &amp; website designer, New Delhi<br><a class="foot-m" href="mailto:contact.abbytes@gmail.com" data-bh-still>contact.abbytes@gmail.com</a></p>
+      <p data-bh-still><a class="btn" href="https://abbytes-sudo.github.io/" target="_blank" rel="noopener">See my work ↗</a></p>
+    </div>
+    <!-- CLIENT 9 -->
+    <p class="status"><i aria-hidden="true"></i>A private proposal page · prepared for Fitout Squad · the designs are concepts, not their live website</p>
+  </div>
+</footer>
+
+</body>
+</html>

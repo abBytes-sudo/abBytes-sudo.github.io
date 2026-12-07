@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constellation, a 3D business planner · Product experiment · Abhishek M</title>
+<meta name="description" content="A business plan as a 3D map you can turn: every initiative a star, every dependency a line of light. A self-initiated product experiment in React and Three.js, live on GitHub Pages.">
+<link rel="canonical" href="https://abbytes-sudo.github.io/projects/constellation.html">
+<meta name="theme-color" content="#0e0924">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../next-home/hfonts/inter-tight-latin-normal-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cs/cs.css?v=8">
+<link rel="stylesheet" href="cs/constellation.css?v=1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Abhishek M">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Constellation: every initiative a star, every dependency a line of light">
+<meta property="og:description" content="A business plan as a 3D map you can turn. A self-initiated product experiment, live on GitHub Pages.">
+<meta property="og:url" content="https://abbytes-sudo.github.io/projects/constellation.html">
+<meta property="og:image" content="https://abbytes-sudo.github.io/assets/og-2026-11.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abhishek M builds systems for businesses: CRMs, back offices and websites.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="cs/cs.js?v=5" defer></script>
+<script src="cs/constellation-hero.js?v=1" defer></script>
+<script src="cs/paste-plan.js?v=1" defer></script>
+<link rel="stylesheet" href="../assets/blackhole.css?v=1">
+<script src="../assets/blackhole.js?v=1" defer></script>
+</head>
+<body class="cs-const">
+<a class="skip" href="#main">Skip to the case study</a>
+<header class="top">
+  <a class="who" href="../index.html">Abhishek M</a>
+  <nav aria-label="Site"><a href="../index.html#work">Work</a><a href="../services.html">Services</a><a class="nav-seo" href="seo-case-study.html">SEO results</a><a href="../lab.html">3D Lab</a><a href="../index.html#how">How I work</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="go" href="../index.html#contact">Start a project</a>
+</header>
+
+<main id="main">
+<section class="cs-hero" aria-labelledby="h1">
+  <div class="cs-hero-in">
+    <div>
+      <p class="cs-crumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><b>Product experiment</b><a href="../lab.html">Beside the 3D Lab</a></p>
+      <h1 id="h1">Constellation <span>3D business planner · product experiment</span></h1>
+      <p class="sub">A plan is a network, not a list. An interactive 3D canvas for a business plan: every initiative a star, every dependency a line of light.</p>
+      <div class="cs-acts">
+        <a class="cs-btn pri" href="../index.html?project=constellation#contact">Start a project like this</a>
+        <a class="lnk" href="https://abbytes-sudo.github.io/interactive-business-planner-3d/">Open the live app</a>
+        <a class="lnk" href="https://github.com/abBytes-sudo/interactive-business-planner-3d">Code on GitHub</a>
+      </div>
+      <dl class="cs-facts">
+        <div><dt>Status</dt><dd>Live on GitHub Pages since 19 Sep 2026</dd></div>
+        <div><dt>Built with</dt><dd>React and Three.js in one HTML file, no build step</dd></div>
+        <div class="wide"><dt>My part</dt><dd>Set the concept, made the product decisions, directed AI coding tools and tested every change. Self-initiated: no client or usage results are claimed.</dd></div>
+      </dl>
+    </div>
+    <div class="cs-vis">
+      <div class="cst cst-hero" id="cst-hero">
+        <canvas class="cst-cv" tabindex="0" role="img" aria-label="Ember’s 24-month plan as a turning constellation: 6 pillars, 30 initiatives and 27 dependencies" aria-describedby="cst-hero-k"></canvas>
+        <p class="cst-tip" aria-hidden="true"><i></i><span>Click a star</span></p>
+        <p class="cst-read">6 pillars · 30 initiatives · 27 dependencies</p>
+        <div class="cst-card" hidden></div>
+        <p class="vh" id="cst-hero-k">Drag to turn it. With the keyboard, the left and right arrows step from star to star; Escape closes the card.</p>
+        <p class="vh" aria-live="polite" data-live></p>
+      </div>
+      <p class="cst-cap">Ember, the coffee brand’s plan the app ships with, redrawn on this page</p>
+    </div>
+  </div>
+</section>
+
+<section class="cs-part" id="workflow" aria-labelledby="t2">
+  <div class="cs-wrap">
+    <header class="cs-ph"><span class="cs-pn" aria-hidden="true">2</span><h2 id="t2">What you can change</h2>
+      <p>Before: long-range plans live in spreadsheets and slide decks, and the links between initiatives hide between the tabs. In the app you change the plan itself, the notes for each planning round, the view and what you share. Start with the plan: paste yours.</p></header>
+
+    <div class="pp" id="pp">
+      <div class="cst cst-pp" id="pp-sky">
+        <canvas class="cst-cv" tabindex="0" role="img" aria-label="Your plan as a constellation" aria-describedby="pp-k"></canvas>
+        <p class="cst-tip" aria-hidden="true"><i></i><span>Click a star</span></p>
+        <p class="cst-read" id="pp-read">Your stars appear here</p>
+        <div class="cst-card" hidden></div>
+        <p class="vh" id="pp-k">Drag to turn it. With the keyboard, the left and right arrows step from star to star.</p>
+        <p class="vh" aria-live="polite" data-live></p>
+      </div>
+      <div class="pp-in">
+        <div class="pp-l">
+          <label for="pp-ta"><b>Paste your plan</b><span>One initiative per line. After “&gt;”, what it needs; separate several with commas.</span></label>
+          <div class="pp-acts">
+            <button type="button" class="pp-go" id="pp-go">Turn it into stars</button>
+            <button type="button" class="pp-sm" id="pp-clear">Clear</button>
+            <button type="button" class="pp-sm" id="pp-ex">Example</button>
+          </div>
+          <p class="pp-st" id="pp-st" role="status">Press Enter after a line, or the button. Nothing leaves this page.</p>
+        </div>
+        <textarea id="pp-ta" rows="10" spellcheck="false" autocomplete="off" autocapitalize="sentences">Launch store &gt; needs payment gateway, product photos
+Payment gateway &gt; needs business bank account
+Product photos &gt; needs final packaging
+Final packaging &gt; needs supplier contract
+Supplier contract
+Business bank account
+Delivery partner &gt; needs final packaging
+First 100 orders &gt; needs launch store, delivery partner
+Instagram launch &gt; needs product photos
+Repeat customers &gt; needs first 100 orders, Instagram launch</textarea>
+      </div>
+    </div>
+
+    <h3 class="cst-h3">In the app</h3>
+    <div class="cin">
+      <figure class="cin-frame" aria-label="The screen for the current step">
+        <div class="cin-bar"><i></i><i></i><i></i><span>Constellation · The whole plan</span><b>01 / 07</b></div>
+        <div class="cin-view"><img class="a" alt=""><img class="b off" alt=""><i class="cin-ring" aria-hidden="true"></i></div>
+      </figure>
+      <ol class="cin-stops">
+        <li class="cin-stop" data-img="../img/constellation/const-overview.webp" data-w="1600" data-h="1000" data-x=".56" data-y=".5" data-zoom="1.2" data-label="Constellation · The whole plan" data-alt="The whole plan: six coloured pillars fan out from the brand, with initiatives and dependency lines on a Now to Month 24 timeline">
+          <span class="t">Overview</span><h3>Six pillars fan out from the brand</h3><p>Initiatives sit on a Now → Month 24 timeline, so where a star sits says when it happens.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-overview.webp" data-w="1600" data-h="1000" data-x=".924" data-y=".952" data-zoom="3" data-ring="230" data-label="Constellation · Readout" data-alt="The readout in the corner: 37 nodes, 63 links, round 1">
+          <span class="t">Readout</span><h3>37 nodes and 63 links: the same plan</h3><p>The brand, 6 pillars and 30 initiatives make 37 nodes. The 36 part-of lines plus the 27 dependencies make 63 links.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-overview.webp" data-w="1600" data-h="1000" data-x=".83" data-y=".035" data-zoom="2.6" data-ring="300" data-label="Constellation · Toolbar" data-alt="The toolbar: Find initiative, rounds R1 to R3, Drift, Signals, Refit and Snapshot">
+          <span class="t">Toolbar</span><h3>Rounds, the view and sharing</h3><p>R1, R2 and R3 keep their own notes. Drift and Signals calm or energise the scene, Refit reframes it, and Snapshot downloads the plan as one HTML file.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-fly-to.webp" data-w="1600" data-h="1000" data-x=".6" data-y=".5" data-zoom="1.2" data-label="Constellation · Click a star" data-alt="Subscription Revenue Engine selected: its lines lit, and its panel open on the right">
+          <span class="t">Click a star</span><h3>The camera flies to it</h3><p>Its panel opens. Particles run along each dependency, so you can see which way the work flows.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-fly-to.webp" data-w="1600" data-h="1000" data-x=".86" data-y=".33" data-zoom="2.6" data-label="Constellation · Work tree" data-alt="The work tree: Part of Retention and Revenue, and five dependency chips">
+          <span class="t">Work tree</span><h3>Move by relationships</h3><p>Part of, Feeds into and Dependencies are chips you can click: here, the five links of the subscription engine.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-fly-to.webp" data-w="1600" data-h="1000" data-x=".86" data-y=".63" data-zoom="2.6" data-label="Constellation · Notes and spin-offs" data-alt="Round notes for R1 and a box to spin off a new initiative under this node">
+          <span class="t">Notes</span><h3>Notes per round, new stars in place</h3><p>Notes stay on the viewer’s device. A new initiative can be spun off under any star, live.</p></li>
+        <li class="cin-stop" data-img="../img/constellation/const-m-panel.webp" data-w="900" data-h="1948" data-x=".5" data-y=".33" data-zoom="1" data-label="Constellation · On a phone" data-alt="The initiative panel on a phone: its work tree chips and a notes box">
+          <span class="t">On a phone</span><h3>The panel fills the screen</h3><p>Drag to orbit, pinch to zoom, two fingers to pan, tap a star.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cs-part alt" id="results" aria-labelledby="t3">
+  <div class="cs-wrap">
+    <header class="cs-ph"><span class="cs-pn" aria-hidden="true">3</span><h2 id="t3">The plan on screen: 6 pillars, 30 initiatives, 27 dependencies between them</h2>
+      <p>The plan the app ships with, Ember’s 24 months, counted on 22 Oct 2026. These are not usage results.</p></header>
+    <div class="cs-res">
+      <div>
+        <div class="cs-nums">
+          <div class="cs-num"><b>6</b><span>pillars, each with its own colour</span><small>Ember’s plan · 22 Oct 2026</small></div>
+          <div class="cs-num"><b>30</b><span>initiatives placed across the six pillars</span><small>22 Oct 2026</small></div>
+          <div class="cs-num"><b>27</b><span>dependencies between initiatives, drawn as lines of light</span><small>22 Oct 2026</small></div>
+        </div>
+        <figure class="cs-chart fd" id="fd" aria-labelledby="fd-t">
+          <div class="fd-h">
+            <div><h3 id="fd-t">Flat against deep</h3><p class="note">The same 30 initiatives, as rows and in space</p></div>
+            <div class="fd-sw" role="group" aria-label="Show the plan">
+              <button type="button" data-v="rows" aria-pressed="true">As rows</button>
+              <button type="button" data-v="space" aria-pressed="false">In space</button>
+            </div>
+          </div>
+          <div class="fd-view fd-space" hidden>
+            <div class="cst cst-fd" id="fd-sky">
+              <canvas class="cst-cv" tabindex="0" role="img" aria-label="Ember’s plan in space, with the three links A, B and C lit" aria-describedby="fd-k"></canvas>
+              <div class="cst-card" hidden></div>
+              <p class="vh" id="fd-k">Drag to turn it. The left and right arrows step from star to star.</p>
+              <p class="vh" aria-live="polite" data-live></p>
+            </div>
+          </div>
+          <div class="fd-view fd-rows">
+            <div class="fd-sheet" tabindex="0" role="region" aria-label="Ember’s plan as rows">
+              <table>
+                <thead><tr><th scope="col">#</th><th scope="col">Pillar</th><th scope="col">Initiative</th><th scope="col">When</th><th scope="col"><span class="vh">Link</span></th></tr></thead>
+                <tbody>
+<tr><th scope="row">1</th><td><i class="pd product"></i>Product</td><td>Green-Bean Sourcing</td><td>Month 1</td><td></td></tr>
+<tr><th scope="row">2</th><td><i class="pd product"></i>Product</td><td>Roast Profiles &amp; QA</td><td>Months 1–2</td><td></td></tr>
+<tr><th scope="row">3</th><td><i class="pd product"></i>Product</td><td>Core Range &amp; Blends</td><td>Months 2–3</td><td></td></tr>
+<tr data-k="0"><th scope="row">4</th><td><i class="pd product"></i>Product</td><td>Packaging &amp; Freshness</td><td>Months 2–3</td><td><i class="tg">A</i></td></tr>
+<tr><th scope="row">5</th><td><i class="pd product"></i>Product</td><td>Seasonal &amp; Limited Drops</td><td>Months 6–24</td><td></td></tr>
+<tr><th scope="row">6</th><td><i class="pd brand"></i>Brand</td><td>Brand Identity &amp; Story</td><td>Month 1</td><td></td></tr>
+<tr><th scope="row">7</th><td><i class="pd brand"></i>Brand</td><td>Product &amp; Lifestyle Photography</td><td>Months 1–2</td><td></td></tr>
+<tr><th scope="row">8</th><td><i class="pd brand"></i>Brand</td><td>Editorial &amp; Brew Guides</td><td>Months 2–4</td><td></td></tr>
+<tr><th scope="row">9</th><td><i class="pd brand"></i>Brand</td><td>Social &amp; Community</td><td>Months 2–24</td><td></td></tr>
+<tr><th scope="row">10</th><td><i class="pd brand"></i>Brand</td><td>UGC &amp; Reviews Engine</td><td>Months 4–24</td><td></td></tr>
+<tr data-k="0"><th scope="row">11</th><td><i class="pd store"></i>Store</td><td>D2C Store (Shopify) Live</td><td>Months 2–3</td><td><i class="tg">A</i></td></tr>
+<tr><th scope="row">12</th><td><i class="pd store"></i>Store</td><td>Subscription Storefront</td><td>Months 3–4</td><td></td></tr>
+<tr><th scope="row">13</th><td><i class="pd store"></i>Store</td><td>Marketplaces (Amazon etc.)</td><td>Months 6–9</td><td></td></tr>
+<tr data-k="2"><th scope="row">14</th><td><i class="pd store"></i>Store</td><td>Retail &amp; Café Stockists</td><td>Months 9–15</td><td><i class="tg">C</i></td></tr>
+<tr><th scope="row">15</th><td><i class="pd store"></i>Store</td><td>Pop-ups &amp; Sampling Events</td><td>Months 6–24</td><td></td></tr>
+<tr><th scope="row">16</th><td><i class="pd growth"></i>Growth</td><td>Paid Social &amp; Search</td><td>Months 3–24</td><td></td></tr>
+<tr><th scope="row">17</th><td><i class="pd growth"></i>Growth</td><td>SEO &amp; Content Discovery</td><td>Months 4–24</td><td></td></tr>
+<tr><th scope="row">18</th><td><i class="pd growth"></i>Growth</td><td>Creator &amp; Affiliate Program</td><td>Months 4–24</td><td></td></tr>
+<tr><th scope="row">19</th><td><i class="pd growth"></i>Growth</td><td>Referral &amp; Gifting Loops</td><td>Months 6–24</td><td></td></tr>
+<tr><th scope="row">20</th><td><i class="pd growth"></i>Growth</td><td>Lifecycle Email &amp; SMS</td><td>Months 3–24</td><td></td></tr>
+<tr><th scope="row">21</th><td><i class="pd ops"></i>Ops</td><td>Inventory &amp; Roast-to-Order</td><td>Months 2–3</td><td></td></tr>
+<tr><th scope="row">22</th><td><i class="pd ops"></i>Ops</td><td>Fulfilment / 3PL</td><td>Months 3–4</td><td></td></tr>
+<tr data-k="1"><th scope="row">23</th><td><i class="pd ops"></i>Ops</td><td>Shipping &amp; Packaging Ops</td><td>Months 3–6</td><td><i class="tg">B</i></td></tr>
+<tr><th scope="row">24</th><td><i class="pd ops"></i>Ops</td><td>Customer Support Desk</td><td>Months 3–24</td><td></td></tr>
+<tr data-k="2"><th scope="row">25</th><td><i class="pd ops"></i>Ops</td><td>Supply-Chain Resilience SLA</td><td>Months 9–24</td><td><i class="tg">C</i></td></tr>
+<tr data-k="1"><th scope="row">26</th><td><i class="pd revenue"></i>Revenue</td><td>First Revenue (D2C bags)</td><td>Month 3</td><td><i class="tg">B</i></td></tr>
+<tr><th scope="row">27</th><td><i class="pd revenue"></i>Revenue</td><td>Subscription Revenue Engine</td><td>Months 4–6</td><td></td></tr>
+<tr><th scope="row">28</th><td><i class="pd revenue"></i>Revenue</td><td>Retention &amp; LTV Program</td><td>Months 6–12</td><td></td></tr>
+<tr><th scope="row">29</th><td><i class="pd revenue"></i>Revenue</td><td>Wholesale Revenue Line</td><td>Months 12–15</td><td></td></tr>
+<tr><th scope="row">30</th><td><i class="pd revenue"></i>Revenue</td><td>Unit Economics &amp; Finance</td><td>Months 6–24</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="fd-lead">Three links the rows hide:</p>
+          <ol class="fd-three">
+            <li><button type="button" aria-pressed="false"><b>A</b><span>Packaging &amp; Freshness → D2C Store (Shopify) Live</span><small>row 4 → row 11</small></button></li>
+            <li><button type="button" aria-pressed="false"><b>B</b><span>Shipping &amp; Packaging Ops → First Revenue (D2C bags)</span><small>row 23 → row 26</small></button></li>
+            <li><button type="button" aria-pressed="false"><b>C</b><span>Supply-Chain Resilience SLA → Retail &amp; Café Stockists</span><small>row 25 → row 14</small></button></li>
+          </ol>
+        </figure>
+        <details class="cs-drawer">
+          <summary>All the numbers (10)</summary>
+          <ul class="cs-all">
+            <li><b>6</b><span>pillars, each with its own colour: Product &amp; Sourcing, Brand &amp; Content, Store &amp; Channels, Growth &amp; Acquisition, Fulfilment &amp; Ops, Retention &amp; Revenue</span><small>Ember’s plan · 22 Oct 2026</small></li>
+            <li><b>30</b><span>initiatives placed across the six pillars, five to a pillar</span><small>22 Oct 2026</small></li>
+            <li><b>27</b><span>cross-initiative dependencies, drawn as lines of light with particles flowing from source to target</span><small>22 Oct 2026</small></li>
+            <li><b>37 · 63</b><span>the app’s own readout: 37 nodes (the brand, 6 pillars, 30 initiatives) and 63 links (36 part-of lines plus the 27 dependencies)</span><small>screens refreshed 23 Oct 2026</small></li>
+            <li><b>24</b><span>months on the plan’s timeline, Now → Month 24</span><small>Ember’s plan</small></li>
+            <li><b>3</b><span>planning rounds, R1, R2 and R3, each with its own notes, saved on the device</span><small>live app</small></li>
+            <li><b>1</b><span>HTML file, no build step; React 18.3.1, Three.js 0.147.0 and Babel-standalone 8.0.7 are pinned, so a new library release can’t break it</span><small>live app</small></li>
+            <li><b>19 Sep</b><span>first version live on GitHub Pages</span><small>2026 · repository history</small></li>
+            <li><b>29 Sep</b><span>touch controls: drag, pinch, two-finger pan and tap to select. On a desktop: drag to orbit, WASD or arrows to move, scroll or Q/E to zoom, R to refit</span><small>2026 · repository history</small></li>
+            <li><b>0</b><span>clients or usage results claimed: a self-initiated product experiment</span><small>to date</small></li>
+          </ul>
+          <p class="cs-foot-note">The figures describe Ember’s plan in the live app. Ember is an example brand, built in to show what the tool does with a real plan. The skies on this page redraw the same plan with a lighter 2D canvas; the app itself renders it in Three.js with bloom.</p>
+        </details>
+      </div>
+      <aside class="cs-limits" aria-labelledby="t4">
+        <h3 id="t4"><span class="cs-pn sm" aria-hidden="true">4</span>What it is not yet</h3>
+        <p>A self-initiated experiment. What it does not do yet:</p>
+        <ul>
+          <li>No client or usage results are claimed</li>
+          <li>Notes live on one device: no accounts or sync; plans are shared as a snapshot file</li>
+          <li>No import: the paste box on this page is a sketch of one</li>
+          <li>Search flies to a star on desktop only</li>
+          <li>A snapshot still loads its libraries from a CDN</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="cs-part" id="cousin" aria-labelledby="t5">
+  <div class="cs-wrap">
+    <header class="cs-ph"><span class="cs-pn" aria-hidden="true">5</span><h2 id="t5">Its shelf: the 3D Lab</h2>
+      <p>Constellation has no client, so its cousin is not a client build. It sits beside the 3D Lab: live 3D you can turn in the page.</p></header>
+    <div class="cs-cousin">
+      <div>
+        <h3>The 3D Lab</h3>
+        <p>Live 3D pieces that run in the page and start when you ask.</p>
+        <ul class="same" aria-label="What is the same"><li>Runs in the browser</li><li>Turns with a drag</li><li>Starts on request</li><li>Tested on phones</li></ul>
+      </div>
+      <a class="cs-btn pri" href="../lab.html">Open the 3D Lab</a>
+    </div>
+  </div>
+</section>
+
+<section class="cs-part alt" id="built" aria-labelledby="t6">
+  <div class="cs-wrap cs-built">
+    <div>
+      <header class="cs-ph"><span class="cs-pn" aria-hidden="true">✓</span><h2 id="t6">How it was built</h2></header>
+      <p class="cs-role">I set the concept and made the product calls. AI coding tools wrote the code under my direction, and I tested every change.</p>
+      <ul class="cs-stack" aria-label="Built with"><li>React 18</li><li>Three.js r147</li><li>UnrealBloom</li><li>Babel-standalone</li><li>One HTML file</li><li>GitHub Pages</li></ul>
+    </div>
+    <ol class="cs-steps">
+      <li><div><b>Concept</b><span>A plan is a network, not a list.</span></div></li>
+      <li><div><b>Product decisions</b><span>The data model (brand → pillars → initiatives, with typed links), fly-to focus, the work tree, notes per round.</span></div></li>
+      <li><div><b>An AI-assisted build</b><span>AI coding tools wrote the code under my direction.</span></div></li>
+      <li><div><b>Every change tested</b><span>On desktop and on phones; touch controls added on 29 Sep 2026.</span></div></li>
+      <li><div><b>Live</b><span>On GitHub Pages since 19 Sep 2026.</span></div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<section class="cs-end" aria-labelledby="te" data-bh>
+  <div class="cs-end-in">
+    <div>
+      <h2 id="te" data-bh-strong>Want one like this?</h2>
+      <p>Tell me what your team needs to see at once. I’ll design the tool, build it with AI coding tools under my direction and test every change.</p>
+      <div class="cs-acts">
+        <a class="cs-btn pri" href="../index.html?project=constellation#contact">Start a project</a>
+        <a class="cs-btn sec" href="mailto:contact.abbytes@gmail.com?subject=Case%20study%20PDF%3A%20Constellation%2C%203D%20business%20planner&amp;body=Hi%20Abhishek%2C%20could%20you%20send%20me%20the%20case%20study%20PDF%20for%20Constellation%2C%20the%203D%20business%20planner%3F">Request the PDF (8 pages)</a>
+        <a class="lnk" href="https://abbytes-sudo.github.io/interactive-business-planner-3d/">Open the live app</a>
+      </div>
+    </div>
+    <nav class="cs-nav" aria-label="More case studies">
+      <a href="interiors-crm-erp.html"><small>Next · case study</small><b>A quote the client can accept on their phone</b></a>
+      <a href="../index.html#work"><small>All the work</small><b>All twenty projects on the homepage</b></a>
+    </nav>
+  </div>
+</section>
+<footer class="cs-foot" data-bh>
+  <p class="cs-st"><span class="cs-ok"><i aria-hidden="true"></i>All systems running</span><span>20 projects live</span><span>© 2026</span></p>
+  <p class="cs-wl"><span>Abhishek M · Systems &amp; website designer · New Delhi</span><span>Client screens are white-labelled unless marked live. Names and figures on screen are changed.</span></p>
+</footer>
+</body>
+</html>

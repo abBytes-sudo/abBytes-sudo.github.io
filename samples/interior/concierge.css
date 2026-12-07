@@ -1,0 +1,162 @@
+/* Atelier Nori front desk: the chat, skinned as a brass bell-push and a sheet of studio paper.
+   Loaded by concierge.js without blocking the page. Scoped under .cg--an; overrides the shared Orbit chat (bots.css) only inside it. */
+.cg--an{--c-paper:#F4EFE6;--c-paper2:#EAE3D6;--c-ink:#1F1B17;--c-ink2:#4A433B;--c-mute:#6B6257;--c-line:rgba(31,27,23,.12);--c-line2:rgba(31,27,23,.2);--c-acc:#1F1B17;--c-oak:#9A7A3A;--c-on-ink:#F4EFE6;
+  --c-serif:'Marcellus',Georgia,serif;--c-sans:'Instrument Sans',system-ui,sans-serif;
+  --c-ease:cubic-bezier(.16,1,.3,1);--c-w:400px;--c-launch-h:54px;--c-gap:14px;--c-z:940}
+
+/* ───────── base layout (shared by every concierge skin) ───────── */
+.cg{position:fixed;right:0;bottom:0;z-index:var(--c-z);font:400 14.5px/1.55 var(--c-sans);color:var(--c-ink);-webkit-font-smoothing:antialiased}
+.cg *,.cg *::before,.cg *::after{box-sizing:border-box}
+.cg button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;margin:0;padding:0}
+.cg [hidden]{display:none!important}
+.cg :focus-visible{outline:2px solid var(--c-acc);outline-offset:2px}
+html.cg-lock,html.cg-lock body{overflow:hidden!important}
+.cg-launch{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:var(--c-launch-h);display:inline-flex;align-items:center;gap:12px;opacity:0;transform:translateY(18px) scale(.92);transition:opacity .5s var(--c-ease),transform .7s var(--c-ease)}
+.cg.cg-in .cg-launch{opacity:1;transform:none}
+.cg-launch:active{transform:scale(.97)}
+.cg-panel{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--c-launch-h) + var(--c-gap));width:min(var(--c-w),calc(100vw - 36px));height:min(700px,calc(100dvh - var(--c-launch-h) - 72px));display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(24px) scale(.2);transform-origin:calc(100% - 28px) calc(100% + 42px);transition:transform .5s var(--c-ease),opacity .28s ease;will-change:transform}
+.cg[data-state=open] .cg-panel{opacity:1;transform:none}
+.cg[data-state=closing] .cg-panel{transition:transform .3s cubic-bezier(.5,0,.75,0),opacity .25s ease .05s}
+.cg-hd{flex:none;display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;position:relative}
+.cg-ti{flex:1;min-width:0}.cg-ti b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-ti small{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-acts{display:flex;align-items:center;gap:2px;flex:none}
+.cg-ib{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .2s,color .2s,transform .2s}
+.cg-ib:active{transform:scale(.92)}
+.cg-body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+.cg-web,.cg-wapp{flex:1;min-height:0;display:flex;flex-direction:column}
+.cg-web>.ob,.cg-wahost>.ob{flex:1;height:auto;min-height:0}
+.cg-wahost{flex:1;min-height:0;display:flex;flex-direction:column}
+.cg-wbar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#075E54;color:#fff}.cg-wbar span{flex:1;min-width:0;line-height:1.25}.cg-wbar b{display:block;font-size:13px}.cg-wbar small{display:block;font-size:11px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cg-wbar .cg-ib:hover{background:rgba(255,255,255,.14)}
+.cg .cg-wapp .ob-hd{padding-top:10px}
+.cg-load{position:absolute;inset:0;display:none;place-content:center;grid-auto-flow:column;gap:6px}
+.cg.cg-loading .cg-load{display:grid}
+.cg-load span{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;animation:cgDot 1s infinite}.cg-load span:nth-child(2){animation-delay:.15s}.cg-load span:nth-child(3){animation-delay:.3s}
+.cg-d{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px 10px;font-size:11.5px;letter-spacing:.01em;text-align:center}
+.cg-d i{width:6px;height:6px;border-radius:50%;flex:none}
+/* the shared chat, laid into the panel: our own header replaces its header */
+.cg .cg-web .ob-hd{display:none}
+.cg[data-ch=whatsapp] .cg-hd{display:none}
+.cg .ob-enc{display:none}
+.cg .ob-web{border:0;border-radius:0}
+.cg .ob-log{padding:18px 16px 10px}
+/* motion: messages rise, cards stagger, chips settle */
+.cg .ob-m{animation:cgMsg .46s var(--c-ease) both}
+.cg .ob-user{animation-name:cgMsgU}
+.cg .ob-card{animation:cgCard .6s var(--c-ease) both}
+.cg .ob-card:nth-child(2){animation-delay:.08s}.cg .ob-card:nth-child(3){animation-delay:.16s}.cg .ob-card:nth-child(4){animation-delay:.24s}.cg .ob-card:nth-child(n+5){animation-delay:.3s}
+.cg .ob-chip{animation:cgChip .44s var(--c-ease) both}
+.cg .ob-chip:nth-child(2){animation-delay:.05s}.cg .ob-chip:nth-child(3){animation-delay:.1s}.cg .ob-chip:nth-child(4){animation-delay:.15s}.cg .ob-chip:nth-child(5){animation-delay:.2s}.cg .ob-chip:nth-child(n+6){animation-delay:.24s}
+.cg .ob-user.cg-landed{animation:cgLand .3s var(--c-ease)}
+.cg-ghost{transform-origin:right top}
+@keyframes cgMsg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cgMsgU{from{opacity:0;transform:translateY(8px) scale(.96);transform-origin:right bottom}to{opacity:1;transform:none}}
+@keyframes cgCard{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes cgChip{from{opacity:0;transform:translateY(6px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes cgLand{from{transform:scale(.97)}to{transform:none}}
+@keyframes cgDot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+/* proactive nudge */
+.cg-nudge{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--c-launch-h) + 12px);width:min(320px,calc(100vw - 36px));display:flex;align-items:flex-start;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .5s var(--c-ease)}
+.cg.cg-nudging .cg-nudge{opacity:1;transform:none}
+.cg-nudge-go{flex:1;text-align:left;display:flex;flex-direction:column;gap:8px;padding:14px 8px 14px 16px;min-width:0}
+.cg-nudge-cta{font-weight:500}
+.cg-nudge-x{flex:none;width:40px;height:40px;display:grid;place-items:center;margin:4px 4px 0 0;border-radius:50%}
+/* 375 px: a full-height sheet */
+@media (max-width:560px){
+  .cg-panel{inset:0;width:auto;height:100%;height:100dvh;border-radius:0!important;transform:translateY(100%);transform-origin:50% 100%;padding-bottom:env(safe-area-inset-bottom)}
+  .cg[data-state=open] .cg-panel{transform:none}
+  .cg[data-state=closing] .cg-panel{transform:translateY(100%)}
+  .cg-hd{padding-top:max(12px,env(safe-area-inset-top))}
+  .cg .ob-in input{font-size:16px}
+  .cg[data-state=open] .cg-launch,.cg[data-state=closing] .cg-launch{opacity:0;pointer-events:none;transform:scale(.85)}
+  .cg-acts{gap:0}.cg-ib{width:38px;height:40px}
+}
+@media (max-width:400px){.cg-hd .cg-av{display:none}}
+@media (prefers-reduced-motion:reduce){.cg *,.cg *::before,.cg *::after{animation:none!important;transition:none!important}.cg-panel,.cg-launch,.cg-nudge{transition:none!important}}
+
+/* ───────── Atelier Nori: the brand layer ───────── */
+/* launcher: a brass bell-push on a paper tag. Press it and the front desk answers. */
+.cg--an .cg-launch{gap:12px;padding:0 20px 0 7px;border-radius:2px;background:var(--c-paper);color:var(--c-ink);box-shadow:0 18px 30px -16px rgba(20,12,6,.6),0 1px 2px rgba(20,12,6,.2)}
+.cg--an .cg-mark{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#F4E2AE 0,#C9A45A 38%,#8F6F2E 78%,#6E5420 100%);box-shadow:inset 0 0 0 1px rgba(60,40,10,.5),0 2px 3px rgba(20,12,6,.35);display:grid;place-items:center}
+.cg--an .cg-mark i{display:none}
+.cg--an .cg-mark::before{content:"";width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,40,10,.55),inset 0 2px 3px rgba(255,240,200,.5)}
+.cg--an .cg-mark::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff,#E9E2D4 60%,#B9AF9C);box-shadow:0 1px 2px rgba(20,12,6,.5);transition:transform .25s var(--c-ease)}
+.cg--an .cg-launch:hover .cg-mark::after{transform:scale(.86)}
+.cg--an .cg-launch:active .cg-mark::after{transform:scale(.7)}
+.cg--an .cg-lab{font:500 14.5px/1 var(--c-sans);letter-spacing:.01em;white-space:nowrap}
+.cg--an .cg-ping{position:absolute;top:5px;left:38px;width:9px;height:9px;border-radius:50%;background:#B3472C;box-shadow:0 0 0 2px var(--c-paper);opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--c-ease)}
+.cg--an.cg-nudging .cg-ping{opacity:1;transform:none}
+.cg--an[data-state=open] .cg-mark::after{background:var(--c-ink);width:14px;height:2px;border-radius:1px;box-shadow:none;transform:none}
+.cg--an .cg-panel{background:var(--c-paper);border-radius:3px;box-shadow:0 44px 80px -34px rgba(20,12,6,.7),0 2px 6px rgba(20,12,6,.18);transition:transform .62s var(--c-ease),opacity .32s ease}
+.cg--an .cg-hd{padding:16px 10px 14px 18px;border-bottom:1.5px solid var(--c-ink)}
+.cg--an .cg-av{width:38px;height:38px;border-radius:50%;flex:none;background:radial-gradient(circle at 34% 28%,#F4E2AE 0,#C9A45A 38%,#8F6F2E 78%,#6E5420 100%);box-shadow:inset 0 0 0 1px rgba(60,40,10,.5)}
+.cg--an .cg-av i{display:none}
+.cg--an .cg-ti b{font:400 22px/1.05 var(--c-serif)}
+.cg--an .cg-ti small{margin-top:3px;color:var(--c-mute);font-size:12px}
+.cg--an .cg-ti small::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#6E8B5A;margin-right:6px;vertical-align:1px}
+.cg--an[data-status=wait] .cg-ti small::before{background:#C8963C}.cg--an[data-status=human] .cg-ti small::before{background:var(--c-ink)}
+.cg--an .cg-hd .cg-ib{color:var(--c-mute);border-radius:2px}.cg--an .cg-hd .cg-ib:hover{background:rgba(31,27,23,.07);color:var(--c-ink)}
+.cg--an .cg-d{color:var(--c-mute);background:var(--c-paper)}.cg--an .cg-d i{background:var(--c-oak)}
+.cg--an .cg-load{color:var(--c-oak)}
+.cg--an .cg-nudge{background:var(--c-paper);color:var(--c-ink);border-radius:2px;box-shadow:0 22px 36px -20px rgba(20,12,6,.65),0 1px 2px rgba(20,12,6,.2)}
+.cg--an .cg-nudge-go{padding:14px 8px 14px 16px;display:grid;gap:10px;text-align:left}
+.cg--an .cg-nudge-t{font:400 15px/1.45 var(--c-sans)}
+.cg--an .cg-nudge-cta{justify-self:start;font:500 13px/1 var(--c-sans);color:var(--c-paper);background:var(--c-ink);padding:9px 14px;border-radius:2px}
+.cg--an .cg-nudge-x{border-radius:2px}.cg--an .cg-nudge-x:hover{background:rgba(31,27,23,.07)}
+.cg--an .cg-wbar{border-radius:0}
+/* the conversation: plain, on paper */
+.cg--an .cg-web .ob{--ob-accent:var(--c-ink);--ob-on-accent:var(--c-paper);--ob-ink:var(--c-ink);--ob-mute:var(--c-mute);--ob-line:var(--c-line);--ob-bg:var(--c-paper);--ob-s1:#FBF8F2;--ob-s2:var(--c-paper2);--ob-bot:#FBF8F2;--ob-user:var(--c-ink);--ob-user-ink:var(--c-paper);font-family:var(--c-sans);color:var(--c-ink);background:var(--c-paper)}
+.cg--an .cg-web .ob-log{gap:10px;padding:20px 16px 12px}
+.cg--an .cg-web .ob-bot{border-radius:3px 3px 3px 0;box-shadow:0 0 0 1px rgba(31,27,23,.1);padding:11px 14px 8px;line-height:1.55}
+.cg--an .cg-web .ob-bot b{font-weight:600}
+.cg--an .cg-web .ob-user{border-radius:3px 3px 0 3px;padding:10px 14px 7px}
+.cg--an .cg-web .ob-user .ob-ts{color:rgba(244,239,230,.72);opacity:1}
+.cg--an .cg-web .ob-ts{font-size:10.5px}
+.cg--an .cg-web .ob-sys{border:0;background:var(--c-paper2);border-radius:2px;padding:7px 12px;font-size:12.5px;color:var(--c-ink2)}
+.cg--an .cg-web .ob-person{border:0;box-shadow:0 0 0 1.5px var(--c-ink)}.cg--an .cg-web .ob-who{color:var(--c-ink);font:600 13px/1 var(--c-sans)}
+.cg--an .cg-web .ob-typing{border-radius:3px 3px 3px 0;width:auto;gap:6px;align-items:center;padding:12px 14px}
+.cg--an .cg-web .ob-typing span{width:6px;height:6px;background:var(--c-oak);animation:anDot 1.4s ease-in-out infinite}
+.cg--an .cg-web .ob-typing::after{content:"The studio is writing";margin-left:4px;font:400 13.5px/1 var(--c-sans);color:var(--c-mute)}
+@keyframes anDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+.cg--an .cg-web .ob-qr{gap:7px;padding:4px 14px 14px}
+.cg--an .cg-web .ob-chip{min-height:40px;border-radius:2px;border:1px solid var(--c-line2);background:#FBF8F2;color:var(--c-ink);font-size:13.5px;font-weight:500;padding:8px 14px}
+.cg--an .cg-web .ob-chip .ob-i{color:var(--c-oak)}
+.cg--an .cg-web .ob-chip:hover{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-paper)}.cg--an .cg-web .ob-chip:hover .ob-i{color:var(--c-paper)}
+.cg--an .cg-web .ob-cards{gap:12px;margin:4px -16px 2px;padding:2px 16px 12px}
+.cg--an .cg-web .ob-card{flex:0 0 min(244px,80%);border-radius:2px;border:0;background:#FBF8F2;box-shadow:0 14px 22px -16px rgba(20,12,6,.6),0 0 0 1px rgba(31,27,23,.1)}
+.cg--an .cg-web .ob-ph{margin:8px 8px 0;border-radius:1px}
+.cg--an .cg-web .ob-ph img{aspect-ratio:4/3;background:var(--c-paper2)}
+.cg--an .cg-web .ob-badge{border-radius:1px;background:rgba(251,248,242,.94);color:var(--c-ink);font:600 10.5px/1 var(--c-sans);letter-spacing:.08em;padding:6px 8px}
+.cg--an .cg-web .ob-bd2{background:var(--c-paper2)}
+.cg--an .cg-web .ob-cb{padding:12px 14px 14px;gap:5px}
+.cg--an .cg-web .ob-title{font:400 20px/1.14 var(--c-serif)}
+.cg--an .cg-web .ob-sub{font-size:12.5px}
+.cg--an .cg-web .ob-pr{flex-direction:column;align-items:flex-start;gap:2px}
+.cg--an .cg-web .ob-amt{font:400 22px/1.15 var(--c-serif);letter-spacing:0;color:var(--c-ink)}
+.cg--an .cg-web .ob-pl{font-size:11.5px}
+.cg--an .cg-web .ob-meta{flex-direction:column;gap:4px;margin-top:3px}
+.cg--an .cg-web .ob-meta li{background:none;padding:0 0 0 14px;position:relative;font-size:12.5px;color:var(--c-ink2);border-radius:0}
+.cg--an .cg-web .ob-meta li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--c-oak)}
+.cg--an .cg-web .ob-ca{gap:6px;padding-top:10px;flex-direction:column}
+.cg--an .cg-web .ob-cbtn{min-height:42px;border-radius:2px;border:1px solid var(--c-line2);font-size:13px;font-weight:500}
+.cg--an .cg-web .ob-cbtn:hover{border-color:var(--c-ink)}
+.cg--an .cg-web .ob-cbtn.pri{background:var(--c-ink);border-color:var(--c-ink);color:var(--c-paper)}.cg--an .cg-web .ob-cbtn.pri:hover{filter:none;background:#3A332E}
+.cg--an .cg-web .ob-in{border-top:1px solid var(--c-line);padding:10px 12px;gap:8px;background:var(--c-paper)}
+.cg--an .cg-web .ob-in input{background:#FBF8F2;border:1px solid var(--c-line2);border-radius:2px;padding:11px 14px;color:var(--c-ink)}
+.cg--an .cg-web .ob-in input::placeholder{color:#857C70}
+.cg--an .cg-web .ob-in input:focus{border-color:var(--c-ink);outline:none;box-shadow:0 0 0 3px rgba(31,27,23,.12)}
+.cg--an .cg-web .ob-in button{border-radius:2px;background:var(--c-ink);color:var(--c-paper);font-weight:500;padding:0 18px;min-height:44px}
+.cg--an .cg-web .ob-in button:hover{background:#3A332E}
+.cg--an .cg-web .ob-hand{display:none}
+@media (max-width:560px){.cg--an .cg-lab{display:none}.cg--an .cg-launch{padding:0 7px;justify-content:center}.cg--an .cg-ping{left:36px}}
+/* phones: tucked while scrolling down (body.cg-tuck, set by concierge.js) */
+@media (max-width:560px){body.cg-tuck .cg:not([data-state=open]) .cg-launch{opacity:0;transform:translateY(14px) scale(.9);pointer-events:none}body.cg-tuck .cg .cg-nudge{opacity:0;pointer-events:none}body.cg-tuck .to-home{opacity:0;pointer-events:none;transition:opacity .25s}}
+
+/* the suggestion leaves by itself */
+.cg--an.cg-nudging .cg-nudge{animation:anGo .5s ease 9s forwards}
+@keyframes anGo{to{opacity:0;transform:translateY(8px);visibility:hidden}}
+
+/* no suggestion over the booking note */
+.at-book .cg--an .cg-nudge{opacity:0!important;pointer-events:none!important;visibility:hidden}
+
+/* the bell steps aside while the phone menu is open */
+.menu-open .cg--an .cg-launch,.menu-open .cg--an .cg-nudge{visibility:hidden}
