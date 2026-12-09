@@ -1376,3 +1376,5 @@ button.c-nd[data-who] b{text-decoration:underline;text-decoration-color:var(--c-
   .ap[data-dev=phone]:not([data-box]) .c-ng>button:not(.c-ngl){padding:0 1px;font-size:9.5px;letter-spacing:-.012em}
 }
 @media (prefers-reduced-motion:reduce){.ap *,.sp-g *{animation-duration:.01ms!important;transition-duration:.01ms!important}.c-btn[aria-busy]::before{animation-duration:.7s!important}}
+/* phones, iPhone Safari only: it zooms the whole page into any field set under 16px and does not zoom back (phone audit, 10 Dec 2026) */
+@supports (-webkit-touch-callout:none){@media (max-width:760px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea{font-size:16px!important}}}

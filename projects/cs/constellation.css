@@ -68,6 +68,7 @@ body.cs-const{--c-bg:#120c2c;--c-ink:#f1efff;--c-dim:#b9b2da;--c-acc:#4be3c1;--c
 .pp textarea:focus{outline:none;border-color:var(--c-acc);box-shadow:0 0 0 3px rgba(75,227,193,.22)}
 .pp-ghost{position:absolute;left:0;top:0;z-index:6;padding:1px 4px;border-radius:6px;font:500 14px/1.4 var(--mono);white-space:nowrap;color:#fff;text-shadow:0 0 10px var(--c,#4be3c1),0 0 2px var(--c,#4be3c1);pointer-events:none;will-change:transform,opacity}
 @media (max-width:760px){.pp-in{grid-template-columns:minmax(0,1fr)}.pp textarea{order:2}.pp-l{order:1}}
+@media (max-width:760px){.pp textarea{font-size:16px}} /* 16px: iPhone Safari zooms the whole page into any field under 16px on focus */
 @media (max-width:560px){.cst-pp{height:480px}}
 
 .cst-h3{margin:clamp(48px,6vw,80px) 0 clamp(18px,2.4vw,28px);font:700 clamp(22px,2vw,28px)/1.15 var(--dis);letter-spacing:-.015em;color:var(--k)}

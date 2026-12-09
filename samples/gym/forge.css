@@ -1058,3 +1058,5 @@ html.motion-on .att:not(.in) .att-g i{transform:scaleY(.12);opacity:.35}
 /* phones: the way back to the portfolio is in the menu, so the floating arrow does not sit on the calls to action */
 @media (max-width:860px){.to-home{display:none!important}}
 .menu .menu-out{margin-top:8px;color:var(--dim)}
+/* phones: the wide accent word (wdth 125) ran past the right edge on some headlines (journal, hyrox, membership); phone audit 10 Dec 2026 */
+@media (max-width:600px){.big em,.pg-hero h1 em{font-variation-settings:'wdth' 100}}
