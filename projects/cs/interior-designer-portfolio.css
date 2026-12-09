@@ -1,0 +1,12 @@
+/* Interior-designer portfolio (Studio Ardh): warm paper and lamp light, like the site itself. */
+body.cs-ardh{--c-bg:#f6f0e4;--c-ink:#1c1813;--c-dim:#6d6455;--c-acc:#2f4a3a;--c-acc-ink:#f6f0e4;--c-tint:#efe7d6;--c-line:rgba(28,24,19,.14);
+  --s-bg:#f9f5ec;--bg2:#efe8da;--s-card:#fffdf8;--s-head:#1c1813;--txt-c:#3a342b;--mut:#6d6455;--hair:#e1d8c6;
+  background:var(--s-bg);color:var(--txt-c)}
+.ardh-shot{margin:0;border-radius:18px;overflow:hidden;background:#0e0c0a;box-shadow:0 30px 60px -30px rgba(28,24,19,.45)}
+.ardh-shot img{display:block;width:100%;height:auto}
+.ardh-shot figcaption{padding:10px 14px;font-size:13.5px;color:#b4a995;background:#0e0c0a}
+.ardh-pair{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);align-items:start;margin-top:clamp(22px,3vw,36px)}
+@media (max-width:760px){.ardh-pair{grid-template-columns:minmax(0,1fr)}}
+.ardh-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.ardh-list li{padding:16px 18px;border-radius:14px;background:var(--s-card);border:1px solid var(--hair)}
+.ardh-list b{display:block;color:var(--s-head);font-weight:650;margin-bottom:4px}

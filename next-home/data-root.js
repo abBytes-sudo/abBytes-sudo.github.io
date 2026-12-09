@@ -7,6 +7,8 @@ window.WORK = [
     blurb: 'A coached-training studio’s website, rebuilt and relaunched in about 19 hours, with 27 membership plans and one next step on every page.' },
   { id: 'studio', name: 'Design-studio website', short: 'DESIGN STUDIO', type: 'WEBSITE', kind: 'Website', cat: 'web', trade: 'build', status: 'Live at buildwithsnc.com', card: 'card-06', href: 'projects/design-studio-website.html', cta: 'Read the case study',
     blurb: 'Thirty pages for a design-build studio: a 3D floor-plan cutaway on the home page, a filterable portfolio and a live palette configurator.' },
+  { id: 'ardh', name: 'Studio Ardh', short: 'STUDIO ARDH', type: 'INTERIORS', kind: 'Interior designer’s portfolio', cat: 'web', trade: 'build', status: 'Open to try · white-labelled', card: 'card-08', href: 'projects/interior-designer-portfolio.html', cta: 'Read the case study',
+    blurb: 'A portfolio site for an interior designer: a working drawing that stands up into a lit room, seven projects, 43 rooms to compare and a 3D bedroom to walk round.' },
   { id: 'const', name: 'Constellation', short: 'CONSTELLATION', type: '3D PLANNER', kind: '3D planning tool', cat: 'sys', trade: 'software', status: 'Live · self-initiated', card: 'card-07', href: 'projects/constellation.html', cta: 'Read the case study',
     blurb: 'An interactive 3D canvas for a business plan: every initiative a star, every dependency a line of light. A plan is a network, not a list.' },
   { id: 'revv', name: 'Revv', short: 'REVV', type: 'MARKETPLACE', kind: 'Superbike & car marketplace', cat: 'web', trade: 'retail', status: 'Open to try', img: 'revv', a: 5.625, href: 'samples/revv/index.html', cta: 'Open the marketplace',
