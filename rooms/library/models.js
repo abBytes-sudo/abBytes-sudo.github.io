@@ -8,7 +8,7 @@
      looks  optional: [ [label, hash], ... ] to jump straight to a look
      status 'ready' | 'working' (being improved) | 'building' (no link yet) | 'next' (no link yet) */
 
-/* Pricing (Abhishek, 10 Dec): one theme = base; each extra theme added to make it a configurator = perTheme.
+/* Pricing (10 Dec): one theme = base; each extra theme added to make it a configurator = perTheme.
    e.g. 3 themes = 2000 + 2*1000 = 4000; all 7 living-room looks = 8000. A model sells at one theme only until it has more than one finished look. */
 window.PRICING = { base: 2000, perTheme: 1000, currency: 'INR' };
 
