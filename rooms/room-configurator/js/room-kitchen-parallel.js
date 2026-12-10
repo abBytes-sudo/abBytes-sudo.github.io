@@ -74,24 +74,31 @@
       K.bush(94, 7, TOP, 3, 4, 10, 12, 6, M.pot);
     }, 'A');
 
-    /* ---------------- the partition: reeded glass in a black frame, the slider standing open ---------------- */
+    /* ---------------- the partition: glass in a frame, the slider standing open. Each theme its own:
+       warm wood reeded glass in timber, three rails; charcoal clear glass in a fine black grid; white marble
+       frosted glass in white French-door bars; sage reeded glass in oak with no rails ---------------- */
     piece('screen');
-    var px0 = 25.8, px1 = 100.2, gap = [46, 80], fz = PZ + 1, fw = 1.3;
+    var px0 = 25.8, px1 = 100.2, gap = [46, 80], fz = PZ + 1, fw = 1.3, th = kk.theme ? style : '';
+    var FM = kk.frameM(), GL = th === 'black-stone' ? M.pane : M.frost;
+    var RAIL = th === 'black-stone' ? 13 : th === 'white-marble' ? 18 : th === 'sage-oak' ? 0 : 26;
     group('see');
     [[px0, gap[0]], [gap[1], px1]].forEach(function (q) {
-      plane([q[0] + fw, .6, fz], [q[1] - q[0] - 2 * fw, 0, 0], [0, HC - 1.2, 0], M.frost, 6);
-      plane([q[1] - fw, .6, fz - .02], [-(q[1] - q[0] - 2 * fw), 0, 0], [0, HC - 1.2, 0], M.frost, 6);
+      plane([q[0] + fw, .6, fz], [q[1] - q[0] - 2 * fw, 0, 0], [0, HC - 1.2, 0], GL, 6);
+      plane([q[1] - fw, .6, fz - .02], [-(q[1] - q[0] - 2 * fw), 0, 0], [0, HC - 1.2, 0], GL, 6);
     });
-    plane([px0 + 1.6, .6, fz - 1.4], [gap[0] - px0 - 1.4, 0, 0], [0, HC - 1.2, 0], M.frost, 6);
-    plane([gap[0] + .2, .6, fz - 1.42], [-(gap[0] - px0 - 1.4), 0, 0], [0, HC - 1.2, 0], M.frost, 6);   // the slider, open behind the fixed pane
+    plane([px0 + 1.6, .6, fz - 1.4], [gap[0] - px0 - 1.4, 0, 0], [0, HC - 1.2, 0], GL, 6);
+    plane([gap[0] + .2, .6, fz - 1.42], [-(gap[0] - px0 - 1.4), 0, 0], [0, HC - 1.2, 0], GL, 6);   // the slider, open behind the fixed pane
     group('furn');
     [[px0, gap[0]], [gap[1], px1]].forEach(function (q) {
-      for (var y = 30; y < HC - 10; y += 26) box(q[0], y, fz - .35, q[1], y + .7, fz + .35, M.black, 8);
+      if (RAIL) for (var y = 30; y < HC - 10; y += RAIL) box(q[0], y, fz - .35, q[1], y + (th === 'black-stone' ? .45 : .7), fz + .35, FM, 8);
+      /* the fine grid and the French doors have uprights too */
+      if (th === 'black-stone' || th === 'white-marble') { var mx = (q[0] + q[1]) / 2; box(mx - .25, 0, fz - .35, mx + .25, HC, fz + .35, FM, 8, 'yY'); }
+      if (th === 'white-marble') box(q[0], 34, fz - .5, q[1], 36.2, fz + .5, FM, 8);
     });
-    [px0, gap[0] - fw, gap[1], px1 - fw].forEach(function (x) { box(x, 0, fz - .6, x + fw, HC, fz + .6, M.black, 8, 'yY'); });
-    box(gap[0] + .2 - 1, 0, fz - 1.9, gap[0] + .2, HC - .9, fz - 1.0, M.black, 8, 'yY');                // the slider's own stile
-    box(px0, HC - 1.6, fz - 1.9, px1, HC, fz + .6, M.black, 8, 'Y');
-    box(px0, 0, fz - 1.9, px1, .9, fz + .6, M.black, 8, 'y');
+    [px0, gap[0] - fw, gap[1], px1 - fw].forEach(function (x) { box(x, 0, fz - .6, x + fw + (th === 'sage-oak' || th === 'warm-wood' ? .6 : 0), HC, fz + .6, FM, 8, 'yY'); });
+    box(gap[0] + .2 - 1, 0, fz - 1.9, gap[0] + .2, HC - .9, fz - 1.0, FM, 8, 'yY');                // the slider's own stile
+    box(px0, HC - 1.6, fz - 1.9, px1, HC, fz + .6, FM, 8, 'Y');
+    box(px0, 0, fz - 1.9, px1, .9, fz + .6, FM, 8, 'y');
     kk.occ([px0, 0, fz - 1.8], [px1, HC, fz + .5]);
 
     /* ---------------- wall cabinets, lofts, the chimney (they fold with their walls) ---------------- */

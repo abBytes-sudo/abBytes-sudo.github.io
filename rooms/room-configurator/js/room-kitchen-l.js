@@ -81,8 +81,13 @@
     kk.occ([CTR[0], 0, CTR[1]], [CTR[2], TOP, CTR[3]]);
     K.reseed(35);
     if (kk.theme) kk.decor(92, 108, TOP); else kk.fruitBowl(92, 108, TOP);
-    K.vase(124, 110, TOP, 9, 2.4, M.ceramic, 1);
-    K.bush(124, 110, TOP + 8.6, 2, 4, 6, 10, 5, M.pot);
+    /* on the island's other end, each theme its own: a turned wood bowl of lemons, a black vase with a branch,
+       a white jug of flowers, a terracotta crock of herbs */
+    if (style === 'warm-wood') kk.fruitBowl(124, 110, TOP);
+    else if (style === 'black-stone') { K.vase(124, 110, TOP, 12, 2.6, M.black, 1); K.stems(124, 110, TOP + 12, 16, 3); }
+    else if (style === 'white-marble') { K.vase(124, 110, TOP, 8, 2.8, M.ceramic, 0); K.stems(124, 110, TOP + 8, 11, 5); }
+    else if (style === 'sage-oak') K.bush(124, 110, TOP, 2.6, 4.4, 6, 12, 5, M.pot);
+    else { K.vase(124, 110, TOP, 9, 2.4, M.ceramic, 1); K.bush(124, 110, TOP + 8.6, 2, 4, 6, 10, 5, M.pot); }
     PEND.forEach(function (x) { piece('stool', 'round'); kk.stool(x, 136, [0, 0, -1], false); });
 
     /* ---------------- wall cabinets, lofts, the chimney, tall units (they fold with their walls) ---------------- */

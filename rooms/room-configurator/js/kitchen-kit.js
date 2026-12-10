@@ -15,10 +15,10 @@
 (function (host) {
   'use strict';
   var THEMES = {
-    'warm-wood': { base: 'fluted', wall: 'slab', tall: 'slab', pull: 'long', pendant: 'dome', stool: 'back', hood: 'box', ceil: 'tray', decor: 'brass', kettle: 'metal' },
-    'black-stone': { base: 'slab', wall: 'slab', tall: 'slab', pull: 'gola', pendant: 'cylinder', stool: 'sling', hood: 'box', ceil: 'flat', decor: 'stone', kettle: 'black' },
-    'white-marble': { base: 'shaker', wall: 'shaker', tall: 'shaker', pull: 'knob', pendant: 'globe', stool: 'chair', hood: 'canopy', ceil: 'coffer', ledge: true, decor: 'white', kettle: 'ceramic' },
-    'sage-oak': { base: 'groove', wall: 'glass', tall: 'groove', pull: 'cup', pendant: 'rattan', stool: 'cane', hood: 'breast', ceil: 'beams', decor: 'herb', kettle: 'pot' }
+    'warm-wood': { frame: 'wood', base: 'fluted', wall: 'slab', tall: 'slab', pull: 'long', pendant: 'dome', stool: 'back', hood: 'box', ceil: 'tray', decor: 'brass', kettle: 'metal' },
+    'black-stone': { frame: 'black', base: 'slab', wall: 'slab', tall: 'slab', pull: 'gola', pendant: 'cylinder', stool: 'sling', hood: 'box', ceil: 'flat', decor: 'stone', kettle: 'black' },
+    'white-marble': { frame: 'trim', base: 'shaker', wall: 'shaker', tall: 'shaker', pull: 'knob', pendant: 'globe', stool: 'chair', hood: 'canopy', ceil: 'coffer', ledge: true, decor: 'white', kettle: 'ceramic' },
+    'sage-oak': { frame: 'wood', base: 'groove', wall: 'glass', tall: 'groove', pull: 'cup', pendant: 'rattan', stool: 'cane', hood: 'breast', ceil: 'beams', decor: 'herb', kettle: 'pot' }
   };
   function KitchenKit(K, opt) {
     opt = opt || {};
@@ -332,7 +332,7 @@
       cells.forEach(function (c, i) {
         var a = c[0], b = c[1], k = c[2];
         if (k === 'gap') return;
-        if (k === 'door' && T && T.wall === 'glass') k = 'glass';
+        if ((k === 'door' || k === 'open') && T && T.wall === 'glass') k = 'glass';
         if (k === 'door') box(a, y0, 0, b, y1, d - .75, M.black, 8, 'z');
         if (loft) {
           box(a, y1, 0, b, HC - .1, d - .75, M.black, 8, 'z');
@@ -494,22 +494,23 @@
     /* a window set in a deep painted reveal with a stone sill: sky behind slim black frames and glazing
        bars. Drawn in a wall's own frame (u along the wall, z out of it), like K.windowAt */
     function winBox(u0, u1, y0, y1, cols) {
-      var RD = 4.6, T = 1.4, fw = 1.5, bw = .55, i;
+      var FM = T ? M[T.frame] : M.black;
+      var RD = 4.6, TR = 1.4, fw = 1.5, bw = .55, i;
       plane([u0, y0, .12], [u1 - u0, 0, 0], [0, y1 - y0, 0], M.daylight, 5);
-      box(u0 - T, y0, 0, u0, y1 + T, RD, M.trim, 4, 'z');
-      box(u1, y0, 0, u1 + T, y1 + T, RD, M.trim, 4, 'z');
-      box(u0, y1, 0, u1, y1 + T, RD, M.trim, 4, 'zxX');
-      box(u0 - T - 1.6, y0 - 1.4, 0, u1 + T + 1.6, y0, RD + 1.6, M.stone, 4, 'z');
-      box(u0, y0, .12, u0 + fw, y1, 1.7, M.black, 6, 'z'); box(u1 - fw, y0, .12, u1, y1, 1.7, M.black, 6, 'z');
-      box(u0 + fw, y0, .12, u1 - fw, y0 + fw, 1.7, M.black, 6, 'zxX'); box(u0 + fw, y1 - fw, .12, u1 - fw, y1, 1.7, M.black, 6, 'zxX');
+      box(u0 - TR, y0, 0, u0, y1 + TR, RD, M.trim, 4, 'z');
+      box(u1, y0, 0, u1 + TR, y1 + TR, RD, M.trim, 4, 'z');
+      box(u0, y1, 0, u1, y1 + TR, RD, M.trim, 4, 'zxX');
+      box(u0 - TR - 1.6, y0 - 1.4, 0, u1 + TR + 1.6, y0, RD + 1.6, M.stone, 4, 'z');
+      box(u0, y0, .12, u0 + fw, y1, 1.7, FM, 6, 'z'); box(u1 - fw, y0, .12, u1, y1, 1.7, FM, 6, 'z');
+      box(u0 + fw, y0, .12, u1 - fw, y0 + fw, 1.7, FM, 6, 'zxX'); box(u0 + fw, y1 - fw, .12, u1 - fw, y1, 1.7, FM, 6, 'zxX');
       var w = (u1 - u0) / cols, yt = y0 + (y1 - y0) * .72;
-      for (i = 1; i < cols; i++) box(u0 + w * i - .9, y0 + fw, .12, u0 + w * i + .9, y1 - fw, 1.7, M.black, 6, 'z');
-      box(u0 + fw, yt - .8, .12, u1 - fw, yt + .8, 1.5, M.black, 6, 'z');
+      for (i = 1; i < cols; i++) box(u0 + w * i - .9, y0 + fw, .12, u0 + w * i + .9, y1 - fw, 1.7, FM, 6, 'z');
+      box(u0 + fw, yt - .8, .12, u1 - fw, yt + .8, 1.5, FM, 6, 'z');
       /* glazing bars: the panes above the transom in two, those below in three */
       for (i = 0; i < cols; i++) {
         var a = u0 + w * i, b = a + w, m = (a + b) / 2;
-        box(m - bw / 2, yt, .12, m + bw / 2, y1 - fw, .9, M.black, 6, 'z');
-        [1, 2].forEach(function (k) { var y = y0 + fw + (yt - y0 - fw) * k / 3; box(a + .9, y - bw / 2, .12, b - .9, y + bw / 2, .9, M.black, 6, 'z'); });
+        box(m - bw / 2, yt, .12, m + bw / 2, y1 - fw, .9, FM, 6, 'z');
+        [1, 2].forEach(function (k) { var y = y0 + fw + (yt - y0 - fw) * k / 3; box(a + .9, y - bw / 2, .12, b - .9, y + bw / 2, .9, FM, 6, 'z'); });
       }
     }
 
@@ -790,6 +791,7 @@
       front: front, bar: bar, disk: disk, diskV: diskV, ball: ball, jar: jar,
       baseRun: baseRun, worktop: worktop, tap: tap, hob: hob, chimney: chimney, setClad: setClad,
       wallRun: wallRun, litBox: litBox, tall: tall, appliance: appliance, fridge: fridge, dado: dado, window: winBox,
+      frameM: function () { return T ? M[T.frame] : M.black; },
       stool: stool, pendant: pendant, downs: downs, ceiling: ceiling, decor: decor, theme: T, THEMES: THEMES,
       bottle: bottle, kettle: kettle, pot: pot, board: board, fruitBowl: fruitBowl, spices: spices, coffee: coffee, cooker: cooker, dabba: dabba, rail: rail, mixer: mixer, purifier: purifier, gasLine: gasLine, dishRack: dishRack,
       result: result, fin: fin, glows: glows
