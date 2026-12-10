@@ -169,3 +169,14 @@ html[data-embed] .cf-stage{position:fixed;inset:0;display:block;margin:0;padding
 html[data-embed] .cf-screen{position:absolute;inset:0;padding:0;border-radius:0;background:#101311;box-shadow:none}
 html[data-embed] .cf-screen .bv{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0}
 html[data-embed] .bv-box .bv-still{width:100%;height:100%;object-fit:cover}
+
+/* the loading pill: over the picture while the first room loads, small at the top left while a room or look loads */
+.bv-box .bv-load{position:absolute;left:50%;top:50%;z-index:6;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;
+  background:rgba(15,18,17,.72);color:#f3f0ea;font-weight:600;font-size:14px;line-height:1.2;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transform:translate(-50%,-50%);opacity:0;pointer-events:none;transition:opacity .3s ease;white-space:nowrap}
+.bv-box .bv-load.on{opacity:1;transition:none}
+.bv-box .bv-load.small{left:14px;top:14px;transform:none}
+html[data-embed-looks] .bv-box .bv-load.small{top:60px}
+.bv-box .bv-load i{flex:none;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(243,240,234,.25);border-top-color:#f3f0ea;animation:bv-spin .8s linear infinite}
+@keyframes bv-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bv-box .bv-load{transition:none}.bv-box .bv-load i{animation:none;border-color:#f3f0ea rgba(243,240,234,.25) rgba(243,240,234,.25)}}

@@ -328,11 +328,18 @@
 
   /* ---------- when the 3D view cannot run ---------- */
   var note3d = document.querySelector('[data-cf-no3d]');
-  function no3d() { if (note3d) note3d.hidden = false; document.documentElement.classList.add('cf-no3d'); }
+  function no3d(ev) {
+    var why = (ev && ev.detail) || (ev && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-failed')) || '';
+    if (note3d) {
+      note3d.textContent = /does not match/.test(why) ? 'Showing a picture while this room updates.' : 'This browser cannot show the 3D view, so the picture stays as it is. The looks below still change the link you can share.';
+      note3d.hidden = false;
+    }
+    document.documentElement.classList.add('cf-no3d');
+  }
   for (var id in views) {
     views[id].addEventListener('roomview:failed', no3d);
     views[id].addEventListener('roomview:ready', function () { if (note3d) note3d.hidden = true; });
-    if (views[id].hasAttribute('data-failed')) no3d();
+    if (views[id].hasAttribute('data-failed')) no3d({ detail: views[id].getAttribute('data-failed') });
   }
   if (!window.WebGL2RenderingContext) no3d();
 

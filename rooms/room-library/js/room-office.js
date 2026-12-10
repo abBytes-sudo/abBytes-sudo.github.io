@@ -18,6 +18,8 @@
   var STYLES = ['library', 'scandi', 'navy', 'studio'];
   var SEEDS = { library: 5, scandi: 11, navy: 19, studio: 29 };          // each look its own books
   var DX = 66;                                                         // the middle of the desk
+  var PL = [114, 34], PLX = { navy: 109 };                                                  // the plant
+  var RC0 = [112, 94], ST_ = [123, 62], LAMP = { library: [123, 111], scandi: [123.6, 111.6], navy: [124.6, 112.6], studio: [124.6, 112.6] };   // each lamp clear of its chair's back and of the walls             // the reading chair's middle, its side table, the floor lamp
   var DOWN = [[46, 57], [86, 57], [22, 100], [108, 104], [112, 40]];
   var SLOTS = [[6, 20, 126, 23.5, 3]];
   var SKIRT = { A: [[0, 4], [128, W]], B: [[0, L]], C: [[0, 82.4], [123.6, W]], D: [[0, L]] };
@@ -49,8 +51,8 @@
       K.bush(DX + 9, 64, 30, 2.2, 3.6, 9, 7, 3, M.pot);
       piece('chair', 'round');
       within(facing([DX, 0, 31], [0, 0, 1]), function () { K.taskChair({ m: M.sofa, frameM: o.chairFrame === undefined ? M.black : o.chairFrame }); });
-      [DX - 15, DX + 15].forEach(function (x) {
-        piece('chair'); within(facing([x, 0, 101], [0, 0, -1]), function () { K.diningChair(20, 21, o.guest); });
+      [DX - 13, DX + 13].forEach(function (x) {                // pulled up to the desk, clear of the reading chair
+        piece('chair'); within(facing([x, 0, 97], [0, 0, -1]), function () { K.diningChair(20, 21, o.guest); });
       });
     }
     function westCabinet(o) {
@@ -64,10 +66,17 @@
     }
     function reading(o) {
       piece('lounge');
-      within(facing([104, 0, 104], [-.55, 0, -.83]), function () { o.chair(); });
-      piece('side', 'round'); K.pinTable(122, 82, 8, 21, M.wood, M.metal, {});
-      K.reseed(37); K.bookStack(122, 21, 82, 2, 7, 5, .4);
-      piece('lamp', 'round'); K.coneLamp(124, 112, 60, { m: M.metal }); glow(124, 54, 112, 12, .12);
+      /* the chair is drawn from its back left corner: place it by its middle (RC), turned 14 degrees to the room */
+      var f = [-.242, 0, -.970], r = [f[2], 0, -f[0]], hw = (o.w || 29) / 2, hd = (o.d || 29) / 2;
+      var RC = [RC0[0], RC0[1] - (o.fwd || 0)];                // a deeper chair stands a little further from the corner
+      within(facing([RC[0] - hw * r[0] - hd * f[0], 0, RC[1] - hw * r[2] - hd * f[2]], f), function () { o.chair(); });
+      piece('side', 'round'); K.pinTable(ST_[0], ST_[1], 8, 21, M.wood, M.metal, {});
+      K.reseed(37); K.bookStack(ST_[0], 21, ST_[1], 2, 7, 5, .4);
+      piece('lamp', 'round');
+      var LP = LAMP[style] || LAMP.navy, LC = LP;
+      ({ library: function () { K.floorLamp(LP[0], LP[1], 60); }, scandi: function () { K.sphereLamp(LC[0], LC[1], 56, { m: M.wood }); },
+         navy: function () { K.coneLamp(LC[0], LC[1], 60, { m: M.metal }); }, studio: function () { K.coneLamp(LC[0], LC[1], 62, { m: M.black }); } }[style] || function () { K.coneLamp(LC[0], LC[1], 60, { m: M.metal }); })();
+      glow(LP[0], 54, LP[1], 12, .12);
     }
     function curtains() {
       group('tallB');
@@ -95,7 +104,7 @@
         shelves({ front: 'panel', topM: M.wood, knob: true });
         deskZone({ kind: 'pedestal', inlayM: M.accent, monitor: false, guest: { kind: 'uph', m: M.sofa, frameM: M.wood, arch: 1.6, backH: 33, piping: M.wood } });
         westCabinet({ front: 'panel', n: 2, legs: 'peg', topM: M.wood, knob: true });
-        reading({ chair: function () { K.wingChair(30, 30, M.accent, { legM: M.wood, cushion: 6 }); } });
+        reading({ chair: function () { K.wingChair(30, 30, M.accent, { legM: M.wood, cushion: 6 }); }, w: 30, d: 30 });
       },
       rug: [22, 30, 110, 110]
     };
@@ -109,7 +118,7 @@
         shelves({ front: 'plain', topM: M.wood, handleM: M.metal });
         deskZone({ kind: 'frame', legM: M.metal, monitor: true, lampM: M.metal, chairFrame: M.metal, guest: { kind: 'spindle', m: M.sofa, frameM: M.wood, backH: 32, pad: true } });
         westCabinet({ front: 'plain', n: 2, legs: 'pin', legM: M.metal, topM: M.wood, lift: 8 });
-        reading({ chair: function () { K.slingChair(28, 30, { frameM: M.wood, m: M.accent, cushion: 1 }); } });
+        reading({ chair: function () { K.slingChair(28, 30, { frameM: M.wood, m: M.accent, cushion: 1 }); }, w: 28, d: 30, fwd: 2 });
       },
       rug: [22, 32, 110, 110]
     };
@@ -123,7 +132,7 @@
         shelves({ front: 'rib', topM: M.stone, handleM: M.metal });
         deskZone({ kind: 'waterfall', inlayM: M.accent, monitor: true, lampM: M.metal, guest: { kind: 'cane', m: M.sofa, frameM: M.wood, backH: 32 } });
         westCabinet({ front: 'rib', n: 2, legs: 'block', topM: M.stone });
-        reading({ chair: function () { K.caneChair(28, 28, { m: M.accent, cushion: 6 }); } });
+        reading({ chair: function () { K.caneChair(28, 28, { m: M.accent, cushion: 6 }); }, w: 28, d: 28 });
       },
       rug: [22, 30, 110, 110]
     };
@@ -137,7 +146,7 @@
         shelves({ front: 'flute', topM: M.wood, handleM: M.black, backM: M.feature });
         deskZone({ kind: 'frame', legM: M.black, monitor: true, lampM: M.black, mugM: M.accent, guest: { kind: 'shell', m: M.sofa, frameM: M.black, backH: 31, lean: 2 } });
         westCabinet({ front: 'flute', n: 2, legs: 'plinth', topM: M.wood, lift: 4, handles: false });
-        reading({ chair: function () { K.frameChair(29, 29, M.accent, { slats: 5, seat: 14.5, backH: 28, armH: 21, cushion: 6.6 }); } });
+        reading({ chair: function () { K.frameChair(29, 29, M.accent, { slats: 5, seat: 14.5, backH: 28, armH: 21, cushion: 6.6 }); }, w: 29, d: 29, fwd: 3 });
       },
       rug: [22, 32, 110, 108]
     };
@@ -159,12 +168,18 @@
     S.furnish();
     piece('plant', 'round');
     /* a different plant in each look */
-    ({ library: function () { K.tree(12, 108, 7, 14, 58, 5); }, scandi: function () { K.bush(12, 108, 0, 7.5, 14, 32, 15, 11, M.pot); },
-       navy: function () { K.tree(12, 108, 7.5, 16, 64, 21); }, studio: function () { K.bush(12, 108, 0, 6.5, 20, 24, 11, 33, M.pot); } }[style] || function () { K.tree(12, 108, 7, 14, 58, 5); })();
+    ({ library: function () { K.tree(PL[0], PL[1], 7, 14, 58, 5); }, scandi: function () { K.bush(PL[0], PL[1], 0, 7.5, 14, 32, 15, 11, M.pot); },
+       navy: function () { K.tree(PLX.navy, PL[1], 7.5, 16, 64, 21); }, studio: function () { K.bush(PL[0], PL[1], 0, 6.5, 20, 24, 11, 33, M.pot); } }[style] || function () { K.tree(PL[0], PL[1], 7, 14, 58, 5); })();
     curtains();
 
     /* ---------------- ceiling ---------------- */
     K.flatCeiling(W, L, H, DOWN, SLOTS, { gap: 1 });
+    /* each look's own ceiling, clear of the shelf wall and its slot: a moulded frame in the library, pale oak
+       slats over the scandi room, a navy panel in a brass frame, oak beams across the studio */
+    ({ library: function () { K.ceilingDetail('frame', W, L, H, { rect: [12, 32, W - 12, L - 12], m: M.trim }); },
+       scandi: function () { K.ceilingDetail('slats', W, L, H, { area: [10, 30, W - 10, L - 6], w: 2.2, gap: 1.8, m: M.wood, downs: DOWN }); },
+       navy: function () { K.ceilingDetail('panel', W, L, H, { rect: [14, 32, W - 14, L - 14], m: M.joinery, frameM: M.metal, downs: DOWN }); },
+       studio: function () { K.ceilingDetail('beams', W, L, H, { n: 2, rect: [.5, 30, W - .5, L - .5], shift: 4, w: 4.5, d: 5, m: M.wood }); } }[style] || function () {})();
     DOWN.forEach(function (p) { glows.push([p[0], H - .5, p[1], 4.5, .3, 'ceil']); });
     return { rug: S.rug, glows: glows };
   }
@@ -206,7 +221,7 @@
         ['ink', 'Ink blue', '#33405a', { paint: '#33405a' }]
       ] },
       { id: 'joinery', name: 'Shelves and cupboards', note: 'The shelving wall and the low cabinet', opts: [
-        ['walnut', 'Walnut', '#5c3d29', { joinery: '#5c3d29', joineryGrain: 1 }],
+        ['walnut', 'Walnut', '#6b4a33', { joinery: '#6b4a33', joineryGrain: 1 }],
         ['oak', 'Oak', '#b08a5c', { joinery: '#b08a5c', joineryGrain: 1 }],
         ['white', 'White lacquer', '#e8e4dc', { joinery: '#e8e4dc', joineryGrain: 0 }],
         ['navy', 'Navy lacquer', '#2e3b55', { joinery: '#2e3b55', joineryGrain: 0 }],
@@ -214,7 +229,7 @@
         ['charcoal', 'Charcoal', '#4b4946', { joinery: '#4b4946', joineryGrain: 0 }]
       ] },
       { id: 'wood', name: 'Desk', note: 'The desk and the tops', opts: [
-        ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
+        ['walnut', 'Walnut', '#6b4a33', { wood: '#6b4a33', woodGrain: 1 }],
         ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
         ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
         ['ash', 'Pale ash', '#cdb592', { wood: '#cdb592', woodGrain: .8 }],

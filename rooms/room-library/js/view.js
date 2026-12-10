@@ -32,18 +32,50 @@
 
   /* ============ the model, built once per room ============ */
   var cache = {}, kept = [], shells = {};
-  function image(url) {
-    return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(url)); }; im.src = url; });
+  function image(url, progress) {
+    var plain = function () { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(url)); }; im.src = url; }); };
+    if (!progress || !window.fetch || !window.ReadableStream || location.protocol === 'file:') return plain();
+    /* fetched in pieces so the viewer can say how far along it is */
+    return fetch(url).then(function (res) {
+      if (!res.ok || !res.body) throw new Error(url);
+      var total = +res.headers.get('content-length') || 0, got = 0, parts = [], rd = res.body.getReader();
+      var pump = function () {
+        return rd.read().then(function (r) {
+          if (r.done) return;
+          parts.push(r.value); got += r.value.length;
+          if (total) progress(Math.min(1, got / total));
+          return pump();
+        });
+      };
+      return pump().then(function () {
+        /* as a data: address, which the page's content policy allows for pictures (a blob: one it does not) */
+        return new Promise(function (ok, no) {
+          var fr = new FileReader();
+          fr.onerror = function () { no(new Error(url)); };
+          fr.onload = function () { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(url)); }; im.src = fr.result; };
+          fr.readAsDataURL(new Blob(parts, { type: res.headers.get('content-type') || 'image/webp' }));
+        });
+      });
+    }).catch(function () { return plain(); });
   }
+  /* let the page paint (the loading pill, the last per cent) before a long piece of work */
+  function breathe(v) {
+    return new Promise(function (ok) {
+      var done = false, go = function () { if (!done) { done = true; ok(v); } };
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(go, 0); });
+      setTimeout(go, 80);
+    });
+  }
+  var shownOnce = false;                                   // after the first room is drawn, later loads get the small pill
   /* A room, or one style of it: its model, its baked light, where you can walk. A room with styles
      (room.styles) keeps its light in light/<id>-<style>.webp; the last few are kept ready. */
-  function load(id, lightUrl, style) {
+  function load(id, lightUrl, style, progress) {
     var key = id + (style ? ':' + style : '');
     if (cache[key]) return cache[key];
     var R = window.Rooms && window.Rooms[id], G = window.RoomKit;
     if (!R || !G) return Promise.reject(new Error('the room ' + id + ' is not loaded'));
     var url = style ? lightUrl.replace(/(\.\w+)$/, '-' + style + '$1') : lightUrl;
-    cache[key] = image(url).then(function (light) {
+    cache[key] = image(url, progress).then(breathe).then(function (light) {
       var geo = G.build(false, R, style);
       if (light.naturalWidth !== 512 || light.naturalHeight !== 2 * Math.ceil((geo.count + 1) / 512)) throw new Error('the light does not match the model: run tools/bake.js ' + id);
       var view = {}, k;
@@ -321,7 +353,9 @@
     function swapTo(st) {
       if (swapping === st) return;
       swapping = st;
+      if (!cache[id + (st ? ':' + st : '')]) loading(true);  // not for a look that is already in memory
       load(id, lightUrl, st).then(function (got) {
+        loaded();
         if (swapping !== st || !ready) return;
         swapping = null;
         if (!calm && ghost) {
@@ -345,6 +379,7 @@
         root.dispatchEvent(new CustomEvent('roomview:scene', { detail: st }));
         draw(); paint();
       }).catch(function (e) {
+        loaded();
         if (swapping === st) swapping = null;
         if (window.console) console.warn('room view: ' + e.message);
       });
@@ -379,6 +414,20 @@
       return b;
     }
     var bar = el('div', 'bv-bar'), hint = el('p', 'bv-hint'), ring = el('span', 'bv-ring'), say = el('p', 'bv-say');
+    /* the loading pill: over the picture on the first load (with how far along), small at the top left after that */
+    var pill = el('div', 'bv-load'), pillText = el('span');
+    pill.setAttribute('role', 'status'); pill.setAttribute('aria-live', 'polite');
+    pill.appendChild(el('i')); pill.appendChild(pillText); box.appendChild(pill);
+    var lookName = function () {
+      var L = R0.ui && R0.ui.looks, n = '', st = swapping || styleOf(look);
+      if (L) L.forEach(function (l) { if (l.id === st) n = l.name; });
+      return (R0.ui && R0.ui.tab || R0.name) + (n ? ' \u00b7 ' + n : '');
+    };
+    function loading(small, frac) {
+      pill.className = 'bv-load on' + (small ? ' small' : '');
+      pillText.textContent = small ? 'Loading ' + lookName() + '\u2026' : 'Loading 3D room\u2026 ' + Math.round((frac || 0) * 100) + '%';
+    }
+    function loaded() { pill.classList.remove('on'); }
     say.setAttribute('aria-live', 'polite'); hint.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
     var inBtn = button('bv-go', 'Step inside', null, function () { stepIn(); });
     var outBtn = button('bv-go', 'See the whole room', null, function () { stepOut(); });
@@ -630,7 +679,7 @@
         'if(k<3.5){vec2 s=vec2(48.,24.);float row=floor(p.y/s.y);vec2 q=vec2(p.x+mod(row,2.)*16.,p.y);vec2 id=floor(q/s);float h=hash(id);vec2 t=abs(fract(q/s)-.5)*s;' +
         'vec3 c=mix(A,B,.22*smoothstep(.3,.8,fbm(q*.04+h*9.))+.12*fbm(q*.4))*(.965+.07*h);c*=1.-.32*max(smoothstep(s.x*.5-.16,s.x*.5-.04,t.x),smoothstep(s.y*.5-.16,s.y*.5-.04,t.y));return vec4(c,.55);}' +
         'if(k<4.5){vec2 id=floor(p/36.);vec2 t=abs(fract(p/36.)-.5)*36.;vec3 c=A*(.97+.05*fbm(p*.05));' +
-        'float a=step(.72,noise(p*1.7+3.)),b=step(.78,noise(p*2.9+11.)),d=step(.86,noise(p*5.3+5.));c=mix(c,B,a*.85);c=mix(c,mix(A,B,.45),b);c=mix(c,vec3(.86,.84,.8),d*.8);' +
+        'float a=step(.72,noise(p*5.+3.)),b=step(.78,noise(p*8.+11.)),d=step(.85,noise(p*13.+5.)),w=step(.8,noise(p*6.7+23.));c=mix(c,B,a*.8);c=mix(c,mix(A,B,.45),b);c=mix(c,vec3(.93,.91,.86),w*.85);c=mix(c,vec3(.72,.68,.62),d*.6);' +
         'c*=1.-.2*smoothstep(17.8,17.95,max(t.x,t.y));return vec4(c,.62);}' +
         '{float col=floor(p.x/5.6);float off=hash(vec2(col,1.))*60.;float y=p.y+off;float id=floor(y/72.);float h=hash(vec2(col,id));' +
         'vec3 c=mix(A,B,.2+.35*h)*grain(p.x*1.2+h*7.,y*.9);float seam=max(smoothstep(.43,.5,abs(fract(p.x/5.6)-.5)),smoothstep(.496,.5,abs(fract(y/72.)-.5)));c*=1.-.6*seam;return vec4(c,.12);}}' +
@@ -638,12 +687,12 @@
            3 fluted stone, 4 terrazzo, 5 small hexagons. S: width, height, joint, stagger. Gloss in .a, a nudge to the reflection in n2 */
         'vec4 tileK(float k,vec2 p,vec4 S,vec3 A,vec3 B,out vec2 n2){n2=vec2(0.);vec2 s=max(S.xy,vec2(.5));float row=floor(p.y/s.y);vec2 q=vec2(p.x+mod(row,2.)*S.w*s.x,p.y);' +
         'vec2 id=floor(q/s),f=fract(q/s),e=min(f,1.-f)*s;float h=hash(id),h2=hash(id+5.7);float jn=min(e.x,e.y);vec3 c;float gl;' +
-        'if(k<.5){c=marble(q*vec2(.8,1.)+vec2(h,h2)*500.,A,B,22.,.5);c=mix(A*(.985+.03*h),c,.85);gl=.9;}' +
-        'else if(k<1.5){float st=smoothstep(.5,.78,fbm(vec2(q.x*.025+h*7.,q.y*.32)));c=mix(A,B,st*.55+.08*fbm(q*.6));c*=1.-.25*step(.965,noise(q*vec2(1.2,4.)))*st;c*=.975+.05*h;gl=.28;}' +
+        'if(k<.5){c=marble(q*vec2(.8,1.)+vec2(h,h2)*70.,A,B,22.,.5);c=mix(A*(.985+.03*h),c,.72);gl=.9;}' +
+        'else if(k<1.5){float st=smoothstep(.42,.8,fbm(vec2(q.x*.05+h*7.,q.y*1.1)));c=mix(A,B,st*.3+.1*fbm(q*.6));c*=1.-.12*step(.965,noise(q*vec2(1.2,4.)))*st;c*=.975+.05*h;gl=.28;}' +
         'else if(k<2.5){c=mix(A,B,smoothstep(.35,1.,h)*.55)*(.9+.18*h2);float pil=smoothstep(0.,.7,jn);c*=.9+.1*pil;c=mix(c,c*.82,(1.-pil)*.5);c*=.96+.08*noise(q*1.3+h*20.);' +
         'n2=(f-.5)*.35*(1.-pil)+vec2(noise(q*.9+h*30.)-.5,noise(q*.9+h*40.)-.5)*.12;gl=1.;}' +
         'else if(k<3.5){float u=fract(q.x/2.4);float g=pow(sin(u*3.14159),.6);c=marble(q*vec2(1.,.4)+vec2(h,h2)*300.,A,B,36.,.45)*(.74+.26*g);n2=vec2((u-.5)*.9,0.);gl=.4;}' +
-        'else if(k<4.5){c=A*(.97+.05*fbm(q*.05));float a=step(.7,noise(q*1.9+h*3.)),b=step(.77,noise(q*3.1+11.)),d=step(.86,noise(q*5.6+5.));c=mix(c,B,a*.85);c=mix(c,mix(A,B,.45),b);c=mix(c,vec3(.86,.84,.8),d*.7);gl=.55;}' +
+        'else if(k<4.5){c=A*(.97+.05*fbm(q*.05));float a=step(.72,noise(q*5.6+h*3.)),b=step(.77,noise(q*8.3+11.)),d=step(.84,noise(q*13.+5.)),w=step(.8,noise(q*6.9+23.));c=mix(c,B,a*.8);c=mix(c,mix(A,B,.45),b);c=mix(c,vec3(.93,.91,.86),w*.85);c=mix(c,vec3(.7,.66,.6),d*.6);gl=.55;}' +
         'else{vec2 r=vec2(1.,1.732)*s.x;vec2 a=mod(q,r)-r*.5,b=mod(q-r*.5,r)-r*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 gi=q-g;float hh=hash(floor(gi*1.01));' +
         'vec2 ag=abs(g);float hx=max(dot(ag,normalize(vec2(1.,1.732))),ag.x);jn=s.x*.5-hx;c=mix(A,B,step(.78,hh)*.8)*(.93+.12*hash(gi+3.));gl=.7;}' +
         'float jw=max(S.z,.02);float j=1.-smoothstep(jw*.45,jw,jn);vec3 gr=mix(A,B,.35)*.86;if(k>1.5&&k<2.5)gr=vec3(.62,.6,.56)*(A+.25)*.8;c=mix(c,gr,j);gl*=1.-j*.85;return vec4(c,gl);}' +
@@ -695,11 +744,11 @@
         'vec3 nt=normalize(n+(abs(n.y)>.6?vec3(nn.x,0.,nn.y):vec3(nn.x*(abs(n.z)>.5?1.:0.),nn.y,nn.x*(abs(n.x)>.5?1.:0.))));vec3 rt=reflect(-v,nt);float ft=pow(1.-clamp(dot(nt,v),0.,1.),5.);' +
         'c=t.rgb*G+env(rt,mix(5.,.6,t.a))*t.a*(.035+.55*ft);}' +
         'else if(vMat==' + m.sanitary + '){c=alb*G*(1.+.12*pow(1.-nv,2.))+env(r,3.2)*(.012+.26*fres)+alb*pow(max(dot(r,normalize(vec3(-.3,.9,.3))),0.),40.)*.25*G;}' +
-        'else if(vMat==' + m.clear + '){float g=pow(1.-nv,2.);c=env(r,.5)*(.06+.9*fres)+G*alb*.02+vec3(.16,.26,.21)*G*g*.35;al*=clamp(.09+.22*g+.7*fres,0.,.92);}' +
-        'else if(vMat==' + m.onyx + '){vec3 a=marble(tp*vec2(1.,.8)+9.,alb,alb*vec3(.5,.42,.3),18.,.9);c=a*(knee(uEm[vMat]*(.55+.45*fbm(tp*.07)))*1.3+G*.35)+env(r,1.)*(.03+.4*fres);}' +
+        'else if(vMat==' + m.clear + '){float g=pow(1.-nv,2.);c=env(r,1.)*(.04+.42*fres)+G*alb*.02+vec3(.16,.26,.21)*G*g*.35;al*=clamp(.09+.22*g+.5*fres,0.,.8);}' +
+        'else if(vMat==' + m.onyx + '){vec3 a=marble(tp*vec2(1.,.8)+9.,alb,alb*vec3(.5,.42,.3),18.,.9);c=a*(knee(uEm[vMat]*(.55+.45*fbm(tp*.07)))*1.3*mix(1.,.6,smoothstep(.2,.8,uMixL.x))+G*.35)+env(r,1.)*(.03+.4*fres);}' +
         'else if(vMat==' + m.led + '){c=knee(uEm[vMat]*.6)*1.1+alb*G;}' +
         'else if(vMat==' + m.fabric + '){alb*=(.95+.07*noise((vW.xy+vW.z)*3.1))*(.97+.05*noise(vec2(vW.x+vW.z,vW.y)*.25));c=alb*G*(1.+.45*pow(1.-nv,2.));}' +
-        'else if(vMat==' + m.cane + '){vec2 w=abs(fract(vec2(tp.x+tp.y,tp.x-tp.y)*1.25)-.5);float hole=smoothstep(.2,.12,max(w.x,w.y));float x=smoothstep(.05,.2,min(w.x,w.y));c=alb*G*(.55+.45*x)*(1.-.75*hole);}' +
+        'else if(vMat==' + m.cane + '){vec2 w=abs(fract(vec2(tp.x+tp.y,tp.x-tp.y)*2.1)-.5);float hole=smoothstep(.2,.13,max(w.x,w.y));float x=smoothstep(.05,.2,min(w.x,w.y));c=alb*G*(.68+.32*x)*(1.-.5*hole);}' +
         'else if(vMat==' + m.feature + '){float gr=grain(vW.x+vW.z,vW.y);alb*=mix(1.,gr,uP.y);c=alb*G+env(r,3.5)*(.03+.25*fres);}' +
         'else if(vMat==' + m.trim + '){c=alb*G+env(r,4.)*(.02+.2*fres);}' +
         'else if(vMat==' + m.wood + '||vMat==' + m.joinery + '){float gr=abs(n.y)>.6?grain(vW.z*1.3,vW.x):grain(vW.y*1.6+vW.z*.3,vW.x+vW.z);alb*=mix(1.,gr,vMat==' + m.wood + '?uP.x:uQ.z);c=alb*G+env(r,3.)*(.035+.32*fres);}' +
@@ -721,8 +770,8 @@
         'else if(vMat==' + m.screen + '){float yy=fract(vY*.9);vec2 q=vec2(vW.x+vW.z,vY);float pic=.55+.45*noise(q*.35);c=env(r,1.)*(.035+.4*fres)+vec3(.05,.065,.085)*pic*(.35+.5*clamp(uMixL.y-.6,0.,1.5))*(.85+.15*step(.08,yy));}' +
         'else if(vMat==' + m.black + '||vMat==' + m.bark + '){c=alb*G+env(r,2.5)*(.03+.25*fres);}' +
         'else if(vMat==' + m.shade + '){float k=pow(nv,1.3);c=knee(uEm[vMat]*(.3+.7*k))*mix(vec3(1.,.66,.36),vec3(1.12),k)*1.15+alb*G*.25;}' +
-        'else if(vMat==' + m.daylight + '){float f=.42+.58*pow(nv,5.),up=smoothstep(10.,110.,vY);vec3 e=uEm[vMat];float day=step(.5,e.r);vec2 q=vec2(vW.x+vW.z,vY);float lit=step(.93,hash(floor(q*vec2(.45,.6))))*(1.-smoothstep(25.,60.,vY));vec3 sky=day>.5?knee(e*mix(vec3(.82,.88,.96),vec3(1.06,1.06,1.08),up)*(.97+.05*noise(vW.xz*.05+vY*.02))*.62)*1.25:mix(vec3(.006,.008,.015),vec3(.02,.027,.048),up)+vec3(.5,.32,.14)*lit*.14+e*.05;c=sky*f+alb*G*mix(.05,.25,day);}' +
-        'else if(vMat==' + m.sheer + '){float f=.42+.58*pow(nv,5.);float day=step(.2,uEm[vMat].r);c=knee(uEm[vMat])*f*.95*(.92+.08*smoothstep(0.,96.,vY))+(day>.5?vec3(0.):vec3(.008,.012,.026)*(1.-.4*smoothstep(0.,96.,vY)))+alb*G*mix(.45,.55,day);if(uBlend>.5){float sh=.8+.2*pow(1.-nv,2.);c*=sh;al*=mix(.82,.58,day)*sh;}}' +
+        'else if(vMat==' + m.daylight + '){float f=.42+.58*pow(nv,5.),up=smoothstep(10.,110.,vY);vec3 e=uEm[vMat];float day=step(.5,e.r);float hg=clamp((vY-30.)/70.,0.,1.),qx=vW.x+vW.z,tl=.22+.11*fbm(vec2(qx*.035,2.))+.035*noise(vec2(qx*.33,5.));vec2 cq=vec2(qx*.3,vY*.4),cf=fract(cq)-.5;float lit=step(.93,hash(floor(cq)))*smoothstep(.32,.05,length(cf))*smoothstep(tl+.06,tl-.08,hg)*smoothstep(-150.,-10.,vY)*smoothstep(.42,.62,fbm(vec2(qx*.021,vY*.03)+11.));vec3 ns=mix(vec3(.046,.033,.027),vec3(.008,.011,.022),smoothstep(.1,.85,hg));ns=mix(ns,vec3(.005,.006,.007),.9*(1.-smoothstep(tl-.04,tl+.04,hg)));vec3 sky=day>.5?knee(e*mix(vec3(.82,.88,.96),vec3(1.06,1.06,1.08),up)*(.97+.05*noise(vW.xz*.05+vY*.02))*.62)*1.25*mix(vec3(1.02,.995,.955),vec3(1.),smoothstep(10.,95.,vY))*mix(mix(vec3(1.),vec3(.56,.76,1.04),smoothstep(60.,240.,vY)),vec3(1.),.6*smoothstep(.46,.7,fbm(vec2(qx*.0055,vY*.012)+7.))*smoothstep(105.,170.,vY)):ns+vec3(1.,.7,.42)*.05*lit;c=sky*(day>.5?f:.7+.3*f)+alb*G*mix(.05,.25,day);}' +
+        'else if(vMat==' + m.sheer + '){float f=.42+.58*pow(nv,5.);float day=step(.2,uEm[vMat].r);c=knee(uEm[vMat])*f*.95*(.92+.08*smoothstep(0.,96.,vY))+(day>.5?vec3(0.):vec3(.006,.007,.011)*(1.-.4*smoothstep(0.,96.,vY)))+alb*G*mix(.3,.55,day);if(uBlend>.5){float sh=.8+.2*pow(1.-nv,2.);c*=sh;al*=mix(.7,.58,day)*sh;}else{float hx=vW.x+vW.z,rib=.5+.5*cos(hx*5.2),up2=smoothstep(50.,96.,vY);float fol=smoothstep(.38,.72,noise(vec2(hx*.1,vY*.12)+3.))*(1.-.85*up2);vec3 dc=mix(vec3(.74,.80,.74),vec3(.93,.96,1.),up2);dc=mix(dc,vec3(.50,.63,.47),fol*.5);vec3 nc=mix(vec3(.026,.021,.020),vec3(.006,.008,.015),up2)*(1.-.35*fol);c=mix(nc,dc*.88,day)*(.84+.16*rib)*(.8+.2*f)+alb*G*mix(.05,.14,day)*(.6+.4*rib);}}' +
         'else if(vMat==' + m.glass + '){c=uEm[vMat]*(.12+.30*pow(nv,2.))+env(r,1.)*(.12+.5*fres)+alb*G*.25;}' +
         'else c=knee(uEm[vMat]*(vMat==' + m.cove + '?.55:.5))*(vMat==' + m.cove + '?1.05:1.45)+alb*G;' +
         'if(uPass>.5){o=vec4(sqrt(clamp(c/4.,0.,1.)),1.);return;}' +
@@ -1266,8 +1315,11 @@
     function start() {
       if (busy || ready || broken) return;
       busy = true;
-      load(id, lightUrl, styleOf(look)).then(function (got) {
+      var small = shownOnce;
+      loading(small, 0);
+      load(id, lightUrl, styleOf(look), small ? null : function (f) { loading(false, f * .96); }).then(function (got) {
         busy = false;
+        if (!small) loading(false, 1);
         if (!near && !full) return;
         S = got;
         canvas = el('canvas'); canvas.tabIndex = 0; canvas.setAttribute('role', 'application');
@@ -1286,9 +1338,10 @@
         tip('out');
         root.dispatchEvent(new CustomEvent('roomview:ready'));
         paint();
+        requestAnimationFrame(function () { shownOnce = true; loaded(); });   // gone with the first frame
         if (styleOf(look) !== S.style) swapTo(styleOf(look));
       }).catch(function (e) {
-        busy = false; broken = true; release();
+        busy = false; broken = true; release(); loaded();
         if (window.console) console.warn('room view: ' + e.message);
         root.setAttribute('data-failed', e.message);
         root.dispatchEvent(new CustomEvent('roomview:failed', { detail: e.message }));

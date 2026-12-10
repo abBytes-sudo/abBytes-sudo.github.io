@@ -16,11 +16,13 @@ window.GROUPS = [
   { id: 'living',  name: 'Living rooms' },
   { id: 'bedroom', name: 'Bedrooms' },
   { id: 'kitchen', name: 'Kitchens' },
-  { id: 'more',    name: 'Other rooms' }
+  { id: 'more',    name: 'Other rooms' },
+  { id: 'commercial', name: 'Commercial spaces' }
 ];
 
 var CFG = '../room-configurator/';
 var RL = '../room-library/';
+var CL = '../commercial-library/';
 var HOME_LOOKS = [
   ['Warm marble & brass', 'look=marble-brass'], ['Walnut modern', 'look=walnut'],
   ['Ivory classic', 'look=ivory-classic'], ['Jaipur jewel', 'look=jaipur'],
@@ -37,14 +39,14 @@ window.MODELS = [
     looks: HOME_LOOKS.map(function (l) { return [l[0], 'room=living&' + l[1]]; }) },
   { group: 'living', name: 'Living & dining with bar', line: 'One open room: sofa, fluted divider, dining for six',
     still: '../model-library/img/still-living-700.webp', open: '../model-library/#living', status: 'working',
-    looks: [['Stone & walnut', 'living&look=stone-walnut'], ['Ink & pale oak', 'living&look=ink-oak'], ['Sage & linen', 'living&look=sage-linen'], ['Charcoal & cognac', 'living&look=charcoal-cognac']] },
+    looks: [['Fluted modern', 'living&look=fluted'], ['Japandi calm', 'living&look=japandi'], ['Panelled classic', 'living&look=classic'], ['Deco lounge', 'living&look=deco']] },
 
   { group: 'bedroom', name: 'Bedroom, seven looks', line: 'Bed, wardrobe and TV unit in each look',
     still: CFG + 'img/still-bedroom.webp', open: CFG + '#room=bedroom', status: 'ready',
     looks: HOME_LOOKS.map(function (l) { return [l[0], 'room=bedroom&' + l[1]]; }) },
   { group: 'bedroom', name: 'Bedroom with panelled walls', line: 'Panelled walls, cane headboard, arched niche',
     still: '../model-library/img/still-bedroom-700.webp', open: '../model-library/#bedroom', status: 'working',
-    looks: [['Sage & pale oak', 'bedroom&look=sage-oak'], ['Blush & walnut', 'bedroom&look=blush-walnut'], ['Midnight & oak', 'bedroom&look=midnight-oak'], ['Limewash & black oak', 'bedroom&look=limewash-black']] },
+    looks: [['Panelled & cane', 'bedroom&look=panelled'], ['Japandi calm', 'bedroom&look=japandi'], ['Walnut modern', 'bedroom&look=walnut'], ['Deco suite', 'bedroom&look=deco']] },
 
   { group: 'kitchen', name: 'Island kitchen with breakfast table', line: 'Four looks, day and night',
     still: CFG + 'img/still-kitchen.webp', open: CFG + '#room=kitchen', status: 'ready', looks: kitchenLooks('kitchen') },
@@ -57,7 +59,7 @@ window.MODELS = [
 
   { group: 'more', name: 'Study', line: 'Bookshelves both sides, desk for two',
     still: '../model-library/img/still-study-700.webp', open: '../model-library/#study', status: 'working',
-    looks: [['Greige & leather', 'study&look=greige-leather'], ['Forest & cognac', 'study&look=forest-cognac'], ['Pale oak & linen', 'study&look=oak-linen'], ['Navy & tan', 'study&look=navy-tan']] },
+    looks: [['Painted library', 'study&look=library'], ['Japandi calm', 'study&look=japandi'], ['Walnut modern', 'study&look=walnut'], ['Deco study', 'study&look=deco']] },
   { group: 'more', name: 'Master bathroom', line: 'Four looks: double vanity, walk-in shower, freestanding bath',
     still: RL + 'img/still-bathroom.webp', open: RL + '#room=bathroom', status: 'ready',
     looks: [['Statuario & brass', 'room=bathroom&look=statuario'], ['Graphite spa', 'room=bathroom&look=graphite'],
@@ -75,11 +77,37 @@ window.MODELS = [
     looks: [['Meadow house', 'room=kids&look=meadow'], ['Navy bunk', 'room=kids&look=ocean'],
             ['Blush & cane', 'room=kids&look=blush'], ['Sunny play', 'room=kids&look=sunny']] },
   { group: 'more', name: 'Pooja room', line: 'Four looks: a mandir with lit screen, niches with diyas, a brass bell, doors with a jaali',
-    still: RL + 'img/still-pooja.webp', open: RL + '#room=pooja', status: 'working',
+    still: RL + 'img/still-pooja.webp', open: RL + '#room=pooja', status: 'ready',
     looks: [['White marble & gold', 'room=pooja&look=marble'], ['Carved teak', 'room=pooja&look=teak'],
             ['Sandstone jaali', 'room=pooja&look=sandstone'], ['Fluted oak & brass', 'room=pooja&look=oak']] },
-  { group: 'more', name: 'Walk-in wardrobe', line: '', status: 'next' },
-  { group: 'more', name: 'Balcony sit-out', line: '', status: 'next' }
+  { group: 'more', name: 'Walk-in wardrobe', line: 'Four looks: wardrobes down both sides, an island, a dressing table, a full-length mirror',
+    still: RL + 'img/still-wardrobe.webp', open: RL + '#room=wardrobe', status: 'working',
+    looks: [['Champagne glass', 'room=wardrobe&look=champagne'], ['White & oak', 'room=wardrobe&look=white'],
+            ['Smoked & black', 'room=wardrobe&look=smoked'], ['Blush boutique', 'room=wardrobe&look=blush']] },
+  { group: 'more', name: 'Balcony sit-out', line: 'Four looks: a teak swing, a cane pod, an outdoor sofa or a built-in seat, with planters and trees beyond',
+    still: RL + 'img/still-balcony.webp', open: RL + '#room=balcony', status: 'working',
+    looks: [['Teak swing', 'room=balcony&look=swing'], ['Garden', 'room=balcony&look=garden'],
+            ['Lounge', 'room=balcony&look=lounge'], ['Baithak', 'room=balcony&look=baithak']] },
+
+  { group: 'commercial', name: 'Boardroom', line: 'Four looks: a table for twelve, a screen wall, a credenza behind glass',
+    open: CL + '#room=boardroom', status: 'building',
+    looks: [['Walnut & marble', 'room=boardroom&look=walnut'], ['Glass & graphite', 'room=boardroom&look=graphite'],
+            ['Teak & cane', 'room=boardroom&look=teak'], ['Limewash & oak', 'room=boardroom&look=limewash']] },
+  { group: 'commercial', name: 'Restaurant dining hall', line: 'Four looks: banquettes, a bar counter, pendants over every table',
+    open: CL + '#room=restaurant', status: 'building',
+    looks: [['Haveli courtyard', 'room=restaurant&look=haveli'], ['Coastal verandah', 'room=restaurant&look=coastal'],
+            ['Smoke & ember', 'room=restaurant&look=ember'], ['Garden conservatory', 'room=restaurant&look=conservatory']] },
+  { group: 'commercial', name: 'Coffee shop', line: 'Four looks: a coffee bar, a pastry case, window stools and a cosy nook',
+    open: CL + '#room=cafe', status: 'building' },
+  { group: 'commercial', name: 'Bistro', line: 'Four looks: Parisian, izakaya, industrial brick or trattoria, in a room for 24',
+    open: CL + '#room=bistro', status: 'building' },
+  { group: 'commercial', name: 'Office reception', line: 'A reception desk, a waiting lounge and a logo wall', status: 'next' },
+  { group: 'commercial', name: 'Open-plan workspace', line: 'Workstations, a focus pod and a team table', status: 'next' },
+  { group: 'commercial', name: 'Retail store', line: 'Racks, shelving and a cash wrap, with the goods on show', status: 'next' },
+  { group: 'commercial', name: 'Salon', line: 'Styling stations, a wash bay and a waiting bench', status: 'next' },
+  { group: 'commercial', name: 'Clinic waiting room', line: 'A front desk, calm seating and a children’s corner', status: 'next' },
+  { group: 'commercial', name: 'Gym', line: 'Cardio, free weights and a studio floor', status: 'next' },
+  { group: 'commercial', name: 'Hotel lobby', line: 'A check-in desk, a lounge and a statement light', status: 'next' }
 ];
 
 /* Public snapshot: finished rooms only */

@@ -664,17 +664,21 @@
       var m = o.m === undefined ? M.wood : o.m, inset = o.inset || 14;
       if (kind === 'beams') {
         var n = o.n || 3, bw = o.w || 5, bd = o.d || 5.5;
-        for (var i = 0; i < n; i++) { var z = L * (i + 1) / (n + 1) + (o.shift || 0); rbox(.5, H - bd, z - bw / 2, W - .5, H - .02, z + bw / 2, .35, m, 8); }
+        for (var i = 0; i < n; i++) {
+          var B = o.rect || [.5, .5, W - .5, L - .5];        // beams can be kept inside a tray
+          if (o.along === 'z') { var x = lerp(B[0], B[2], (i + 1) / (n + 1)) + (o.shift || 0); rbox(x - bw / 2, H - bd, B[1], x + bw / 2, H - .02, B[3], .35, m, 8); }
+          else { var z = lerp(B[1], B[3], (i + 1) / (n + 1)) + (o.shift || 0); rbox(B[0], H - bd, z - bw / 2, B[2], H - .02, z + bw / 2, .35, m, 8); }
+        }
       } else if (kind === 'panel' || kind === 'frame') {
-        var x0 = inset, z0 = inset, x1 = W - inset, z1 = L - inset, t = 2.2, mm = kind === 'panel' ? (o.frameM === undefined ? M.trim : o.frameM) : m;
+        var R = o.rect || [inset, inset, W - inset, L - inset], x0 = R[0], z0 = R[1], x1 = R[2], z1 = R[3], t = 2.2, mm = kind === 'panel' ? (o.frameM === undefined ? M.trim : o.frameM) : m;
         if (kind === 'panel') {                             // cut round the downlights (o.downs), so they still light the room
           var hole = 3.2, xs = [x0, x1], zs = [z0, z1], ds = (o.downs || []).filter(function (d) { return d[0] > x0 && d[0] < x1 && d[1] > z0 && d[1] < z1; });
-          ds.forEach(function (d) { xs.push(d[0] - hole, d[0] + hole); zs.push(d[1] - hole, d[1] + hole); });
+          ds.forEach(function (d) { var h = d[2] ? d[2] + 1.2 : hole; xs.push(d[0] - h, d[0] + h); zs.push(d[1] - h, d[1] + h); });
           xs.sort(function (a, b) { return a - b; }); zs.sort(function (a, b) { return a - b; });
           for (var a = 0; a < xs.length - 1; a++) for (var b = 0; b < zs.length - 1; b++) {
             var mx = (xs[a] + xs[a + 1]) / 2, mz = (zs[b] + zs[b + 1]) / 2;
             if (xs[a + 1] - xs[a] < .01 || zs[b + 1] - zs[b] < .01) continue;
-            if (ds.some(function (d) { return Math.abs(mx - d[0]) < hole && Math.abs(mz - d[1]) < hole; })) continue;
+            if (ds.some(function (d) { var h = d[2] ? d[2] + 1.2 : hole; return Math.abs(mx - d[0]) < h && Math.abs(mz - d[1]) < h; })) continue;
             plane([xs[a], H - .06, zs[b]], [xs[a + 1] - xs[a], 0, 0], [0, 0, zs[b + 1] - zs[b]], o.m, 8);
           }
         }
@@ -687,7 +691,20 @@
         }
       } else if (kind === 'slats') {
         var A = o.area, sw = o.w || 2.2, gap = o.gap || 1.4;
-        for (var x = A[0]; x + sw <= A[2]; x += sw + gap) rbox(x, H - 1.6, A[1], x + sw, H - .02, A[3], .3, m, 10);
+        var cut = o.downs || [];
+        for (var x = A[0]; x + sw <= A[2]; x += sw + gap) {
+          /* each slat in runs along z, broken round any downlight (or fitting, [x, z, r]) in its way */
+          var runs = [[A[1], A[3]]];
+          cut.forEach(function (d) {
+            var h = d[2] ? d[2] + 1.2 : 3; if (d[0] + h < x || d[0] - h > x + sw) return;
+            runs = runs.reduce(function (out, r) {
+              if (d[1] + h <= r[0] || d[1] - h >= r[1]) out.push(r);
+              else { if (d[1] - h - r[0] > 1) out.push([r[0], d[1] - h]); if (r[1] - d[1] - h > 1) out.push([d[1] + h, r[1]]); }
+              return out;
+            }, []);
+          });
+          runs.forEach(function (r) { rbox(x, H - 1.6, r[0], x + sw, H - .02, r[1], .3, m, 10); });
+        }
         rbox(A[0] - 1, H - 2.4, A[1] - 1.5, A[2] + 1, H - 1.6, A[1], .3, m, 8); rbox(A[0] - 1, H - 2.4, A[3], A[2] + 1, H - 1.6, A[3] + 1.5, .3, m, 8);
       }
       group(was);
