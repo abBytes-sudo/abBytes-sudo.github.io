@@ -46,7 +46,7 @@
   var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); };
 
   /* Every version of this page. A new variation (e.g. v3/) is one line here; each page lists them in its footer. */
-  /* light or dark (both pages): logos and the browser bar follow; the choice is remembered under abb-theme.
+  /* light or dark (both pages): logos and the browser bar follow; the choice is remembered under abb-theme2 (light is the default since 10 Dec).
      The head script picks the start: the short page opens light, the full page dark, unless ?theme= or a stored choice says otherwise. */
   (function () { var h = d.documentElement, b = d.querySelector('[data-thm]');
     function paint() { var l = h.classList.contains('light');
@@ -54,7 +54,7 @@
       var m = d.querySelector('meta[name=theme-color]'); if (m) m.content = l ? '#f3eee5' : '#050408';
       if (b) b.setAttribute('aria-label', l ? 'Switch to dark' : 'Switch to light'); }
     paint(); if (b) b.addEventListener('click', function () { h.classList.toggle('light');
-      try { localStorage.setItem('abb-theme', h.classList.contains('light') ? 'light' : 'dark'); } catch (e) {} paint(); w.dispatchEvent(new Event('resize')); });
+      try { localStorage.setItem('abb-theme2', h.classList.contains('light') ? 'light' : 'dark'); } catch (e) {} paint(); w.dispatchEvent(new Event('resize')); });
   })();
   var VERSIONS = [
     { path: 'lite/', name: 'Short (light/dark)' },
