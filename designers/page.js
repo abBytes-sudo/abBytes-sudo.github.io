@@ -395,6 +395,7 @@
     redraft();
     save();
     if (typeof cbWhy !== 'undefined' && cbWhy) cbarSync();
+    d.dispatchEvent(new Event('scope:change'));   /* other layouts of the room picker (lite/rv.js) redraw on this */
   }
   function countWords() {
     var m = pickedRooms().length, x = last.extras || 0;
@@ -517,6 +518,19 @@
     var im = e.target; if (!im || !im.getAttribute) return;
     var fb = im.getAttribute('data-fallback') || im.getAttribute('data-fb'); if (fb && im.getAttribute('src') !== fb) { im.removeAttribute('data-fallback'); im.removeAttribute('data-fb'); im.src = fb; }
   }, true);
+
+  /* The scope, for other layouts of the room picker (lite/rv.js). Same rooms, prices and state as the cards above. */
+  w.SCOPE = {
+    rooms: function () { return ALL.filter(function (r) { return r.live; }); },
+    has: function (n) { return !!state.picked[n]; },
+    set: setPicked,
+    setMany: function (names) { state.picked = {}; names.forEach(function (n) { state.picked[n] = true; }); calc(); },
+    count: function () { return pickedRooms().length; },
+    sitePrice: sitePrice, perLook: perLook, money: money, esc: esc,
+    still: function (r) { return lookStill(r, state.lk[r.name] || 0); },
+    lk: function (n) { return state.lk[n] || 0; }, sel: selOf, setLook: setLook, pickLook: pickLook, dot: dotStyle,
+    last: function () { return last; }
+  };
 
   /* ---- the full-screen 3D viewer ----
      Nothing 3D loads until it opens. While the room loads, the view falls into the black hole; one room at a time.

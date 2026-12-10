@@ -1,0 +1,138 @@
+/* Other layouts of the short page's "Rooms and price" section, to compare in place.
+   ?rooms=a|b|c|d picks one; with ?rooms in the address a small "Section look" switcher floats on the page.
+   Without it the section stays as it is. Everything runs on window.SCOPE (page.js): same rooms, prices, scope and viewer. */
+(function () {
+  'use strict';
+  var w = window, d = document, S = w.SCOPE;
+  var sec = d.getElementById('build'); if (!S || !sec) return;
+  var q = new URLSearchParams(location.search), has = q.has('rooms');
+  var mode = /^[abcd]$/.test(q.get('rooms') || '') ? q.get('rooms') : '';
+  var NAMES = { '': 'Now', a: 'A', b: 'B', c: 'C', d: 'D' };
+  var FEATURED = ['Living room, seven looks', 'Bedroom, seven looks', 'Island kitchen with breakfast table', 'Master bathroom', 'Dining room for six', 'Home office'];
+  var esc = S.esc, money = S.money;
+  var box = d.createElement('div'); box.className = 'alt'; box.setAttribute('data-alt', '');
+  var build = sec.querySelector('.build'); build.parentNode.insertBefore(box, build.nextSibling);
+  var keep = [sec.querySelector('.lcust'), sec.querySelector('.lx')];         /* the custom-3D line and the extras travel with the layout */
+  var keepHome = keep.map(function (e) { return e && { p: e.parentNode, n: e.nextSibling }; });
+  var cur = '', pkg = '', ui = { lim: 0 };
+
+  function live() {
+    var all = S.rooms(), f = FEATURED.map(function (n) { return all.filter(function (r) { return r.name === n; })[0]; }).filter(Boolean);
+    return f.concat(all.filter(function (r) { return f.indexOf(r) < 0; }));
+  }
+  function nextAdd() { var m = S.count(); return S.sitePrice(m + 1) - S.sitePrice(m); }
+  function sub(r) { return r.one ? 'One look now, more coming' : r.lookList.length > 1 ? r.lookList.length + ' looks, day and night' : r.line; }
+  function receipt(title) {
+    var L = S.last();
+    return '<div class="rv-rc"><span class="rv-k">' + (title || 'Your scope') + '</span><ul>' + L.lines.map(function (l) {
+      return '<li><span>' + esc(l[0]) + '</span><b>' + (l[2] ? 'from ' : '') + money(l[1]) + '</b></li>'; }).join('') + '</ul>' +
+      '<div class="rv-tot"><small>Total, one time</small><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b></div>' +
+      '<a class="pill w" href="#enquiry">Send my pick</a></div>';
+  }
+  function thumb(r, attr, extra) {
+    return '<button type="button" class="rv-th' + (S.has(r.name) ? ' on' : '') + (extra || '') + '" ' + attr + '="' + esc(r.name) + '"><img src="' + esc(S.still(r)) + '" alt="" loading="lazy" width="700" height="525"><span>' + esc(r.short) + '</span></button>';
+  }
+
+  /* A. one room at a time */
+  function A() {
+    var rs = live(); if (!cur || !rs.some(function (r) { return r.name === cur; })) cur = rs[0] && rs[0].name; var r = rs.filter(function (x) { return x.name === cur; })[0]; if (!r) return '';
+    var on = S.has(r.name), sel = S.sel(r), k = S.lk(r.name);
+    var looks = r.lookList.length > 1 ? '<div class="rv-sw">' + r.lookList.map(function (l, i) {
+      return '<button type="button" data-a-look="' + i + '" aria-pressed="' + (on ? sel.indexOf(i) >= 0 : i === k) + '"><i style="' + S.dot(l) + '"></i>' + esc(l[0]) + '</button>'; }).join('') + '</div>' +
+      '<p class="rv-note">' + (on ? 'Tap a look to add or drop it. One look is in the price; each extra look +' + money(S.perLook()) + '.' : 'Tap a look to see it.') + '</p>' : '';
+    return '<div class="rv-a"><div class="rv-main"><div class="rv-big"><img src="' + esc(S.still(r).replace(/-700\.webp/, '-1400.webp')) + '" data-fb="' + esc(r.pic) + '" alt="' + esc(r.short) + '" width="1400" height="1050">' +
+      (r.open ? '<button class="pill w s" type="button" data-v3d="' + esc(r.name) + '">View in 3D <i aria-hidden="true">⤢</i></button>' : '') + '</div>' +
+      '<div class="rv-head"><div><h3>' + esc(r.short) + '</h3><span>' + esc(sub(r)) + '</span></div>' +
+      (on ? '<button class="pill l rv-add on" type="button" data-a-add>✓ Added · Remove</button>' : '<button class="pill w rv-add" type="button" data-a-add>Add to your scope · +' + money(nextAdd()) + '</button>') + '</div>' + looks +
+      '<div class="rv-strip" data-keep-x="a">' + rs.map(function (x) { return thumb(x, 'data-a-room', x.name === cur ? ' cur' : ''); }).join('') + '</div></div>' + receipt() + '</div>';
+  }
+  /* B. packages first */
+  var PK = [{ id: 's', name: 'Starter', n: 0, say: 'Your site, no 3D' }, { id: 'g', name: 'Signature', n: 2, say: 'Your site with 2 rooms in 3D', top: 1 }, { id: 'x', name: 'Showcase', n: 4, say: 'Your site with 4 rooms in 3D' }];
+  function B() {
+    var m = S.count(); if (!pkg) pkg = m === 0 ? 's' : m === 2 ? 'g' : m === 4 ? 'x' : m ? 'own' : '';
+    var cards = PK.map(function (p) {
+      return '<button type="button" class="rv-pk' + (pkg === p.id ? ' on' : '') + '" data-b-pk="' + p.id + '">' + (p.top ? '<em>Most picked</em>' : '') + '<b>' + p.name + '</b><strong>' + money(S.sitePrice(p.n)) + '</strong><span>' + p.say + '</span><i>' + (pkg === p.id ? '✓ Chosen' : 'Choose') + '</i></button>'; }).join('');
+    var p = PK.filter(function (x) { return x.id === pkg; })[0], lim = p ? p.n : 0, own = pkg === 'own';
+    var pick = (lim || own) ? '<div class="rv-ch"><p><b>' + (own ? 'Pick any rooms.' : 'Pick your ' + lim + ' rooms.') + '</b> <span>' + m + (own ? ' picked' : ' of ' + lim + ' picked') + ' · tap to swap</span></p><div class="rv-grid">' +
+      live().map(function (r) { return thumb(r, 'data-b-room'); }).join('') + '</div></div>' : '';
+    return '<div class="rv-b"><div class="rv-pks">' + cards + '</div><p class="rv-own">' + (own ? 'Building your own. ' : '') + '<button type="button" data-b-own>' + (own ? 'Back to the packages' : 'Build your own ›') + '</button> Each extra look on a room +' + money(S.perLook()) + '.</p>' + pick +
+      '<div class="rv-tb"><span>' + esc(S.last().lines[0][0]) + '</span><b>' + money(S.last().total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div></div>';
+  }
+  /* C. the menu */
+  function C() {
+    var add = nextAdd();
+    return '<div class="rv-c"><ul class="rv-ls">' + live().map(function (r) {
+      var on = S.has(r.name);
+      return '<li class="' + (on ? 'on' : '') + '"><img src="' + esc(S.still(r)) + '" alt="" loading="lazy" width="700" height="525"><div><b>' + esc(r.short) + '</b><span>' + esc(sub(r)) + '</span></div>' +
+        (r.open ? '<button class="rv-3d" type="button" data-v3d="' + esc(r.name) + '" aria-label="View the ' + esc(r.short.toLowerCase()) + ' in 3D">3D</button>' : '<i></i>') +
+        '<button class="rv-tg" type="button" data-c-room="' + esc(r.name) + '" aria-pressed="' + on + '">' + (on ? '✓ Added' : '+' + money(add)) + '</button></li>'; }).join('') + '</ul>' +
+      '<div class="rv-tb rv-stick"><span>' + esc(S.last().lines[0][0]) + '</span><b>' + money(S.last().total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div></div>';
+  }
+  /* D. how many rooms */
+  function D() {
+    var m = S.count(), L = S.last(), rail = [0, 1, 2, 3, 4, 5, 6].map(function (n) {
+      return '<li class="' + (n === Math.min(m, 6) ? 'on' : n < m ? 'past' : '') + '"><i></i><b>' + (n === 6 ? '6+' : n) + '</b><span>' + money(S.sitePrice(n)) + '</span></li>'; }).join('');
+    return '<div class="rv-d"><div class="rv-st"><div><span class="rv-k">How many 3D rooms?</span><div class="rv-step"><button type="button" data-d="-1" aria-label="One room fewer"' + (m ? '' : ' disabled') + '>−</button><output>' + m + '</output><button type="button" data-d="1" aria-label="One room more">+</button></div></div>' +
+      '<div class="rv-big2"><small>Total, one time</small><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div></div>' +
+      '<ol class="rv-rail">' + rail + '</ol><p class="rv-note">' + (m ? 'Your rooms: ' + esc(L.rooms.join(', ')) + '. Tap below to swap.' : 'Add a room and the first one is picked for you. Tap below to choose which.') + '</p>' +
+      '<div class="rv-strip" data-keep-x="d">' + live().map(function (r) { return thumb(r, 'data-d-room'); }).join('') + '</div></div>';
+  }
+
+  function draw() {
+    if (!mode) return;
+    var xs = {}; box.querySelectorAll('[data-keep-x]').forEach(function (e) { xs[e.getAttribute('data-keep-x')] = e.scrollLeft; });
+    box.innerHTML = '<div class="rv rv-' + mode + '-wrap">' + { a: A, b: B, c: C, d: D }[mode]() + '</div><div class="rv-keep"></div>';
+    var k = box.querySelector('.rv-keep'); keep.forEach(function (e) { if (e) k.appendChild(e); });
+    box.querySelectorAll('[data-keep-x]').forEach(function (e) { var x = xs[e.getAttribute('data-keep-x')]; if (x) e.scrollLeft = x; });
+  }
+  function setMode(m) {
+    mode = m; sec.classList.toggle('alt-on', !!m); box.hidden = !m;
+    if (!m) { keep.forEach(function (e, i) { var h = keepHome[i]; if (e && h) h.p.insertBefore(e, h.n); }); box.innerHTML = ''; }
+    if (has) { var u = new URL(location.href); u.searchParams.set('rooms', m || 'now'); history.replaceState(history.state, '', u); }
+    d.querySelectorAll('[data-rv-sw]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-rv-sw') === m ? 'true' : 'false'); });
+    draw();
+  }
+
+  box.addEventListener('click', function (e) {
+    var t = e.target, b;
+    if ((b = t.closest('[data-a-room]'))) { cur = b.getAttribute('data-a-room'); draw(); return; }
+    if (t.closest('[data-a-add]')) { S.set(cur, !S.has(cur)); return; }
+    if ((b = t.closest('[data-a-look]'))) { var i = +b.getAttribute('data-a-look'); if (S.has(cur)) S.pickLook(cur, i); else S.setLook(cur, i); return; }
+    if ((b = t.closest('[data-b-pk]'))) {
+      pkg = b.getAttribute('data-b-pk'); var n = PK.filter(function (p) { return p.id === pkg; })[0].n;
+      var now = live().filter(function (r) { return S.has(r.name); }).map(function (r) { return r.name; });
+      var fill = live().map(function (r) { return r.name; }).filter(function (x) { return now.indexOf(x) < 0; });
+      S.setMany(now.concat(fill).slice(0, n)); return;
+    }
+    if (t.closest('[data-b-own]')) { pkg = pkg === 'own' ? '' : 'own'; if (!pkg) { var m = S.count(); pkg = m === 0 ? 's' : m === 2 ? 'g' : m === 4 ? 'x' : 'own'; } draw(); return; }
+    if ((b = t.closest('[data-b-room]'))) {
+      var nm = b.getAttribute('data-b-room'), lim = (PK.filter(function (p) { return p.id === pkg; })[0] || {}).n;
+      if (S.has(nm)) { S.set(nm, false); return; }
+      if (lim && S.count() >= lim) {                                  /* a package: swap out the oldest pick */
+        var gone = S.last().rooms[0], first = S.rooms().filter(function (r) { return r.short === gone && S.has(r.name); })[0];
+        if (first) { var keepN = S.rooms().filter(function (r) { return S.has(r.name) && r !== first; }).map(function (r) { return r.name; }); S.setMany(keepN.concat([nm])); return; }
+      }
+      S.set(nm, true); return;
+    }
+    if ((b = t.closest('[data-c-room]'))) { var c = b.getAttribute('data-c-room'); S.set(c, !S.has(c)); return; }
+    if ((b = t.closest('[data-d]'))) {
+      var dir = +b.getAttribute('data-d'), pk = S.rooms().filter(function (r) { return S.has(r.name); });
+      if (dir > 0) { var nx = live().filter(function (r) { return !S.has(r.name); })[0]; if (nx) S.set(nx.name, true); }
+      else if (pk.length) { var lastShort = S.last().rooms[S.last().rooms.length - 1], drop = pk.filter(function (r) { return r.short === lastShort; })[0] || pk[pk.length - 1]; S.set(drop.name, false); }
+      return;
+    }
+    if ((b = t.closest('[data-d-room]'))) { var dn = b.getAttribute('data-d-room'); S.set(dn, !S.has(dn)); }
+  });
+  d.addEventListener('scope:change', function () { if (mode === 'b') { var m = S.count(), p = PK.filter(function (x) { return x.id === pkg; })[0]; if (p && p.n !== m && pkg !== 'own') pkg = m === 0 ? 's' : m === 2 ? 'g' : m === 4 ? 'x' : 'own'; } draw(); });
+
+  /* C keeps its own total bar; the phone bar steps aside while the list is on screen */
+  if ('IntersectionObserver' in w) new IntersectionObserver(function (es) { d.documentElement.classList.toggle('rv-c-in', mode === 'c' && es[0].isIntersecting); }).observe(sec);
+
+  if (has) {
+    var sw = d.createElement('div'); sw.className = 'rv-sw-bar'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Section look');
+    sw.innerHTML = '<span>Section look</span>' + ['', 'a', 'b', 'c', 'd'].map(function (k) { return '<button type="button" data-rv-sw="' + k + '">' + NAMES[k] + '</button>'; }).join('');
+    sw.addEventListener('click', function (e) { var b = e.target.closest('[data-rv-sw]'); if (!b) return; setMode(b.getAttribute('data-rv-sw')); sec.scrollIntoView({ block: 'start' }); });
+    d.body.appendChild(sw);
+  }
+  setMode(mode);
+})();
