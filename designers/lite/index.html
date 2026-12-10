@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../page.css?v=29">
+<link rel="stylesheet" href="../page.css?v=30">
 <link rel="stylesheet" href="lite.css?v=4">
 <link rel="stylesheet" href="rv.css?v=5">
 <link rel="stylesheet" href="../lite-light/auto.css?v=2">
@@ -106,7 +106,7 @@
 <section class="sec" id="build">
   <div class="wrap">
     <div class="h" data-rv><span class="k">03 / Rooms and price</span><h2>Add 3D rooms. <span>Or none.</span></h2>
-      <p class="lprice"><span class="pi">Site <b>₹5,000</b></span> · <span class="pi">first 3D room <b>+₹3,000</b></span> (includes the 3D setup) · <span class="pi">2nd and 3rd <b>+₹2,000</b></span> · <span class="pi">4th on <b>+₹1,500</b></span> · <span class="pi">each extra look <b>+₹1,000</b></span></p></div>
+      <p class="lprice"><span class="pi">Site <b>₹5,000</b></span> · <span class="pi">rooms <b>₹3,000 / ₹2,000 / ₹1,500</b></span> · <span class="pi">full configurator <b>+₹3,000</b> a room,</span> <span class="pi"><b>+₹2,000</b> from the 4th</span></p></div>
     <div class="build">
       <div>
         <div class="lrooms" data-lrooms data-rv>
@@ -248,19 +248,19 @@
 window.ASSET_BASE = '../';      /* this version lives one folder down */
 window.VERSION_PATH = 'lite/';
 window.CART_CTA = 'Send my pick';
-window.ITEMISED_CART = true;   /* rooms listed one by one: ladder step + extra looks */
+window.ITEMISED_CART = true;   /* rooms listed one by one: ladder step + live looks */
 window.LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
 window.THEME_DEMOS = { studio: '../themes/studio-ardh/index.html', atlas: '../themes/atlas/index.html', reel: '../themes/reel/index.html', block: '../themes/block/index.html?palette=a' };
 </script>
-<script src="../bh.js?v=29"></script>
-<script src="../rooms-all.js?v=1796897182"></script>
-<script src="../page.js?v=29"></script>
-<script src="rv.js?v=4"></script>
+<script src="../bh.js?v=30"></script>
+<script src="../rooms-all.js?v=1796897489"></script>
+<script src="../page.js?v=30"></script>
+<script src="rv.js?v=5"></script>
 <script>/* light or dark: the logos and the browser bar follow; the choice is remembered */
 (function(){var h=document.documentElement,b=document.querySelector('[data-thm]');
 function paint(){var l=h.classList.contains('light');document.querySelectorAll('[data-logo]').forEach(function(i){i.src='../img/brand/'+i.getAttribute('data-logo')+(l?'-light':'')+'.svg';});
 var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f3eee5':'#050408';if(b)b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');}
 paint();if(b)b.addEventListener('click',function(){h.classList.toggle('light');try{localStorage.setItem('abb-theme',h.classList.contains('light')?'light':'dark');}catch(e){}paint();window.dispatchEvent(new Event('resize'));});})();</script>
-<script src="../fx.js?v=29" defer></script>
+<script src="../fx.js?v=30" defer></script>
 </body>
 </html>
