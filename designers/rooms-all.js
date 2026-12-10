@@ -126,7 +126,7 @@ window.MODELS = [
     still: CL + 'img/still-dental.webp', open: CL + '#room=dental', status: 'ready' },
   { group: 'commercial', name: 'Co-working lounge', line: 'One design: a long walnut table on smoked oak, oxblood velvet steps under fluted walnut, a bottle-green and cognac lounge corner',
     still: CL + 'img/still-coworking.webp', open: CL + '#room=coworking', status: 'ready' },
-  { group: 'commercial', name: 'Pharmacy', line: 'One design: a bright modern pharmacy with lit coral aisle signs, stocked white aisles and a fluted oak prescription counter',
+  { group: 'commercial', name: 'Pharmacy', line: 'One design: a bright luxury pharmacy in ivory, walnut and brass, aisles leading to a lit travertine dispensing counter with a deep teal band',
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },
   { group: 'commercial', name: 'Cocktail bar', line: 'One design: an island bar in black oak and green marble under a canopy of hanging coupes, oxblood leather and brass lamps',
     still: CL + 'img/still-cocktail.webp', open: CL + '#room=cocktail', status: 'ready' },
