@@ -180,3 +180,5 @@ html[data-embed-looks] .bv-box .bv-load.small{top:60px}
 .bv-box .bv-load i{flex:none;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:2px solid rgba(243,240,234,.25);border-top-color:#f3f0ea;animation:bv-spin .8s linear infinite}
 @keyframes bv-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.bv-box .bv-load{transition:none}.bv-box .bv-load i{animation:none;border-color:#f3f0ea rgba(243,240,234,.25) rgba(243,240,234,.25)}}
+/* a room that is one finished design: no theme or part lists */
+.cf-panel[data-cf-single] .cf-block{display:none}

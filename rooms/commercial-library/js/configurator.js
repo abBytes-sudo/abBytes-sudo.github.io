@@ -101,6 +101,7 @@
     embedLooks = null;
     if (embed && q.looks) {
       var ids = q.looks === 'all' ? 'all' : q.looks.split(',').filter(function (id, i, a) { return roomOf[q.room] && roomOf[q.room].lookOf[id] && a.indexOf(id) === i; });
+      if (roomOf[q.room] && roomOf[q.room].ui.looks.length < 2) ids = [];          // one finished design: no look chips
       if (ids === 'all' || ids.length > 1) embedLooks = ids;
       if (ids !== 'all' && ids.length && !(q.look && ids.indexOf(q.look) >= 0)) q.look = ids[0];   // the look shown is one of those offered
     }
@@ -263,6 +264,8 @@
   function show(announce) {
     buildControls();
     var r = cur(), m = matching();
+    /* a room that is one finished design (ui.single): no themes, nothing to change part by part */
+    if (r.ui.single) panel.setAttribute('data-cf-single', ''); else panel.removeAttribute('data-cf-single');
     mark(lookBtns, m ? r.ui.looks.indexOf(m) : -1);
     mark(roomBtns, ROOMS.map(function (q) { return q.id; }).indexOf(room));
     mark(timeBtns, time === 'night' ? 1 : 0);
