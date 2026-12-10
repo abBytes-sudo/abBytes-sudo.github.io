@@ -122,9 +122,10 @@ window.MODELS = [
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },
   { group: 'commercial', name: 'Cocktail bar', line: 'One design: an island bar in black oak and green marble under a canopy of hanging coupes, oxblood leather and brass lamps',
     still: CL + 'img/still-cocktail.webp', open: CL + '#room=cocktail', status: 'ready' },
+  { group: 'commercial', name: 'Eyewear store', line: 'One design: olive walls, lit glass shelves of frames over walnut drawers and a cognac leather fitting island',
+    still: CL + 'img/still-eyewear.webp', open: CL + '#room=eyewear', status: 'ready' },
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks for 36 to 48 seats: newsroom, birch and felt, north-light studio', status: 'next' },
   { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
-  { group: 'commercial', name: 'Eyewear store', line: 'A long mirror band with every frame on one glass ledge', status: 'next' },
   { group: 'commercial', name: 'Yoga studio', line: 'A plaster wall with a disc of light that dims from white to amber', status: 'next' },
   { group: 'commercial', name: 'Sneaker store', line: 'A scaffold display rig and a wall of lit cubbies', status: 'next' },
 ];
