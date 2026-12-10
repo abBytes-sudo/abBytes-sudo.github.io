@@ -85,7 +85,7 @@ window.MODELS = [
     looks: [['Champagne glass', 'room=wardrobe&look=champagne'], ['White & oak', 'room=wardrobe&look=white'],
             ['Smoked & black', 'room=wardrobe&look=smoked'], ['Blush boutique', 'room=wardrobe&look=blush']] },
   { group: 'more', name: 'Balcony sit-out', line: 'Four looks: a teak swing, a cane pod, an outdoor sofa or a built-in seat, with planters and trees beyond',
-    still: RL + 'img/still-balcony.webp', open: RL + '#room=balcony', status: 'working',
+    still: RL + 'img/still-balcony.webp', open: RL + '#room=balcony', status: 'ready',
     looks: [['Teak swing', 'room=balcony&look=swing'], ['Garden', 'room=balcony&look=garden'],
             ['Lounge', 'room=balcony&look=lounge'], ['Baithak', 'room=balcony&look=baithak']] },
 
