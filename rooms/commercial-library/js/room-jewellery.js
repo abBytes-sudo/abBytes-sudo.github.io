@@ -5,7 +5,7 @@
    behind the west counters a run of tall velvet-lined wall cases, behind the east counters a wall of twelve
    arched niches, each with a neck form and a necklace; at the back a curtained bridal viewing room (an ivory sofa,
    a full-height mirror, a small chandelier) and the cash desk, with the safe door standing half open behind it.
-   Deep aubergine lacquer, champagne carpet, satin gold in thin lines. Every vitrine has its own pin spot.
+   Deep aubergine lacquer, champagne carpet, satin gold in thin lines. Every vitrine has its own pin spot. The walls are a soft champagne and the ceiling ivory, so the room is light by day.
    All the furniture and fittings are this room's own; only the shell and small helpers come from the kit.
    After any change here run:  node tools/overlap.js jewellery  then  node tools/bake.js jewellery 600 velvet
    World: x west to east, z from the back wall (0) to the shopfront (L). */
@@ -32,7 +32,7 @@
   var CASES = [128, 290];                                              // the wall cases on wall D, by u (= L - z)
   var NICHE = [146, 314];                                              // the wall of niches on wall B, by u (= z)
   var DOWN = [[20, 168], [20, 208], [20, 252], [20, 292], [58, 185], [58, 275], [182, 185], [182, 275],
-              [ISLE[0], ISLE[1]], [120, 230], [120, 140], [186, 76], [54, 44], [54, 92], [120, 408], [222, 230]];
+              [ISLE[0], ISLE[1]], [120, 230], [120, 140], [186, 54], [54, 44], [54, 92], [120, 408], [222, 230]];
 
   function make(K, style) {
     var M = K.M, box = K.box, rbox = K.rbox, tube = K.tube, lathe = K.lathe, plane = K.plane, surf = K.surf, piece = K.piece, group = K.group, put = K.put, inGroup = K.inGroup, lerp = K.lerp;
@@ -295,6 +295,8 @@
     function safe() {
       var u0 = SAFE[0], u1 = SAFE[1], h = 80, th = 6, ang = 1.05;
       rbox(u0 - 4, 0, 0, u1 + 4, h + 4, 3.2, .4, M.sanitary, 8);
+      rbox(u0 - 8, h + 4, 0, u1 + 8, h + 7, 6, .3, M.feature, 8);                             // a lacquer hood with a line of light under it
+      plane([u0 - 6, h + 3.95, 1], [u1 - u0 + 12, 0, 0], [0, 0, 4], M.led, 30);
       plane([u0, 0, 3.25], [u1 - u0, 0, 0], [0, h, 0], M.black, 8);
       K.nest(K.frameOf([u0, 0, 3.2], [Math.cos(ang), 0, Math.sin(ang)], [0, 1, 0], [-Math.sin(ang), 0, Math.cos(ang)]), function () {
         rbox(0, 1, -th, u1 - u0, h - 1, 0, .8, M.sanitary, 8);
@@ -329,17 +331,14 @@
     /* ================= walls ================= */
     var T = {
       A: function () {
-        safe();
         K.picture(28, 46, 80, 92, 0, M.metal, 4);                                // in the viewing room
         box(VR.x + 3, 30, 0, W, 30.4, .4, M.metal, 30, 'z');
       },
       B: function () {
-        niches();
         box(0, 30, 0, NICHE[0] - 2, 30.4, .4, M.metal, 30, 'z'); box(NICHE[1] + 2, 30, 0, LOB, 30.4, .4, M.metal, 30, 'z');
       },
       C: function () { K.shopfront(W - SHOP[1], W - SHOP[0], H - 26, { door: [W - DOOR[1], W - DOOR[0]], transom: 92, m: M.metal, riser: 16, riserM: M.feature, pane: 52 }); },
       D: function () {
-        wallCases();
         box(CASES[1] + 2, 30, 0, L - VR.z - 3, 30.4, .4, M.metal, 30, 'z'); box(L - LOB, 30, 0, CASES[0] - 2, 30.4, .4, M.metal, 30, 'z');
       }
     };
@@ -348,6 +347,10 @@
     /* ================= floor and furniture ================= */
     K.floor(W, L, 4);
     group('furn');
+    /* the fittings on the walls are built as furniture standing against them, so a wall cut away for the overview leaves them whole */
+    piece('safe'); K.within(K.wallFrame(WALLS.A), safe);
+    piece('niches'); K.within(K.wallFrame(WALLS.B), niches);
+    piece('wall-cases'); K.within(K.wallFrame(WALLS.D), wallCases);
     RUNS.forEach(function (r, i) { counterAt(CW, r[0], r[1], 1, 3 + i); counterAt(CE, r[0], r[1], -1, 7 + i); });
     island();
     viewingRoom();
@@ -375,8 +378,8 @@
     through: ['sheer', 'daylight', 'frost'],
     emit: { daylight: [1.9, 2.0, 2.2] },
     softboxes: [
-      [[.24, .25, .27], [SHOP[0], 14, L - 10], [SHOP[1] - SHOP[0], 0, 0], [0, H - 44, 0], [0, 0, -1]],
-      [[.05, .05, .052], [30, H - 3, 30], [W - 60, 0, 0], [0, 0, L - 60], [0, -1, 0]]
+      [[.36, .36, .37], [SHOP[0], 14, L - 10], [SHOP[1] - SHOP[0], 0, 0], [0, H - 44, 0], [0, 0, -1]],
+      [[.16, .155, .15], [30, H - 3, 30], [W - 60, 0, 0], [0, 0, L - 60], [0, -1, 0]]
     ],
     view: {
       exposure: 1.55, balance: [1.0, .985, .965],
@@ -392,13 +395,13 @@
      parts below hold its finishes, one option each */
   spec.ui = {
     tab: 'Jewellery store', title: 'Jewellery store', single: true,
-    blurb: 'A 20 by 36 ft jewellery store, finished as one design: glass vitrines lined in bottle-green velvet, each under its own pin spot, seated counters with low velvet stools, a wall of twelve lit arched niches, a round diamond island, and a curtained bridal viewing room with a full-height mirror, all in deep aubergine lacquer with satin gold lines.',
+    blurb: 'A 20 by 36 ft jewellery store, finished as one design: glass vitrines lined in bottle-green velvet, each under its own pin spot, seated counters with low velvet stools, a wall of twelve lit arched niches, a round diamond island, and a curtained bridal viewing room with a full-height mirror, its fittings in aubergine lacquer with satin gold lines in a light champagne room.',
     strip: [['paint', 1], ['seats', 1], ['fittings', .8], ['floor', 1.2], ['curtain', .8]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'Deep aubergine lacquer', opts: [['aubergine', 'Aubergine', '#2b1826', { paint: '#2b1826' }]] },
+      { id: 'paint', name: 'Walls', note: 'Soft champagne, with the aubergine lacquer in the fittings', opts: [['champagne', 'Champagne', '#cdbca6', { paint: '#cdbca6' }]] },
       { id: 'feature', name: 'Lacquer', note: 'The counters, the cases, the niches and the partitions', opts: [['aubergine', 'Aubergine lacquer', '#35202f', { feature: '#35202f', featureGrain: 0 }]] },
       { id: 'seats', name: 'Velvet', note: 'The vitrine linings, the niches, the stools and the neck forms', opts: [['green', 'Bottle green', '#1f3a2e', { sofa: '#1a3127', sheen: .8, gloss: 0 }]] },
-      { id: 'floor', name: 'Carpet', note: 'Pale champagne', opts: [['champagne', 'Champagne', ['#cfc3b0', '#c6b9a4'], { floor: '#cfc3b0', floorB: '#c6b9a4', floorKind: 8 }]] },
+      { id: 'floor', name: 'Carpet', note: 'Pale champagne', opts: [['champagne', 'Champagne', ['#d8c4a2', '#cdb795'], { floor: '#d8c4a2', floorB: '#cdb795', floorKind: 8 }]] },
       { id: 'fittings', name: 'Gold', note: 'The lines, the rods, the frames and the jewellery', opts: [['gold', 'Satin gold', '#c9a45c', { metal: [.62, .46, .21], rough: 1.5 }]] },
       { id: 'stone', name: 'Desk top', note: 'Dark green stone', opts: [['green', 'Green stone', ['#26392f', '#6f8a78'], { stone: '#26392f', vein: '#6f8a78' }]] },
       { id: 'curtain', name: 'Curtain', note: 'The silk curtain to the viewing room', opts: [['silk', 'Champagne silk', '#d6c09c', { drape: '#d6c09c' }]] },
@@ -407,8 +410,8 @@
     ],
     looks: [
       { id: 'velvet', name: 'Velvet vitrines', line: 'Glass vitrines lined in bottle-green velvet under pin spots, a wall of arched niches, a diamond island and a curtained bridal room, in aubergine lacquer and satin gold',
-        set: { paint: 'aubergine', feature: 'aubergine', seats: 'green', floor: 'champagne', fittings: 'gold', stone: 'green', curtain: 'silk', sofa: 'ivory', light: 'warm' },
-        extra: { trim: '#4a3542', linen: '#ece0c8', screen: '#141012', ceramic: '#f1ece2', accent: '#8e1f2c', sanitary: '#3a2e26', mirror: '#7a7068', black: '#120d10', art: ['#2b1826', '#1f3a2e', '#c9a45c'], mix: [1.4, .9], night: { day: .012, lamps: 3.4, exposure: 1.25 }, exposure: 1 } }
+        set: { paint: 'champagne', feature: 'aubergine', seats: 'green', floor: 'champagne', fittings: 'gold', stone: 'green', curtain: 'silk', sofa: 'ivory', light: 'warm' },
+        extra: { trim: '#efe5d2', linen: '#ece0c8', screen: '#141012', ceramic: '#f1ece2', accent: '#8e1f2c', sanitary: '#3a2e26', mirror: '#7a7068', black: '#120d10', art: ['#2b1826', '#1f3a2e', '#c9a45c'], mix: [1.5, 1], night: { day: .01, lamps: 3.1, exposure: 1.2 }, exposure: 1 } }
     ]
   };
 
