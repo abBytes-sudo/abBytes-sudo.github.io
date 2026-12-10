@@ -48,7 +48,8 @@
   /* Every version of this page. A new variation (e.g. v3/) is one line here; each page lists them in its footer. */
   var VERSIONS = [
     { path: '', name: 'Full page' },
-    { path: 'lite/', name: 'Short version' }
+    { path: 'lite/', name: 'Short version' },
+    { path: 'lite-light/', name: 'Short version, light' }
   ];
   $$('[data-versions]').forEach(function (box) {
     var here = (w.VERSION_PATH || '');

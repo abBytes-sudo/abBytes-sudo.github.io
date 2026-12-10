@@ -1,0 +1,64 @@
+/* Light colour theme of the short version (lite-light/). Loaded after ../page.css, ../lite/lite.css and auto.css.
+   Warm paper, near-black ink, soft white glass. Two dark moments keep the black hole: the hero room panel and the enquiry band.
+   The 3D viewer and the phone scope bar stay dark. */
+.light{
+  --void:#f3eee5;--ink:#17141d;--dim:#4a4553;--mut:#625c6b;
+  --hair:rgba(23,20,29,.11);--hair2:rgba(23,20,29,.2);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.88);
+  --gold:#8a5100;--paper2:#ebe4d8;
+  color-scheme:light;
+}
+/* the dark moments: same variables as the dark page */
+.light .stagebox,.light .enq,.light .vw,.light .cbar,.light .room .v3d{
+  --void:#050408;--ink:#f4f1ea;--dim:#b9b4c4;--mut:#9690a4;--hair:rgba(244,241,234,.12);--hair2:rgba(244,241,234,.22);
+  --glass:rgba(255,255,255,.022);--glass2:rgba(255,255,255,.05);--gold:#f4b556;
+  color:var(--ink);color-scheme:dark;
+}
+.light #sky,.light .neb{display:none}
+.light ::selection{background:#17141d;color:#f3eee5}
+:focus-visible{outline-color:var(--gold)}
+
+/* glass on light: soft white, hairline, light shadow */
+.light .top{background:rgba(243,238,229,.82);border-bottom-color:var(--hair)}
+.light .tag,.light .lchips span{background:rgba(255,255,255,.7)}
+.light .lt3>div,.light .l3 li,.light .lx,.light .faq details,.light .tog,.light .cpanel,.light .tchips button,.light .seg,.light .chips button{
+  background:var(--glass);border-color:var(--hair);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(40,30,20,.28)}
+.light .faq details[open]{background:#fff;border-color:rgba(138,81,0,.35)}
+.light .tchips button[aria-pressed=true],.light .seg button[aria-pressed=true],.light .chips button[aria-pressed=true]{background:var(--ink);color:var(--void);border-color:var(--ink)}
+.light .pill.w:hover{background:#000}
+.light .pill.l:hover{background:#fff}
+.light .lt3 img{background:var(--paper2)}
+.light .lt3 img.mk{background:var(--paper2)}
+
+/* hero: the room sits in a dark rounded panel, black hole behind it */
+.light .stagebox{background:radial-gradient(120% 90% at 50% 40%,#1a1426 0%,#07060b 62%);border-radius:calc(var(--rad) + 10px);padding:clamp(10px,1.6vw,22px);overflow:hidden;box-shadow:0 40px 90px -40px rgba(30,20,50,.55)}
+.light .hero .hc>p{color:var(--dim)}
+
+/* room cards on light; the stills keep their dark room backgrounds, so the name sits below them */
+.light .room img{margin-bottom:0}
+.light .room .tx{padding-top:12px}
+.light .room{background:#fff;border-color:var(--hair);box-shadow:0 12px 30px -20px rgba(40,30,20,.35)}
+.light .room .tx b{color:var(--ink)}
+.light .room small{color:var(--mut)}
+.light .room u{background:var(--paper2)}
+.light .room u::before{color:var(--ink)}
+.light .room.on{border-color:var(--gold)}
+.light .room.on u{background:var(--ink)}
+.light .room.on u::before{color:#fff}
+
+/* theme preview: the frame keeps its own look */
+.light .browser{box-shadow:0 50px 100px -50px rgba(60,40,90,.45)}
+
+/* scope panel on light */
+.light .sum{background:rgba(255,255,255,.78);border-color:var(--hair2);box-shadow:0 30px 70px -40px rgba(40,30,20,.4)}
+.light .sheet .sh-in{background:var(--void);color:var(--ink)}
+
+/* enquiry band: dark */
+.light .enq{background:radial-gradient(120% 120% at 15% 0%,#21182f 0%,#0b0912 55%);border-color:rgba(255,255,255,.08);box-shadow:0 50px 110px -50px rgba(30,20,50,.6)}
+.light .enq input,.light .enq select,.light .enq textarea{color-scheme:dark}
+
+/* footer */
+.light .foot{color:var(--mut)}
+.light .lfoot .full{color:var(--ink)}
+.light .vers>div{background:#fff;box-shadow:0 20px 50px -20px rgba(40,30,20,.35)}
+.light .l3 i{background:var(--ink);color:var(--void)}
