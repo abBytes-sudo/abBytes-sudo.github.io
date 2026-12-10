@@ -1,0 +1,93 @@
+{
+  "marble": {
+    "file": "marble.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "kb": 161,
+    "kind": "mask",
+    "channels": {
+      "r": "cloud",
+      "g": "vein",
+      "b": "fleck"
+    },
+    "repeat": [
+      48,
+      48
+    ],
+    "use": "marble floors, walls and tops: base, cloud colour, vein colour"
+  },
+  "timber": {
+    "file": "timber.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "kb": 79,
+    "kind": "grey",
+    "channels": {
+      "l": "grain: 0 dark latewood .. 1 pale earlywood"
+    },
+    "repeat": [
+      72,
+      36
+    ],
+    "use": "joinery, floors, tops; colour through a 2-3 stop ramp"
+  },
+  "velvet": {
+    "file": "velvet.webp",
+    "size": [
+      512,
+      512
+    ],
+    "kb": 57,
+    "kind": "relief",
+    "channels": {
+      "r": "slope x",
+      "g": "slope y",
+      "b": "nap: how much the pile catches the light"
+    },
+    "repeat": [
+      24,
+      24
+    ],
+    "use": "velvet seats, cushions and case linings"
+  },
+  "boucle": {
+    "file": "boucle.webp",
+    "size": [
+      512,
+      512
+    ],
+    "kb": 183,
+    "kind": "relief",
+    "channels": {
+      "r": "slope x",
+      "g": "slope y",
+      "b": "shade between loops"
+    },
+    "repeat": [
+      6,
+      6
+    ],
+    "use": "boucle chairs, poufs and throws"
+  },
+  "limewash": {
+    "file": "limewash.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "kb": 43,
+    "kind": "grey",
+    "channels": {
+      "l": "tone around .5"
+    },
+    "repeat": [
+      96,
+      96
+    ],
+    "use": "limewash and mineral paint walls"
+  }
+}

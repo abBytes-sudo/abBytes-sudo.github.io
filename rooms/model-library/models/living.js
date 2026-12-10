@@ -1636,6 +1636,15 @@
     softboxesDay: [[[.24, .25, .28], [196, DROP - 2, 22], [132, 0, 0], [0, 0, 132], [0, -1, 0]]],
     view: {
       exposure: 1.9, balance: [.98, .98, 1.0], fill: 1.22,
+      hdr: {
+        layers: ['stone-walnut', 'japandi', 'classic', 'deco'],          // looks with layered light baked (tools/bake.js living 700 <look> layers)
+        tone: { exposure: 1.8, balance: [.95, .99, 1.06], saturation: 1.1 },
+        night: { tone: { exposure: 2, knee: .36, grade: .9, vignette: .3, balance: [1, .97, .96] }, pool: 2.2, layers: [.004, .004, .006, 1, 1.7],
+          looks: { classic: { exposure: 2.4, layp: 1.35 }, deco: { exposure: 2.4, layp: 1.35 } } },          // the dark panelled and green rooms keep more bounce          // after dark: the window out, warm pools on dark walls
+        /* surfaces each look takes with the pipeline (models/view.js): fluted lays wide oak and veins its table, its panels limewashed */
+        kinds: { '*': { boucle: 'boucle' }, fluted: { marble: 'oakfloor', deskTop: 'marble', stone: 'limewash', sofa: 'boucle' },
+          japandi: { boardA: 'boardsX', boardB: 'boardsX', boardC: 'boardsX' }, classic: { boardA: 'boardsU', boardB: 'boardsV', boardC: 'boardsU' }, deco: { marble: 'stonefloor' } }
+      },             // the finishing pipeline (models/upgrade.js)
       start: { yaw: 34 * PI / 180, pitch: 40 * PI / 180 },
       centre: [W / 2, 30, L / 2],
       entry: [150, 132], look: [20, 44, 96],
