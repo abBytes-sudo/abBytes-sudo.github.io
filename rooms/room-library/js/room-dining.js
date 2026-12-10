@@ -72,13 +72,30 @@
         }, M.sheer, { out: function () { return [0, 0, 1]; } });
       });
     }
-    /* things on the table: a runner or a tray, a bowl, candles */
-    /* a place laid for one at (x, z), the diner towards (dx, dz): a charger, a plate, a folded napkin, a glass */
+    /* things on the table: each look lays it its own way */
+    /* a strip lying flat at y, len long along (ux, uz) */
+    function flat(cx, cz, ux, uz, len, wid, y, m) {
+      plane([cx - ux * len / 2 - uz * wid / 2, y, cz - uz * len / 2 + ux * wid / 2], [ux * len, 0, uz * len], [uz * wid, 0, -ux * wid], m, 9);
+    }
+    /* a candlestick with a taper in it */
+    function stick(x, z, y, h, m) {
+      K.lathe(x, z, [[0, y], [1.5, y], [1.6, y + .3], [.5, y + .7], [.34, y + h * .5], [.62, y + h * .56], [.34, y + h * .62], [.4, y + h - .6], [1, y + h - .3], [1, y + h], [0, y + h]], 18, m, { step: 99 });
+      K.candle(x, z, y + h, 7, .42);
+    }
+    /* a place laid for one at (x, z), the diner towards (dx, dz): a mat or a charger, a plate, a napkin with the fork
+       on it, a knife and a spoon, a glass */
     function setting(x, z, dx, dz, y, o) {
       var sx = -dz, sz = dx;                                                // to the diner's right
+      if (o.mats) { rbox(x - 9.5, y, z - 6.6, x + 9.5, y + .12, z + 6.6, .05, M.linen, 4); y += .12; }
       K.plate(x, z, y, 6.2, o.chargerM === undefined ? M.metal : o.chargerM);
       K.plate(x, z, y + .45, 4.8, M.ceramic);
-      rbox(x - sx * 8 - 1.6, y, z - sz * 8 - 2.6 + dz * 1, x - sx * 8 + 1.6, y + .5, z - sz * 8 + 2.6 + dz * 1, .2, M.linen, 3);
+      rbox(x - sx * 8 - 1.6, y, z - sz * 8 - 2.6 + dz * 1, x - sx * 8 + 1.6, y + .5, z - sz * 8 + 2.6 + dz * 1, .2, o.mats ? M.sofa : M.linen, 3);
+      var cm = o.cutleryM === undefined ? M.metal : o.cutleryM;
+      var fx = x - sx * 8 + dx * 1, fz = z - sz * 8 + dz * 1;
+      flat(fx + dx * .9, fz + dz * .9, dx, dz, 5, .4, y + .56, cm); flat(fx - dx * 2.4, fz - dz * 2.4, dx, dz, 2, .95, y + .56, cm);        // the fork
+      flat(x + sx * 8.5 + dx * 1, z + sz * 8.5 + dz * 1, dx, dz, 8.2, .62, y + .08, cm);                                              // the knife
+      var px = x + sx * 10.1 + dx * 1, pz = z + sz * 10.1 + dz * 1;
+      flat(px + dx * 1.1, pz + dz * 1.1, dx, dz, 5, .4, y + .08, cm); K.ball(px - dx * 2.1, y + .16, pz - dz * 2.1, .82, cm, 10, .22);   // the spoon
       var was = K.groupNow(); K.group('clear');
       var gx = x + sx * 6.5 - dx * 5.5, gz = z + sz * 6.5 - dz * 5.5;
       K.lathe(gx, gz, [[0, y], [1.5, y], [1.5, y + .25], [.22, y + .5], [.22, y + 3.6], [1.4, y + 4.6], [1.6, y + 7.2], [1.45, y + 7.2], [1.3, y + 4.8], [0, y + 4.3]], 18, M.clear, { step: 99 });
@@ -87,13 +104,44 @@
     function tableThings(y, o) {
       piece('table-things', 'none');
       K.reseed(61);
-      (o.places || []).forEach(function (p) { setting(p[0], p[1], p[2], p[3], y + (o.runner ? 0 : 0), o); });
+      (o.places || []).forEach(function (p) { setting(p[0], p[1], p[2], p[3], y, o); });
+      var cy = y + (o.runner ? .15 : 0);
       if (o.runner) rbox(CX - 30, y, CZ - 4.6, CX + 30, y + .15, CZ + 4.6, .05, M.linen, 4);
-      if (o.round) { K.tray(CX - 7, CZ - 7, CX + 7, CZ + 7, y, M.wood); K.bowl(CX, CZ, y + .35, 5, 2.8, M.ceramic); return; }
-      K.bowl(CX, CZ, y + (o.runner ? .15 : 0), 6, 3, o.bowlM === undefined ? M.ceramic : o.bowlM);
-      [[-14, 0, 6], [-18, 2, 4.4], [16, -1, 5.2]].forEach(function (c) { K.candle(CX + c[0], CZ + c[1], y + (o.runner ? .15 : 0), c[2], 1.1); });
-      K.vase(CX + 22, CZ + 1, y + (o.runner ? .15 : 0), 8, 2.2, M.ceramic, 0); K.stems(CX + 22, CZ + 1, y + 8 + (o.runner ? .15 : 0), 12, 4);
+      ({
+        /* walnut: a long brass tray of pillar candles and a marble bowl, a vase of stems at one end */
+        brass: function () {
+          K.tray(CX - 15, CZ - 3.4, CX + 15, CZ + 3.4, cy, M.metal);
+          [[-10.5, 0, 6.4], [-6, .5, 4.2], [-1.8, -.4, 5.4]].forEach(function (c) { K.candle(CX + c[0], CZ + c[1], cy + .35, c[2], 1.3); });
+          K.bowl(CX + 8, CZ, cy + .35, 4.6, 2.6, M.stone);
+          K.vase(CX + 24, CZ + .5, cy, 7, 2.2, M.ceramic, 0); K.stems(CX + 24, CZ + .5, cy + 7, 11, 4);
+          K.vase(CX - 24, CZ - .5, cy, 4.5, 2, M.ceramic, 1);
+        },
+        /* ivory: a big bunch in an urn between two pairs of candlesticks */
+        flowers: function () {
+          K.vase(CX, CZ, cy, 9.5, 3.4, M.ceramic, 0); K.stems(CX, CZ, cy + 9, 15, 10);
+          [[-15, 8.5], [-19.5, 6], [15, 8.5], [19.5, 6]].forEach(function (c) { stick(CX + c[0], CZ + (c[1] > 7 ? .6 : -.6), cy, c[1], M.metal); });
+          [-28, 28].forEach(function (d) { K.bowl(CX + d, CZ, y, 3.4, 1.8, M.ceramic); });
+        },
+        /* teak: a turning board with a brass urli, tea lights and a bud vase */
+        urli: function () {
+          K.lathe(CX, CZ, [[0, y], [9.5, y], [9.7, y + .25], [9.5, y + .55], [0, y + .55]], 44, M.wood, { step: 99 });
+          K.bowl(CX - 1.5, CZ + 1.2, y + .55, 5.8, 2.5, M.metal);
+          [[5.6, -3.6], [6.6, 1.6], [2.8, 6.2]].forEach(function (c) { K.lathe(CX + c[0], CZ + c[1], [[0, y + .55], [1.05, y + .55], [1.15, y + 1.3], [0, y + 1.3]], 14, M.metal, { step: 99 }); K.candle(CX + c[0], CZ + c[1], y + .9, .55, .85); });
+          K.vase(CX - 4.6, CZ - 5.2, y + .55, 5.5, 1.5, M.pot, 1); K.stems(CX - 4.6, CZ - 5.2, y + 6, 9, 3);
+        },
+        /* charcoal: three black bottles in a row, a low black bowl, two short candlesticks */
+        bottles: function () {
+          [[-9, 0, 11, 1.9, 1], [-3, .9, 7.5, 2.1, 0], [3.4, -.7, 9.5, 1.7, 1]].forEach(function (v) { K.vase(CX + v[0], CZ + v[1], y, v[2], v[3], M.black, v[4]); });
+          K.stems(CX - 9, CZ, y + 11, 13, 3); K.stems(CX + 3.4, CZ - .7, y + 9.5, 9, 2);
+          K.bowl(CX + 14, CZ, y, 5, 2.4, M.black);
+          stick(CX - 21, CZ + .6, y, 5, M.black); stick(CX + 25, CZ - .6, y, 3.2, M.black);
+        }
+      }[o.centre])();
     }
+    /* ---------------- the door wall (C), dressed by each look. Its own axes: u = 168 - x from the window corner,
+       d out from the wall (z = 144 - d) ---------------- */
+    function onC(fn) { within(K.wallFrame(WALLS.C), fn); }
+    function clearThings(fn) { var was = K.groupNow(); K.group('clear'); fn(); K.group(was); }
 
     /* ================= the four styles ================= */
     var ST = {};
@@ -108,6 +156,8 @@
         K.flutes(20, 124, 0, HC, 0, { pitch: 2.1, depth: .65, gap: .18, m: M.feature });
         [20, 124].forEach(function (u) { box(u - .3, 0, 0, u + .3, HC, 1.1, M.metal, 8, 'z'); });
       },
+      /* the door wall: two tall prints in brass frames over the bar console */
+      C: function () { K.picture(79, 46, 99, 86, 0, M.metal, 2.4); K.picture(105, 46, 125, 86, 2, M.metal, 2.4); },
       hang: function () {
         within(off(1), function () { K.picture(50, 46, 94, 84, 1, M.metal, 2.6); });
       },
@@ -116,7 +166,17 @@
         westSideboard({ front: 'flute', n: 3, legs: 'pin', legM: M.metal, topM: M.stone, lift: 6 });
         piece('table'); K.diningTable(CX, CZ, 84, 40, 30, { top: 'rect', m: M.stone, base: 'slab', baseM: M.wood, th: 1.4 });
         chairsAlong([56, 84, 112], CZ - 20, CZ + 20, 20, 21, { kind: 'uph', m: M.sofa, frameM: M.wood, arch: 1.2, backH: 34, roll: true, piping: M.wood });
-        tableThings(30, { runner: true, places: [[56, CZ - 12, 0, -1], [84, CZ - 12, 0, -1], [112, CZ - 12, 0, -1], [56, CZ + 12, 0, 1], [84, CZ + 12, 0, 1], [112, CZ + 12, 0, 1]] });
+        tableThings(30, { runner: true, centre: 'brass', places: [[56, CZ - 12, 0, -1], [84, CZ - 12, 0, -1], [112, CZ - 12, 0, -1], [56, CZ + 12, 0, 1], [84, CZ + 12, 0, 1], [112, CZ + 12, 0, 1]] });
+        /* a bar console on the door wall: fluted walnut under marble, a lamp, a tray with a decanter and glasses */
+        piece('console'); onC(function () { K.sideboard(72, 132, 32, 15, { front: 'flute', n: 3, legs: 'pin', legM: M.metal, topM: M.stone, lift: 7 }); });
+        piece('console-things', 'none'); K.reseed(37);
+        K.tableLamp(W - 79, L - 7.5, 32, .8); glow(W - 79, 47, L - 7.5, 10, .12);
+        K.tray(W - 127, L - 12.5, W - 109, L - 3.5, 32, M.metal);
+        clearThings(function () {
+          K.lathe(W - 122, L - 8, [[0, 32.4], [2.3, 32.4], [2.5, 32.8], [2.5, 37], [.8, 39], [.7, 41], [1, 41.3], [0, 41.3]], 20, M.clear, { step: 99 }); K.ball(W - 122, 42.2, L - 8, 1, M.clear, 12);
+          [[W - 115.5, L - 6], [W - 113.5, L - 9.8]].forEach(function (q) { K.lathe(q[0], q[1], [[0, 32.4], [1.3, 32.4], [1.5, 35.6], [1.38, 35.6], [1.2, 32.8], [0, 32.8]], 16, M.clear, { step: 99 }); });
+        });
+        K.bookStack(W - 98, 32, L - 8, 2, 9, 7, .15); K.bowl(W - 98, L - 8, 34.2, 3.4, 1.8, M.ceramic);
         piece('light', 'none'); K.ringLight(CX, CZ, H, 36, 14, 9.5); glow(CX, 80, CZ, 30, .07);
       },
       rug: [26, 34, 142, 110]
@@ -130,7 +190,13 @@
       bands: function () { return [[0, HC, M.paint]]; },
       A: function () { K.panels(4, 32, 10, 98, 1, 0, M.paint); K.panels(136, 164, 10, 98, 1, 0, M.paint); },
       B: function () { K.panels(6, 28, 10, 98, 1, 0, M.paint); K.panels(116, 138, 10, 98, 1, 0, M.paint); },
-      C: function () { K.panels(58, 162, 10, 98, 3, 4, M.paint); },
+      C: function () {
+        K.panels(58, 162, 10, 98, 3, 4, M.paint);
+        /* the gilt frame of the tall mirror in the middle panel */
+        [[98.4, 36.4, 121.6, 38.4], [98.4, 91.6, 121.6, 93.6], [98.4, 36.4, 100.4, 93.6], [119.6, 36.4, 121.6, 93.6]].forEach(function (q) { rbox(q[0], q[1], 0, q[2], q[3], 2, .35, M.metal, 4); });
+        box(99.4, 37.4, 0, 120.6, 92.6, 1, M.black, 30, 'z');
+      },
+      mirrorAt: { p: [W - 110, 65, L - 1.1], n: [0, 0, -1], gap: 6, wall: 'C', pts: [[W - 100, 38, L - 1.1], [W - 120, 38, L - 1.1], [W - 100, 92, L - 1.1], [W - 120, 92, L - 1.1], [W - 110, 65, L - 1.1]] },
       D: function () { K.panels(8, 136, 40, 98, 3, 4, M.paint); K.rail(0, L, 34, M.trim); },
       hang: function () {
         within(off(0), function () { K.picture(54, 50, 90, 86, 0, M.metal, 3.2); });
@@ -141,7 +207,17 @@
         westSideboard({ front: 'panel', n: 3, legs: 'peg', topM: M.stone, lift: 7, knob: true });
         piece('table'); K.diningTable(CX, CZ, 90, 46, 30, { top: 'oval', n: 2.2, m: M.stone, base: 'twin', baseM: M.wood, th: 1.5 });
         chairsAlong([58, 84, 110], CZ - 23, CZ + 23, 20, 22, { kind: 'uph', m: M.sofa, frameM: M.wood, arch: 2.8, backH: 39, lean: 2.8 });
-        tableThings(30, { runner: true, places: [[58, CZ - 14, 0, -1], [84, CZ - 15, 0, -1], [110, CZ - 14, 0, -1], [58, CZ + 14, 0, 1], [84, CZ + 15, 0, 1], [110, CZ + 14, 0, 1]] });
+        tableThings(30, { runner: true, centre: 'flowers', places: [[58, CZ - 14, 0, -1], [84, CZ - 15, 0, -1], [110, CZ - 14, 0, -1], [58, CZ + 14, 0, 1], [84, CZ + 15, 0, 1], [110, CZ + 14, 0, 1]] });
+        /* the door wall: a tall mirror over a console on turned legs */
+        var was = K.groupNow(); group('mirror'); onC(function () { plane([100.2, 38.2, 1.1], [19.6, 0, 0], [0, 53.6, 0], M.mirror, 4); }); group(was);
+        piece('console');
+        onC(function () {
+          rbox(91, 28.6, 0, 129, 30, 12.5, .5, M.stone, 3); rbox(92.5, 25, .5, 127.5, 28.6, 11.3, .3, M.joinery, 4);
+          [[94.5, 2.4], [125.5, 2.4], [94.5, 9.6], [125.5, 9.6]].forEach(function (q) { K.turned(q[0], q[1], 0, 25, 1.35, M.joinery); });
+        });
+        piece('console-things', 'none'); K.reseed(41);
+        K.vase(W - 122, L - 6.5, 30, 9, 2.6, M.ceramic, 0); K.stems(W - 122, L - 6.5, 38.5, 15, 6);
+        stick(W - 97, L - 7.5, 30, 6, M.metal); stick(W - 101, L - 5, 30, 4, M.metal);
         piece('light', 'none'); K.chandelier(CX, CZ, H, 31, 8, 12.5); glow(CX, 88, CZ, 28, .09);
       },
       rug: [24, 30, 144, 114]
@@ -152,6 +228,17 @@
     ST.teak = {
       skirt: SKIRT, cornice: false,
       bands: function (k) { return k === 'D' ? [[0, HC, M.feature]] : [[0, HC, M.paint]]; },
+      /* the door wall: a cluster of woven baskets over a bench */
+      C: function () {
+        function basket(u, y, r, cm) {
+          var z = function (q) { return .45 + r * .17 * q * q; }, up = function () { return [0, 0, 1]; };
+          surf(range(44), range(6), function (s, t) { var th = s * 2 * PI, q = .36 + .64 * t; return [u + r * q * Math.cos(th), y + r * q * Math.sin(th), z(q)]; }, M.cane, { n: up });
+          surf(range(30), range(3), function (s, t) { var th = s * 2 * PI, q = .36 * t; return [u + r * q * Math.cos(th), y + r * q * Math.sin(th), z(q)]; }, cm, { n: up });
+          surf(range(44), range(8), function (s, t) { var th = s * 2 * PI, ph = t * 2 * PI, R = r + .4 * Math.cos(ph); return [u + R * Math.cos(th), y + R * Math.sin(th), z(1) + .4 * Math.sin(ph)]; }, M.wood,
+            { n: function (s, t) { var th = s * 2 * PI, ph = t * 2 * PI; return [Math.cos(ph) * Math.cos(th), Math.cos(ph) * Math.sin(th), Math.sin(ph)]; } });
+        }
+        [[116, 70, 13, M.accent], [138, 82, 8.5, M.pot], [139, 60, 7, M.wood], [96, 84, 7.5, M.wood], [93, 61, 9.5, M.pot], [118, 93, 5.5, M.accent]].forEach(function (b) { basket(b[0], b[1], b[2], b[3]); });
+      },
       hang: function () {
         within(off(0), function () { K.picture(40, 48, 64, 80, 2, M.wood, 2.2); K.picture(70, 48, 104, 80, 0, M.wood, 2.2); });
       },
@@ -160,8 +247,9 @@
         westSideboard({ front: 'cane', n: 3, legs: 'peg', topM: M.wood, lift: 8 });
         piece('table', 'round'); K.diningTable(CX, CZ, 58, 58, 30, { top: 'round', m: M.wood, base: 'pedestal', baseM: M.wood, th: 1.8, foot: 15 });
         chairsRound(6, 29, 19, 19, { kind: 'cane', m: M.sofa, frameM: M.wood, backH: 33 }, PI / 6);
-        tableThings(30, { round: true, chargerM: M.wood, places: [0, 1, 2, 3, 4, 5].map(function (i) { var a = PI / 6 + i * PI / 3; return [CX + 20 * Math.cos(a), CZ + 20 * Math.sin(a), Math.cos(a), Math.sin(a)]; }) });
-        piece('light', 'none'); K.domeLight(CX, CZ, H, 44, 17, M.cane); glow(CX, 72, CZ, 32, .07);
+        tableThings(30, { round: true, centre: 'urli', chargerM: M.cane, places: [0, 1, 2, 3, 4, 5].map(function (i) { var a = PI / 6 + i * PI / 3; return [CX + 20 * Math.cos(a), CZ + 20 * Math.sin(a), Math.cos(a), Math.sin(a)]; }) });
+        piece('light', 'none'); K.domeLight(CX, CZ, H, 38, 14, M.cane); glow(CX, 78, CZ, 27, .07);
+        piece('bench'); K.bench(22, L - 16, 74, L - 1.5, 17, { soft: true, m: M.sofa, frameM: M.wood });
       },
       rug: [30, 22, 138, 122]
     };
@@ -171,8 +259,15 @@
     ST.charcoal = {
       skirt: { A: SKIRT.A, B: SKIRT.B, C: SKIRT.C, D: [[0, 22], [122, L]] },
       cornice: false,
-      bands: function (k) { return k === 'D' ? [[0, HC, M.feature]] : [[0, HC, M.paint]]; },
-      D: function () { K.slats(24, 120, 0, HC, 0, { w: 1.8, gap: 1.4, depth: 1.4, m: M.wood }); },
+      bands: function (k) { return k === 'D' || k === 'C' ? [[0, HC, M.feature]] : [[0, HC, M.paint]]; },
+      D: function () { K.slats(24, 120, 0, HC, 0, { w: 1.6, gap: 2.9, depth: 1.4, m: M.wood }); },
+      /* the door wall, charcoal too: a black picture ledge with frames standing on it, overlapping */
+      C: function () {
+        rbox(64, 42.8, 0, 156, 44, 4.2, .2, M.black, 6); rbox(64, 44, 3.7, 156, 44.9, 4.2, .12, M.black, 6);
+        within(off(.2), function () { K.picture(71, 44.05, 97, 82, 0, M.black, 3.2); K.picture(121, 44.05, 149, 78, 2, M.wood, 2.8); });
+        within(off(1.9), function () { K.picture(94, 44.05, 124, 87, 1, M.black, 3.6); K.picture(141, 44.05, 153, 61, 0, M.wood, 1.6); });
+        K.lathe(67.4, 2.6, [[0, 44], [.9, 44], [1.1, 45.4], [.5, 48], [.36, 50.6], [.5, 50.9], [0, 50.9]], 16, M.ceramic, { step: 99 });
+      },
       hang: function () {},
       furnish: function () {
         piece('crockery'); K.crockery(36, 132, { front: 'rib', n: 4, bays: 4, up: [52, 92], top: 98, backM: M.feature, frameM: M.black, handleM: M.black });
@@ -180,7 +275,7 @@
         piece('table'); K.diningTable(CX, CZ, 86, 38, 30, { top: 'rect', m: M.wood, base: 'frame', baseM: M.black, th: 1.8, edge: .3 });
         chairsAlong([58, 84, 110], CZ - 19, CZ + 19, 19, 20, { kind: 'shell', m: M.sofa, frameM: M.black, backH: 31, lean: 2, southBench: true });
         piece('bench'); K.bench(CX - 36, CZ + 21, CX + 36, CZ + 35, 18, { soft: true, m: M.sofa, frameM: M.black, metal: true });
-        tableThings(30, { runner: false, bowlM: M.black, chargerM: M.black, places: [[58, CZ - 11, 0, -1], [84, CZ - 11, 0, -1], [110, CZ - 11, 0, -1], [64, CZ + 11, 0, 1], [104, CZ + 11, 0, 1]] });
+        tableThings(30, { runner: false, centre: 'bottles', mats: true, chargerM: M.black, cutleryM: M.black, places: [[58, CZ - 11, 0, -1], [84, CZ - 11, 0, -1], [110, CZ - 11, 0, -1], [64, CZ + 11, 0, 1], [104, CZ + 11, 0, 1]] });
         piece('light', 'none'); K.barLight(CX - 30, CX + 30, CZ, H, 50, M.black); glow(CX, 68, CZ, 32, .07);
       },
       rug: [26, 36, 142, 108]
@@ -212,8 +307,14 @@
 
     /* ---------------- ceiling ---------------- */
     K.ceiling(W, L, H, HC, TRAY, DOWN);
+    /* each look's own tray: walnut slats, a moulded frame and rose for the chandelier, teak beams, a charcoal panel */
+    var T6 = [TRAY[0] + 6, TRAY[1] + 6, TRAY[2] - 6, TRAY[3] - 6];
+    ({ walnut: function () { K.ceilingDetail('slats', W, L, H, { area: T6, w: 2.2, gap: 1.8, m: M.feature }); },
+       ivory: function () { K.ceilingDetail('frame', W, L, H, { rect: [TRAY[0] + 9, TRAY[1] + 9, TRAY[2] - 9, TRAY[3] - 9], m: M.trim, at: [CX, CZ], r: 18 }); },
+       teak: function () { K.ceilingDetail('beams', W, L, H, { n: 3, along: 'z', rect: [TRAY[0], TRAY[1] + .3, TRAY[2], TRAY[3] - .3], w: 5, d: 5, m: M.wood }); },
+       charcoal: function () { K.ceilingDetail('panel', W, L, H, { rect: [TRAY[0] + 10, TRAY[1] + 10, TRAY[2] - 10, TRAY[3] - 10], m: M.feature, frameM: M.black }); } }[style] || function () {})();
     DOWN.forEach(function (p) { glows.push([p[0], HC - .5, p[1], 5, .3, 'ceil']); });
-    return { rug: S.rug, glows: glows };
+    return { rug: S.rug, glows: glows, mirror: S.mirrorAt || null };
   }
 
   var spec = {
@@ -234,6 +335,8 @@
       start: { yaw: 34, pitch: 38 }, centre: [84, 30, 72],
       entry: [130, 136], look: [68, 50, 12],
       env: [84, 56, 72], rug: [26, 34, 142, 110],
+      /* the door wall folds the tall mirror of the ivory look away with it (the look itself says where the mirror is) */
+      mirror: { p: [W - 110, 65, L - 1.1], n: [0, 0, -1], gap: 6, wall: 'C', pts: [[W - 100, 38, L - 1.1], [W - 120, 38, L - 1.1], [W - 100, 92, L - 1.1], [W - 120, 92, L - 1.1], [W - 110, 65, L - 1.1]] },
       glows: []
     }
   };
@@ -253,7 +356,7 @@
         ['sage', 'Sage', '#b7bea9', { paint: '#b7bea9' }]
       ] },
       { id: 'feature', name: 'Feature wall', note: 'The wall behind the sideboard', opts: [
-        ['walnut', 'Walnut', '#5e402c', { feature: '#5e402c', featureGrain: 1 }],
+        ['walnut', 'Walnut', '#6d4b34', { feature: '#6d4b34', featureGrain: 1 }],
         ['oak', 'Oak', '#a9875f', { feature: '#a9875f', featureGrain: 1 }],
         ['terracotta', 'Terracotta lime', '#b4735a', { feature: '#b4735a', featureGrain: 0 }],
         ['charcoal', 'Charcoal', '#3d3c3a', { feature: '#3d3c3a', featureGrain: 0 }],
@@ -269,7 +372,7 @@
         ['terrazzo', 'Terrazzo', ['#e2dcd1', '#9a8f80'], { floor: '#e2dcd1', floorB: '#9a8f80', floorKind: 4 }]
       ] },
       { id: 'joinery', name: 'Crockery unit and sideboard', note: 'The built-in unit and the sideboard', opts: [
-        ['walnut', 'Walnut', '#5c3d29', { joinery: '#5c3d29', joineryGrain: 1 }],
+        ['walnut', 'Walnut', '#6b4a33', { joinery: '#6b4a33', joineryGrain: 1 }],
         ['teak', 'Teak', '#8a6440', { joinery: '#8a6440', joineryGrain: 1 }],
         ['oak', 'Oak', '#b08a5c', { joinery: '#b08a5c', joineryGrain: 1 }],
         ['ivory', 'Ivory lacquer', '#e9e3d6', { joinery: '#e9e3d6', joineryGrain: 0 }],
@@ -277,7 +380,7 @@
         ['charcoal', 'Charcoal', '#3b3a38', { joinery: '#3b3a38', joineryGrain: 0 }]
       ] },
       { id: 'wood', name: 'Table and chair wood', note: 'The table, its base and the chair frames', opts: [
-        ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
+        ['walnut', 'Walnut', '#6b4a33', { wood: '#6b4a33', woodGrain: 1 }],
         ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
         ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
         ['ivory', 'Ivory paint', '#e8e2d5', { wood: '#e8e2d5', woodGrain: 0 }],
@@ -297,7 +400,8 @@
         ['sage', 'Sage velvet', '#7f8b6e', { sofa: '#7f8b6e', sheen: 1.2, gloss: .2 }],
         ['rust', 'Rust velvet', '#9a5236', { sofa: '#9a5236', sheen: 1.2, gloss: .2 }],
         ['navy', 'Ink velvet', '#2d3547', { sofa: '#2d3547', sheen: 1.2, gloss: .2 }],
-        ['charcoal', 'Charcoal', '#3a3937', { sofa: '#3a3937', sheen: .4, gloss: .1 }]
+        ['charcoal', 'Charcoal', '#3a3937', { sofa: '#3a3937', sheen: .4, gloss: .1 }],
+        ['cognac', 'Cognac leather', '#a2643c', { sofa: '#a2643c', sheen: .5, gloss: .3 }]
       ] },
       { id: 'fittings', name: 'Metal', note: 'The light, the handles, the frames and the legs', opts: [
         ['gold', 'Brushed gold', '#c39a52', { metal: [.56, .40, .17], rough: 1.5 }],
@@ -311,7 +415,8 @@
         ['classic', 'Classic', ['#b9a688', '#6e5640'], { rug: ['#c7b597', '#6e5640', '#e7dcc6', 1] }],
         ['lattice', 'Lattice', ['#c9b48d', '#9b6a45'], { rug: ['#d2bf98', '#9b6a45', '#efe6d2', 2] }],
         ['border', 'Plain with a border', ['#d8cfbe', '#a49379'], { rug: ['#d8cfbe', '#a49379', '#ece6da', 0] }],
-        ['stripe', 'Stripes', ['#5b5955', '#8e8a83'], { rug: ['#5b5955', '#45433f', '#8e8a83', 4] }]
+        ['stripe', 'Stripes', ['#5b5955', '#8e8a83'], { rug: ['#5b5955', '#45433f', '#8e8a83', 4] }],
+        ['umber', 'Deep abstract', ['#96795c', '#5b4534'], { rug: ['#96795c', '#5b4534', '#cdb893', 3] }]
       ] },
       { id: 'light', name: 'Lamp light', note: 'The colour of the lamps, downlights and the cove', opts: [
         ['warm', 'Warm', '#f2c98c', { light: 'warm' }],
@@ -320,8 +425,8 @@
       ] }
     ],
     looks: [
-      { id: 'walnut', name: 'Walnut & brass', line: 'Fluted walnut, a marble table, boucle chairs, brass rings',
-        set: { paint: 'greige', feature: 'walnut', floor: 'botticino', joinery: 'walnut', wood: 'walnut', stone: 'statuario', chairs: 'boucle', fittings: 'gold', rug: 'abstract', light: 'warm' },
+      { id: 'walnut', name: 'Walnut & brass', line: 'Fluted walnut, a marble table, cognac leather chairs, brass rings',
+        set: { paint: 'greige', feature: 'walnut', floor: 'botticino', joinery: 'walnut', wood: 'walnut', stone: 'statuario', chairs: 'cognac', fittings: 'gold', rug: 'umber', light: 'warm' },
         extra: { trim: '#efebe4', linen: '#efe9df', ceramic: '#e6ded0', pot: '#b9a58a', drape: '#d9cfbf', accent: '#a48a6a', cane: '#c4a679', art: ['#c9b393', '#7a5a3f', '#2c2724'], mix: [1.7, .6], night: { day: .03, lamps: 2.1 }, dayExposure: 1.22, exposure: 1 } },
       { id: 'ivory', name: 'Ivory classic', line: 'Panelled walls, white marble, sage velvet, a chandelier',
         set: { paint: 'ivory', feature: 'ivory', floor: 'statuario', joinery: 'ivory', wood: 'walnut', stone: 'statuario', chairs: 'sage', fittings: 'gold', rug: 'classic', light: 'warm' },
@@ -329,9 +434,9 @@
       { id: 'teak', name: 'Teak & cane', line: 'Terracotta lime, kota stone, teak, cane and a woven dome',
         set: { paint: 'white', feature: 'terracotta', floor: 'kota', joinery: 'teak', wood: 'teak', stone: 'travertine', chairs: 'oat', fittings: 'brass', rug: 'lattice', light: 'warm' },
         extra: { trim: '#efebe4', linen: '#ece4d4', ceramic: '#e4d9c6', pot: '#a8674a', drape: '#e0d5c2', accent: '#b06a48', cane: '#c9a874', art: ['#d6a46a', '#8f4a2f', '#2f2a24'], mix: [1.75, .6], night: { day: .03, lamps: 2.5 }, exposure: 1 } },
-      { id: 'charcoal', name: 'Charcoal & oak', line: 'A charcoal wall, oak slats, black shell chairs, grey tiles',
-        set: { paint: 'white', feature: 'charcoal', floor: 'grey', joinery: 'oak', wood: 'oak', stone: 'grey', chairs: 'charcoal', fittings: 'black', rug: 'stripe', light: 'neutral' },
-        extra: { trim: '#efedea', linen: '#e7e3dc', ceramic: '#e3dfd8', pot: '#3b3a38', drape: '#d6d2cb', accent: '#5a5753', cane: '#c4a679', art: ['#bdb6aa', '#6b6560', '#262524'], mix: [2.1, .7], night: { day: .03, lamps: 2.4 }, dayExposure: 1.18, exposure: 1.12 } }
+      { id: 'charcoal', name: 'Charcoal & oak', line: 'Charcoal walls, oak slats, an oak table, black shell chairs',
+        set: { paint: 'grey', feature: 'charcoal', floor: 'grey', joinery: 'charcoal', wood: 'oak', stone: 'grey', chairs: 'charcoal', fittings: 'black', rug: 'stripe', light: 'neutral' },
+        extra: { trim: '#efedea', linen: '#e7e3dc', ceramic: '#e3dfd8', pot: '#3b3a38', drape: '#9c9890', accent: '#5a5753', cane: '#c4a679', art: ['#bdb6aa', '#6b6560', '#262524'], mix: [2.1, .7], night: { day: .03, lamps: 2.8 }, dayExposure: 1.18, exposure: 1.12 } }
     ]
   };
 
