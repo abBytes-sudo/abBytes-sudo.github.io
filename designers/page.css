@@ -949,3 +949,9 @@ body:not(.lite) .foot::before{content:"";position:absolute;top:0;bottom:0;left:c
 .vs-b .vs-l{opacity:clamp(0,calc((84 - var(--n)) / 8),1)}
 @media (max-width:760px){.vs-a .vs-l{opacity:clamp(0,calc((var(--n) - 30) / 8),1)}.vs-b .vs-l{opacity:clamp(0,calc((70 - var(--n)) / 8),1)}}
 .vs .chip{color:#fff;border-color:rgba(255,255,255,.16)}
+
+/* links back to the main site (footer) and the privacy note under the form */
+.flinks{display:flex;flex-wrap:wrap;gap:6px 22px}
+.flinks a{color:var(--mut);text-decoration:none}.flinks a:hover{color:var(--ink);text-decoration:underline}
+.fnote.agree{margin:10px 0 0}
+.fnote a{color:inherit;text-decoration:underline;text-underline-offset:2px}.fnote a:hover{color:var(--ink)}

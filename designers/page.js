@@ -5,7 +5,8 @@
 (function () {
   'use strict';
   var d = document, w = window;
-  var LIB = w.LIBRARY_BASE || '';
+  var LIB = '';   /* absolute, so a same-origin base such as '/rooms/' works with new URL() */
+  try { LIB = w.LIBRARY_BASE ? new URL(w.LIBRARY_BASE, location.href).href : ''; } catch (e) { LIB = w.LIBRARY_BASE || ''; }
   var AB = w.ASSET_BASE || '';        /* '../' on the short version in lite/ */
   var DEMOS = w.THEME_DEMOS || {};
   var THEMES = {
