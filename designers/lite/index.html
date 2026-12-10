@@ -22,11 +22,11 @@
 <link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../page.css?v=30">
-<link rel="stylesheet" href="lite.css?v=4">
+<link rel="stylesheet" href="../page.css?v=32">
+<link rel="stylesheet" href="lite.css?v=5">
 <link rel="stylesheet" href="rv.css?v=5">
-<link rel="stylesheet" href="../lite-light/auto.css?v=2">
-<link rel="stylesheet" href="../lite-light/light.css?v=4">
+<link rel="stylesheet" href="../lite-light/auto.css?v=3">
+<link rel="stylesheet" href="../lite-light/light.css?v=7">
 </head>
 <body class="lite">
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.className+=" fx";setTimeout(function(){if(!window.FX)document.documentElement.classList.remove("fx")},2500)}</script>
@@ -252,15 +252,10 @@ window.ITEMISED_CART = true;   /* rooms listed one by one: ladder step + live lo
 window.LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
 window.THEME_DEMOS = { studio: '../themes/studio-ardh/index.html', atlas: '../themes/atlas/index.html', reel: '../themes/reel/index.html', block: '../themes/block/index.html?palette=a' };
 </script>
-<script src="../bh.js?v=30"></script>
-<script src="../rooms-all.js?v=1796897489"></script>
-<script src="../page.js?v=30"></script>
+<script src="../bh.js?v=32"></script>
+<script src="../rooms-all.js?v=1796899227"></script>
+<script src="../page.js?v=32"></script>
 <script src="rv.js?v=5"></script>
-<script>/* light or dark: the logos and the browser bar follow; the choice is remembered */
-(function(){var h=document.documentElement,b=document.querySelector('[data-thm]');
-function paint(){var l=h.classList.contains('light');document.querySelectorAll('[data-logo]').forEach(function(i){i.src='../img/brand/'+i.getAttribute('data-logo')+(l?'-light':'')+'.svg';});
-var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f3eee5':'#050408';if(b)b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');}
-paint();if(b)b.addEventListener('click',function(){h.classList.toggle('light');try{localStorage.setItem('abb-theme',h.classList.contains('light')?'light':'dark');}catch(e){}paint();window.dispatchEvent(new Event('resize'));});})();</script>
-<script src="../fx.js?v=30" defer></script>
+<script src="../fx.js?v=32" defer></script>
 </body>
 </html>

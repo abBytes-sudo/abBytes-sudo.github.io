@@ -856,3 +856,9 @@ label .req{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--gol
 .vers>div b{color:var(--gold);font-weight:600}
 .qrow .qsum{display:block;margin-top:3px;font-weight:650;color:var(--gold)}
 .qrow .qsum[hidden]{display:none}
+/* light/dark toggle in the nav: a moon in light mode, a sun in dark */
+.thm{flex:none;width:40px;height:40px;margin-right:10px;border-radius:50%;border:1px solid var(--hair2);background:var(--glass2);position:relative}
+.thm::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -3px 0 0 var(--ink)}
+.light .thm::before{background:transparent;box-shadow:inset -5px -3px 0 0 var(--ink)}
+html:not(.light) .thm::before{inset:13px;background:var(--gold);box-shadow:0 0 0 3px rgba(244,181,86,.25),0 0 12px rgba(244,181,86,.6)}
+.top nav,.top .thm{margin-left:auto}
