@@ -1,4 +1,4 @@
-/* Built by site-src/build-designers.sh from showcases/library/models.js. Do not edit. */
+/* Built by site-src/build-designers.sh from site/rooms/library/models.js. Do not edit. */
 (function (window) {
 /* The 3D model library: one entry per model.
    To add a model, add an object to MODELS. Fields:
@@ -10,7 +10,7 @@
      looks  optional: [ [label, hash], ... ] to jump straight to a look
      status 'ready' | 'working' (being improved) | 'building' (no link yet) | 'next' (no link yet) */
 
-/* Pricing (Abhishek, 10 Dec): one theme = base; each extra theme added to make it a configurator = perTheme.
+/* Pricing (10 Dec): one theme = base; each extra theme added to make it a configurator = perTheme.
    e.g. 3 themes = 2000 + 2*1000 = 4000; all 7 living-room looks = 8000. A model sells at one theme only until it has more than one finished look. */
 window.PRICING = { base: 2000, perTheme: 1000, currency: 'INR' };
 
@@ -103,8 +103,8 @@ window.MODELS = [
     still: CL + 'img/still-cafe.webp', open: CL + '#room=cafe', status: 'ready' },
   { group: 'commercial', name: 'Bistro', line: 'One design: a zinc-topped bar, an aged mirror and a mosaic floor, for 24',
     open: CL + '#room=bistro', still: CL + 'img/still-bistro.webp', status: 'ready' },
-  { group: 'commercial', name: 'Meeting room', line: 'Walk in, raise and lower the blinds, switch four lights, day or evening',
-    still: '../meeting-room/meeting-room-img/still.webp', open: '../meeting-room/', status: 'working' },
+  { group: 'commercial', name: 'Jewellery store', line: 'One design: velvet-lined vitrines under pin spots, seated counters and a curtained bridal room',
+    still: CL + 'img/still-jewellery.webp', open: CL + '#room=jewellery', status: 'ready' },
   { group: 'commercial', name: 'Office reception', line: 'Three looks: a stone monolith desk, a timber ribbon, a lit glass-block wall', status: 'next' },
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks for 36 to 48 seats: newsroom, birch and felt, north-light studio', status: 'next' },
   { group: 'commercial', name: 'Retail store', line: 'Two looks: a white gallery of lit plinths, or carved almirahs of textiles', status: 'next' },
@@ -112,7 +112,6 @@ window.MODELS = [
   { group: 'commercial', name: 'Clinic waiting room', line: 'One soft upholstered bench that wraps three walls', status: 'next' },
   { group: 'commercial', name: 'Gym', line: 'One black steel rig across the full width', status: 'next' },
   { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
-  { group: 'commercial', name: 'Jewellery store', line: 'Velvet-lined vitrines in a dark lacquer room, and a bridal viewing room', status: 'next' },
   { group: 'commercial', name: 'Bakery', line: 'A wall of loaves behind a curved glass counter, the oven on show', status: 'next' },
   { group: 'commercial', name: 'Eyewear store', line: 'A long mirror band with every frame on one glass ledge', status: 'next' },
   { group: 'commercial', name: 'Ice-cream parlour', line: 'A striped tented ceiling over a counter of 24 tubs', status: 'next' },
@@ -123,6 +122,10 @@ window.MODELS = [
   { group: 'commercial', name: 'Sneaker store', line: 'A scaffold display rig and a wall of lit cubbies', status: 'next' },
   { group: 'commercial', name: 'Co-working lounge', line: 'Stepped colour-block seating with desks under it', status: 'next' }
 ];
+
+/* Public snapshot: finished rooms only */
+window.MODELS = window.MODELS.filter(function (m) { return m.status === 'ready' || m.open === '../model-library/#living' || /room=kids$/.test(m.open); });
+window.MODELS.forEach(function (m) { m.status = 'ready'; });
 
 self.MODELS_ALL = window.MODELS;
 })({});
