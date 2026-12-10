@@ -72,7 +72,7 @@
   function D() {
     var m = S.count(), L = S.last(), rail = [0, 1, 2, 3, 4, 5, 6].map(function (n) {
       return '<li class="' + (n === Math.min(m, 6) ? 'on' : n < m ? 'past' : '') + '"><i></i><b>' + (n === 6 ? '6+' : n) + '</b><span>' + money(S.sitePrice(n)) + '</span></li>'; }).join('');
-    return '<div class="rv-d"><div class="rv-st"><div><span class="rv-k">How many 3D rooms?</span><div class="rv-step"><button type="button" data-d="-1" aria-label="One room fewer"' + (m ? '' : ' disabled') + '>−</button><output>' + m + '</output><button type="button" data-d="1" aria-label="One room more">+</button></div></div>' +
+    return '<div class="rv-d"><div class="rv-st"><div><span class="rv-k">How many 3D rooms?</span><div class="rv-step"><button type="button" data-dstep="-1" aria-label="One room fewer"' + (m ? '' : ' disabled') + '>−</button><output>' + m + '</output><button type="button" data-dstep="1" aria-label="One room more">+</button></div></div>' +
       '<div class="rv-big2"><small>Total, one time</small><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div></div>' +
       '<ol class="rv-rail">' + rail + '</ol><p class="rv-note">' + (m ? 'Your rooms: ' + esc(L.rooms.join(', ')) + '. Tap below to swap.' : 'Add a room and the first one is picked for you. Tap below to choose which.') + '</p>' +
       '<div class="rv-strip" data-keep-x="d">' + live().map(function (r) { return thumb(r, 'data-d-room'); }).join('') + '</div></div>';
@@ -115,8 +115,8 @@
       S.set(nm, true); return;
     }
     if ((b = t.closest('[data-c-room]'))) { var c = b.getAttribute('data-c-room'); S.set(c, !S.has(c)); return; }
-    if ((b = t.closest('[data-d]'))) {
-      var dir = +b.getAttribute('data-d'), pk = S.rooms().filter(function (r) { return S.has(r.name); });
+    if ((b = t.closest('[data-dstep]'))) {
+      var dir = +b.getAttribute('data-dstep'), pk = S.rooms().filter(function (r) { return S.has(r.name); });
       if (dir > 0) { var nx = live().filter(function (r) { return !S.has(r.name); })[0]; if (nx) S.set(nx.name, true); }
       else if (pk.length) { var lastShort = S.last().rooms[S.last().rooms.length - 1], drop = pk.filter(function (r) { return r.short === lastShort; })[0] || pk[pk.length - 1]; S.set(drop.name, false); }
       return;
