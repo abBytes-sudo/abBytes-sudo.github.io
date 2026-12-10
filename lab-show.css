@@ -59,3 +59,10 @@ h1{font:700 clamp(38px,4.6vw,68px)/1 var(--dis);letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .live[hidden]{display:none}
 @media (max-width:900px){.who{font-size:16px;gap:8px}.top{gap:8px}.top .btn{font-size:14px;padding:7px 11px}}
+
+/* the logo is off the nav for now (10 Dec, Abhishek); the wordmark stands alone */
+.who::before{display:none}
+/* abBytes wordmark in the nav (10 Dec): mark | abBytes over INFINITE SYSTEMS, the two lines the same width */
+.who-n{display:flex;flex-direction:column;align-items:stretch;gap:4px;font:700 22px/.82 var(--dis);letter-spacing:-.02em}
+.who-n small{display:block;font:600 7px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;opacity:.62;white-space:nowrap}
+@media (max-width:900px){.who-n{font-size:19px;gap:3.5px}.who-n small{font-size:6.1px;letter-spacing:.14em}}

@@ -441,3 +441,10 @@ main{position:relative;z-index:1;display:block}
 
 /* nav: the SEO results link gives way between 768 and 899px so the header button keeps its room */
 @media (max-width: 899px) { .nav-seo { display: none !important; } }
+
+/* the logo is off the nav for now (10 Dec, Abhishek); the wordmark stands alone */
+.who::before{display:none}
+/* abBytes wordmark in the nav (10 Dec): mark | abBytes over INFINITE SYSTEMS, the two lines the same width */
+.who-n{display:flex;flex-direction:column;align-items:stretch;gap:4px;font:700 22px/.82 var(--dis);letter-spacing:-.02em}
+.who-n small{display:block;font:600 7px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;opacity:.62;white-space:nowrap}
+@media (max-width:900px){.who-n{font-size:19px;gap:3.5px}.who-n small{font-size:6.1px;letter-spacing:.14em}}
