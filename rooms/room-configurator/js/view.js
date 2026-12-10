@@ -781,7 +781,7 @@
         'else if(vMat==' + m.black + '||vMat==' + m.bark + '){c=alb*G+env(r,2.5)*(.03+.25*fres);}' +
         'else if(vMat==' + m.shade + '){c=uEm[vMat]*mix(vec3(.5,.36,.2),vec3(1.),pow(nv,1.6))*(.95+.05*sin(vW.y*5.5))+alb*G*.25;}' +
         'else if(vMat==' + m.daylight + '||vMat==' + m.sheer + '){float f=.42+.58*pow(nv,5.);c=uEm[vMat]*uSky*f*(vMat==' + m.daylight + '?.62:1.)+alb*G*.5;}' +
-        (F ? 'else if(vMat==' + m.glass + '){vec3 em=uEm[vMat]*(.05+.5*pow(nv,1.5));c=em/(1.+.45*max(em.r,max(em.g,em.b)))+env(r,1.)*(.12+.5*fres)+alb*G*.25;}' :
+        (F ? 'else if(vMat==' + m.glass + '){vec3 em=uEm[vMat]*(.04+.34*pow(nv,2.));c=em/(1.+1.1*max(em.r,max(em.g,em.b)))+env(r,1.)*(.12+.5*fres)+alb*G*.25;}' :
         'else if(vMat==' + m.glass + '){c=uEm[vMat]*(.12+.30*pow(nv,2.))+env(r,1.)*(.12+.5*fres)+alb*G*.25;}') +
         (m.cabBase === undefined ? '' :
         'else if(vMat==' + m.cabBase + '||vMat==' + m.cabWall + '||vMat==' + m.cabTall + '){int k=vMat==' + m.cabBase + '?0:vMat==' + m.cabWall + '?1:2;float g=k==0?uK.x:k==1?uK.y:uK.z,gl=k==0?uK2.x:k==1?uK2.y:uK2.z;' +
