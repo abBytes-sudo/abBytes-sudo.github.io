@@ -529,6 +529,7 @@
       [[.1, .103, .108], [3, 24, 20], [0, 0, 150], [0, 70, 0], [1, 0, 0]]
     ],
     view: {
+      hdr: { marble: false, layered: [.5, 2.2] },
       /* the kitchens' finish: shade from the room's corners and the view's depth, pools under the downlights,
          daylight washing in from the window, softer plaster, emitters with a knee */
       finish: { sun: .55, sunDir: [-1, -.85, .3], ao: .6, lamp: .42, soft: 260, vignette: .25, tray: [34, 30, 206, 162], contact: 9, boxes: [], casters: [], lines: [], blobs: [],

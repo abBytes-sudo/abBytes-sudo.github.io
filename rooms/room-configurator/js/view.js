@@ -23,7 +23,8 @@
   function hdrWanted(S) {
     var q = /[?&]hdr=([01])/.exec(window.location.search || '');
     if (q) return q[1] === '1' && !!(S && S.view && S.view.hdr);
-    return UP_ON && !!(S && S.view && S.view.hdr);
+    /* a room whose pass is still being judged (view.hdr.staged) gets it only with ?hdr=1 */
+    return UP_ON && !!(S && S.view && S.view.hdr) && !S.view.hdr.staged;
   }
 
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -655,6 +656,7 @@
          the room's lamps with box shadows, trowelled plaster, crisp trim, fine grain and a filmic grade */
       var upMarble = !!up && !(V.hdr && V.hdr.marble === false);    // the marble mask suits worktops; a room with big marble walls keeps the drawn veins
       var F = V.finish, gN = F ? 'grainF' : 'grain', FIN = '', v3 = function (a) { return 'vec3(' + a.map(num).join(',') + ')'; };
+      var LAY = !!(up && F && V.hdr && V.hdr.layered);    // layered night: the bake's lamp fill held down, each lamp throwing its own pool
       if (F) {
         var T = F.tray || [0, 0, 0, 0], ch = 'p.x>' + num(T[0]) + '&&p.x<' + num(T[2]) + '&&p.z>' + num(T[1]) + '&&p.z<' + num(T[3]) + '?' + num(S.R.H) + ':' + num(HIGH);
         FIN = 'float sdB(vec3 p,vec3 a,vec3 b){vec3 q=abs(p-(a+b)*.5)-(b-a)*.5;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}' +
@@ -721,6 +723,10 @@
         'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}' +
         'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}' +
         'vec3 env(vec3 r,float lod){vec3 c=textureLod(uEnv,r,lod).rgb;return c*c*4.;}' + (up ? 'uniform sampler2D uTexM,uTexT,uTexS;' + window.Upgrade.GLSL : '') + FIN +
+        (LAY ? 'uniform vec4 uLayer,uPool[6];uniform int uPoolN;' +
+          /* a shaded lamp: light out of the top and bottom of its shade more than through it, warm, no shadows */
+          'vec3 poolK(vec3 p,vec3 n){float s=0.;for(int i=0;i<6;i++){if(i>=uPoolN)break;vec3 l=uPool[i].xyz-p;float dd=dot(l,l),q=inversesqrt(dd),v=abs(l.y*q);' +
+          's+=max(dot(n,l)*q,0.)*(.25+.75*v*v)*uPool[i].w/(dd+260.);}return vec3(1.,.72,.44)*s;}' : '') +
         (up ? 'vec3 tone(vec3 x){x*=uExp*uP.w*vec3(' + V.balance.map(num).join(',') + ');return x*x/(x+vec3(' + num(UP_TOE) + '));}vec3 toneSdr(vec3 x){x*=uExp*uP.w*vec3(' + V.balance.map(num).join(',') + ');x=(x*(2.51*x+.03))' :
         'vec3 tone(vec3 x){x*=uExp*uP.w*vec3(' + V.balance.map(num).join(',') + ');x=(x*(2.51*x+.03))') + '/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(1./2.2));float l=dot(x,vec3(.2126,.7152,.0722));x=mix(vec3(l),x,1.08);x=clamp(mix(x,x*x*(3.-2.*x),.2),0.,1.);' +
           /* by day, a gentle lift of the low tones so dark wood keeps its grain; nothing above the mid-tones moves, night is untouched */
@@ -748,6 +754,12 @@
         'vec3 c=A*(.86+.2*h)*(.95+.1*noise(p*.9+h*9.));c=mix(c,A*.62+vec3(.05),.2*smoothstep(.3,0.,e)*(1.-smoothstep(.05,.11,e)));c*=mix(.58,1.,smoothstep(.06,.16,e));return vec4(c,h);}' +
         /* the floor: 0 marble in big slabs, 1 planks, 2 stone tiles. returns albedo, gloss in .a */
         'vec4 floorK(float k,vec2 p,vec3 A,vec3 B){' +
+        /* 6: honed marble in 48 by 96 in slabs from the marble map: soft cloud, a few long veins, each slab its own cut */
+        (up ? 'if(k>5.5){vec2 g=vec2(p.x/48.,p.y/96.),id=floor(g),f=fract(g),t=abs(f-.5);float h=hash(id+4.1);' +
+            /* book-matched pairs: every other slab is its neighbour's mirror image */
+            'vec2 lp=vec2(mod(id.x,2.)<.5?f.x:1.-f.x,f.y)*vec2(48.,96.)+vec2(floor(id.x*.5),id.y)*vec2(311.,523.);vec3 tm=texture(uTexM,lp/260.+h*.0).rgb;' +
+            'vec3 c=marble(lp,A,B,40.,.55);c=mix(c,mix(A,B,.3),smoothstep(.45,.95,tm.r)*.06);c*=(.98+.04*h);' +
+            'c*=1.-.25*max(smoothstep(.22,.06,(.5-t.x)*48.),smoothstep(.22,.06,(.5-t.y)*96.));return vec4(c,.85);}' : '') +
         /* 5: herringbone, 4.5 by 18 in boards laid at 45 degrees, each with its own grain and tone */
         (up ? 'if(k>4.5){vec2 q=vec2(p.x+p.y,p.y-p.x)*.70710678/4.5,c=floor(q);float d=mod(c.x-c.y,8.);bool hz=d<4.;' +
             'vec2 id=hz?vec2(c.x-d,c.y):vec2(c.x,c.y-(7.-d));float al=hz?q.x-id.x:q.y-id.y,ac=hz?fract(q.y):fract(q.x),hh=hash(id+(hz?0.:9.1));' +
@@ -840,7 +852,8 @@
         'if(uBack>.5&&n.y>.9&&vY>' + num(HIGH - 1.2) + ')G=max(G,vec3(.5,.48,.44));' +
         'G*=uTint;' +
         /* a room with a finish brings its own shade and lamps; the others use the room-box shade and scallops */
-        (F ? 'float aoF=aoK(vW,n);G=G*aoF*blob(vW,n)+lampK(vW,n)+washK(vW,n)+sunK(vW,n);' +
+        (F ? 'float aoF=aoK(vW,n);G=G*aoF*blob(vW,n)' + (LAY ? '*mix(1.,uLayer.x,smoothstep(.3,.1,uMixL.x))' : '') + '+lampK(vW,n)+washK(vW,n)+sunK(vW,n);' +
+          (LAY ? 'G+=poolK(vW,n)*uMixL.y*uLayer.y*smoothstep(.3,.1,uMixL.x)*aoF;' : '') +
           /* a warm night fill, held back in corners, so dark joinery keeps its shape when only the lamps are on */
           'G+=vec3(1.,.86,.7)*' + num(F.nightFill === undefined ? .05 : F.nightFill) + '*smoothstep(.3,.1,uMixL.x)*aoF*(.75+.25*max(n.y,0.));' +
           'vec3 lo=max(vW,0.),hi=max(uBox-vW,0.);vec3 e3=exp(-vec3(min(lo.x,hi.x),lo.y,min(lo.z,hi.z))/vec3(13.,7.,13.)),wn=1.-abs(n);G*=(1.-.24*wn.x*e3.x)*(1.-.2*wn.y*e3.y)*(1.-.24*wn.z*e3.z);' +
@@ -903,7 +916,7 @@
         'if(uPass>.5){o=vec4(sqrt(clamp(c/4.,0.,1.))*al,al);return;}' +
         (up ? 'o=vec4(tone(c)*uAlpha*al,uAlpha*al);}' : 'vec3 col=tone(c);' + (F ? 'vec2 vq=gl_FragCoord.xy/uRes-.5;col*=1.-' + num(F.vignette || 0) + '*dot(vq,vq);' : '') + 'col+=(hash(gl_FragCoord.xy)-.5)/255.;o=vec4(col*uAlpha*al,uAlpha*al);}');
       main = program(VS, FS, ['uVP', 'uModel', 'uMirror', 'uAlb', 'uEm', 'uEye', 'uRefl', 'uEnv', 'uRes', 'uCut', 'uAlpha', 'uPass', 'uExp', 'uLight', 'uClip', 'uBack',
-        'uMetal', 'uVein', 'uFloorB', 'uRugA', 'uRugB', 'uRugC', 'uArtA', 'uArtB', 'uArtC', 'uTint', 'uP', 'uQ', 'uKind', 'uKmix', 'uMixL', 'uRows', 'uRugS', 'uBox', 'uDown', 'uDownN', 'uDayC', 'uSky', 'uArtK', 'uK', 'uK2', 'uK3', 'uDepth', 'uIVP', 'uAO', 'uTexM', 'uTexT', 'uTexS', 'uChR', 'uChI', 'uChN']);
+        'uMetal', 'uVein', 'uFloorB', 'uRugA', 'uRugB', 'uRugC', 'uArtA', 'uArtB', 'uArtC', 'uTint', 'uP', 'uQ', 'uKind', 'uKmix', 'uMixL', 'uRows', 'uRugS', 'uBox', 'uDown', 'uDownN', 'uDayC', 'uSky', 'uArtK', 'uK', 'uK2', 'uK3', 'uDepth', 'uIVP', 'uAO', 'uTexM', 'uTexT', 'uTexS', 'uChR', 'uChI', 'uChN', 'uLayer', 'uPool', 'uPoolN']);
 
       var pc = [num(W / 2), num(L / 2)], pr = num(Math.max(W, L) * 1.25);
       shellProg = program('#version 300 es\n' +
@@ -951,6 +964,13 @@
       var down = (S.view.glows || []).filter(function (g) { return g[5] === 'ceil' && g[3] <= 6; }).slice(0, 12), flat = new Float32Array(48);
       down.forEach(function (g, i) { flat.set([g[0], g[1], g[2], S.view.scallop === undefined ? .42 : S.view.scallop], i * 4); });
       gl.uniform4fv(main.u.uDown, flat); gl.uniform1i(main.u.uDownN, down.length);
+      /* layered night: the room's own lamps (untagged glows, not the ceiling's), as pools */
+      var Ly = S.view.hdr && S.view.hdr.layered;
+      if (Ly && main.u.uPool) {
+        var lamps = (S.view.glows || []).filter(function (g) { return !g[5] && g[4] >= .1 && g[3] <= 16; }).slice(0, 6), pf = new Float32Array(24);
+        lamps.forEach(function (g, i) { pf.set([g[0], g[1], g[2], g[4] * 1000], i * 4); });
+        gl.uniform4fv(main.u.uPool, pf); gl.uniform1i(main.u.uPoolN, lamps.length); gl.uniform4f(main.u.uLayer, Ly[0], Ly[1], 0, 0);
+      }
     }
 
     function buffers() {

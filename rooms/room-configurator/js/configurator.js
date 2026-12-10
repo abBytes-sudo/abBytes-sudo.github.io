@@ -136,25 +136,25 @@
   var LOOKS = [
     { id: 'marble-brass', name: 'Warm marble & brass', line: 'Ivory, white marble, camel and brushed brass',
       set: { walls: 'ivory', feature: 'ivory', upholstery: 'camel', accent: 'camel', wood: 'oak', metal: 'brass', stone: 'statuario', floor: 'marble', rug: 'ivory', curtains: 'ivory', light: 'warm' },
-      extra: { trim: '#efebe3', linen: '#f1ece2', pot: '#e7e1d5', ceramic: '#efe9dd', joinery: '#cfc6b6', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: .98, plaster: 0.2, mix: [1, 1] } },
+      extra: { trim: '#efebe3', linen: '#f1ece2', pot: '#e7e1d5', ceramic: '#efe9dd', joinery: '#cfc6b6', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: .98, plaster: 0.2, mix: [1, 1], upFloor: [6, '#e7e2d9', '#a1978a'] } },
     { id: 'walnut', name: 'Walnut modern', line: 'Walnut slats, greige, oatmeal and a rust accent',
       set: { walls: 'greige', feature: 'walnut', upholstery: 'oatmeal', accent: 'rust', wood: 'walnut', metal: 'bronze', stone: 'statuario', floor: 'oak', rug: 'abstract', curtains: 'linen', light: 'warm' },
-      extra: { trim: '#e6e1d8', linen: '#ece6db', pot: '#3a3632', ceramic: '#d9d0c1', art: ['#d9c8ae', '#8a5634', '#2f2a26'], exposure: 1.02, dayExp: 1.2, plaster: 0.25, mix: [.9, 1.12] } },
+      extra: { trim: '#e6e1d8', linen: '#ece6db', pot: '#3a3632', ceramic: '#d9d0c1', art: ['#d9c8ae', '#8a5634', '#2f2a26'], exposure: 1.02, dayExp: 1.2, plaster: 0.25, mix: [.9, 1.12], upFloor: [3, '#a88d6e', '#6c5842'] } },
     { id: 'ivory-classic', name: 'Ivory classic', line: 'Ivory walls and joinery, oxblood velvet, walnut, antique gold',
       set: { walls: 'white', feature: 'ivory', upholstery: 'oxblood', accent: 'ivory', wood: 'walnut', metal: 'gold', stone: 'statuario', floor: 'beige', rug: 'classic', curtains: 'ivory', light: 'warm' },
-      extra: { trim: '#f1ede5', linen: '#f0ebe1', pot: '#e9e2d4', ceramic: '#ece5d6', joinery: '#e9e3d6', art: ['#e4d8bf', '#6a2a26', '#8a6a3c'], exposure: .98, plaster: 0.15, mix: [1.05, 1] } },
+      extra: { trim: '#f1ede5', linen: '#f0ebe1', pot: '#e9e2d4', ceramic: '#ece5d6', joinery: '#e9e3d6', art: ['#e4d8bf', '#6a2a26', '#8a6a3c'], exposure: .98, plaster: 0.15, mix: [1.05, 1], upFloor: [6, '#ddcfb6', '#a68d69'] } },
     { id: 'jaipur', name: 'Jaipur jewel', line: 'Peacock panels and velvet, warm ivory, antique gold, one rani pink accent',
       set: { walls: 'ivory', feature: 'peacock', upholstery: 'peacock', accent: 'rani', wood: 'walnut', metal: 'gold', stone: 'statuario', floor: 'beige', rug: 'peacock', curtains: 'ivory', light: 'warm' },
-      extra: { trim: '#efe8da', linen: '#f1ebdf', pot: '#e7dfd0', ceramic: '#efe6d4', joinery: '#e6dfd2', art: ['#ece2cc', '#2c5557', '#b0476b'], exposure: 1.0, plaster: 0.45, mix: [.85, 1.2] } },
+      extra: { trim: '#efe8da', linen: '#f1ebdf', pot: '#e7dfd0', ceramic: '#efe6d4', joinery: '#e6dfd2', art: ['#ece2cc', '#2c5557', '#b0476b'], exposure: 1.0, plaster: 0.45, mix: [.85, 1.2], upFloor: [6, '#e4d8c0', '#ad9068'] } },
     { id: 'japandi', name: 'Soft Japandi', line: 'Pale ash, oatmeal, olive, jute and matt black',
       set: { walls: 'white', feature: 'ash', upholstery: 'oatmeal', accent: 'olive', wood: 'ash', metal: 'black', stone: 'travertine', floor: 'pale', rug: 'jute', curtains: 'linen', light: 'neutral' },
-      extra: { trim: '#f0ede6', linen: '#ede8de', pot: '#d8cfc0', ceramic: '#cfc4b2', art: ['#e7e1d4', '#a5a089', '#2d2b28'], exposure: 1.0, plaster: 0.7, mix: [1.3, .75] } },
+      extra: { trim: '#f0ede6', linen: '#ede8de', pot: '#d8cfc0', ceramic: '#cfc4b2', art: ['#e7e1d4', '#a5a089', '#2d2b28'], exposure: 1.0, plaster: 0.7, mix: [1.3, .75], upFloor: [3, '#cfc2aa', '#a0917a'] } },
     { id: 'monochrome', name: 'Monochrome luxe', line: 'Charcoal walls, ivory, black marble and one line of gold',
       set: { walls: 'charcoal', feature: 'black', upholstery: 'ivory', accent: 'charcoal', wood: 'ebony', metal: 'gold', stone: 'nero', floor: 'marble', rug: 'stripe', curtains: 'ivory', light: 'neutral' },
-      extra: { trim: '#d9d5cd', linen: '#ece8e0', pot: '#2a2927', ceramic: '#e4dfd5', joinery: '#dcd8d0', art: ['#d6d0c5', '#8f8a82', '#2a2927'], exposure: 1.1, dayExp: 1.18, plaster: 0.2, mix: [.9, 1.25] } },
+      extra: { trim: '#d9d5cd', linen: '#ece8e0', pot: '#2a2927', ceramic: '#e4dfd5', joinery: '#dcd8d0', art: ['#d6d0c5', '#8f8a82', '#2a2927'], exposure: 1.1, dayExp: 1.18, plaster: 0.2, mix: [.9, 1.25], upFloor: [6, '#e3e0db', '#7d7a74'] } },
     { id: 'terracotta', name: 'Terracotta & sand', line: 'Sand walls, terracotta panels, oatmeal, oak and copper',
       set: { walls: 'sand', feature: 'terracotta', upholstery: 'oatmeal', accent: 'rust', wood: 'oak', metal: 'copper', stone: 'travertine', floor: 'limestone', rug: 'ivory', curtains: 'linen', light: 'warm' },
-      extra: { trim: '#efe7da', linen: '#efe7da', pot: '#a05d3e', ceramic: '#e2d4bd', art: ['#e8cfa8', '#a5502d', '#4a3a2c'], exposure: 1.03, plaster: 1, mix: [1.18, 1.05] } }
+      extra: { trim: '#efe7da', linen: '#efe7da', pot: '#a05d3e', ceramic: '#e2d4bd', art: ['#e8cfa8', '#a5502d', '#4a3a2c'], exposure: 1.03, plaster: 1, mix: [1.18, 1.05], upFloor: [4, '#d4c0a0', '#9e8666'] } }
   ];
 
   /* ---------- the kitchen: its own parts and four looks ----------
@@ -291,6 +291,9 @@
       exposure: x.exposure * (night ? T.nightExposure : x.dayExp || 1), mix: [mx[0] * T.day[0], mx[1] * T.day[1]], nightLamps: T.nightLamps, night: night ? 1 : 0, artKind: LOOKS.indexOf(matched || lookOf[base]), style: (matched || lookOf[base]).id, name: (matched || lookOf[base]).name };
     if (!night) { out.dayC = T.dayC; out.dayGlow = T.dayGlow; }
     out.grain.plaster = x.plaster || 0;
+    /* the floor the finishing pipeline gives the look's own floor choice (js/view.js uses it only with that pipeline on) */
+    var own = matched || lookOf[base];
+    if (x.upFloor && choice.floor === own.set.floor) out.upFloor = { kind: x.upFloor[0], floor: lin(x.upFloor[1]), floorB: lin(x.upFloor[2]) };
     PARTS.forEach(function (p) {
       var v = optOf[p.id][choice[p.id]][3];
       for (var k in v) {
