@@ -941,7 +941,7 @@
         'if(uLampN>0&&abs(n.y)<.5&&uPass<.5){vec3 acc=vec3(0.);for(int i=0;i<16;i++){if(i>=uLampN)break;vec3 d=vW-uLamp[i].xyz;float d2=dot(d,d),inv=inversesqrt(d2),ca=dot(d,uAim[i].xyz)*inv;' +
         'acc+=smoothstep(uAim[i].w,uAim[i].w+.26,ca)*max(dot(n,-d)*inv,0.)*uLamp[i].w/(d2+90.);}G+=vec3(1.,.86,.66)*min(acc*uMixL.y,vec3(1.4));}' +
         'if(uAO.z>0.&&uPass<.5){float sh=shade(n,vW);G*=mix(sh,1.,.45*smoothstep(.35,.8,dot(uAlb[vMat],vec3(.3,.5,.2))));}' +
-        (UPF ? 'G=mix(G,FG*uTint,fa);' : '') +             /* where a light map is, it replaces the vertex light and the painted pools */
+        (UPF ? 'G=mix(G,max(FG*uTint,G*' + num(UH.flatFloor === undefined ? .3 : UH.flatFloor) + '),fa);' : '') +   /* never under a share of the old light: a dark carpet in deep shade still reads */             /* where a light map is, it replaces the vertex light and the painted pools */
         'vec2 tp=abs(n.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y);gFW=length(fwidth(vW));' +
         'float al=uAlpha;' +
         'if(vMat==' + m.paint + '){alb*=plaster(tp,.17)*(.994+.012*noise(tp*5.));c=alb*G+env(r,5.)*(.012+.09*fres);' +
