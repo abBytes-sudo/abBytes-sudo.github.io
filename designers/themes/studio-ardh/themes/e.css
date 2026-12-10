@@ -26,7 +26,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:640;letter-spacing:-.035em;line-hei
 .types .types-big,.types .types-say{font-family:var(--sans);font-weight:560;letter-spacing:-.03em}
 p{text-wrap:pretty}
 
-/* ---------- no picture lights up (Abhishek, 10 Dec 2026: on the light page it reads as a slow load) ---------- */
+/* ---------- no picture lights up (decided 10 Dec 2026: on the light page it reads as a slow load) ---------- */
 .js .lamp img{filter:none;transform:none;transition:transform .9s var(--ease)}
 .lamp::after{display:none}
 .js .lamp.on{box-shadow:none}
