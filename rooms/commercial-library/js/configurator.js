@@ -89,6 +89,13 @@
       out.exposure *= n.exposure || 1.08;
       if (n.light && LIGHTS[n.light]) { var Ln = LIGHTS[n.light]; for (var mn in Ln) if (mn !== 'tint') out.emit[mn] = Ln[mn]; out.tint = Ln.tint; }   /* a look may change the lamp colour at night (the yoga disc goes amber) */
     } else if (x.dayExposure) out.exposure *= x.dayExposure;   // dark looks: brighter by day only
+    /* the accent layer (coves and strips, baked apart when the room has them): mix[2] its weight (the lamps'
+       by default), accentLight a lamp preset for its colour; at night night.accent and night.accentLight */
+    var nn = time === 'night' ? (x.night || {}) : {}, aw = (x.mix && x.mix[2] !== undefined ? x.mix[2] : (x.mix || [1, 1])[1]);
+    if (time === 'night') aw *= nn.accent !== undefined ? nn.accent : (nn.lamps || 1.5);
+    var al = LIGHTS[nn.accentLight || x.accentLight], base = out.tint || [1, 1, 1];
+    if (al) { out.emit.led = al.led; out.emit.cove = al.cove; }
+    out.accent = [0, 1, 2].map(function (i) { return aw * (al ? al.tint[i] / base[i] : 1); });
     return out;
   }
 

@@ -880,6 +880,56 @@
       })(i * 2 * PI / n + K.rnd(), h * (.25 + K.rnd() * .25), h * (.75 + .25 * K.rnd()));
     }
 
+    /* ---------- the styling kit (beauty bar 2.2): loose things, so nothing in a room is a clone ---------- */
+    /* scatter: put fn at (x, z) facing (fx, fz), turned a few degrees and moved an inch at random (o.deg, o.off) */
+    function scatter(x, z, fx, fz, fn, o) {
+      o = o || {};
+      var a = (K.rnd() - .5) * 2 * (o.deg === undefined ? 3 : o.deg) * PI / 180, off = o.off === undefined ? 1 : o.off;
+      var c = Math.cos(a), sn = Math.sin(a);
+      put(x + (K.rnd() - .5) * 2 * off, z + (K.rnd() - .5) * 2 * off, fx * c - fz * sn, fx * sn + fz * c, fn);
+    }
+    /* five vessel shapes, each turned: 0 bottle, 1 urn, 2 round belly, 3 tall cylinder, 4 gourd; h its height */
+    var VES = [
+      [[0, 0], [.34, 0], [.38, .08], [.4, .5], [.3, .66], [.12, .76], [.11, 1], [0, 1]],
+      [[0, 0], [.22, 0], [.26, .1], [.44, .45], [.4, .7], [.26, .86], [.32, 1], [0, .97]],
+      [[0, 0], [.26, 0], [.46, .22], [.5, .45], [.38, .74], [.2, .88], [.22, 1], [0, .96]],
+      [[0, 0], [.26, 0], [.28, .04], [.27, .96], [.25, 1], [0, .97]],
+      [[0, 0], [.24, 0], [.42, .2], [.38, .46], [.22, .58], [.28, .74], [.16, .9], [.08, 1], [0, 1]]
+    ];
+    function shapeVessel(x, z, y, kind, h, m) {
+      lathe(x, z, VES[((kind | 0) % 5 + 5) % 5].map(function (p) { return [p[0] * h, y + p[1] * h]; }), 16, def(m, M.ceramic), { step: 99 });
+    }
+    /* a place setting at (x, y, z) for a diner on the side (fx, fz): plate, folded napkin, knife and fork, a glass;
+       o.cup a cup and saucer in place of the glass, o.m the plate's material, o.cloth the napkin's */
+    function setting(x, z, y, fx, fz, o) {
+      o = o || {};
+      scatter(x, z, fx, fz, function () {
+        disc(0, 0, y, 5.2, .25, def(o.m, M.ceramic), 18); disc(0, 0, y + .25, 3.4, .1, def(o.m, M.ceramic), 18);
+        box(-8.6, y, -3.2, -6.4, y + .5, 3.2, def(o.cloth, M.linen));
+        box(6.4, y, -3, 6.8, y + .12, 3.4, M.metal); box(-6, y, -3, -5.6, y + .12, 3.4, M.metal);
+        if (o.cup) cupSaucer(5.5, -5.5, y, o.m); else inGroup('clear', function () { glassCup(6, -6, y, 4.2, 1.3); });
+      }, { deg: 4, off: .5 });
+    }
+    /* a table top dressed: o.seats settings round a round table of radius r (or along a long one, o.len),
+       a bud vase or candle in the middle (o.middle 'vase' | 'candle' | 'none') */
+    function dressTable(x, z, y, r, o) {
+      o = o || {};
+      var n = o.seats === undefined ? 2 : o.seats, mid = o.middle || 'vase';
+      for (var i = 0; i < n; i++) {
+        var a = (o.turn || 0) + i * 2 * PI / n, ca = Math.cos(a), sa = Math.sin(a), rr = Math.max(r - 6.5, r * .55);
+        if (o.len) { var side = i % 2 ? 1 : -1, along = (Math.floor(i / 2) + .5) * o.len / Math.ceil(n / 2) - o.len / 2; setting(x + along, z + side * (r - 6.5), y, 0, side, o); }
+        else setting(x + ca * rr, z + sa * rr, y, ca, sa, o);
+      }
+      if (mid === 'vase') budVase(x + (K.rnd() - .5), z + (K.rnd() - .5), y, o.vaseM);
+      else if (mid === 'candle') K.candle(x, z, y, 3 + K.rnd(), 1.1);
+    }
+    /* a folded menu standing as a tent on a table */
+    function menuTent(x, z, y, fx, fz, m) {
+      scatter(x, z, fx, fz, function () {
+        plane([-2.5, y, -.9], [0, 6, .8], [5, 0, 0], def(m, M.linen), 99); plane([2.5, y, .9], [0, 6, -.8], [-5, 0, 0], def(m, M.linen), 99);
+      }, { deg: 8, off: .3 });
+    }
+    K.scatter = scatter; K.shapeVessel = shapeVessel; K.setting = setting; K.dressTable = dressTable; K.menuTent = menuTent;
     K.orb = orb; K.rodX = rodX; K.rodY = rodY; K.rodZ = rodZ; K.legTo = legTo; K.disc = disc; K.liteBottle = bottle; K.glassCup = glassCup; K.put = put; K.inGroup = inGroup;
     K.ovalSlab = ovalSlab; K.cafeChair = cafeChair; K.barStool = barStool; K.meetingChair = meetingChair; K.cafeTable = cafeTable; K.cover = cover; K.tableLight = tableLight; K.budVase = budVase;
     K.banquette = banquette; K.counter = counter; K.backBar = backBar; K.displayCase = displayCase; K.hostStand = hostStand;

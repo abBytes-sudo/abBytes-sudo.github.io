@@ -54,6 +54,11 @@
   mat('cane', [.55, .45, .32]);
   /* the commercial library's additions: frosted glass (drawn with the clear glass, but nearly opaque) */
   mat('frost', [.74, .77, .77], null, true);
+  /* four free colours for a look to set as it likes (extra: { c1: '#hex' } or a part's option): satin, drawn last */
+  mat('c1', [.60, .56, .50]);
+  mat('c2', [.40, .36, .32]);
+  mat('c3', [.75, .72, .66]);
+  mat('c4', [.22, .20, .18]);
 
   /* style: which of the room's styles to build (room.styles), if it has any */
   function build(wantJitter, room, style) {
@@ -149,9 +154,41 @@
         function (s, t) { return [o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t, o[2] + a[2] * s + b[2] * t]; },
         m, { n: function () { return n; }, uv: uv });
     }
+    /* the finer kit (K.finer, opt-in per room): a small chamfer on every closed box, so its edges catch the light,
+       and round lathes with at least FINE.seg sides (8-sided and fewer are left as they are, being drawn so) */
+    var FINE = { chamfer: 0, seg: 0, min: 4 };
+    function finer(o) { o = o || {}; FINE.chamfer = o.chamfer === undefined ? .2 : o.chamfer; FINE.seg = o.seg === undefined ? 32 : o.seg; FINE.min = o.min === undefined ? 4 : o.min; }
+    /* a face drawn so its normal points along out */
+    function faceOut(o, a, b, out, m, step) { if (dot(cross(a, b), out) < 0) plane(o, b, a, m, step); else plane(o, a, b, m, step); }
+    function chamferBox(lo, hi, c, m, step) {
+      var L = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], e = function (k, v) { var r = [0, 0, 0]; r[k] = v; return r; };
+      [0, 1, 2].forEach(function (k) {                    // the six faces, each pulled in by c from its edges
+        var u = (k + 1) % 3, v = (k + 2) % 3;
+        [0, 1].forEach(function (sd) {
+          var o = [0, 0, 0]; o[k] = sd ? hi[k] : lo[k]; o[u] = lo[u] + c; o[v] = lo[v] + c;
+          faceOut(o, e(u, L[u] - 2 * c), e(v, L[v] - 2 * c), e(k, sd ? 1 : -1), m, step);
+        });
+      });
+      [0, 1, 2].forEach(function (k) {                    // the twelve bevels, along axis k
+        var i = (k + 1) % 3, j = (k + 2) % 3;
+        [0, 1].forEach(function (si) {
+          [0, 1].forEach(function (sj) {
+            var gi = si ? 1 : -1, gj = sj ? 1 : -1, p = [0, 0, 0], q = [0, 0, 0];
+            p[k] = q[k] = lo[k] + c;
+            p[i] = si ? hi[i] : lo[i]; p[j] = (sj ? hi[j] : lo[j]) - gj * c;
+            q[i] = (si ? hi[i] : lo[i]) - gi * c; q[j] = sj ? hi[j] : lo[j];
+            var out = [0, 0, 0]; out[i] = gi; out[j] = gj;
+            faceOut(p, sub(q, p), e(k, L[k] - 2 * c), out, m, step);
+          });
+        });
+      });
+    }
     function box(x0, y0, z0, x1, y1, z1, m, step, skip) {
       step = step || 6; skip = skip || '';
       var w = x1 - x0, h = y1 - y0, d = z1 - z0;
+      if (FINE.chamfer && !skip && Math.min(w, h, d) >= FINE.min * FINE.chamfer && Math.max(w, h, d) >= 3) {
+        chamferBox([x0, y0, z0], [x1, y1, z1], Math.min(FINE.chamfer, Math.min(w, h, d) / 4), m, step); return;
+      }
       if (skip.indexOf('z') < 0) plane([x0, y0, z0], [0, h, 0], [w, 0, 0], m, step);
       if (skip.indexOf('Z') < 0) plane([x0, y0, z1], [w, 0, 0], [0, h, 0], m, step);
       if (skip.indexOf('x') < 0) plane([x0, y0, z0], [0, 0, d], [0, h, 0], m, step);
@@ -190,6 +227,7 @@
     /* surface of revolution about the vertical axis through (cx, cz); profile [radius, y] */
     function lathe(cx, cz, profile, seg, m, opt) {
       opt = opt || {};
+      if (FINE.seg && seg > 8 && seg < FINE.seg) seg = FINE.seg;
       var segN = profile.map(function (a, k) {
         if (k === profile.length - 1) return null;
         var b = profile[k + 1], dr = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dr * dr + dy * dy) || 1;
@@ -764,7 +802,7 @@
 
     var K = {
       M: M, PI: PI, style: style || '', group: group, groupNow: groupNow, within: within, nest: nest, bent: bent, frameOf: frameOf, facing: facing, wallFrame: wallFrame,
-      surf: surf, plane: plane, box: box, rbox: rbox, lathe: lathe, tube: tube, run: run, rect: rect, along: along,
+      surf: surf, plane: plane, box: box, rbox: rbox, lathe: lathe, finer: finer, tube: tube, run: run, rect: rect, along: along,
       range: range, lerp: lerp, spline: spline, wr: wr, rnd: rnd, reseed: reseed, seed: seed, piece: piece,
       norm: norm, cross: cross, add: add, mul: mul, sub: sub, dot: dot, len: len,
       pillow: pillow, soft: soft, leg: leg, sofa: sofa, chair: chair, roundTable: roundTable, tableLamp: tableLamp, floorLamp: floorLamp, ringLight: ringLight,
@@ -780,6 +818,71 @@
     var index = new Uint32Array(total);
     order.forEach(function (n) { index.set(I[n], groups[n][0]); });
     pieces.forEach(function (p, i) { p.to = i + 1 < pieces.length ? pieces[i + 1].from : count; });
+    /* finish: { auto: true } (in room.view or from make): the finish's lists worked out from the room itself.
+       Lamps (glass, shade, bulb, downlight) become spots, lit strips (led, cove) become lines, everything that
+       stands on the floor gets contact shade under it, and the big blocks occlusion. Lists given stay first.
+       Every room has it unless it says finish: false (room.view or make); a room's own lists are used as they are. */
+    var fin = view.finish !== undefined ? view.finish : room.view && room.view.finish !== undefined ? room.view.finish : { auto: true };
+    if (fin && fin.auto) view.finish = autoFinish(fin);
+    function autoFinish(f) {
+      var out = {}, k;
+      for (k in f) if (k !== 'auto') out[k] = f[k];
+      var POW = { downlight: 1300, glass: 700, shade: 700, bulb: 500 }, LINE = { led: 1, cove: 1 };
+      var cells = {}, key = function (x, y, z, ln) { var q = ln ? 14 : 6; return (ln ? 'L' : 'S') + ',' + Math.floor(x / q) + ',' + Math.floor(y / (ln ? 20 : 6)) + ',' + Math.floor(z / q); };
+      for (var v = 0; v < count; v++) {
+        var mm = MATS[Mi[v]]; if (!mm) continue; var nm = mm.name;
+        if (!(POW[nm] || LINE[nm]) || mm.emit[0] + mm.emit[1] + mm.emit[2] <= 0) continue;
+        var x = P[3 * v], y = P[3 * v + 1], z = P[3 * v + 2], c = key(x, y, z, !!LINE[nm]), cl = cells[c];
+        if (!cl) cl = cells[c] = { v: [], line: !!LINE[nm], pow: POW[nm] || 0 };
+        cl.v.push(v); if (POW[nm] > cl.pow) cl.pow = POW[nm];
+      }
+      var seen = {}, comps = [];
+      Object.keys(cells).forEach(function (c0) {                     // cells that touch, of one kind, are one lamp or one strip
+        if (seen[c0]) return;
+        var stack = [c0], comp = { v: [], line: cells[c0].line, pow: 0 }; seen[c0] = 1;
+        while (stack.length) {
+          var c = stack.pop(), cl = cells[c], tag = c[0], ijk = c.slice(2).split(',').map(Number);
+          comp.v = comp.v.concat(cl.v); comp.pow = Math.max(comp.pow, cl.pow);
+          for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) for (var d = -1; d <= 1; d++) {
+            if (tag === 'S' && Math.abs(a) + Math.abs(b) + Math.abs(d) > 1) continue;     // lamps join only face to face
+            var nb = tag + ',' + (ijk[0] + a) + ',' + (ijk[1] + b) + ',' + (ijk[2] + d);
+            if (cells[nb] && !seen[nb]) { seen[nb] = 1; stack.push(nb); }
+          }
+        }
+        comps.push(comp);
+      });
+      var spots = [], lines = [];
+      comps.forEach(function (cp) {
+        var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], nn = [0, 0, 0];
+        cp.v.forEach(function (v) { for (var i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], P[3 * v + i]); hi[i] = Math.max(hi[i], P[3 * v + i]); nn[i] += N[3 * v + i]; } });
+        var ext = [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]], mid = [0, 1, 2].map(function (i) { return (lo[i] + hi[i]) / 2; });
+        var ax = ext[0] >= ext[1] && ext[0] >= ext[2] ? 0 : ext[1] >= ext[2] ? 1 : 2;
+        if (cp.line || ext[ax] > 30) {
+          var nl = Math.sqrt(nn[0] * nn[0] + nn[1] * nn[1] + nn[2] * nn[2]) || 1, off = [0, 1, 2].map(function (i) { return nn[i] / nl * 4; });
+          var A = mid.slice(), B = mid.slice(); A[ax] = lo[ax] + 2; B[ax] = hi[ax] - 2;
+          lines.push({ q: [A[0] + off[0], A[1] + off[1], A[2] + off[2], B[0] + off[0], B[1] + off[1], B[2] + off[2], cp.line ? 18 : 24], size: ext[ax] });
+        } else if (lo[1] > 30) spots.push({ q: [mid[0], lo[1] - .5, mid[2], cp.pow, .6, .88, 0], size: cp.v.length });   // a lamp low down lights only its own foot
+      });
+      spots.sort(function (a, b) { return b.size - a.size; }); lines.sort(function (a, b) { return b.size - a.size; });
+      out.spots = (f.spots || []).concat(spots.slice(0, Math.max(0, 16 - (f.spots || []).length)).map(function (o) { return o.q; }));
+      out.lines = (f.lines || []).concat(lines.slice(0, Math.max(0, 10 - (f.lines || []).length)).map(function (o) { return o.q; }));
+      var blobs = [], boxes = [];
+      pieces.forEach(function (pc) {                                  // what stands on the floor
+        if (pc.shape === 'none' || pc.to <= pc.from) return;
+        var lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+        for (var v = pc.from; v < pc.to; v++) for (var i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], P[3 * v + i]); hi[i] = Math.max(hi[i], P[3 * v + i]); }
+        if (lo[1] > 2) return;
+        var w = hi[0] - lo[0], d = hi[2] - lo[2], h = hi[1] - lo[1];
+        if (h < 50 && Math.max(w, d) < 70) blobs.push([(lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2, Math.min(26, Math.max(6, .55 * Math.max(w, d))), .3]);
+        if (w > 18 && d > 18 && h > 16) boxes.push({ b: [lo, hi], a: w * d });
+      });
+      boxes.sort(function (a, b) { return b.a - a.a; });
+      out.blobs = (f.blobs || []).concat(blobs.slice(0, 48));
+      out.boxes = (f.boxes || []).concat(boxes.slice(0, 10).map(function (o) { return o.b; }));
+      out.casters = f.casters || [];
+      ['ao', 'lamp', 'soft', 'sun'].forEach(function (k) { if (out[k] === undefined) out[k] = { ao: .5, lamp: .4, soft: 220, sun: .5 }[k]; });   // the sun only where windows give their height
+      return out;
+    }
     return {
       count: count, pos: new Float32Array(P), nrm: new Float32Array(N), uv: new Float32Array(T), mat: new Uint8Array(Mi),
       jit: wantJitter ? new Float32Array(J) : null, index: index, groups: groups, pieces: pieces, view: view
