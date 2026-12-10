@@ -104,7 +104,7 @@ window.MODELS = [
     still: CL + 'img/still-jewellery.webp', open: CL + '#room=jewellery', status: 'ready' },
   { group: 'commercial', name: 'Skin clinic', line: 'One design: a fluted ivory desk under a gilded dome, arched niches, olive velvet and bouclé',
     still: CL + 'img/still-clinic.webp', open: CL + '#room=clinic', status: 'ready' },
-  { group: 'commercial', name: 'Bakery', line: 'One design: a lit bread wall, a fluted counter of cakes and brass pendants under a beamed ceiling',
+  { group: 'commercial', name: 'Bakery', line: 'One design: a Parisian pâtisserie with a brass vitrine on black marble, a black lacquer bread wall, opal globes and a cabochon floor',
     still: CL + 'img/still-bakery.webp', open: CL + '#room=bakery', status: 'ready' },
   { group: 'commercial', name: 'Office reception', line: 'Three looks: a green stone desk on a line of light, a slatted timber ribbon, a backlit glass-block wall',
     still: CL + 'img/still-reception.webp', open: CL + '#room=reception', status: 'ready',
