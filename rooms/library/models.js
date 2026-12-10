@@ -112,7 +112,7 @@ window.MODELS = [
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks: a newsroom round a fluted walnut hub, arched velvet alcoves in birch, a north-light drafting studio',
     still: CL + 'img/still-workspace.webp', open: CL + '#room=workspace', status: 'ready',
     looks: [['Newsroom', 'room=workspace&look=newsroom'], ['Birch & felt', 'room=workspace&look=birch'], ['Studio north-light', 'room=workspace&look=studio']] },
-  { group: 'commercial', name: 'Retail store', line: 'One design: a gallery-white fashion boutique, a camel coat against a tobacco plaster screen on travertine',
+  { group: 'commercial', name: 'Retail store', line: 'One design: a walnut atelier with an oxblood fluted screen, brass rails and lamps, rust velvet and smoked oak',
     still: CL + 'img/still-retail.webp', open: CL + '#room=retail', status: 'ready' },
   { group: 'commercial', name: 'Salon', line: 'One design: oxblood fluted walls, a terrazzo wash island floating on light, velvet wash chairs and a backlit onyx mirror',
     still: CL + 'img/still-salon.webp', open: CL + '#room=salon', status: 'ready' },

@@ -3,9 +3,9 @@
    with a 4 ft deep platform each side; display bays of 4 ft on both long walls, broken by one feature niche on
    each; three centre fixtures down the middle; at the north end two trial rooms on the left with a three-way
    mirror and a bench outside, the stock room door, and the cash counter on the right.
-   Gallery white: travertine plinths at three heights, single garments on bronze rails, a curved plaster
-   screen behind the camel coat, a travertine cash block, a frameless full-height mirror, one sculptural
-   chair, track spots.
+   Walnut atelier (look id 'gallery'): walnut-lined bays on taupe limewash, travertine plinths at three heights,
+   single garments on brass rails, a curved fluted oxblood screen behind the camel coat, a travertine cash block
+   under brass pendants, a frameless full-height mirror, brass sconces and a floor lamp, smoked oak, track spots.
    Built on js/kit.js, js/forms.js, js/fixtures.js, js/furniture.js and js/kit-commercial.js; the garments,
    folded cloth, plinths, counters, lamps and seats are this file's own. After any change here run
    node tools/overlap.js retail   and bake.
@@ -236,6 +236,8 @@
         /* a shadow line where the bays meet, a thin black rail on two arms, three garments with air between them,
            a white floating shelf with one thing on it, a white header */
         plane([u0 - .15, 0, .04], [.3, 0, 0], [0, H, 0], M.black, 40);
+        box(u0 + .4, 0, 0, u1 - .4, 100, .3, M.joinery, 20, 'z');
+        plane([u0 + 1, 99.9, 2], [u1 - u0 - 2, 0, 0], [0, 0, 2.4], M.led, 40);
         [u0 + 4, u1 - 4].forEach(function (u) {
           box(u - .5, 58, 0, u + .5, 68, .4, M.brushed, 20);
           tube(function (s) { return [u, 64, lerp(.4, 12, s)]; }, .3, 1, 5, M.brushed);
@@ -333,9 +335,15 @@
         var arc = function (r, s) { var dx = lerp(-HW, HW, s) * r / RR; return [CX + dx, RC - Math.sqrt(r * r - dx * dx)]; };
         surf(range(24), range(8), function (s, t) { var q = arc(RR, s); return [q[0], t * HY, q[1]]; }, M.c1, { out: function (p) { return [CX - p[0], 0, RC - p[2]]; } });
         surf(range(24), range(8), function (s, t) { var q = arc(RR + RT, s); return [q[0], t * HY, q[1]]; }, M.stone, { out: function (p) { return [p[0] - CX, 0, p[2] - RC]; } });
-        surf(range(24), [0, 1], function (s, t) { var q = arc(lerp(RR, RR + RT, t), s); return [q[0], HY, q[1]]; }, M.c1, { out: function () { return [0, 1, 0]; } });
+        surf(range(24), [0, 1], function (s, t) { var q = arc(lerp(RR, RR + RT, t), s); return [q[0], HY, q[1]]; }, M.metal, { out: function () { return [0, 1, 0]; } });
         [0, 1].forEach(function (e) { var a = arc(RR, e), b = arc(RR + RT, e); surf([0, 1], [0, 1], function (s, t) { return [lerp(a[0], b[0], s), t * HY, lerp(a[1], b[1], s)]; }, M.c1, { out: function () { return [e ? 1 : -1, 0, 0]; } }); });
         block(CX - HW, 0, RC - RR - RT, CX + HW, HY, RC - Math.sqrt(RR * RR - HW * HW));
+        piece('hero-flutes', 'none');
+        for (var fs = .012; fs < .99; fs += .024) { var fq = arc(RR - .9, fs); K.rodY(fq[0], fq[1], 2.2, HY - 2.2, 1, M.c1, 8); }
+        tube(function (s) { var q = arc(RR - .6, s); return [q[0], 1.1, q[1]]; }, .7, 24, 6, M.metal);
+        tube(function (s) { var q = arc(RR + RT / 2, s); return [q[0], HY + .5, q[1]]; }, .5, 24, 6, M.metal);
+        /* a warm graze down the fluting from under its cap */
+        for (var gs = 0; gs < 4; gs++) { var ga = arc(RR - 3, gs / 4 + .02), gb = arc(RR - 3, (gs + 1) / 4 - .02); line([ga[0], HY - 3, ga[1]], [gb[0], HY - 3, gb[1]], 9); }
         /* its back, travertine, is a second display: one shelf, one bag */
         rbox(CX - 15, 40, RC - RR - RT - 7, CX + 15, 41.8, RC - RR - RT + .6, .4, M.stone, 10);
         piece('hero-wall-bag', 'none');
@@ -397,6 +405,30 @@
     T.lobby();
     T.windows();
 
+    /* lamps at people height: brass sconces on the fins of both niches, three brass pendants over the cash block,
+       a floor lamp beside the chair */
+    var LAMPS = [];
+    piece('sconces', 'none');
+    [[22, 263.5, 1], [22, 314.5, 1], [W - 22, 231.5, -1], [W - 22, 278.5, -1]].forEach(function (q) {
+      var x = q[0], z = q[1], n = q[2], xc = x + n * 5.4;
+      box(Math.min(x, x + n * 1.2), 60, z - 1.3, Math.max(x, x + n * 1.2), 72, z + 1.3, M.metal, 30);
+      K.rodX(Math.min(x + n * 1.2, xc), Math.max(x + n * 1.2, xc), 66, z, .35, M.metal, 6);
+      lathe(xc, z, [[3.4, 62], [4, 71], [3.8, 71.2], [3.2, 62.2]], 32, M.shade, { step: 99 });
+      lathe(xc, z, [[3.44, 61.8], [3.44, 62.4]], 32, M.metal, { step: 99 });
+      glow(xc, 66, z, 26, .14); LAMPS.push([xc, 66, z]);
+    });
+    piece('pendants', 'none');
+    [184, 215, 246].forEach(function (x) {
+      var y = 78, z = 66;
+      K.rodY(x, z, y + 9, H, .15, M.metal, 4);
+      lathe(x, z, [[0, y + 9], [1.4, y + 9], [8, y + .4], [7.6, y], [.8, y + 8.4]], 40, M.metal, { step: 99 });
+      lathe(x, z, [[0, y + 1], [6.4, y + .3], [0, y]], 20, M.shade, { step: 99 });
+      glow(x, y - 4, z, 34, .12); LAMPS.push([x, y - 2, z]);
+    });
+    piece('floor-lamp', 'round');
+    K.floorLamp(46, 114, 58); foot(46, 114, 9, .4); glow(46, 62, 114, 30, .14); LAMPS.push([46, 60, 114]);
+    LAMPS.forEach(function (p) { fspot(p, 480, .5, .8); });
+
     /* ---------------- ceiling and what hangs from it ---------------- */
     group('furn'); piece('ceiling', 'none');
     T.ceiling();
@@ -447,13 +479,15 @@
         ['cream', 'Lime cream', '#f0e6d2', { paint: '#f0e6d2' }],
         ['haldi', 'Pale turmeric', '#eedcb2', { paint: '#eedcb2' }],
         ['lime', 'Warm limewash', '#d9c49e', { paint: '#d9c49e' }],
-        ['ivory', 'Warm ivory limewash', '#e7dbc3', { paint: '#e7dbc3' }]
+        ['ivory', 'Warm ivory limewash', '#e7dbc3', { paint: '#e7dbc3' }],
+        ['taupe', 'Warm taupe limewash', '#8c7a67', { paint: '#8c7a67' }]
       ] },
       { id: 'feature', name: 'Plinths and linings', note: 'The plinths, fins and headers, or the lining of the almirahs', opts: [
         ['chalk', 'Chalk white', '#f3f2ee', { feature: '#f3f2ee', featureGrain: 0 }],
         ['putty', 'Putty', '#e3ded4', { feature: '#e3ded4', featureGrain: 0 }],
         ['ivory', 'Ivory', '#ece1cb', { feature: '#ece1cb', featureGrain: 0 }],
-        ['oxide', 'Red oxide', '#9a4a36', { feature: '#9a4a36', featureGrain: 0 }]
+        ['oxide', 'Red oxide', '#9a4a36', { feature: '#9a4a36', featureGrain: 0 }],
+        ['walnut', 'Dark walnut', '#3e2a1e', { feature: '#3e2a1e', featureGrain: .8 }]
       ] },
       { id: 'floor', name: 'Floor', note: 'Stone, microcement or red oxide', opts: [
         ['stone', 'Honed travertine', ['#cdbb9d', '#b8a383'], { floor: '#cdbb9d', floorB: '#b8a383', floorKind: 2 }],
@@ -461,7 +495,8 @@
         ['grey', 'Grey microcement', ['#c9c6c0', '#b3afa8'], { floor: '#c9c6c0', floorB: '#b3afa8', floorKind: 9 }],
         ['oxblood', 'Honed oxblood', ['#4f1d16', '#3b140f'], { floor: '#4f1d16', floorB: '#3b140f', floorKind: 15 }],
         ['oxide', 'Red oxide', ['#8f3b2a', '#6f2a1d'], { floor: '#8f3b2a', floorB: '#6f2a1d', floorKind: 9 }],
-        ['black', 'Black oxide', ['#2b2826', '#1c1a19'], { floor: '#2b2826', floorB: '#1c1a19', floorKind: 9 }]
+        ['black', 'Black oxide', ['#2b2826', '#1c1a19'], { floor: '#2b2826', floorB: '#1c1a19', floorKind: 9 }],
+        ['smoked', 'Smoked oak', ['#3a2a1e', '#2f2218'], { floor: '#3a2a1e', floorB: '#2f2218', floorKind: 1 }]
       ] },
       { id: 'wood', name: 'Timber', note: 'The chair and the doors, or the display tables and the platform', opts: [
         ['ash', 'Pale ash', '#d9c8a8', { wood: '#d9c8a8', woodGrain: .7 }],
@@ -473,14 +508,16 @@
         ['white', 'White lacquer', '#f2f1ed', { joinery: '#f2f1ed', joineryGrain: 0 }],
         ['black', 'Black stain', '#211f1d', { joinery: '#211f1d', joineryGrain: .4 }],
         ['teak', 'Teak', '#6e4526', { joineryGrain: 1, joinery: '#6e4526' }],
-        ['rosewood', 'Rosewood', '#4a2a1c', { joinery: '#4a2a1c', joineryGrain: 1 }]
+        ['rosewood', 'Rosewood', '#4a2a1c', { joinery: '#4a2a1c', joineryGrain: 1 }],
+        ['walnut', 'Walnut', '#4e3222', { joinery: '#4e3222', joineryGrain: 1 }]
       ] },
       { id: 'seats', name: 'Upholstery', note: 'The seat pads, or the pink silks', opts: [
         ['boucle', 'Ivory boucle', '#eeebe4', { sofa: '#eeebe4', sheen: .4, gloss: 0 }],
         ['oat', 'Oatmeal', '#d6ccba', { sofa: '#d6ccba', sheen: .4, gloss: 0 }],
         ['rani', 'Rani pink silk', '#d23a6e', { sofa: '#d23a6e', sheen: 1.1, gloss: .15 }],
         ['rose', 'Deep rose silk', '#b5285a', { sofa: '#b5285a', sheen: 1.1, gloss: .15 }],
-        ['jewel', 'Jewel rani', '#8f2450', { sofa: '#8f2450', sheen: 1, gloss: .1 }]
+        ['jewel', 'Jewel rani', '#8f2450', { sofa: '#8f2450', sheen: 1, gloss: .1 }],
+        ['velvet', 'Rust velvet', '#5a2618', { sofa: '#5a2618', sheen: 1, gloss: .05 }]
       ] },
       { id: 'accent', name: 'Accent cloth', note: 'The hero coat and bags, or the crimson silks and bolsters', opts: [
         ['camel', 'Camel', '#8a6240', { accent: '#8a6240' }],
@@ -513,9 +550,9 @@
       ] }
     ],
     looks: [
-      { id: 'gallery', name: 'Gallery white', line: 'Travertine plinths at three heights, single garments on bronze rails before a curved tobacco plaster screen, a honed stone floor, ivory wool curtains and track spots',
-        set: { paint: 'ivory', feature: 'chalk', floor: 'stone', wood: 'ash', joinery: 'white', seats: 'boucle', accent: 'camel', stone: 'travertine', print: 'madder', fittings: 'bronze', light: 'white' },
-        extra: { trim: '#fafaf8', linen: '#ebe6dc', fabric: '#8e8b86', drape: '#e6dfcf', pot: '#3b3936', ceramic: '#f1efea', sanitary: '#c9cccc', cane: '#c9b08a', c1: '#4a3428', art: ['#ece9e2', '#1c1c1c', '#b9a58a'], mix: [1.12, .5, .5], glaze: .5, night: { day: .004, lamps: 2.5, accent: 2.4, exposure: .95 }, exposure: 1 } }
+      { id: 'gallery', name: 'Walnut atelier', line: 'Walnut-lined bays on warm taupe limewash, travertine plinths at three heights, one camel coat before a curved fluted oxblood screen, smoked oak, brass sconces and pendants, oxblood velvet curtains',
+        set: { paint: 'taupe', feature: 'walnut', floor: 'smoked', wood: 'rosewood', joinery: 'walnut', seats: 'velvet', accent: 'camel', stone: 'travertine', print: 'madder', fittings: 'brass', light: 'warm' },
+        extra: { trim: '#b3a28c', linen: '#e8e0d0', fabric: '#5e4b3c', drape: '#4a1c18', pot: '#3b3936', ceramic: '#f1efea', sanitary: '#c9cccc', cane: '#c9b08a', c1: '#2c150f', art: ['#e6d6b8', '#4a1a14', '#b8894a'], mix: [1.12, .5, .5], glaze: .5, night: { day: .004, lamps: 2.5, accent: 2.4, exposure: .95 }, exposure: 1 } }
     ]
   };
 
