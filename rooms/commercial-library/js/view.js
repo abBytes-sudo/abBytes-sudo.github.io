@@ -308,7 +308,7 @@
       return out;
     }
     function kindOf() {
-      return { floor: clamp(Math.round(+look.floorKind || 0), 0, 11), rug: clamp(Math.round(+(look.rug && look.rug.kind) || 0), 0, 4),
+      return { floor: clamp(Math.round(+look.floorKind || 0), 0, 13), rug: clamp(Math.round(+(look.rug && look.rug.kind) || 0), 0, 4),
         tileA: clamp(Math.round(+((look.tileA || {}).kind) || 0), 0, 7), tileB: clamp(Math.round(+((look.tileB || {}).kind) || 0), 0, 7) };
     }
     function kindsFrom(k, prev, from) {
@@ -683,7 +683,11 @@
         'c*=1.-.2*smoothstep(17.8,17.95,max(t.x,t.y));return vec4(c,.62);}' +
         /* the commercial floors: 6 chequered marble, 7 patterned cement tiles, 8 carpet tiles, 9 polished concrete,
            10 small mosaic (one-inch tesserae, a dark cross of four every eight) */
-        'if(k>5.5){if(k>10.5){vec2 q=p/2.;vec2 f=fract(q)-.5;float d=length(f),fw=max(fwidth(q.x),fwidth(q.y)),near=1.-smoothstep(.15,.5,fw);float stud=(1.-smoothstep(.27,.33,d))*near;float rim=smoothstep(.24,.3,d)*(1.-smoothstep(.3,.36,d))*near;vec3 c=A*(.94+.08*fbm(p*.05))*(1.+.12*stud-.2*rim);vec2 t=abs(fract(p/39.4)-.5);c*=1.-.25*smoothstep(.494,.499,max(t.x,t.y));return vec4(c,.12+.1*stud);}' +
+        'if(k>5.5){if(k>12.5){vec2 id=floor(p/12.),f=fract(p/12.),e=min(f,1.-f)*12.;float h=hash(id);vec3 c=mix(A,B,mod(id.x+id.y,2.))*(.97+.06*h)*(.99+.02*noise(p*.7+h*9.));float jn=min(e.x,e.y),j=1.-smoothstep(.03,.09,jn);c=mix(c,vec3(.13,.12,.11),j*.85);return vec4(c,.55*(1.-j));}' +
+        /* 13 flat glazed chequer: A and B in 12 in squares, plain, a thin dark joint, a little gloss */
+        'if(k>11.5){float h=hash(floor(p/12.));vec3 c=mix(A,B,.35*fbm(p*.9+h*13.)+.25*step(.72,noise(p*4.1+h*7.)))*(.95+.08*h)*(.97+.06*noise(p*2.3));vec2 t=abs(fract(p/12.)-.5);c*=1.-.08*smoothstep(.493,.499,max(t.x,t.y));return vec4(c,.04);}' +
+        /* 12 cork tile: matte, fine granules, 12 in tiles with faint joints (the yoga studio) */
+        'if(k>10.5){vec2 q=p/2.;vec2 f=fract(q)-.5;float d=length(f),fw=max(fwidth(q.x),fwidth(q.y)),near=1.-smoothstep(.15,.5,fw);float stud=(1.-smoothstep(.27,.33,d))*near;float rim=smoothstep(.24,.3,d)*(1.-smoothstep(.3,.36,d))*near;vec3 c=A*(.94+.08*fbm(p*.05))*(1.+.12*stud-.2*rim);vec2 t=abs(fract(p/39.4)-.5);c*=1.-.25*smoothstep(.494,.499,max(t.x,t.y));return vec4(c,.12+.1*stud);}' +
         /* 11 rubber stud tile: raised round studs on a 2 in grid, 39.4 in tiles (the sneaker store) */
         'if(k>9.5){vec2 id=floor(p),f=fract(p)-.5;float fw=max(fwidth(p.x),fwidth(p.y)),near=1.-smoothstep(.22,.7,fw);float h=mix(.5,hash(id),near);vec3 c=mix(A,B,.6*h)*(.96+.08*mix(.5,hash(id+3.1),near));vec2 m8=abs(mod(id,8.)-4.);float fl=step(abs(m8.x+m8.y-1.),.1);c=mix(c,vec3(.035,.033,.03),fl*mix(.16,1.,near));float g=smoothstep(.41,.48,max(abs(f.x),abs(f.y)))*near;c=mix(c,B*.6,g);return vec4(c,.3*(1.-g));}' +
         'if(k<6.5){vec2 id=floor(p/18.);float ch=mod(id.x+id.y,2.);vec3 ba=mix(A,B,ch),ve=mix(ba,mix(B,A,ch),.45);vec3 c=marble(p+vec2(hash(id),hash(id+7.3))*300.,ba,ve,26.,.4);c*=.97+.06*hash(id+1.7);vec2 t=abs(fract(p/18.)-.5);c*=1.-.22*smoothstep(.49,.499,max(t.x,t.y));return vec4(c,.8);}' +
