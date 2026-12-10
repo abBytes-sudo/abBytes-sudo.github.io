@@ -146,3 +146,25 @@
   .rv-pks.e4{grid-template-columns:1fr;gap:12px}
   .rv-pk.own{display:flex}
 }
+
+/* room mode: Single look vs Full configurator */
+.rv-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.rv-mode button{position:relative;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;border:1px solid var(--hair);background:var(--glass);text-align:left;transition:border-color .25s,background .25s,box-shadow .25s,transform .25s}
+.rv-mode b{font-size:15.5px}
+.rv-mode button>span{font-size:13.5px;color:var(--dim);line-height:1.35}
+.rv-mode i{font-style:normal;font-size:13px;font-weight:650;color:var(--gold)}
+.rv-mode button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:var(--glass2)}
+.rv-mode button[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;font-size:13px;font-weight:700;color:var(--gold)}
+.rv-mode.chg button[aria-pressed=true]{animation:rvm .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes rvm{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.rv-sw.multi button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--gold)}
+.rv-sw button.no{animation:rvno .3s}
+@keyframes rvno{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.rv-note b{color:var(--ink);white-space:nowrap}
+.rv-th{position:relative}
+.rv-tag{position:absolute;top:10px;left:10px;padding:3px 7px;border-radius:99px;background:rgba(10,8,14,.82);color:#f4f1ea;font:600 10.5px/1.2 var(--f);font-style:normal}
+.rv-cfg{margin:-14px 0 22px}
+.rv-add{transition:transform .25s}
+.rv-add.on{animation:rvm .42s}
+@media (prefers-reduced-motion:reduce){.rv-mode.chg button[aria-pressed=true],.rv-sw button.no,.rv-add.on{animation:none}}
+@media (max-width:760px){.rv-mode{grid-template-columns:1fr}}

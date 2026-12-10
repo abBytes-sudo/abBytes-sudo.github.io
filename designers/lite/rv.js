@@ -14,7 +14,7 @@
   var build = sec.querySelector('.build'); build.parentNode.insertBefore(box, build.nextSibling);
   var keep = [sec.querySelector('.lcust'), sec.querySelector('.lx')];         /* the custom-3D line and the extras travel with the layout */
   var keepHome = keep.map(function (e) { return e && { p: e.parentNode, n: e.nextSibling }; });
-  var cur = '', pkg = '', ui = { lim: 0 };
+  var cur = '', pkg = '', ui = { lim: 0 }, chg = '';
 
   function live() {
     var all = S.rooms(), f = FEATURED.map(function (n) { return all.filter(function (r) { return r.name === n; })[0]; }).filter(Boolean);
@@ -25,12 +25,13 @@
   function receipt(title) {
     var L = S.last();
     return '<div class="rv-rc"><span class="rv-k">' + (title || 'Your scope') + '</span><ul>' + L.lines.map(function (l) {
-      return '<li><span>' + esc(l[0]) + '</span><b>' + (l[2] ? 'from ' : '') + money(l[1]) + '</b></li>'; }).join('') + '</ul>' +
+      return '<li><span>' + esc(l[0]) + '</span><b>' + (l[2] ? 'from ' : '') + (l[4] || money(l[1])) + '</b></li>'; }).join('') + '</ul>' +
       '<div class="rv-tot"><small>Total, one time</small><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b></div>' +
       '<a class="pill w" href="#enquiry">Send my pick</a></div>';
   }
+  function tag(r) { var a = S.sel(r); return a.length > 1 ? 'Configurator · ' + a.length : '1 look'; }
   function thumb(r, attr, extra) {
-    return '<button type="button" class="rv-th' + (S.has(r.name) ? ' on' : '') + (extra || '') + '" ' + attr + '="' + esc(r.name) + '"><img src="' + esc(S.still(r)) + '" alt="" loading="lazy" width="700" height="525"><span>' + esc(r.short) + '</span></button>';
+    return '<button type="button" class="rv-th' + (S.has(r.name) ? ' on' : '') + (extra || '') + '" ' + attr + '="' + esc(r.name) + '"><img src="' + esc(S.still(r)) + '" alt="" loading="lazy" width="700" height="525"><span>' + esc(r.short) + '</span>' + (S.has(r.name) ? '<em class="rv-tag">' + tag(r) + '</em>' : '') + '</button>';
   }
 
   /* A. one room at a time */
@@ -38,13 +39,17 @@
   function showcase(onLabel) {
     var rs = live(); if (!cur || !rs.some(function (r) { return r.name === cur; })) cur = rs[0] && rs[0].name; var r = rs.filter(function (x) { return x.name === cur; })[0]; if (!r) return '';
     var on = S.has(r.name), sel = S.sel(r), k = S.lk(r.name);
-    var looks = r.lookList.length > 1 ? '<div class="rv-sw">' + r.lookList.map(function (l, i) {
-      return '<button type="button" data-a-look="' + i + '" aria-pressed="' + (on ? sel.indexOf(i) >= 0 : i === k) + '"><i style="' + S.dot(l) + '"></i>' + esc(l[0]) + '</button>'; }).join('') + '</div>' +
-      '<p class="rv-note">' + (on ? 'Tap a look to add or drop it. One look is in the price; each extra look +' + money(S.perLook()) + '.' : 'Tap a look to see it.') + '</p>' : '';
+    var n = r.lookList.length, full = sel.length > 1, pl = S.perLook(), xs = (sel.length - 1) * pl, anim = chg === r.name ? ' chg' : ''; chg = '';
+    var looks = n > 1 ? '<div class="rv-mode' + anim + '" role="group" aria-label="How the ' + esc(r.short.toLowerCase()) + ' goes on your site">' +
+      '<button type="button" data-a-mode="one" aria-pressed="' + !full + '"><b>Single look</b><span>One look, fixed on your site · included</span></button>' +
+      '<button type="button" data-a-mode="full" aria-pressed="' + full + '"><b>Full configurator</b><span>Visitors switch looks live · +' + money(pl) + ' per extra look</span><i>All ' + n + ' looks +' + money((n - 1) * pl) + '</i></button></div>' +
+      '<div class="rv-sw' + (full ? ' multi' : '') + '">' + r.lookList.map(function (l, i) {
+        return '<button type="button" data-a-look="' + i + '" aria-pressed="' + (sel.indexOf(i) >= 0) + '"><i style="' + S.dot(l) + '"></i>' + esc(l[0]) + '</button>'; }).join('') + '</div>' +
+      '<p class="rv-note">' + (full ? 'Your visitors switch between these live. Drop any you don\u2019t want: \u2212' + money(pl) + ' each. <b>' + sel.length + ' looks · +' + money(xs) + '</b>' : 'Pick the one look that goes on your site.') + '</p>' : '';
     return '<div class="rv-main"><div class="rv-big"><img src="' + esc(S.still(r).replace(/-700\.webp/, '-1400.webp')) + '" data-fb="' + esc(r.pic) + '" alt="' + esc(r.short) + '" width="1400" height="1050">' +
       (r.open ? '<button class="pill w s" type="button" data-v3d="' + esc(r.name) + '">View in 3D <i aria-hidden="true">⤢</i></button>' : '') + '</div>' +
       '<div class="rv-head"><div><h3>' + esc(r.short) + '</h3><span>' + esc(sub(r)) + '</span></div>' +
-      (on ? '<button class="pill l rv-add on" type="button" data-a-add>' + onLabel + '</button>' : '<button class="pill w rv-add" type="button" data-a-add>Add to your scope · +' + money(nextAdd()) + '</button>') + '</div>' + looks +
+      (on ? '<button class="pill l rv-add on" type="button" data-a-add>' + onLabel + '</button>' : '<button class="pill w rv-add" type="button" data-a-add>Add to your scope · +' + money(nextAdd() + xs) + '</button>') + '</div>' + looks +
       '<div class="rv-strip" data-keep-x="a">' + rs.map(function (x) { return thumb(x, 'data-a-room', x.name === cur ? ' cur' : ''); }).join('') + '</div></div>';
   }
   /* B. packages first */
@@ -64,7 +69,8 @@
     { id: 'g', name: 'Signature', say: 'Living room and bedroom in 3D', rooms: FEATURED.slice(0, 2), top: 1 },
     { id: 'x', name: 'Showcase', say: 'Living room, bedroom, island kitchen and master bathroom in 3D', rooms: FEATURED.slice(0, 4) }];
   function pkOf() {
-    var on = S.rooms().filter(function (r) { return S.has(r.name); }).map(function (r) { return r.name; }).sort().join('|');
+    var pk = S.rooms().filter(function (r) { return S.has(r.name); }); if (pk.some(function (r) { return S.sel(r).length > 1; })) return 'own';
+    var on = pk.map(function (r) { return r.name; }).sort().join('|');
     var p = PE.filter(function (x) { return x.rooms.slice().sort().join('|') === on; })[0]; return p ? p.id : 'own';
   }
   function E() {
@@ -73,8 +79,8 @@
       return '<button type="button" class="rv-pk' + (at === p.id ? ' on' : '') + '" data-e-pk="' + p.id + '" aria-pressed="' + (at === p.id) + '">' + (p.top ? '<em>Most picked</em>' : '') + '<b>' + p.name + '</b><strong>' + money(S.sitePrice(p.rooms.length)) + '</strong><span>' + p.say + '</span></button>'; }).join('') +
       '<button type="button" class="rv-pk own' + (at === 'own' ? ' on' : '') + '" data-e-own aria-pressed="' + (at === 'own') + '"><b>Build your own</b><span>Any rooms, any looks. Pick them below.</span></button>';
     var L = S.last();
-    return '<div class="rv-pks e4">' + tiles + '</div><div class="rv-a rv-e">' + main + receipt() + '</div>' +
-      '<div class="rv-tb rv-stick rv-eb"><span>' + esc(L.lines[0][0]) + '</span><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div>';
+    return '<div class="rv-pks e4">' + tiles + '</div><p class="rv-own rv-cfg">Make any room a live configurator for +' + money(S.perLook()) + ' per extra look.</p><div class="rv-a rv-e">' + main + receipt() + '</div>' +
+      '<div class="rv-tb rv-stick rv-eb"><span>' + esc(L.lines[0][0]) + (S.count() ? ' · ' + S.count() + ' 3D room' + (S.count() > 1 ? 's' : '') : '') + '</span><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div>';
   }
   /* C. the menu */
   function C() {
@@ -114,10 +120,15 @@
   box.addEventListener('click', function (e) {
     var t = e.target, b;
     if ((b = t.closest('[data-a-room]'))) { cur = b.getAttribute('data-a-room'); draw(); return; }
-    if ((b = t.closest('[data-e-pk]'))) { var pe = PE.filter(function (p) { return p.id === b.getAttribute('data-e-pk'); })[0]; if (pe.rooms[0]) cur = pe.rooms[0]; S.setMany(pe.rooms); return; }
+    if ((b = t.closest('[data-e-pk]'))) { var pe = PE.filter(function (p) { return p.id === b.getAttribute('data-e-pk'); })[0]; if (pe.rooms[0]) cur = pe.rooms[0]; S.rooms().forEach(function (r) { if (pe.rooms.indexOf(r.name) >= 0 && S.sel(r).length > 1) S.setSel(r.name, [S.lk(r.name)]); }); S.setMany(pe.rooms); return; }
     if (t.closest('[data-e-own]')) { var mn = box.querySelector('.rv-main'); if (mn) mn.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (t.closest('[data-a-add]')) { S.set(cur, !S.has(cur)); return; }
-    if ((b = t.closest('[data-a-look]'))) { var i = +b.getAttribute('data-a-look'); if (S.has(cur)) S.pickLook(cur, i); else S.setLook(cur, i); return; }
+    if ((b = t.closest('[data-a-mode]'))) { var rr = S.rooms().filter(function (x) { return x.name === cur; })[0]; if (!rr) return; chg = cur;
+      if (b.getAttribute('data-a-mode') === 'full') S.setSel(cur, rr.lookList.map(function (l, i) { return i; })); else S.setSel(cur, [S.lk(cur)]); return; }
+    if ((b = t.closest('[data-a-look]'))) { var i = +b.getAttribute('data-a-look'), rm = S.rooms().filter(function (x) { return x.name === cur; })[0], a = S.sel(rm).slice();
+      if (a.length < 2) { S.setSel(cur, [i]); S.setLook(cur, i); return; }                         /* single look: pick one */
+      var at = a.indexOf(i); if (at >= 0) { if (a.length <= 2) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; } a.splice(at, 1); } else a.push(i);
+      S.setSel(cur, a.sort(function (x, y) { return x - y; })); if (at < 0) S.setLook(cur, i); return; }
     if ((b = t.closest('[data-b-pk]'))) {
       pkg = b.getAttribute('data-b-pk'); var n = PK.filter(function (p) { return p.id === pkg; })[0].n;
       var now = live().filter(function (r) { return S.has(r.name); }).map(function (r) { return r.name; });

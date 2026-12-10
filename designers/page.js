@@ -134,6 +134,9 @@
   function byName(n) { for (var i = 0; i < ALL.length; i++) if (ALL[i].name === n) return ALL[i]; return null; }
   function pickedRooms() { return ALL.filter(function (r) { return r.live && state.picked[r.name]; }); }
   function sitePrice(m) { return m <= 0 ? 5000 : m === 1 ? 8000 : m === 2 ? 10000 : 12000 + (m - 3) * 1500; }   /* 4th room on: +₹1,500 each (decided 11 Dec) */
+  var ITEM = !!w.ITEMISED_CART;   /* the short page itemises rooms: ladder step + extra looks, and names the mode */
+  function stepOf(i) { return sitePrice(i + 1) - sitePrice(i); }
+  function modeWords(r) { var n = r.lookList.length, a = selOf(r); return n < 2 ? '1 look' : a.length < 2 ? '1 look' : 'configurator, ' + a.length + ' looks'; }
   function roomWords(m) { return m === 0 ? 'no 3D room' : m + ' 3D room' + (m > 1 ? 's' : ''); }
 
   /* ---- the cart's memory: kept on this device only ---- */
@@ -363,13 +366,19 @@
     });
     var extra = 0; picked.forEach(function (r) { extra += Math.max(0, selOf(r).length - 1); });
     if (extra) { lines.splice(1, 0, ['Extra look' + (extra > 1 ? 's' : '') + ' × ' + extra, extra * perLook(), false]); total += extra * perLook(); }
+    if (ITEM) {
+      var rl = picked.map(function (r, i) { var x = Math.max(0, selOf(r).length - 1) * perLook();
+        return [r.short + ' · ' + modeWords(r), stepOf(i) + x, false, 'room', money(stepOf(i)) + (x ? ' + ' + money(x) : '')]; });
+      lines = [[(th.custom ? 'Site' : th.name + ' theme'), sitePrice(0), false]].concat(rl, lines.slice(1).filter(function (l) { return !/^Extra look/.test(l[0]); }));
+    }
     var pre = from ? 'from ' : '';
     var extras = addOnList().filter(function (a) { return a.on; }).length;
     last = { lines: lines, total: total, from: from, extras: extras, rooms: picked.map(function (r) { return r.short; }),
       roomsFull: picked.map(function (r) { var n = r.lookList.length, a = lookNames(r); return r.short + (n > 1 ? (a.length === n ? ' (all ' + n + ' looks)' : ' (' + a.join(', ') + ')') : ''); }),
-      roomsSay: picked.map(function (r) { var n = r.lookList.length, a = lookNames(r); return r.short + (n > 1 ? (a.length === n ? ' with all ' + n + ' looks' : ' in ' + and(a)) : ''); }) };
+      roomsSay: picked.map(function (r) { var n = r.lookList.length, a = lookNames(r); if (ITEM) return r.short + ': ' + (n > 1 && a.length > 1 ? 'full configurator, ' + (a.length === n ? 'all ' + n : a.length) + ' looks' : n > 1 ? 'one look, ' + lc(a[0]) : 'one look');
+        return r.short + (n > 1 ? (a.length === n ? ' with all ' + n + ' looks' : ' in ' + and(a)) : ''); }) };
     $$('[data-out=lines]').forEach(function (ul) {
-      ul.innerHTML = lines.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><b>' + (l[2] ? 'from ' : '') + money(l[1]) + '</b></li>'; }).join('');
+      ul.innerHTML = lines.map(function (l) { return '<li><span>' + esc(l[0]) + '</span><b>' + (l[2] ? 'from ' : '') + (l[4] || money(l[1])) + '</b></li>'; }).join('');
     });
     $$('[data-out=roomlist]').forEach(function (e) { e.textContent = m ? last.roomsFull.join(', ') : 'none yet'; });
     $$('[data-out=count]').forEach(function (e) { e.textContent = countWords(); });
@@ -419,9 +428,9 @@
     if (!m) h += '<p class="c-none">None yet. The site works without them; each room makes it turn in 3D.</p>';
     picked.forEach(function (r, ri) {
       var a = selOf(r), n = r.lookList.length, extra = Math.max(0, a.length - 1), key = 'r' + ri;
-      var sub = n > 1 ? (a.length === 1 ? esc(r.lookList[a[0]][0]) + ' · tap dots to add looks' : (a.length === n ? 'All ' + n : a.length) + ' looks · visitors switch them') : r.one ? 'One look · more looks coming' : 'As shown in the library';
+      var sub = ITEM ? (n > 1 && a.length > 1 ? 'Configurator · ' + a.length + ' looks, visitors switch them' : '1 look' + (n > 1 ? ' · ' + esc(r.lookList[a[0]][0]) : '')) : n > 1 ? (a.length === 1 ? esc(r.lookList[a[0]][0]) + ' · tap dots to add looks' : (a.length === n ? 'All ' + n : a.length) + ' looks · visitors switch them') : r.one ? 'One look · more looks coming' : 'As shown in the library';
       h += '<div class="c-room" data-card="' + esc(r.name) + '"><img src="' + esc(lookStill(r, state.lk[r.name] || 0)) + '" data-fb="' + esc(r.pic) + '" alt="" width="72" height="54"><div class="c-rm">' +
-        '<div class="c-r"><span><b>' + esc(r.short) + '</b><small>' + sub + '</small></span><b class="c-p">' + (extra ? '+' + money(extra * perLook()) : '') + '</b></div>';
+        '<div class="c-r"><span><b>' + esc(r.short) + '</b><small>' + sub + '</small></span><b class="c-p">' + (ITEM ? money(stepOf(ri)) + (extra ? ' + ' + money(extra * perLook()) : '') : extra ? '+' + money(extra * perLook()) : '') + '</b></div>';
       if (n > 1) h += '<div class="dots" role="group" aria-label="Looks for the ' + esc(r.short.toLowerCase()) + ' on your site">' + r.lookList.map(function (l, i) {
         return '<button type="button" data-pl="' + i + '" data-ck="' + key + 'l' + i + '" aria-label="' + esc(l[0]) + '" title="' + esc(l[0]) + (i ? ' (+₹' + inr(perLook()) + ')' : '') + '" aria-pressed="' + (a.indexOf(i) >= 0) + '" style="' + dotStyle(l) + '"></button>';
       }).join('') + '</div>';
@@ -527,7 +536,8 @@
     count: function () { return pickedRooms().length; },
     sitePrice: sitePrice, perLook: perLook, money: money, esc: esc,
     still: function (r) { return lookStill(r, state.lk[r.name] || 0); },
-    lk: function (n) { return state.lk[n] || 0; }, sel: selOf, setLook: setLook, pickLook: pickLook, dot: dotStyle,
+    lk: function (n) { return state.lk[n] || 0; }, sel: selOf,
+    setSel: function (n, a) { state.sel[n] = a; paintCard(n); calc(); }, setLook: setLook, pickLook: pickLook, dot: dotStyle,
     last: function () { return last; }
   };
 
