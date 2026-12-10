@@ -130,3 +130,19 @@
   .rv-tb b{flex:1}
   .rv-sw-bar{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
 }
+
+/* E: packages row (with a quieter "Build your own"), then the showcase and its receipt */
+.rv-pks.e4{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);margin-bottom:26px}
+.rv-pk.own{background:transparent;border-style:dashed;justify-content:center}
+.rv-pk.own b{font-size:17px}
+.rv-pk.on.own{border-style:solid}
+.rv-eb{display:none}
+@media (max-width:980px){
+  .rv-pks.e4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rv-e .rv-rc{display:none}
+  .rv-eb{display:flex}
+}
+@media (max-width:760px){
+  .rv-pks.e4{grid-template-columns:1fr;gap:12px}
+  .rv-pk.own{display:flex}
+}

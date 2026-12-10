@@ -5,7 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050408">
+<meta name="theme-color" content="#f3eee5">
+<script>(function(){var t='';try{t=new URLSearchParams(location.search).get('theme')||'';if(t==='light'||t==='dark')localStorage.setItem('abb-theme',t);else t=localStorage.getItem('abb-theme')||'';}catch(e){}if(t!=='dark')document.documentElement.classList.add('light');})();</script>
 <title>A portfolio your clients can walk through · abBytes · Infinite Systems</title>
 <meta name="description" content="A portfolio website for interior designers and architects, ready for clients and employers on phone and desktop, with 3D rooms they turn and restyle. ₹5,000 once, ₹0 a month, ready in 3–5 working days.">
 <meta property="og:type" content="website">
@@ -21,9 +22,11 @@
 <link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../page.css?v=26">
-<link rel="stylesheet" href="lite.css?v=3">
-<link rel="stylesheet" href="rv.css?v=2">
+<link rel="stylesheet" href="../page.css?v=27">
+<link rel="stylesheet" href="lite.css?v=4">
+<link rel="stylesheet" href="rv.css?v=3">
+<link rel="stylesheet" href="../lite-light/auto.css?v=2">
+<link rel="stylesheet" href="../lite-light/light.css?v=3">
 </head>
 <body class="lite">
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.className+=" fx";setTimeout(function(){if(!window.FX)document.documentElement.classList.remove("fx")},2500)}</script>
@@ -31,9 +34,9 @@
 <div class="neb" aria-hidden="true"><i></i><i></i><i></i></div>
 <a class="skip" href="#build">Skip to the price</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#top"><img src="../img/brand/lockup-horizontal.svg" alt="abBytes · Infinite Systems" width="141" height="40"></a>
+  <a class="brand" href="#top"><img data-logo="lockup-horizontal" src="../img/brand/lockup-horizontal-light.svg" alt="abBytes · Infinite Systems" width="141" height="40"></a>
   <nav aria-label="On this page"><a href="#why">Why it works</a><a href="#themes">Themes</a><a href="#build">3D rooms</a><a href="#steps">How it works</a><a href="#faq">Questions</a></nav>
-  <a class="pill l s" href="#build">Build yours</a>
+  <button class="thm" type="button" data-thm aria-label="Switch to dark"></button><a class="pill l s" href="#build">Build yours</a>
 </div></header>
 <main id="top">
 
@@ -70,7 +73,7 @@
     <div class="lt3" data-rv>
       <div><img src="../img/r-kitchen.webp?v=16" alt="" loading="lazy" width="1400" height="1050"><b>They walk through it</b><span>Rooms they turn, restyle and see at night, instead of a PDF they skim.</span></div>
       <div><img src="../img/p-studio.webp?v=15" alt="" loading="lazy" width="390" height="844" class="ph"><b>One link, everywhere</b><span>WhatsApp, Instagram, your CV, LinkedIn. Clients and employers open it anywhere.</span></div>
-      <div><img src="../img/brand/mark.svg" alt="" loading="lazy" width="56" height="56" class="mk"><b>Yours, ₹0 a month</b><span>Set up in your name. No hosting bill, no subscription.</span></div>
+      <div><img data-logo="mark" src="../img/brand/mark-light.svg" alt="" loading="lazy" width="56" height="56" class="mk"><b>Yours, ₹0 a month</b><span>Set up in your name. No hosting bill, no subscription.</span></div>
     </div>
   </div>
 </section>
@@ -137,7 +140,7 @@
       <li><i>2</i><b>Start</b><span>Within 2 days of getting everything. A short setup call puts it all in your name.</span></li>
       <li><i>3</i><b>Live</b><span>3–5 working days later. Two rounds of changes included. 50% to start, 50% before it goes live.</span></li>
     </ol>
-    <p class="lwho" data-rv><img src="../img/brand/mark.svg" alt="" width="28" height="28"> Built by abBytes · Infinite Systems, New Delhi. 14 rooms in the library, four working themes, buildings modelled from elevations.</p>
+    <p class="lwho" data-rv><img data-logo="mark" src="../img/brand/mark-light.svg" alt="" width="28" height="28"> Built by abBytes · Infinite Systems, New Delhi. 14 rooms in the library, four working themes, buildings modelled from elevations.</p>
   </div>
 </section>
 
@@ -205,7 +208,7 @@
 </main>
 
 <footer class="foot wrap lfoot">
-  <a class="fbrand" href="#top"><img src="../img/brand/lockup-horizontal.svg" alt="abBytes · Infinite Systems" width="148" height="42" loading="lazy"></a>
+  <a class="fbrand" href="#top"><img data-logo="lockup-horizontal" src="../img/brand/lockup-horizontal-light.svg" alt="abBytes · Infinite Systems" width="148" height="42" loading="lazy"></a>
   <a class="full" href="../">Want every detail? See the full page ›</a>
   <details class="vers" data-versions></details>
 </footer>
@@ -248,10 +251,15 @@ window.CART_CTA = 'Send my pick';
 window.LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
 window.THEME_DEMOS = { studio: '../themes/studio-ardh/index.html', atlas: '../themes/atlas/index.html', reel: '../themes/reel/index.html', block: '../themes/block/index.html?palette=a' };
 </script>
-<script src="../bh.js?v=26"></script>
-<script src="../rooms-all.js?v=1796892256"></script>
-<script src="../page.js?v=26"></script>
-<script src="rv.js?v=2"></script>
-<script src="../fx.js?v=26" defer></script>
+<script src="../bh.js?v=27"></script>
+<script src="../rooms-all.js?v=1796894568"></script>
+<script src="../page.js?v=27"></script>
+<script src="rv.js?v=3"></script>
+<script>/* light or dark: the logos and the browser bar follow; the choice is remembered */
+(function(){var h=document.documentElement,b=document.querySelector('[data-thm]');
+function paint(){var l=h.classList.contains('light');document.querySelectorAll('[data-logo]').forEach(function(i){i.src='../img/brand/'+i.getAttribute('data-logo')+(l?'-light':'')+'.svg';});
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#f3eee5':'#050408';if(b)b.setAttribute('aria-label',l?'Switch to dark':'Switch to light');}
+paint();if(b)b.addEventListener('click',function(){h.classList.toggle('light');try{localStorage.setItem('abb-theme',h.classList.contains('light')?'light':'dark');}catch(e){}paint();window.dispatchEvent(new Event('resize'));});})();</script>
+<script src="../fx.js?v=27" defer></script>
 </body>
 </html>

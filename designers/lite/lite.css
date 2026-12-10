@@ -54,3 +54,8 @@
 .lite .h{margin-bottom:clamp(18px,2.4vw,30px)}
 @media (max-width:760px){.lite .sec{padding-block:36px}.lt3 img{display:none}.lite .cpanel{display:none}}
 .lfoot .vers>div{left:auto;right:0}
+/* light/dark toggle in the nav: a moon in light mode, a sun in dark */
+.thm{flex:none;width:40px;height:40px;margin-right:10px;border-radius:50%;border:1px solid var(--hair2);background:var(--glass2);position:relative}
+.thm::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--ink);box-shadow:inset -5px -3px 0 0 var(--ink)}
+.light .thm::before{background:transparent;box-shadow:inset -5px -3px 0 0 var(--ink)}
+html:not(.light) .thm::before{inset:13px;background:var(--gold);box-shadow:0 0 0 3px rgba(244,181,86,.25),0 0 12px rgba(244,181,86,.6)}
