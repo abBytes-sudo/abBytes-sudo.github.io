@@ -145,9 +145,9 @@
   function pickedRooms() { return Object.keys(state.picked).map(byName).filter(function (r) { return r && r.live; }); }   /* in the order they were added */
   /* Live looks (decided 11 Dec): a full configurator is a flat price per room, +₹3,000 for rooms 1–3 and +₹2,000 from the 4th,
      whatever its number of looks. Keeping only some looks costs perLook() each, never more than that flat price. */
-  function capAt(i) { return i < 3 ? 3000 : 2000; }
+  function capAt(i) { return i < 3 ? 1000 : 500; }   /* a configurator room costs this much more than the same room in one look: 3,000->4,000, 2,000->3,000, 1,500->2,000 */
   function posOf(r) { var p = pickedRooms(), i = p.indexOf(r); return i >= 0 ? i : p.length; }
-  function looksCost(r, i) { return Math.min(Math.max(0, selOf(r).length - 1) * perLook(), capAt(i === undefined ? posOf(r) : i)); }
+  function looksCost(r, i) { return selOf(r).length > 1 ? capAt(i === undefined ? posOf(r) : i) : 0; }
   function sitePrice(m) { return m <= 0 ? 5000 : m === 1 ? 8000 : m === 2 ? 10000 : 12000 + (m - 3) * 1500; }   /* 4th room on: +₹1,500 each (decided 11 Dec) */
   var ITEM = !!w.ITEMISED_CART;   /* the short page itemises rooms: ladder step + live looks, and names the mode */
   function stepOf(i) { return sitePrice(i + 1) - sitePrice(i); }
@@ -335,14 +335,14 @@
   function richHint(r) {
     var a = selOf(r), n = r.lookList.length;
     return a.length < 2 ? 'On your site: <b>' + esc(r.lookList[a[0]][0]) + '</b>. Tap a colour to change it.' :
-      '<b>' + (a.length === n ? 'All ' + n : a.length + ' of ' + n) + ' looks live</b>, +' + money(looksCost(r)) + '. Tap a colour to drop it.';
+      '<b>' + (a.length === n ? 'All ' + n : a.length + ' of ' + n) + ' looks live</b>. Tap a colour to hide or show it; the price stays the same.';
   }
   function addLabels() {
     var m = pickedRooms().length;
     $$('[data-addl]').forEach(function (b) { var n = b.getAttribute('data-room'), r = byName(n); if (!r) return;
       b.innerHTML = state.picked[n] ? '<span class="tk" aria-hidden="true">✓</span> Added' : '+ Add · ' + money(sitePrice(m + 1) - sitePrice(m) + looksCost(r, m)); b.title = state.picked[n] ? 'Remove from your scope' : 'Add to your scope'; });
     $$('.room.rich[data-card]').forEach(function (c) { var r = byName(c.getAttribute('data-card')); if (!r) return;
-      $$('[data-capl]', c).forEach(function (e) { e.textContent = '+' + money(capAt(posOf(r))).replace(/<[^>]+>/g, '') + ' · all ' + r.lookList.length + ' live'; });
+      $$('[data-capl]', c).forEach(function (e) { var p = posOf(r); e.textContent = plain(stepOf(p) + capAt(p)) + ' · +' + plain(capAt(p)); }); $$('[data-onel]', c).forEach(function (e) { var p = posOf(r); e.textContent = plain(stepOf(p)); });
       $$('[data-rhint]', c).forEach(function (e) { e.innerHTML = richHint(r); }); });
   }
   function paintCard(name) {
@@ -398,7 +398,7 @@
     if (lk) { lines.splice(1, 0, ['Live looks on ' + lr + ' room' + (lr > 1 ? 's' : ''), lk, false]); total += lk; }
     if (ITEM) {
       var rl = picked.map(function (r, i) { var x = looksCost(r, i);
-        return [r.short + ' · ' + modeWords(r), stepOf(i) + x, false, 'room', money(stepOf(i)) + (x ? ' + ' + money(x) : '')]; });
+        return [r.short + ' · ' + modeWords(r), stepOf(i) + x, false, 'room', money(stepOf(i) + x)]; });
       lines = [[(th.custom ? 'Site' : th.name + ' theme'), sitePrice(0), false]].concat(rl, lines.slice(1).filter(function (l) { return !/^Live looks on/.test(l[0]); }));
     }
     var pre = from ? 'from ' : '';
@@ -461,7 +461,7 @@
       var a = selOf(r), n = r.lookList.length, extra = Math.max(0, a.length - 1), key = 'r' + ri;
       var sub = ITEM ? (n > 1 && a.length > 1 ? 'Configurator · ' + a.length + ' looks, visitors switch them' : '1 look' + (n > 1 ? ' · ' + esc(r.lookList[a[0]][0]) : '')) : n > 1 ? (a.length === 1 ? esc(r.lookList[a[0]][0]) + ' · tap dots to add looks' : (a.length === n ? 'All ' + n : a.length) + ' looks · visitors switch them') : r.one ? 'One look · more looks coming' : 'As shown in the library';
       h += '<div class="c-room" data-card="' + esc(r.name) + '"><img src="' + esc(lookStill(r, state.lk[r.name] || 0)) + '" data-fb="' + esc(r.pic) + '" alt="" width="72" height="54"><div class="c-rm">' +
-        '<div class="c-r"><span><b>' + esc(r.short) + '</b><small>' + sub + '</small></span><b class="c-p">' + (ITEM ? money(stepOf(ri)) + (extra ? ' + ' + money(looksCost(r, ri)) : '') : extra ? '+' + money(looksCost(r, ri)) : '') + '</b></div>';
+        '<div class="c-r"><span><b>' + esc(r.short) + '</b><small>' + sub + '</small></span><b class="c-p">' + (ITEM ? money(stepOf(ri) + looksCost(r, ri)) : extra ? '+' + money(looksCost(r, ri)) : '') + '</b></div>';
       if (n > 1) h += '<div class="dots" role="group" aria-label="Looks for the ' + esc(r.short.toLowerCase()) + ' on your site">' + r.lookList.map(function (l, i) {
         return '<button type="button" data-pl="' + i + '" data-ck="' + key + 'l' + i + '" aria-label="' + esc(l[0]) + '" title="' + esc(l[0]) + (i ? ' (an extra look)' : '') + '" aria-pressed="' + (a.indexOf(i) >= 0) + '" style="' + dotStyle(l) + '"></button>';
       }).join('') + '</div>';
@@ -534,7 +534,7 @@
       var meta = n > 1 ? '<span class="sw" aria-hidden="true">' + r.lookList.map(function (l) { return '<i style="' + dotStyle(l) + '"></i>'; }).join('') + '</span><span>' + n + ' looks, day and night</span>' :
         '<span>One look now · more looks coming</span>';
       var mode = n > 1 ? '<div class="mode"><div class="rseg" role="group" aria-label="How the ' + esc(r.short.toLowerCase()) + ' goes on your site">' +
-        '<button type="button" data-rmode="one" aria-pressed="' + (a.length < 2) + '"><b>Single look</b><small>Included</small></button>' +
+        '<button type="button" data-rmode="one" aria-pressed="' + (a.length < 2) + '"><b>Single look</b><small data-onel></small></button>' +
         '<button type="button" data-rmode="full" aria-pressed="' + (a.length > 1) + '"><b>Full configurator</b><small data-capl></small></button></div>' +
         '<div class="dots" role="group" aria-label="Looks for ' + esc(r.short) + ' on your site">' + r.lookList.map(function (l, i) {
         return '<button type="button" data-pl="' + i + '" aria-label="' + esc(l[0]) + '" title="' + esc(l[0]) + '" aria-pressed="' + (a.indexOf(i) >= 0) + '" style="' + dotStyle(l) + '"></button>';
@@ -588,6 +588,7 @@
     sitePrice: sitePrice, perLook: perLook, money: money, esc: esc,
     still: function (r) { return lookStill(r, state.lk[r.name] || 0); },
     lk: function (n) { return state.lk[n] || 0; }, sel: selOf,
+    stepAt: function (i) { return stepOf(i); },
     looksCost: function (n) { var r = byName(n); return r ? looksCost(r) : 0; }, capOf: function (n) { var r = byName(n); return r ? capAt(posOf(r)) : 3000; }, pos: function (n) { var r = byName(n); return r ? posOf(r) : 0; },
     setSel: function (n, a) { state.sel[n] = a; paintCard(n); calc(); }, setLook: setLook, pickLook: pickLook, dot: dotStyle,
     last: function () { return last; }
@@ -819,7 +820,7 @@
     wq.setAttribute('data-n', n); $('output', wq).textContent = n; wq.classList.toggle('on', n > 0);
     bs[0].disabled = n <= 0; bs[1].disabled = n >= max;
     var u = wq.getAttribute('data-unit'), row = wq.closest('.qrow'), sm = row && $('[data-qsum]', row);   /* running sum, e.g. "3 pages · ₹3,000" */
-    if (u && sm) { sm.hidden = !n; sm.textContent = n ? n + ' ' + u + (n > 1 ? 's' : '') + ' · ₹' + inr(n * (+wq.getAttribute('data-price') || 0)) : ''; }
+    if (u && sm) { var per = +wq.getAttribute('data-per') || 0; sm.hidden = !n; sm.textContent = n ? n + ' ' + u + (n > 1 ? 's' : '') + (per ? ' · ' + n * per + ' more pages' : '') + ' · ₹' + inr(n * (+wq.getAttribute('data-price') || 0)) : ''; }
   }
   $$('[data-qty]').forEach(function (q) { setQty(q, 0); });
   d.addEventListener('change', function (e) { if (e.target.matches('input[data-add]')) calc(); });

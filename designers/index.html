@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page.css?v=36">
+<link rel="stylesheet" href="page.css?v=37">
 <link rel="stylesheet" href="lite-light/auto.css?v=3">
 <link rel="stylesheet" href="lite-light/light.css?v=9">
 </head>
@@ -212,7 +212,7 @@
           <div class="modes m3">
             <div><small>1 · Your site</small><b>₹5,000</b><span>Your theme, up to 10 project pages and the enquiry form. ₹0 a month to run.</span></div>
             <div><small>2 · Each 3D room</small><b>₹3,000 · ₹2,000 · ₹1,500</b><span>The first room is ₹3,000 and sets up 3D on your site. The 2nd and 3rd are ₹2,000, the 4th on ₹1,500. It shows the one look you pick.</span></div>
-            <div><small>3 · Optional, per room</small><b>Full configurator +₹3,000</b><span>Visitors switch between all its looks live. +₹2,000 from the 4th room. Keep fewer looks at ₹1,000 each, never more.</span></div>
+            <div><small>3 · Or, per room</small><b>Full configurator ₹4,000 · ₹3,000 · ₹2,000</b><span>The same room with every look live, for visitors to switch. It replaces the one-look price.</span></div>
           </div>
           <div data-rooms data-rich></div>
           <p class="soon" data-soon></p>
@@ -231,8 +231,8 @@
           <p>Nothing here renews.</p>
           <label class="tog"><span>Your own domain connected<small>Bought in your name; I connect it</small></span><span class="p">₹1,000</span><input type="checkbox" data-add="Own domain connected" data-price="1000"></label>
           <label class="tog"><span>Matching PDF portfolio for WhatsApp</span><span class="p">₹1,500</span><input type="checkbox" data-add="PDF portfolio for WhatsApp" data-price="1500"></label>
-          <div class="tog qrow"><span>More project pages<small>10 project pages are included. Add up to 10 more, ₹1,000 each.</small><small class="qsum" data-qsum hidden></small></span><span class="p">₹1,000 / page</span>
-            <span class="qty" data-qty data-add="Extra project page" data-price="1000" data-max="10" data-unit="page"><button type="button" aria-label="One fewer project page">−</button><output>0</output><button type="button" aria-label="One more project page">+</button></span></div>
+          <div class="tog qrow"><span>More project pages<small>10 project pages are included. Each ₹1,000 adds 10 more.</small><small class="qsum" data-qsum hidden></small></span><span class="p">₹1,000 / 10 pages</span>
+            <span class="qty" data-qty data-add="Extra 10-page pack" data-price="1000" data-max="5" data-unit="pack" data-per="10"><button type="button" aria-label="One fewer pack of 10 pages">−</button><output>0</output><button type="button" aria-label="One more pack of 10 pages">+</button></span></div>
           <label class="tog"><span>Theme customisation<small>Fonts, colours across every section, layout changes, logo animation</small></span><span class="p">₹5,000–10,000</span><input type="checkbox" data-add="Theme customisation" data-price="5000" data-from></label>
         </div>
       </div>
@@ -358,8 +358,8 @@
     <div class="h" data-rv><span class="k">10 / Later</span><h2>Starts small. <span>Grows with your studio.</span></h2></div>
     <div class="grow" data-rv>
       <div><b>New rooms</b><span>The library grows every month. Add any room later.</span></div>
-      <div><b>More looks</b><span>Turn a room into a full configurator: +<span class="r">₹</span>3,000 a room, +<span class="r">₹</span>2,000 from the 4th.</span></div>
-      <div><b>More projects</b><span>Ten pages included, more at <span class="r">₹</span>1,000 each.</span></div>
+      <div><b>More looks</b><span>Turn a room into a full configurator: +<span class="r">₹</span>1,000 a room, +<span class="r">₹</span>500 from the 4th.</span></div>
+      <div><b>More projects</b><span>Ten pages included; <span class="r">₹</span>1,000 adds 10 more.</span></div>
       <div><b>A custom theme</b><span>Move to a design made only for you, +<span class="r">₹</span>10,000.</span></div>
     </div>
     <div class="madefor" data-rv>
@@ -377,7 +377,7 @@
       <div><b>A portfolio, not a shop</b><span>The hosting does not allow online shops or sites made mainly to take payments. Enquiries are fine. For a payment, send your client a payment link by email.</span></div>
       <div><b>Room for a full portfolio</b><span>Plenty of space when photos are compressed, which I do. Films go on YouTube or Vimeo.</span></div>
       <div><b>Enquiries to one inbox</b><span>The form sends to one inbox and takes no attachments. Clients email their floor plans after the first message.</span></div>
-      <div><b>No drag-and-drop editor</b><span>You change text and photos in one simple file, in the browser. I show you how. Anything bigger is quoted when you ask; a new project page is ₹1,000.</span></div>
+      <div><b>No drag-and-drop editor</b><span>You change text and photos in one simple file, in the browser. I show you how. Anything bigger is quoted when you ask; another 10 project pages are ₹1,000.</span></div>
       <div><b>Your own address when you want it</b><span>The site starts on a basic web address. Your own .com or .in is about ₹800–1,200 a year, bought in your name.</span></div>
       <div><b>Two-step sign-in</b><span>Your hosting account asks for it. It takes five minutes, and I walk you through it on the setup call.</span></div>
     </div>
@@ -501,10 +501,10 @@
 window.LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
 window.THEME_DEMOS = { studio: 'themes/studio-ardh/index.html', atlas: 'themes/atlas/index.html', reel: 'themes/reel/index.html', block: 'themes/block/index.html?palette=a' };
 </script>
-<script src="bh.js?v=36"></script>
+<script src="bh.js?v=37"></script>
 <script>window.ITEMISED_CART = true;   /* scope lists each room: its price + any configurator */</script>
-<script src="rooms-all.js?v=1796901570"></script>
-<script src="page.js?v=36"></script>
-<script src="fx.js?v=36" defer></script>
+<script src="rooms-all.js?v=1796902073"></script>
+<script src="page.js?v=37"></script>
+<script src="fx.js?v=37" defer></script>
 </body>
 </html>

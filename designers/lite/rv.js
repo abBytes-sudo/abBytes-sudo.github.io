@@ -41,11 +41,11 @@
     var on = S.has(r.name), sel = S.sel(r), k = S.lk(r.name);
     var n = r.lookList.length, full = sel.length > 1, pl = S.perLook(), cap = S.capOf(r.name), xs = S.looksCost(r.name), anim = chg === r.name ? ' chg' : ''; chg = '';
     var looks = n > 1 ? '<div class="rv-mode' + anim + '" role="group" aria-label="How the ' + esc(r.short.toLowerCase()) + ' goes on your site">' +
-      '<button type="button" data-a-mode="one" aria-pressed="' + !full + '"><b>Single look</b><span>One look, fixed on your site · included</span></button>' +
-      '<button type="button" data-a-mode="full" aria-pressed="' + full + '"><b>Full configurator</b><span>+' + money(cap) + ' · all ' + n + ' looks live</span><i>' + (S.pos(r.name) < 3 ? 'Flat price, rooms 1–3' : 'Flat price from the 4th room') + '</i></button></div>' +
+      '<button type="button" data-a-mode="one" aria-pressed="' + !full + '"><b>Single look</b><span>One look, fixed on your site · ' + money(S.stepAt(S.pos(r.name))) + '</span></button>' +
+      '<button type="button" data-a-mode="full" aria-pressed="' + full + '"><b>Full configurator · ' + money(S.stepAt(S.pos(r.name)) + cap) + '</b><span>All ' + n + ' looks live, for visitors to switch</span><i>+' + money(cap) + ' on the single look</i></button></div>' +
       '<div class="rv-sw' + (full ? ' multi' : '') + '">' + r.lookList.map(function (l, i) {
         return '<button type="button" data-a-look="' + i + '" aria-pressed="' + (sel.indexOf(i) >= 0) + '"><i style="' + S.dot(l) + '"></i>' + esc(l[0]) + '</button>'; }).join('') + '</div>' +
-      '<p class="rv-note">' + (full ? 'Your visitors switch between these live. Drop looks you don\u2019t want; below the cap, each extra look is ' + money(pl) + '. <b>' + sel.length + ' looks · +' + money(xs) + '</b>' : 'Pick the one look that goes on your site.') + '</p>' : '';
+      '<p class="rv-note">' + (full ? 'Your visitors switch between these live. Untick any to hide it; the price stays the same. <b>' + sel.length + ' of ' + n + ' looks</b>' : 'Pick the one look that goes on your site.') + '</p>' : '';
     return '<div class="rv-main"><div class="rv-big"><img src="' + esc(S.still(r).replace(/-700\.webp/, '-1400.webp')) + '" data-fb="' + esc(r.pic) + '" alt="' + esc(r.short) + '" width="1400" height="1050">' +
       (r.open ? '<button class="pill w s" type="button" data-v3d="' + esc(r.name) + '">View in 3D <i aria-hidden="true">⤢</i></button>' : '') + '</div>' +
       '<div class="rv-head"><div><h3>' + esc(r.short) + '</h3><span>' + esc(sub(r)) + '</span></div>' +
@@ -61,7 +61,7 @@
     var p = PK.filter(function (x) { return x.id === pkg; })[0], lim = p ? p.n : 0, own = pkg === 'own';
     var pick = (lim || own) ? '<div class="rv-ch"><p><b>' + (own ? 'Pick any rooms.' : 'Pick your ' + lim + ' rooms.') + '</b> <span>' + m + (own ? ' picked' : ' of ' + lim + ' picked') + ' · tap to swap</span></p><div class="rv-grid">' +
       live().map(function (r) { return thumb(r, 'data-b-room'); }).join('') + '</div></div>' : '';
-    return '<div class="rv-b"><div class="rv-pks">' + cards + '</div><p class="rv-own">' + (own ? 'Building your own. ' : '') + '<button type="button" data-b-own>' + (own ? 'Back to the packages' : 'Build your own ›') + '</button> Full configurator +₹3,000 a room, +₹2,000 from the 4th.</p>' + pick +
+    return '<div class="rv-b"><div class="rv-pks">' + cards + '</div><p class="rv-own">' + (own ? 'Building your own. ' : '') + '<button type="button" data-b-own>' + (own ? 'Back to the packages' : 'Build your own ›') + '</button> A room as a full configurator: +₹1,000, or +₹500 from the 4th.</p>' + pick +
       '<div class="rv-tb"><span>' + esc(S.last().lines[0][0]) + '</span><b>' + money(S.last().total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div></div>';
   }
   /* E. packages, then one room at a time */
@@ -79,7 +79,7 @@
       return '<button type="button" class="rv-pk' + (at === p.id ? ' on' : '') + '" data-e-pk="' + p.id + '" aria-pressed="' + (at === p.id) + '">' + (p.top ? '<em>Most picked</em>' : '') + '<b>' + p.name + '</b><strong>' + money(S.sitePrice(p.rooms.length)) + '</strong><span>' + p.say + '</span></button>'; }).join('') +
       '<button type="button" class="rv-pk own' + (at === 'own' ? ' on' : '') + '" data-e-own aria-pressed="' + (at === 'own') + '"><b>Build your own</b><span>Any rooms, any looks. Pick them below.</span></button>';
     var L = S.last();
-    return '<div class="rv-pks e4">' + tiles + '</div><p class="rv-own rv-cfg">Make any room a full configurator: +₹3,000 a room, +₹2,000 from the 4th.</p><div class="rv-a rv-e">' + main + receipt() + '</div>' +
+    return '<div class="rv-pks e4">' + tiles + '</div><p class="rv-own rv-cfg">Make any room a full configurator: +₹1,000 a room, +₹500 from the 4th.</p><div class="rv-a rv-e">' + main + receipt() + '</div>' +
       '<div class="rv-tb rv-stick rv-eb"><span>' + esc(L.lines[0][0]) + (S.count() ? ' · ' + S.count() + ' 3D room' + (S.count() > 1 ? 's' : '') : '') + '</span><b>' + (L.from ? 'from ' : '') + money(L.total) + '</b><a class="pill w s" href="#enquiry">Send my pick</a></div>';
   }
   /* C. the menu */
