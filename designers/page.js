@@ -864,7 +864,7 @@
   /* One link: who it's for (clients or employers), and the lines from the link out to where it goes. */
   (function () {
     var hub = $('[data-hub]'), say = $('[data-audl]'); if (!hub) return;
-    var TXT = { c: 'Share it in WhatsApp, your Instagram bio and on your visiting card. They see your rooms before they call.', e: 'Put it on your CV, LinkedIn and job applications. Hiring studios see your real projects, in 3D, with your experience written from your resume.' };
+    var TXT = { c: 'On WhatsApp, Instagram and your visiting card. Clients see your rooms before they call.', e: 'On your CV, LinkedIn and applications. Studios see your real projects in 3D.' };
     function aud(v) {
       hub.setAttribute('data-aud', v); if (say) say.textContent = TXT[v];
       $$('[data-aud]').forEach(function (b) { if (b !== hub) b.setAttribute('aria-pressed', b.getAttribute('data-aud') === v ? 'true' : 'false'); });

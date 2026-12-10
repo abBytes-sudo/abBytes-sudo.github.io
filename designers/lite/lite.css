@@ -54,3 +54,26 @@
 .lite .h{margin-bottom:clamp(18px,2.4vw,30px)}
 @media (max-width:760px){.lite .sec{padding-block:36px}.lt3 img{display:none}.lite .cpanel{display:none}}
 .lfoot .vers>div{left:auto;right:0}
+/* wide screens: use the width (decided 10 Dec). Phones unchanged. */
+.nxt{display:none}
+@media (min-width:1100px){
+  .lite .wrap{max-width:1320px;padding-inline:48px}
+  .lite #themes .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-rows:auto auto 1fr auto;column-gap:56px;align-items:start}
+  .lite #themes .wrap>*{grid-column:1;margin-inline:0}
+  .lite #themes .h{text-align:left;margin:0 0 26px;max-width:none}
+  .lite #themes .h p{margin-left:0}
+  .lite #themes .tchips>div{justify-content:flex-start;flex-wrap:wrap;padding:0}
+  .lite #themes .show{grid-column:2;grid-row:1 / 4;max-width:none;width:100%}
+  .lite #themes .pvt{margin:22px 0 0;justify-content:flex-start}
+  .lite #themes .capt{padding-right:0;margin:18px 0 0}
+  .lite #themes .cpanel{grid-column:1 / -1;grid-row:4;margin-top:34px}
+  .lite .lfaq{max-width:none}
+  .lite .enq{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-areas:"head side" "form side";row-gap:26px}
+  .lite .enq .ehead{grid-area:head}
+  .lite .enq .eside{grid-area:side}
+  .lite #ef{grid-area:form}
+  .nxt{display:grid;gap:12px;list-style:none;counter-reset:n;margin:0 0 20px;padding:0}
+  .nxt li{counter-increment:n;position:relative;padding-left:40px;font-size:15px;line-height:1.4;color:var(--dim)}
+  .nxt li::before{content:counter(n);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--ink);color:var(--void)}
+  .nxt b{color:var(--ink);font-weight:600}
+}
