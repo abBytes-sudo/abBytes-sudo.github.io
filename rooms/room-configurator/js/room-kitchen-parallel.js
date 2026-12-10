@@ -129,6 +129,8 @@
     /* ---------------- ceiling ---------------- */
     piece('ceiling', 'none');
     kk.ceiling(W, L, H, HC, TRAY, DOWN);
+    /* each theme's own pendants, two down the middle of the aisle, high enough to walk under */
+    if (kk.theme) { piece('pendants', 'none'); [114, 158].forEach(function (z) { kk.pendant(W / 2, z, 84, 'dome', H); }); }
     var T = TRAY;
     [[0, 0, W, T[1] + .3], [0, T[3] - .3, W, L], [0, 0, T[0] + .3, L], [T[2] - .3, 0, W, L]].forEach(function (q) {
       plane([q[0], HC + .06, q[1]], [q[2] - q[0], 0, 0], [0, 0, q[3] - q[1]], M.trim, 12);
@@ -148,7 +150,7 @@
     softboxes: [[[.2, .205, .215], [30, H - 3, 60], [66, 0, 0], [0, 0, 140], [0, -1, 0]],
       [[.1, .103, .108], [W - 3, 46, 128], [0, 0, 44], [0, 40, 0], [-1, 0, 0]],
       [[.08, .083, .088], [30, 46, 3], [58, 0, 0], [0, 40, 0], [0, 0, 1]]],
-    view: { exposure: 1.45, balance: [1, .985, .965], start: { yaw: -128, pitch: 40 }, centre: [63, 30, 108], entry: [70, 208], look: [58, 40, 92],
+    view: { exposure: 1.45, balance: [1, .985, .965], start: { yaw: -128, pitch: 40 }, centre: [63, 30, 108], entry: [64, 211], look: [62, 33, 70],
       env: [63, 56, 130], rug: null, slab: L - HOBU, glows: [] }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = spec;

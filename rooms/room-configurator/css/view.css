@@ -66,3 +66,18 @@ html.bv-lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.bv-box .bv-bar button,.bv-box .bv-hint,.bv-box .bv-plan{transition:none}}
 @media print{.bv-box canvas,.bv-box .bv-bar,.bv-box .bv-hint,.bv-box .bv-ring{display:none}}
+
+/* loading: the same pill in all three viewers */
+.bv-box .bv-load{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:rgba(15,18,17,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#f3f0ea;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;white-space:nowrap;max-width:calc(100% - 24px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.bv-box .bv-load.on{opacity:1;visibility:visible;transition:opacity .2s ease}
+.bv-box .bv-load.is-corner{left:12px;top:12px;transform:none}
+.bv-box .bv-load > i{flex:none;width:18px;height:18px;box-sizing:border-box;border:2px solid rgba(243,240,234,.25);border-top-color:#f3f0ea;border-radius:50%;animation:bv-spin .8s linear infinite}
+.bv-box .bv-load.is-still > i{display:none}
+.bv-box .bv-load > span{overflow:hidden;text-overflow:ellipsis}
+@keyframes bv-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bv-box .bv-load,.bv-box .bv-load.on{transition:none}.bv-box .bv-load > i{animation:none}}
+
+/* before the still arrives: the page's pale colour with a soft moving sheen */
+.bv-box.is-wait{background:#f3f1ec linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 70%) no-repeat;background-size:220% 100%;animation:bv-sheen 1.6s ease-in-out infinite}
+@keyframes bv-sheen{from{background-position:130% 0}to{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.bv-box.is-wait{animation:none;background-image:none}}

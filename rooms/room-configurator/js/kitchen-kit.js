@@ -16,7 +16,7 @@
   'use strict';
   var THEMES = {
     'warm-wood': { base: 'fluted', wall: 'slab', tall: 'slab', pull: 'long', pendant: 'dome', stool: 'back', hood: 'box', ceil: 'tray', decor: 'brass', kettle: 'metal' },
-    'black-stone': { base: 'slab', wall: 'slab', tall: 'slab', pull: 'gola', pendant: 'cylinder', stool: 'sling', hood: 'tee', ceil: 'flat', decor: 'stone', kettle: 'black' },
+    'black-stone': { base: 'slab', wall: 'slab', tall: 'slab', pull: 'gola', pendant: 'cylinder', stool: 'sling', hood: 'box', ceil: 'flat', decor: 'stone', kettle: 'black' },
     'white-marble': { base: 'shaker', wall: 'shaker', tall: 'shaker', pull: 'knob', pendant: 'globe', stool: 'chair', hood: 'canopy', ceil: 'coffer', ledge: true, decor: 'white', kettle: 'ceramic' },
     'sage-oak': { base: 'groove', wall: 'glass', tall: 'groove', pull: 'cup', pendant: 'rattan', stool: 'cane', hood: 'breast', ceil: 'beams', decor: 'herb', kettle: 'pot' }
   };
@@ -88,7 +88,7 @@
         tube(function (s) { return [x, y, d + (a[2] - d) * s]; }, .19, 1, 6, m || M.metal);
       });
     }
-    var SHAKER = [[0, 0], [0, .22], [.25, .34], [.75, .34], [1, .12], [1, 0]];
+    var SHAKER = [[0, 0], [0, .12], [.3, .18], [.7, .18], [1, .07], [1, 0]];
 
     /* the door style for a front, from its material: base, wall or tall */
     function styleFor(m) {
@@ -380,7 +380,7 @@
           else if (pick < .6) { for (var p = 0; p < 4; p++) lathe(x + 3, d * .45, [[0, y + p * .5], [3.4, y + p * .5], [3.7, y + .45 + p * .5], [0, y + .4 + p * .5]], 24, M.ceramic, { step: 1 }); sz = 3.6; }
           else if (pick < .8) { K.bowl(x + 2.4, d * .45, y, 2.6, 1.8, M.ceramic); sz = 2.6; }
           else { jar(x + 1.6, d * .4, y, 1.4, Math.min(hs - 3, 5.5)); sz = 1.5; }
-          x += sz * 2 + 1.2;
+          x += sz * 2 + 1.2 + (T && T.wall === 'glass' ? 7 : 0);
         }
       });
       if (doors) {

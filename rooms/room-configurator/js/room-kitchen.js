@@ -260,7 +260,7 @@
     /* ---------------- on the cooking wall: wall cabinets, shelves, the hood (they fold with it) ---------------- */
     group('tallA');
     piece('upper', 'none');
-    box(78, 54, 0, 120, HC - .1, 13.2, M.black, 8, 'z');
+    if (!(kk.theme && kk.theme.wall === 'glass')) box(78, 54, 0, 120, HC - .1, 13.2, M.black, 8, 'z');
     box(77.6, 53.9, 0, 78, HC, 14, M.cabWall, 6, 'z'); box(120, 53.9, 0, 120.4, HC, 14, M.cabWall, 6, 'z');
     plane([78, HC - .08, 0], [0, 0, 14], [42, 0, 0], M.cabWall, 6);
     if (kk.theme && kk.theme.wall === 'glass') kk.litBox(78, 120, 54, HC - .1, 14, M.cabWall, true);

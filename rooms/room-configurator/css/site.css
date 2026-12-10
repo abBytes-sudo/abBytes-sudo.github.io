@@ -181,3 +181,7 @@ html[data-looks] .bv-box.is-full .bv-hint{top:calc(max(12px,env(safe-area-inset-
 }
 @media (prefers-reduced-motion:reduce){.cf-chip,.cf-chip span{transition:none}}
 @media print{.bv-box .cf-chips{display:none!important}}
+
+/* the loading pill for another look sits under the chips */
+html[data-looks] .bv-box .bv-load.is-corner{top:58px}
+@media (max-width:640px){html[data-looks] .bv-box .bv-load.is-corner{top:92px;left:8px}}

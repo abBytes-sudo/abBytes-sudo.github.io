@@ -19,7 +19,7 @@
   var TRAY = [40, 40, 160, 148];
   var HOBU = 92;                                                     // the hob along wall D (u = L - z)
   var CTR = [60, 95.2, 148, 126], CB = 114;                          // the breakfast counter's top, and the back of its cabinets
-  var PEND = [78, 104, 130], PZ = 110, PY = 77;
+  var PEND = [78, 104, 130], PZ = 110, PY = 81;
   var DOWN = [[40, 20], [92, 22], [140, 20], [20, 52], [20, 100], [20, 132], [176, 128], [176, 60]];
 
   function make(K, style) {

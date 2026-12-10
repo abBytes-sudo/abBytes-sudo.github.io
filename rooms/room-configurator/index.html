@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#f3f1ec">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/archivo-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/still-living.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="css/view.css">
 <link rel="stylesheet" href="css/site.css">
 <script src="js/embed.js"></script>
@@ -39,12 +40,12 @@
     <div class="cf-rooms" data-cf-rooms aria-label="Room"></div>
     <div class="cf-layouts" data-cf-layouts hidden></div>
     <div class="cf-screen">
-      <div class="bv" data-room-view data-room="living" data-light="light/living.webp"><div class="bv-box"><img class="bv-still" src="img/still-living.webp" width="1400" height="1050" alt="A living room in 3D, seen from above with the near walls cut away" decoding="async"><p class="bv-tag">3D view</p></div></div>
-      <div class="bv" data-room-view data-room="bedroom" data-light="light/bedroom.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-bedroom.webp" width="1400" height="1050" alt="A bedroom in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
-      <div class="bv" data-room-view data-room="kitchen" data-light="light/kitchen.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen.webp" width="1400" height="1050" alt="A kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
-      <div class="bv" data-room-view data-room="kitchen-parallel" data-light="light/kitchen-parallel.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-parallel.webp" width="1400" height="1050" alt="A parallel kitchen with a utility in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
-      <div class="bv" data-room-view data-room="kitchen-l" data-light="light/kitchen-l.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-l.webp" width="1400" height="1050" alt="An L-shaped kitchen with a breakfast counter in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
-      <div class="bv" data-room-view data-room="kitchen-island" data-light="light/kitchen-island.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-island.webp" width="1400" height="1050" alt="An island kitchen with a wet kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="living" data-light="light/living.webp"><div class="bv-box"><img class="bv-still" fetchpriority="high" src="img/still-living.webp" width="1400" height="1050" alt="A living room in 3D, seen from above with the near walls cut away" decoding="async"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="bedroom" data-light="light/bedroom.webp" hidden><div class="bv-box"><img class="bv-still" loading="lazy" src="img/still-bedroom.webp" width="1400" height="1050" alt="A bedroom in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen" data-light="light/kitchen.webp" hidden><div class="bv-box"><img class="bv-still" loading="lazy" src="img/still-kitchen.webp" width="1400" height="1050" alt="A kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-parallel" data-light="light/kitchen-parallel.webp" hidden><div class="bv-box"><img class="bv-still" loading="lazy" src="img/still-kitchen-parallel.webp" width="1400" height="1050" alt="A parallel kitchen with a utility in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-l" data-light="light/kitchen-l.webp" hidden><div class="bv-box"><img class="bv-still" loading="lazy" src="img/still-kitchen-l.webp" width="1400" height="1050" alt="An L-shaped kitchen with a breakfast counter in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-island" data-light="light/kitchen-island.webp" hidden><div class="bv-box"><img class="bv-still" loading="lazy" src="img/still-kitchen-island.webp" width="1400" height="1050" alt="An island kitchen with a wet kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
     </div>
     <div class="cf-now">
       <p class="cf-now-t"><span>Now showing</span> <b data-cf-now>Warm marble &amp; brass</b></p>

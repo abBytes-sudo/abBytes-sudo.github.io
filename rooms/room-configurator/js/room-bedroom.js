@@ -44,7 +44,8 @@
         }, m, { out: function (p) { return [(p[0] - CX) / 42, (p[1] - 12) / 12, Math.max(0, (p[2] - z1 + 8) / 8)]; } });
       }
       cover(range(60), 30, 94, 0, M.linen, .45);
-      if (o.throwAt !== false) cover(range(60), o.throwAt ? o.throwAt[0] : 70, o.throwAt ? o.throwAt[1] : 90, .9, M.accent, .35);
+      if (o.bands) o.bands.forEach(function (q, i) { cover(range(60), q[0], q[1], .9 + i * .25, q[2], .35); });
+      else if (o.throwAt !== false) cover(range(60), o.throwAt ? o.throwAt[0] : 70, o.throwAt ? o.throwAt[1] : 90, .9, M.accent, .35);
       tube(function (s) { var q = cross(.18 + .64 * s); return [q[0], q[1] + .9 + .3 * K.wr(q[0], 30), 30.2]; }, 1.2, 40, 10, M.linen);
       [[60.5, 95], [97, 131.5]].forEach(function (q, k) {       // tall pillows against the headboard, sleeping pillows in front
         K.soft(q[0], 22.3, 9.6, q[1], 40.5, 15.2, 2.5, o.backM === undefined ? M.linen : o.backM, { crown: .9, belly: 1.5, shear: -.21, seed: 11 + k * 5, step: 3.2 });
@@ -54,8 +55,9 @@
       K.pillow(109, 31.4, 25.5, 9, 9, 3, .5, M.accent, -.12);
       if (o.bolster) K.rod([CX - 15, 26.6, 29.6], [CX + 15, 26.6, 29.6], 3.6, M.sofa, 20);
       else K.pillow(CX, 29.2, 28.4, 11, 5.4, 2.8, .56, M.sofa, 0);
+      if (o.tray) { rbox(CX + 6, 26.2, 72, CX + 26, 27, 84, .4, M.wood, 4); K.reseed(5); K.bowl(CX + 11, 78, 27, 2.6, 1.5, M.ceramic); K.bookStack(CX + 19, 27, 78, 2, 7, 5, .3); }
     }
-    function tvAt(d) { rbox(72.5, 43, d, 119.5, 70.5, d + 1.3, .3, M.black, 6); plane([73.2, 43.7, d + 1.33], [45.6, 0, 0], [0, 26.1, 0], M.screen, 8); }
+    function tvAt(d) { rbox(72.5, 43, d, 119.5, 70.5, d + 1, .18, M.black, 6); plane([72.82, 43.32, d + 1.03], [46.36, 0, 0], [0, 26.86, 0], M.screen, 8); }
     /* the unit under the screen, against the south wall: x 64..128 unless told otherwise; off: how far the wall's own lining stands out */
     function unit(o) {
       o = o || {};
@@ -111,12 +113,19 @@
       if (o.split !== false) box(24.02, 84, 24.4, 24.1, 84.3, 143.6, M.black, 8, 'X');
       [42, 46, 82, 86, 122, 126].forEach(function (z, k) {
         var zz = k % 2 ? z + .5 : z - .5;
-        if (o.knobs) K.ball(25, 46, zz, .8, M.metal, 8); else tube(function (s) { return [24.9, lerp(o.pull ? o.pull[0] : 34, o.pull ? o.pull[1] : 60, s), zz]; }, .45, 8, 8, o.pullM === undefined ? M.metal : o.pullM);
+        if (o.strip) box(24.1, 10, zz - .35, 24.9, 94, zz + .35, o.pullM === undefined ? M.metal : o.pullM, 8, 'x');
+        else if (o.knobs) K.ball(25, 46, zz, .8, M.metal, 8); else tube(function (s) { return [24.9, lerp(o.pull ? o.pull[0] : 34, o.pull ? o.pull[1] : 60, s), zz]; }, .45, 8, 8, o.pullM === undefined ? M.metal : o.pullM);
       });
       within(K.wallFrame(WALLS.D), function () {
         for (var k = 0; k < 6; k++) {
           var u0 = 26 + 20 * k, u1 = 42 + 20 * k;
-          if (o.frames === 'arch') K.archBand({ u0: u0, u1: u1, y0: 7, spring: 70, rise: 9 }, 24, M.joinery, { w: 1.4, th: .5 });
+          if ((o.glass || []).indexOf(k) >= 0) {
+            plane([u0 - 1.6, 9, 24.06], [u1 - u0 + 3.2, 0, 0], [0, 72, 0], M.screen, 6);
+            K.panel(u0 - 1.6, 9, u1 + 1.6, 81, M.metal, 24.06, [[0, 0], [0, .25], [.35, .25], [.35, 0]]);
+            continue;
+          }
+          if (o.frames === 'cane') { plane([u0 - .4, 9, 24.08], [u1 - u0 + .8, 0, 0], [0, 70, 0], M.linen, 5); K.panel(u0 - .4, 9, u1 + .4, 79, M.joinery, 24, FR); continue; }
+          else if (o.frames === 'arch') K.archBand({ u0: u0, u1: u1, y0: 7, spring: 70, rise: 9 }, 24, M.joinery, { w: 1.4, th: .5 });
           else if (o.frames === 'flute') K.flutes(u0 - 1.4, u1 + 1.4, 5, 83, 24, { pitch: 1.9, depth: .45, gap: .2, m: M.joinery });
           else if (o.frames !== false) { K.panel(u0, 7, u1, 81, M.joinery, 24, FR); if (o.frames === 'double') K.panel(u0, 86.5, u1, 97, M.joinery, 24, FR); }
         }
@@ -153,7 +162,7 @@
           rbox(51, 9, 0, 141, 11.2, 5.4, .6, M.sofa, 5);
           [50.6, 140.6].forEach(function (x) { rbox(x, 0, 0, x + .8, 55, 5.6, .3, M.metal, 6); });
           rbox(50.6, 57.4, 0, 141.4, 58.2, 5.6, .3, M.metal, 6);
-          bedding();
+          bedding({ tray: true, throwAt: [64, 90] });
         });
         bedsides(zb, function (x0, x1, k, c, dz) {
           [0, 1, 2, 3].forEach(function (j) { var a = PI / 4 + j * PI / 2, s = Math.sin(a), co = Math.cos(a); K.rod([c + 7.6 * co, 0, 10 + 7.6 * s], [c + 6.6 * co, 17.2, 10 + 6.6 * s], .5, M.metal, 8); });
@@ -167,15 +176,16 @@
         K.reseed(67); K.bookStack(76, 18.7, 106.5 + zb, 2, 10, 7.5, .2);
         unit({ off: 1.5, m: M.stone, y0: 18, y1: 22.5, lineM: M.metal, doors: 1, depth: 14, glow: true });
         corner(function () { K.chair(30, 30, M.sofa, { legM: M.metal, cushion: [7, .1] }); });
-        piece('lamp', 'round'); K.floorLamp(181, 158, 58); glow(181, 62, 158, 12, .12);
+        piece('lamp', 'round'); K.coneLamp(181, 158, 58, { m: M.metal }); glow(181, 52, 158, 12, .12);
         sideTable(function (x, z) { K.pinTable(x, z, 6, 20, M.stone, M.metal); K.bowl(x + 1.5, z - 2, K.bookStack(x - .5, 20, z + .5, 2, 7.5, 5.5, .5), 1.9, 1.5, M.ceramic); });
       },
-      wardrobe: {},
+      wardrobe: { frames: false, glass: [2, 3], strip: true },
       light: 'drum'
     };
 
     /* ---- walnut modern: fluted walnut to the ceiling with two lit reveals, a low platform bed ---- */
     ST.walnut = {
+      plant: function (x, z) { K.bush(x, z, 0, 7, 24, 42, 24, 5, M.pot); },
       skirt: { A: [], B: [[0, 40], [128, L]], C: [[0, 62], [170, W]], D: [[0, 24], [144, L]] },
       rug: [30, 50, 162, 142], zb: 4.4,
       A: function () {
@@ -202,7 +212,7 @@
           rbox(38, 12, 0, 154, 40, 2.6, .5, M.wood, 6);
           box(38.4, 9.6, .4, 153.6, 12, 2.2, M.black, 8, 'yY');
         });
-        within(shift(-4, zb), function () { bedding(); });
+        within(shift(-4, zb), function () { bedding({ throwAt: [56, 90] }); });
         bedsides(zb, function (x0, x1) {
           rbox(x0 - 1, 11, 0, x1 + 1, 19.5, 16, .4, M.wood, 5); box(x0 - .4, 15.1, 16, x1 + .4, 15.35, 16.08, M.black, 8, 'z');
           plane([x0, 10.95, 1.5], [x1 - x0, 0, 0], [0, 0, 12], M.cove, 6);
@@ -218,7 +228,7 @@
         piece('lamp', 'round'); K.coneLamp(181, 158, 56); glow(181, 50, 158, 12, .12);
         sideTable(function (x, z) { rbox(x - 6, 0, z - 6, x + 6, 17, z + 6, .4, M.wood, 5); K.bowl(x + 1.5, z - 2, K.bookStack(x - .5, 17, z + .5, 2, 7.5, 5.5, .5), 1.9, 1.5, M.ceramic); });
       },
-      wardrobe: { frames: false, pull: [30, 70], pullM: M.black },
+      wardrobe: { frames: false, strip: true, pullM: M.metal },
       light: 'drum'
     };
 
@@ -232,6 +242,7 @@
       });
     }
     ST['ivory-classic'] = {
+      plant: function (x, z) { K.tree(x, z, 8.5, 14, 60, 11); },
       cornice: DEEP,
       skirt: { A: [[0, W]], B: [[0, 40], [128, L]], C: [[0, 134], [170, W]], D: [[0, 24], [144, L]] },
       rug: [32, 44, 160, 142], zb: 1.4,
@@ -285,6 +296,7 @@
 
     /* ---- jaipur jewel: a great cusped arch behind a four-poster bed, lattice either side of the screen ---- */
     ST.jaipur = {
+      plant: function (x, z) { K.bush(x, z, 0, 9.5, 14, 36, 36, 9, M.metal); },
       skirt: { A: [], B: [[0, 40], [128, L]], C: [[0, 134], [170, W]], D: [[0, 24], [144, L]] },
       rug: [32, 48, 160, 144], zb: 5.2, entry: [96, 137], look: [96, 36, 20],
       A: function () {
@@ -327,7 +339,7 @@
         K.soft(80, 21, 102.6 + zb, 112, 23.6, 115.4 + zb, 1.1, M.accent, { crown: .4, seed: 8 });
         unit({ off: 1.2, topM: M.stone, y0: 6, y1: 24, inlay: true, pulls: 'knob', legs: 'turned', legR: 1.4, depth: 15 });
         corner(function () { K.frameChair(29, 28, M.sofa, { finials: true, arch: 2.2, seat: 16.5, backH: 31, armH: 23, bolster: true }); });
-        piece('lamp', 'round'); K.floorLamp(181, 158, 58); glow(181, 62, 158, 12, .12);
+        piece('lamp', 'round'); K.lantern(181, 48, 158, 7.5, { stand: 0, squash: 1.25, m: M.metal }); glow(181, 48, 158, 12, .13);
         sideTable(function (x, z) { K.polyTable(x, z, 6.6, 20, 6, M.wood, { inlay: [5], legEvery: 2 }); K.vase(x, z, 20.05, 6, 2, M.metal, 2); });
         piece('light', 'none'); K.hexLantern(CX, 122, H, 12, 6, 11); glow(CX, 96, 122, 22, .08);
       },
@@ -337,6 +349,7 @@
 
     /* ---- soft japandi: plain plaster, a slatted oak panel for a headboard, a low oak platform ---- */
     ST.japandi = {
+      plant: function (x, z) { K.tree(x, z, 7, 18, 74, 3); },
       skirt: { A: [[0, 52], [140, W]], B: [[0, 40], [128, L]], C: [[0, 134], [170, W]], D: [[0, 24], [144, L]] },
       rug: [34, 52, 158, 140], zb: 2.8,
       A: function () {
@@ -352,7 +365,7 @@
           rbox(54, 0, 10, 138, 3.4, 90, .3, M.black, 8);
           rbox(42, 3.2, 0, 150, 7.6, 101, .5, M.wood, 6);
         });
-        within(shift(-6, zb), function () { bedding({ throwAt: [72, 90] }); });
+        within(shift(-6, zb), function () { bedding({ throwAt: [72, 90], backM: M.accent }); });
         bedsides(zb, function (x0, x1) {
           rbox(x0 + 1, 15.4, 1, x1 - 1, 17, 17, .3, M.wood, 5);
           K.legs([[x0 + 2.1, 2.1], [x1 - 2.1, 2.1], [x0 + 2.1, 15.9], [x1 - 2.1, 15.9]], 15.4, 'block', M.wood, .9);
@@ -370,12 +383,13 @@
         sideTable(function (x, z) { K.pedestal(x, z, 6, 17, M.wood, M.wood, { foot: 4 }); K.bowl(x + 1.5, z - 2, K.bookStack(x - .5, 17, z + .5, 2, 7.5, 5.5, .5), 1.9, 1.5, M.ceramic); });
         piece('light', 'none'); K.lantern(CX, 84, 112, 10.5, { hang: H, squash: .82 }); glow(CX, 84, 112, 24, .09);
       },
-      wardrobe: { frames: false, split: false, pull: [38, 62], pullM: M.black },
+      wardrobe: { frames: 'cane', split: false, pull: [38, 62], pullM: M.black },
       light: 'none'
     };
 
     /* ---- monochrome luxe: a dark fluted panel with gold lines, a bed like one upholstered block ---- */
     ST.monochrome = {
+      plant: function (x, z) { K.bush(x, z, 0, 6.5, 26, 40, 22, 13, M.black); },
       skirt: { A: [[0, 30], [162, W]], B: [[0, 40], [128, L]], C: [[0, 62], [170, W]], D: [[0, 24], [144, L]] },
       rug: [30, 46, 162, 144], zb: 2,
       A: function () {
@@ -404,7 +418,7 @@
         });
         bedsides(zb, function (x0, x1, k, c) { K.drum(c, 9.8, 9, 20, M.black, { footM: M.metal }); lathe(c, 9.8, [[9.06, 16.6], [9.06, 17]], 48, M.metal, { step: 99 }); return 20; },
           function (c, z, top) { orb(c, z, top, { footM: M.black }); });
-        within(shift(0, zb), function () { bedding(); });
+        within(shift(0, zb), function () { bedding({ bands: [[66, 75, M.accent], [78, 80.5, M.metal], [83.5, 92, M.accent]] }); });
         piece('bench');
         box(66, 0, 101.5 + zb, 126, 2, 115.5 + zb, M.metal, 8, 'yY');
         K.soft(64, 2, 100 + zb, 128, 17.4, 117 + zb, 2.2, M.accent, { crown: .7, seed: 4, step: 4 });
@@ -422,6 +436,7 @@
 
     /* ---- terracotta and sand: plaster with arched niches, a rounded bed with an arched headboard ---- */
     ST.terracotta = {
+      plant: function (x, z) { K.tree(x, z, 9, 15, 64, 23); },
       skirt: { A: [], B: [[0, 40], [128, L]], C: [[0, 58], [170, W]], D: [[0, 24], [144, L]] },
       rug: [34, 50, 158, 142], zb: 6.2,
       A: function () {
@@ -447,7 +462,7 @@
             return [p[0], p[1] > 22 ? 22 + (p[1] - 22) * k : p[1], p[2]];
           });
         });
-        within(shift(-1, zb), function () { bedding({ backM: M.sofa }); });
+        within(shift(-1, zb), function () { bedding({ backM: M.sofa, bolster: true, throwAt: [62, 90] }); });
         bedsides(zb, function (x0, x1, k, c) { K.pedestal(c, 9.8, 9.4, 21, M.stone, M.stone, { th: 2.4, foot: 6.4 }); return 21; }, urn);
         piece('bench');
         K.ottoman(66, 102 + zb, 126, 116 + zb, 17, M.sofa, { plain: true, feet: 'block', lh: 2.6, legM: M.wood, legR: 1.6 });
@@ -455,7 +470,7 @@
         K.reseed(67); K.bookStack(78, 17.5, 109 + zb, 2, 10, 7.5, .2);
         unit({ x0: 68, x1: 124, off: 5, m: M.joinery, topM: M.stone, y0: 0, y1: 19, cane: true, doors: 3, depth: 13, glow: false });
         corner(function () { K.caneChair(28, 27, { cushion: 6 }); });
-        piece('lamp', 'round'); K.floorLamp(181, 158, 58); glow(181, 62, 158, 12, .12);
+        piece('lamp', 'round'); K.globeLamp(181, 158, 0, 56, 6, { m: M.metal }); glow(181, 50, 158, 12, .13);
         sideTable(function (x, z) { K.drum(x, z, 6, 18, M.stone, { groove: 1.2 }); K.bowl(x + 1.5, z - 2, K.bookStack(x - .5, 18, z + .5, 2, 7.5, 5.5, .5), 1.9, 1.5, M.ceramic); });
         piece('light', 'none'); K.domeLight(CX, 112, H, 18, 12.5, M.shade); glow(CX, 98, 112, 24, .08);
       },
@@ -478,7 +493,7 @@
     piece('rug', 'rug');
     K.rug(S.rug[0], S.rug[1], S.rug[2], S.rug[3]);
     S.furnish(S.zb || 0);
-    piece('plant', 'round'); K.tree(178, 17 + (S.zb > 4 ? 4 : 0), 8, 15, 66, 19);
+    piece('plant', 'round'); if (S.plant) S.plant(178, 17 + (S.zb > 4 ? 4 : 0)); else K.tree(178, 17 + (S.zb > 4 ? 4 : 0), 8, 15, 66, 19);
 
     /* the light in the tray: a wide, shallow drum (it goes with the ceiling) */
     group('ceil');
@@ -499,6 +514,7 @@
     within(K.wallFrame(WALLS.B), function () {
       K.pole(14, 154, 98.6, 6.4);
       K.drape(16, 48, .4, 97.8, 6, .7, 6.4); K.drape(120, 152, .4, 97.8, 6, 1.9, 6.4);
+      group('seeB'); piece('curtain', 'none');
       surf(range(120), range(18), function (s, t) {
         var y = .6 + 97.6 * t;
         return [lerp(42, 126, s), y, 3.4 + .45 * Math.sin(s * 2 * PI * 21) + .15 * Math.sin(s * 2 * PI * 50)];
@@ -515,15 +531,19 @@
 
   var spec = {
     id: 'bedroom', name: 'Bedroom', WALLS: WALLS, size: [W, L], H: H, Hc: HC, make: make, styles: STYLES,
-    openings: [{ wall: 'B', u: [40, 128], kind: 'window' }, { wall: 'C', u: [134, 170], kind: 'door' }],
+    openings: [{ wall: 'B', u: [40, 128], kind: 'window', cols: 3, y: [8, 96] }, { wall: 'C', u: [134, 170], kind: 'door' }],
     skirt: { A: [], B: [[0, 40], [128, L]], C: [[0, 62], [170, W]], D: [[0, 24], [144, L]] },
-    tall: { tallB: 'B', tallD: 'D' },
-    caps: { D: [[0, 24, 24, 144]] }, keepCut: { tallD: 1 },
+    tall: { tallB: 'B', tallD: 'D', seeB: 'B' },
+    caps: { D: [[0, 24, 24, 144]] }, capTone: 5, keepCut: { tallD: 1 },
     softboxes: [
       [[.19, .195, .205], [36, H - 3, 30], [120, 0, 0], [0, 0, 108], [0, -1, 0]],
       [[.092, .095, .1], [3, 24, 20], [0, 0, 128], [0, 64, 0], [1, 0, 0]]
     ],
     view: {
+      /* the kitchens' finish: shade from the room's corners and the view's depth, pools under the downlights,
+         daylight washing in from the window, softer plaster, emitters with a knee */
+      finish: { sun: .55, sunDir: [-1, -.85, .3], ao: .6, lamp: .42, soft: 260, vignette: .25, tray: [30, 26, 162, 142], contact: 9, boxes: [], casters: [], lines: [], blobs: [],
+        spots: DOWN.map(function (d) { return [d[0], HC - .3, d[1], 1500, .6, .88, 0]; }) },
       exposure: 1.45, balance: [1.0, .985, .965],
       start: { yaw: -36, pitch: 38 }, centre: [96, 28, 84],
       entry: [46, 124], look: [104, 32, 22],
