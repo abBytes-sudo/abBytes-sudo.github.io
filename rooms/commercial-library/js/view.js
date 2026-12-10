@@ -525,7 +525,7 @@
     }
     function lensIn() { return Math.min(78 * RAD, 2 * Math.atan(Math.tan(41 * RAD) / (Wd / Ht))); }
     function insideCam() {
-      var eye = [state.x, EYE, state.z], c = Math.cos(state.tilt), p11 = 1 / Math.tan(lensIn() / 2);
+      var eye = [state.x, eyeH(), state.z], c = Math.cos(state.tilt), p11 = 1 / Math.tan(lensIn() / 2);
       return { eye: eye, at: [eye[0] + 110 * c * Math.sin(state.head), eye[1] + 110 * Math.sin(state.tilt), eye[2] + 110 * c * Math.cos(state.head)],
         p00: p11 * Ht / Wd, p11: p11, sx: 0, sy: 0 };
     }
@@ -552,13 +552,21 @@
       });
     }
 
-    function stepIn() {
-      if (!ready || state.mode === 'in' || state.move) return;
+    /* eye height inside: the room's view.eye (or a style's own), else 5 ft 2 in */
+    function eyeH() { return (S && S.view.eye) || V0.eye || EYE; }
+    /* where the walk begins: the room's (or the style's) entry, looking at its look point */
+    function placeIn() {
       var E = S.view.entry || ENTRY, LK = S.view.look || LOOKAT;          // a style may have its own place to stand
       var at = S.walk.nearest(E[0], E[1]) || S.walk.nearest(ENTRY[0], ENTRY[1]);
       state.x = at[0]; state.z = at[1];
       state.head = Math.atan2(LK[0] - at[0], LK[2] - at[1]);
-      state.tilt = Math.atan2(LK[1] - EYE, Math.hypot(LK[0] - at[0], LK[2] - at[1]));
+      state.tilt = Math.atan2(LK[1] - eyeH(), Math.hypot(LK[0] - at[0], LK[2] - at[1]));
+    }
+    /* view.start.mode 'in' (the room's, or a style's): open standing at the entry, not in the overview */
+    function opensIn() { var st = (S && S.view.start) || V0.start || {}; return st.mode === 'in'; }
+    function stepIn() {
+      if (!ready || state.mode === 'in' || state.move) return;
+      placeIn();
       travel('in');
       say.textContent = 'You are inside the ' + NAME + '.';
     }
@@ -765,6 +773,7 @@
         'vec3 c=mix(A,B,.2+.35*h)*grain(p.x*1.2+h*7.,y*.9);float seam=max(smoothstep(.43,.5,abs(fract(p.x/5.6)-.5)),smoothstep(.496,.5,abs(fract(y/72.)-.5)));c*=1.-.6*seam;return vec4(c,.12);}}' +
         /* wall and floor cladding: 0 polished marble slabs, 1 honed stone or travertine, 2 handmade glazed tiles,
            3 fluted stone, 4 terrazzo, 5 small hexagons. S: width, height, joint, stagger. Gloss in .a, a nudge to the reflection in n2 */
+        'float gFW;' +
         'vec4 tileK(float k,vec2 p,vec4 S,vec3 A,vec3 B,out vec2 n2){n2=vec2(0.);vec2 s=max(S.xy,vec2(.5));float row=floor(p.y/s.y);vec2 q=vec2(p.x+mod(row,2.)*S.w*s.x,p.y);' +
         'vec2 id=floor(q/s),f=fract(q/s),e=min(f,1.-f)*s;float h=hash(id),h2=hash(id+5.7);float jn=min(e.x,e.y);vec3 c;float gl;' +
         'if(k<.5){c=marble(q*vec2(.8,1.)+vec2(h,h2)*70.,A,B,22.,.5);c=mix(A*(.985+.03*h),c,.72);gl=.9;}' +
@@ -778,7 +787,7 @@
         /* 6: brick in running bond, A the brick, B the mortar; 7: square glazed tile in a grid, A the tile (about 3% variation), B the grout */
         'else if(k>6.5){c=A*(.97+.06*h)*(.985+.03*noise(q*.8+h*20.));float pil=smoothstep(0.,.5,jn);n2=(f-.5)*.25*(1.-pil);gl=.95;}' +
         'else{c=A*(.74+.5*h)*(.9+.2*noise(q*.7+h*40.));c=mix(c,A*vec3(.5,.46,.48),step(.84,h2)*.65);c*=.92+.12*noise(q*3.1);n2=vec2(noise(q*2.+h*9.)-.5,noise(q*2.+h*19.)-.5)*.3;gl=.05;}' +
-        'float jw=max(S.z,.02);float j=1.-smoothstep(jw*.45,jw,jn);vec3 gr=mix(A,B,.35)*.86;if(k>1.5&&k<2.5)gr=vec3(.62,.6,.56)*(A+.25)*.8;if(k>5.5)gr=B*(.88+.16*noise(q*1.7));if(k>6.5)gr=B*(.96+.06*noise(q*1.3));c=mix(c,gr,j);gl*=1.-j*.85;return vec4(c,gl);}' +
+        'float jw=max(S.z,.02),fw=gFW;float j=1.-smoothstep(jw*.45-fw*.5,jw+fw*.5,jn);j=mix(j,clamp(.5*(jw/s.x+jw/s.y),0.,1.),smoothstep(jw*1.5,jw*4.,fw));vec3 gr=mix(A,B,.35)*.86;if(k>1.5&&k<2.5)gr=vec3(.62,.6,.56)*(A+.25)*.8;if(k>5.5)gr=B*(.88+.16*noise(q*1.7));if(k>6.5)gr=B*(.96+.06*noise(q*1.3));c=mix(c,gr,j);gl*=1.-j*.85;return vec4(c,gl);}' +
         /* the rug: 0 bordered, 1 classic with a medallion, 2 lattice, 3 abstract, 4 stripes */
         'vec3 rugK(float k,vec2 uv){vec2 p=uv*RUG,c=RUG*.5,q=abs(p-c);float e=min(min(p.x,RUG.x-p.x),min(p.y,RUG.y-p.y));vec3 col=uRugA;' +
         'if(k<.5){col=mix(uRugA,uRugB,smoothstep(6.,6.6,e)*(1.-smoothstep(11.,11.6,e)));col=mix(col,uRugC,smoothstep(14.,14.4,e)*(1.-smoothstep(15.,15.4,e)));col*=.96+.08*fbm(p*.08);}' +
@@ -870,7 +879,7 @@
         'if(uLampN>0&&abs(n.y)<.5&&uPass<.5){vec3 acc=vec3(0.);for(int i=0;i<16;i++){if(i>=uLampN)break;vec3 d=vW-uLamp[i].xyz;float d2=dot(d,d),inv=inversesqrt(d2),ca=dot(d,uAim[i].xyz)*inv;' +
         'acc+=smoothstep(uAim[i].w,uAim[i].w+.26,ca)*max(dot(n,-d)*inv,0.)*uLamp[i].w/(d2+90.);}G+=vec3(1.,.86,.66)*min(acc*uMixL.y,vec3(1.4));}' +
         'if(uAO.z>0.&&uPass<.5){float sh=shade(n,vW);G*=mix(sh,1.,.45*smoothstep(.35,.8,dot(uAlb[vMat],vec3(.3,.5,.2))));}' +
-        'vec2 tp=abs(n.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y);' +
+        'vec2 tp=abs(n.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y);gFW=length(fwidth(vW));' +
         'float al=uAlpha;' +
         'if(vMat==' + m.paint + '){alb*=plaster(tp,.17)*(.994+.012*noise(tp*5.));c=alb*G+env(r,5.)*(.012+.09*fres);' +
         (F ? 'float lw=dot(alb,vec3(.2126,.7152,.0722));c+=alb*G*.8*(1.-smoothstep(.03,.16,lw));' : '') + '}' +
@@ -909,6 +918,9 @@
         'else if(vMat==' + m.daylight + '){float f=.42+.58*pow(nv,5.),up=smoothstep(10.,110.,vY);vec3 e=uEm[vMat];float day=step(.5,e.r);vec2 q=vec2(vW.x+vW.z,vY);float lit=step(.93,hash(floor(q*vec2(.45,.6))))*(1.-smoothstep(25.,60.,vY));vec3 sky=day>.5?knee(e*mix(vec3(.82,.88,.96),vec3(1.06,1.06,1.08),up)*(.97+.05*noise(vW.xz*.05+vY*.02))*.62)*1.25*mix(vec3(1.),vec3(.6,.78,1.04),smoothstep(120.,430.,vY)):mix(vec3(.006,.008,.015),vec3(.02,.027,.048),up)+vec3(.5,.32,.14)*lit*.14+e*.05;c=sky*f+alb*G*mix(.05,.25,day);}' +
         'else if(vMat==' + m.sheer + '){float f=.42+.58*pow(nv,5.);float day=step(.2,uEm[vMat].r);c=knee(uEm[vMat])*f*.95*(.92+.08*smoothstep(0.,96.,vY))+(day>.5?vec3(0.):vec3(.008,.012,.026)*(1.-.4*smoothstep(0.,96.,vY)))+alb*G*mix(.45,.55,day);if(uBlend>.5){float sh=.8+.2*pow(1.-nv,2.);c*=sh;al*=mix(.82,.58,day)*sh;}else{float hx=vW.x+vW.z,rib=.5+.5*cos(hx*5.2),up2=smoothstep(50.,96.,vY);float fol=smoothstep(.38,.72,noise(vec2(hx*.1,vY*.12)+3.))*(1.-.85*up2);vec3 dc=mix(vec3(.74,.80,.74),vec3(.93,.96,1.),up2);dc=mix(dc,vec3(.50,.63,.47),fol*.5);vec3 nc=mix(vec3(.034,.042,.085),vec3(.012,.016,.042),up2)*(1.-.35*fol);c=mix(nc,dc*.88,day)*(.84+.16*rib)*(.8+.2*f)+alb*G*mix(.08,.14,day)*(.6+.4*rib);}}' +
         'else if(vMat==' + m.glass + '){' + (F ? 'c=knee(uEm[vMat]*(.12+.30*pow(nv,2.)))' : 'c=uEm[vMat]*(.12+.30*pow(nv,2.))') + '+env(r,1.)*(.12+.5*fres)+alb*G*.25;}' +
+        (m.brushed !== undefined ? 'else if(vMat==' + m.brushed + '){vec2 sq=abs(n.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y);float st=noise(vec2(sq.x*.25,sq.y*40.))*.55+noise(vec2(sq.x*1.3,sq.y*140.))*.45;vec3 F=alb*(.92+.12*st);F=mix(F,vec3(.86),fres*.5);' +
+          'vec3 ev=env(r,2.8);ev=mix(vec3(dot(ev,vec3(.3,.5,.2))),ev,.25)*mix(.55,1.,clamp(uMixL.x,0.,1.));float hl=pow(max(dot(r,normalize(vec3(.15,.9,.35))),0.),3.);' +
+          'c=F*(ev*.6+G*.28)+F*G*(.05*st+.16*hl*(.85+.3*st));float mx=max(c.r,max(c.g,c.b));c/=1.+.4*max(mx-1.,0.);}' : '') +
         (m.c1 !== undefined ? 'else if(vMat>=' + m.c1 + '){alb*=.97+.05*noise(vW.xz*1.7+vW.y*1.3);c=alb*G+env(r,3.5)*(.015+.14*fres);}' : '') +
         'else c=knee(uEm[vMat]*(vMat==' + m.cove + '?.55:.5))*(vMat==' + m.cove + '?1.05:1.45)+alb*G;' +
         'if(uPass>.5){o=vec4(sqrt(clamp(c/4.,0.,1.)),1.);return;}' +
@@ -1470,10 +1482,11 @@
         sized = ''; size();
         ready = true;
         state.cut = null;
+        if (opensIn()) { placeIn(); state.mode = 'in'; say.textContent = 'You are inside the ' + NAME + '.'; }
         draw();
         bar.hidden = false; labels();
         root.classList.add('is-ready'); box.classList.add('is-ready');
-        tip('out');
+        tip(state.mode);
         root.dispatchEvent(new CustomEvent('roomview:ready'));
         paint();
         requestAnimationFrame(function () { shownOnce = true; loaded(); });   // gone with the first frame

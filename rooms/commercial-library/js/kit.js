@@ -54,6 +54,8 @@
   mat('cane', [.55, .45, .32]);
   /* the commercial library's additions: frosted glass (drawn with the clear glass, but nearly opaque) */
   mat('frost', [.74, .77, .77], null, true);
+  /* brushed metal (the home kitchens' steel, tinted by its colour: steel, bronze, brass): drawn with a fine grain */
+  mat('brushed', [.6, .6, .585]);
   /* four free colours for a look to set as it likes (extra: { c1: '#hex' } or a part's option): satin, drawn last */
   mat('c1', [.60, .56, .50]);
   mat('c2', [.40, .36, .32]);
