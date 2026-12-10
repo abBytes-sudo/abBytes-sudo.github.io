@@ -53,3 +53,4 @@
 .lite #themes .show{max-width:920px;margin-inline:auto}
 .lite .h{margin-bottom:clamp(18px,2.4vw,30px)}
 @media (max-width:760px){.lite .sec{padding-block:36px}.lt3 img{display:none}.lite .cpanel{display:none}}
+.lfoot .vers>div{left:auto;right:0}

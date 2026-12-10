@@ -45,6 +45,17 @@
   var and = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
   var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); };
 
+  /* Every version of this page. A new variation (e.g. v3/) is one line here; each page lists them in its footer. */
+  var VERSIONS = [
+    { path: '', name: 'Full page' },
+    { path: 'lite/', name: 'Short version' }
+  ];
+  $$('[data-versions]').forEach(function (box) {
+    var here = (w.VERSION_PATH || '');
+    box.innerHTML = '<summary>Other versions</summary><div>' + VERSIONS.map(function (v) {
+      return v.path === here ? '<b>' + v.name + '</b>' : '<a href="' + AB + v.path + '">' + v.name + ' ›</a>';
+    }).join('') + '</div>';
+  });
   var state = { theme: 'studio', picked: {}, stage: '', lib: false, sel: {}, lk: {} };
   /* What each extra look on a room adds. The room in one look is already in the ladder.
      The number comes from the 3D library's own data (window.PRICING.perTheme in models.js). */
@@ -435,7 +446,7 @@
     h += '</div>';
     h += '<div class="c-tot"><div class="tot" data-out="total">' + (last.from ? '<span class="fr">from </span>' : '') + money(shownTotal) + '</div>' +
       '<div class="sub">One-time. <b data-out="half">' + (last.from ? 'from ' : '') + money(Math.round(shownTotal / 2)) + '</b> to start, the rest before it goes live.</div></div>' +
-      '<a class="pill w" href="#enquiry" data-ck="send" data-sheet-go>Send my pick</a>' +
+      '<a class="pill w" href="#enquiry" data-ck="send" data-sheet-go>' + (w.CART_CTA || 'Send this as an enquiry') + '</a>' +
       '<small class="c-fine">No payment here. It only writes your message. Kept on this device.</small>';
     return h;
   }

@@ -841,6 +841,16 @@ label .req{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--gol
   .room .tx small,.room .tx b,.lkline b{white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;display:block}
   .hc>p .hx{display:none}
   .shortv{display:none}
+  .modes{grid-template-columns:1fr}.modes b{font-size:17.5px}.modes span{font-size:14.5px;line-height:1.45}
   .whob{flex-direction:column;align-items:flex-start;padding:18px}
   .brand img{width:120px;height:34px}
 }
+.vers{position:relative;font-size:13.5px}
+.vers summary{cursor:pointer;list-style:none;color:var(--dim);padding:6px 0}
+.vers summary::-webkit-details-marker{display:none}
+.vers summary::after{content:" \203a";display:inline-block;transition:transform .2s}
+.vers[open] summary::after{transform:rotate(-90deg)}
+.vers>div{position:absolute;bottom:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:2px;min-width:170px;padding:8px;border:1px solid var(--hair2);border-radius:14px;background:rgba(14,12,20,.94);box-shadow:0 20px 50px -20px #000;z-index:5}
+.vers>div>*{padding:9px 12px;border-radius:9px;white-space:nowrap}
+.vers>div a:hover{background:rgba(255,255,255,.08)}
+.vers>div b{color:var(--gold);font-weight:600}
