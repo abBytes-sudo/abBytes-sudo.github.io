@@ -97,8 +97,8 @@ window.MODELS = [
     still: CL + 'img/still-restaurant.webp', open: CL + '#room=restaurant', status: 'ready',
     looks: [['Flared columns', 'room=restaurant&look=columns'], ['Lantern hall', 'room=restaurant&look=lantern'], ['Mural hall', 'room=restaurant&look=mural']] },
   { group: 'commercial', name: 'Coffee shop', line: 'Being redesigned', status: 'building' },
-  { group: 'commercial', name: 'Bistro', line: 'One design: a zinc-topped bar, an aged mirror and a mosaic floor, for 24',
-    open: CL + '#room=bistro', still: CL + 'img/still-bistro.webp', status: 'ready' },
+  { group: 'commercial', name: 'Diner', line: 'One design: a walnut counter banded in oxblood and brass, channel-back oxblood booths and a chequered marble floor',
+    still: CL + 'img/still-diner.webp', open: CL + '#room=diner', status: 'ready' },
   { group: 'commercial', name: 'Jewellery store', line: 'One design: velvet-lined vitrines under pin spots, seated counters and a curtained bridal room',
     still: CL + 'img/still-jewellery.webp', open: CL + '#room=jewellery', status: 'ready' },
   { group: 'commercial', name: 'Skin clinic', line: 'One design: a fluted ivory desk under a gilded dome, arched niches, olive velvet and bouclé',
@@ -124,11 +124,14 @@ window.MODELS = [
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },
   { group: 'commercial', name: 'Cocktail bar', line: 'One design: an island bar in black oak and green marble under a canopy of hanging coupes, oxblood leather and brass lamps',
     still: CL + 'img/still-cocktail.webp', open: CL + '#room=cocktail', status: 'ready' },
+  { group: 'commercial', name: 'Eyewear store', line: 'One design: olive walls, lit glass shelves of frames over walnut drawers and a cognac leather fitting island',
+    still: CL + 'img/still-eyewear.webp', open: CL + '#room=eyewear', status: 'ready' },
+  { group: 'commercial', name: 'Yoga studio', line: 'One design: a glowing alabaster disc on a curved wall of reeded lime plaster, alabaster lanterns and wide oak boards',
+    still: CL + 'img/still-yoga.webp', open: CL + '#room=yoga', status: 'ready' },
+  { group: 'commercial', name: 'Sneaker store', line: 'One design: a wall of lit ivory lacquer boxes with one shoe in each, a bronze rig and a leather try-on bench on dark terrazzo',
+    still: CL + 'img/still-sneaker.webp', open: CL + '#room=sneaker', status: 'ready' },
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks for 36 to 48 seats: newsroom, birch and felt, north-light studio', status: 'next' },
   { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
-  { group: 'commercial', name: 'Eyewear store', line: 'A long mirror band with every frame on one glass ledge', status: 'next' },
-  { group: 'commercial', name: 'Yoga studio', line: 'A plaster wall with a disc of light that dims from white to amber', status: 'next' },
-  { group: 'commercial', name: 'Sneaker store', line: 'A scaffold display rig and a wall of lit cubbies', status: 'next' },
 ];
 
 /* Public snapshot: finished rooms only */
