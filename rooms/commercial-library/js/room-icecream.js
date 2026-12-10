@@ -367,19 +367,19 @@
 
   spec.ui = {
     tab: 'Ice-cream parlour', title: 'Ice-cream parlour', single: true,
-    blurb: 'A 14 by 26 ft ice-cream parlour for fourteen, finished as one design: a red-and-white striped tent under the ceiling with bare bulbs along its ridge, a chrome-edged dipping counter of 24 tubs under a curved glass screen, a waffle-cone station, red stools at a window ledge and a takeaway hatch.',
+    blurb: 'A 14 by 26 ft ice-cream parlour finished as one design: an oxblood and ivory striped tent under the ceiling with bulbs along its ridge, a round channel-tufted velvet seat around a striped pole, a glowing counter with brass flutes and a marble top under a curved glass screen, ivory panelled walls under a brass rail, brass-footed two-tops, stools at the window, and ivory terrazzo with an oxblood border.',
     strip: [['accent', 1], ['paint', 1], ['fittings', .8], ['seats', .8], ['floor', 1.2]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'White tile with red grout', opts: [['tile', 'White tile', '#ffffff', { paint: '#f6f2ea' }]] },
-      { id: 'floor', name: 'Floor', note: 'Cream and red chequer', opts: [['terrazzo', 'Ivory terrazzo', ['#ece3d3', '#c9b79c'], { floor: '#ece3d3', floorB: '#c9b79c', floorKind: 4 }]] },
-      { id: 'accent', name: 'Red', note: 'The tent stripes, the table bands and the riser', opts: [['red', 'Oxblood', '#4e0c16', { accent: '#4e0c16' }]] },
-      { id: 'seats', name: 'Vinyl', note: 'The stools and the chair seats', opts: [['red', 'Oxblood velvet', '#420e18', { sofa: '#420e18', sheen: 1, gloss: 0 }]] },
-      { id: 'fittings', name: 'Chrome', note: 'The counter edge, the posts and the chairs', opts: [['chrome', 'Brass', '#b48c45', { metal: [.54, .43, .21], rough: .9 }]] },
+      { id: 'paint', name: 'Walls', note: 'Ivory walls above the panelling', opts: [['tile', 'Ivory', '#ffffff', { paint: '#f6f2ea' }]] },
+      { id: 'floor', name: 'Floor', note: 'Ivory terrazzo with an oxblood border', opts: [['terrazzo', 'Ivory terrazzo', ['#ece3d3', '#c9b79c'], { floor: '#ece3d3', floorB: '#c9b79c', floorKind: 4 }]] },
+      { id: 'accent', name: 'Oxblood', note: 'The tent stripes, the floor border and the table bands', opts: [['red', 'Oxblood', '#4e0c16', { accent: '#4e0c16' }]] },
+      { id: 'seats', name: 'Velvet', note: 'The round seat and the stools', opts: [['red', 'Oxblood velvet', '#420e18', { sofa: '#420e18', sheen: 1, gloss: 0 }]] },
+      { id: 'fittings', name: 'Brass', note: 'The counter flutes, the posts, the collars and the rails', opts: [['chrome', 'Brass', '#b48c45', { metal: [.54, .43, .21], rough: .9 }]] },
       { id: 'joinery', name: 'Counter', note: 'The counter carcass and the cupboards', opts: [['white', 'Ivory', '#efe6d4', { joinery: '#efe6d4', joineryGrain: 0 }]] },
       { id: 'light', name: 'Lamp light', note: 'The colour of the bulbs', opts: [['warm', 'Warm', '#fff3dc', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'tent', name: 'Striped tent', line: 'A red-and-white striped tent with bare bulbs on its ridge, a chrome-edged counter of 24 tubs, white tile with red grout and a cream and red chequer floor',
+      { id: 'tent', name: 'Striped tent', line: 'Oxblood and ivory stripes with bulbs on the ridge, a tufted velvet seat round the pole, a glowing counter with brass flutes, ivory panelling and terrazzo with an oxblood border',
         set: { paint: 'tile', floor: 'terrazzo', accent: 'red', seats: 'red', fittings: 'chrome', joinery: 'white', light: 'warm' },
         extra: { trim: '#efe5d3', linen: '#ece2cd', stone: '#f2ece2', vein: '#c4b2a0', pot: '#6b3f2a', cane: '#d9a066', sanitary: '#b9d39a', ceramic: '#f2a7b5', feature: '#f6c36b', fabric: '#a493c8',
           tile: '#fbfaf7', tileA: [7, [4, 4, .09, 0], '#d24a4a'], art: ['#f4efe4', '#c62828', '#f2a7b5'], mix: [1.3, .7], glaze: .9,

@@ -143,7 +143,7 @@
         var bk = function (u, t) { return [u * 8.6 * (1 - .1 * t * t), lerp(seat + 4, backH, t), -10.6 - 2.6 * t + 2 * u * u + 1.2 * Math.sin(PI * t * .8)]; };
         [-1, 1].forEach(function (sd) { tube(function (t) { return bk(sd, t); }, .5, 5, 6, fm); });
         [0, 1].forEach(function (t) { tube(function (s) { return bk(2 * s - 1, t); }, .5, 5, 6, fm); });
-        [1, -1].forEach(function (sd) { surf(range(6), range(5), function (s, t) { var p = bk(2 * s - 1, t); return [p[0], p[1], p[2] + sd * .08]; }, M.fabric, { out: function () { return [0, 0, sd]; } }); });
+        [1, -1].forEach(function (sd) { surf(range(6), range(5), function (s, t) { var p = bk(2 * s - 1, t); return [p[0], p[1], p[2] + sd * .08]; }, def(o.backM, M.fabric), { out: function () { return [0, 0, sd]; } }); });
       } else if (kind === 'exec') {
         rbox(-10, seat - 3.6, -9, 10, seat + .4, 9.4, 1.8, m, 12);
         rbox(-9.6, seat - 1, -1.6, 9.6, backH, 1.6, 1.5, m, 8, function (p) {

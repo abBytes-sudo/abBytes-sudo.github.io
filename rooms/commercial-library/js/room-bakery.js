@@ -449,21 +449,21 @@
   /* the page's controls (js/configurator.js). One design: `single` hides the theme and part-by-part lists */
   spec.ui = {
     tab: 'Bakery', title: 'Bakery', single: true,
-    blurb: 'A 16 by 30 ft bakery for eight, finished as one design: a wall of tilted birch shelves on cream glazed brick, six rows of loaves with a warm line of light over each, a marble counter with a curved glass cake case, and the oven and a floured table on show behind a glazed screen.',
+    blurb: 'A 16 by 30 ft bakery for eight, finished as one design: a backlit wall of birch shelves with a row of loaves on each, a fluted birch counter with a marble top, a brass foot rail and a curved glass case of tarts and cakes, limewash walls with picture lights, ebonised chairs with blue velvet seats, a window work table, and the oven set in a blue-tiled arch behind glass.',
     strip: [['paint', 1], ['wood', 1], ['stone', .8], ['accent', .8], ['floor', 1.2]],
     parts: [
       { id: 'paint', name: 'Walls', note: 'The paint on the walls', opts: [['oat', 'Limewash', '#efe7d8', { paint: '#efe7d8' }]] },
       { id: 'floor', name: 'Floor', note: 'Oat terrazzo', opts: [['terrazzo', 'Oat terrazzo', ['#e4d9c6', '#b9986c'], { floor: '#e4d9c6', floorB: '#b9986c', floorKind: 4 }]] },
-      { id: 'wood', name: 'Birch', note: 'The bread wall, the chairs and the bench', opts: [['birch', 'Pale birch', '#e3cfa8', { wood: '#e3cfa8', woodGrain: .5 }]] },
+      { id: 'wood', name: 'Birch', note: 'The bread wall and the window bench', opts: [['birch', 'Pale birch', '#e3cfa8', { wood: '#e3cfa8', woodGrain: .5 }]] },
       { id: 'joinery', name: 'Counter', note: 'The counter carcass and the cupboards', opts: [['birch', 'Birch', '#dcc59c', { joinery: '#dcc59c', joineryGrain: .4 }]] },
       { id: 'stone', name: 'Marble', note: 'The counter top and the table tops', opts: [['marble', 'White marble', ['#f4f1ea', '#cdc3b4'], { stone: '#f4f1ea', vein: '#cdc3b4' }]] },
       { id: 'fittings', name: 'Brass', note: 'The scale, the handles and the lamp caps', opts: [['brass', 'Brass', '#b48c45', { metal: [.54, .43, .21], rough: 1.2 }]] },
       { id: 'accent', name: 'Crust', note: 'The darkest bake on the loaves', opts: [['crust', 'Crust brown', '#8a4b2a', { accent: '#6f3a20' }]] },
-      { id: 'seats', name: 'Cushions', note: 'The window bench', opts: [['oat', 'Glaze blue linen', '#2d5f78', { sofa: '#2d5f78', sheen: .3, gloss: 0 }]] },
+      { id: 'seats', name: 'Velvet', note: 'The chair seats and the window bench', opts: [['oat', 'Blue velvet', '#2d5f78', { sofa: '#2d5f78', sheen: .3, gloss: 0 }]] },
       { id: 'light', name: 'Lamp light', note: 'The colour of the lamps', opts: [['warm', 'Warm', '#ffe3b4', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'bread', name: 'Bread wall', line: 'Tilted birch shelves of loaves on cream glazed brick, a marble counter with a curved glass cake case, oat terrazzo, brass, and the oven glowing behind glass',
+      { id: 'bread', name: 'Bread wall', line: 'A backlit birch bread wall, a fluted counter with a curved cake case, limewash and brass, blue velvet chairs, oat terrazzo, and the oven in a blue-tiled arch behind glass',
         set: { paint: 'oat', floor: 'terrazzo', wood: 'birch', joinery: 'birch', stone: 'marble', fittings: 'brass', accent: 'crust', seats: 'oat', light: 'warm' },
         extra: { trim: '#efe4cf', linen: '#f2ebdd', pot: '#a8703a', cane: '#c99a5b', ceramic: '#b7bbbd', sanitary: '#efe6d2', fabric: '#c8914f', feature: '#6e1f30',
           tile: '#f3ede0', tileA: [6, [8.5, 2.9, .42, .5], '#ded3c0'], tile2: '#2d5f78', tileB: [2, [4.2, 4.2, .22, 0], '#3d7390'], art: ['#e9e0cf', '#c99a5b', '#8a4b2a'], mix: [1.3, .7], glaze: .2,

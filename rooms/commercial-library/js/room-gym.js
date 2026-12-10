@@ -482,13 +482,13 @@
   /* the page's controls (js/configurator.js). One design: `single` hides the theme and part-by-part lists */
   spec.ui = {
     tab: 'Gym', title: 'Gym', single: true,
-    blurb: 'A 40 by 60 ft gym finished as one design: one black steel rig 40 ft long with squat racks, pull-up bars, plate storage and a cable station under a single line of light, plate-loaded machines with red pads, a cardio row at the windows, a turf lane, a glass-fronted studio and a steel-fronted reception, on black rubber with a red fleck.',
+    blurb: 'A 40 by 60 ft gym finished as one design: one black steel rig 40 ft long with squat racks, pull-up bars, plate storage and a cable station under a single line of light against a bronze-tinted mirror, black plate-loaded machines with oxblood leather pads, a cardio row at the windows, a forest-green turf lane, a glass-fronted studio, and a fluted dark stone reception with towel shelves over a leather bench, on black rubber.',
     strip: [['floor', 1.2], ['paint', 1], ['fittings', .8], ['accent', .8], ['seats', .6]],
     parts: [
       { id: 'paint', name: 'Walls', note: 'Matte black walls and soffit', opts: [['black', 'Matte black', '#232427', { paint: '#232427' }]] },
-      { id: 'floor', name: 'Floor', note: 'Black rubber with a red fleck', opts: [['rubber', 'Black rubber', ['#161618', '#241a1a'], { floor: '#161618', floorB: '#241a1a', floorKind: 14 }]] },
+      { id: 'floor', name: 'Floor', note: 'Black rubber with a faint dark fleck', opts: [['rubber', 'Black rubber', ['#161618', '#241a1a'], { floor: '#161618', floorB: '#241a1a', floorKind: 14 }]] },
       { id: 'fittings', name: 'Bronze', note: 'Dark bronze: the bars, the mesh, the rails', opts: [['bronze', 'Dark bronze', '#7a5a3a', { metal: [.44, .32, .19], rough: 1.0 }]] },
-      { id: 'accent', name: 'Red', note: 'Powder-coat red: the trims, the boxes, the mirror lines', opts: [['red', 'Oxblood', '#260a0c', { accent: '#260a0c' }]] },
+      { id: 'accent', name: 'Oxblood', note: 'The trims, the plyo boxes and the mirror lines', opts: [['red', 'Oxblood', '#260a0c', { accent: '#260a0c' }]] },
       { id: 'seats', name: 'Pads', note: 'The pads on the machines and the benches', opts: [['red', 'Oxblood leather', '#22090b', { sofa: '#22090b', sheen: .6, gloss: .45 }]] },
       { id: 'stone', name: 'Stone', note: 'The fluted reception front and top', opts: [['dark', 'Dark veined stone', ['#1f1d1c', '#6a5640'], { stone: '#1f1d1c', vein: '#6a5640' }]] },
       { id: 'wood', name: 'Platforms', note: 'The lifting platform inserts and the studio floor', opts: [['oak', 'Dark walnut', '#2c2119', { wood: '#2c2119', woodGrain: .45 }]] },
