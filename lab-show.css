@@ -60,8 +60,10 @@ h1{font:700 clamp(38px,4.6vw,68px)/1 var(--dis);letter-spacing:-.02em}
 .live[hidden]{display:none}
 @media (max-width:900px){.who{font-size:16px;gap:8px}.top{gap:8px}.top .btn{font-size:14px;padding:7px 11px}}
 
-/* the logo is off the nav for now (10 Dec, Abhishek); the wordmark stands alone */
-.who::before{display:none}
+/* abBytes mark with its orbit ring beside the wordmark (10 Dec) */
+.who{gap:6px}
+.who::before{width:54px;height:33px;margin:-3px -2px -3px -4px;background:url(img/mark-orbit.svg) center/contain no-repeat}
+@media (max-width:900px){.who{gap:5px}.who::before{width:46px;height:28px}}
 /* abBytes wordmark in the nav (10 Dec): mark | abBytes over INFINITE SYSTEMS, the two lines the same width */
 .who-n{display:flex;flex-direction:column;align-items:stretch;gap:4px;font:700 22px/.82 var(--dis);letter-spacing:-.02em}
 .who-n small{display:block;font:600 7px/1 var(--txt);letter-spacing:.15em;text-transform:uppercase;opacity:.62;white-space:nowrap}
