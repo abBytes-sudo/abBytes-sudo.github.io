@@ -308,7 +308,7 @@
       return out;
     }
     function kindOf() {
-      return { floor: clamp(Math.round(+look.floorKind || 0), 0, 10), rug: clamp(Math.round(+(look.rug && look.rug.kind) || 0), 0, 4),
+      return { floor: clamp(Math.round(+look.floorKind || 0), 0, 11), rug: clamp(Math.round(+(look.rug && look.rug.kind) || 0), 0, 4),
         tileA: clamp(Math.round(+((look.tileA || {}).kind) || 0), 0, 6), tileB: clamp(Math.round(+((look.tileB || {}).kind) || 0), 0, 6) };
     }
     function kindsFrom(k, prev, from) {
@@ -683,7 +683,9 @@
         'c*=1.-.2*smoothstep(17.8,17.95,max(t.x,t.y));return vec4(c,.62);}' +
         /* the commercial floors: 6 chequered marble, 7 patterned cement tiles, 8 carpet tiles, 9 polished concrete,
            10 small mosaic (one-inch tesserae, a dark cross of four every eight) */
-        'if(k>5.5){if(k>9.5){vec2 id=floor(p),f=fract(p)-.5;float fw=max(fwidth(p.x),fwidth(p.y)),near=1.-smoothstep(.22,.7,fw);float h=mix(.5,hash(id),near);vec3 c=mix(A,B,.6*h)*(.96+.08*mix(.5,hash(id+3.1),near));vec2 m8=abs(mod(id,8.)-4.);float fl=step(abs(m8.x+m8.y-1.),.1);c=mix(c,vec3(.035,.033,.03),fl*mix(.16,1.,near));float g=smoothstep(.41,.48,max(abs(f.x),abs(f.y)))*near;c=mix(c,B*.6,g);return vec4(c,.3*(1.-g));}' +
+        'if(k>5.5){if(k>10.5){vec2 q=p/2.;vec2 f=fract(q)-.5;float d=length(f),fw=max(fwidth(q.x),fwidth(q.y)),near=1.-smoothstep(.15,.5,fw);float stud=(1.-smoothstep(.27,.33,d))*near;float rim=smoothstep(.24,.3,d)*(1.-smoothstep(.3,.36,d))*near;vec3 c=A*(.94+.08*fbm(p*.05))*(1.+.12*stud-.2*rim);vec2 t=abs(fract(p/39.4)-.5);c*=1.-.25*smoothstep(.494,.499,max(t.x,t.y));return vec4(c,.12+.1*stud);}' +
+        /* 11 rubber stud tile: raised round studs on a 2 in grid, 39.4 in tiles (the sneaker store) */
+        'if(k>9.5){vec2 id=floor(p),f=fract(p)-.5;float fw=max(fwidth(p.x),fwidth(p.y)),near=1.-smoothstep(.22,.7,fw);float h=mix(.5,hash(id),near);vec3 c=mix(A,B,.6*h)*(.96+.08*mix(.5,hash(id+3.1),near));vec2 m8=abs(mod(id,8.)-4.);float fl=step(abs(m8.x+m8.y-1.),.1);c=mix(c,vec3(.035,.033,.03),fl*mix(.16,1.,near));float g=smoothstep(.41,.48,max(abs(f.x),abs(f.y)))*near;c=mix(c,B*.6,g);return vec4(c,.3*(1.-g));}' +
         'if(k<6.5){vec2 id=floor(p/18.);float ch=mod(id.x+id.y,2.);vec3 ba=mix(A,B,ch),ve=mix(ba,mix(B,A,ch),.45);vec3 c=marble(p+vec2(hash(id),hash(id+7.3))*300.,ba,ve,26.,.4);c*=.97+.06*hash(id+1.7);vec2 t=abs(fract(p/18.)-.5);c*=1.-.22*smoothstep(.49,.499,max(t.x,t.y));return vec4(c,.8);}' +
         'if(k<7.5){vec2 q=p/8.;vec2 id=floor(q),f=fract(q)-.5;float d=length(f);float ring=smoothstep(.035,.015,abs(d-.34));float dia=smoothstep(.015,-.015,abs(f.x)+abs(f.y)-.19);float cor=smoothstep(.015,-.015,length(abs(f)-.5)-.21);float dot2=smoothstep(.07,.05,d);' +
         'vec3 c=A;c=mix(c,B,max(dia,cor));c=mix(c,mix(A,B,.55),ring);c=mix(c,A,dot2);c*=(.93+.1*hash(id))*(.95+.08*noise(p*1.7));vec2 t=abs(f);c*=1.-.3*smoothstep(.485,.498,max(t.x,t.y));return vec4(c,.22);}' +

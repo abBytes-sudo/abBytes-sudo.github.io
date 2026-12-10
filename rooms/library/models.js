@@ -98,7 +98,7 @@ window.MODELS = [
   { group: 'commercial', name: 'Coffee shop', line: 'One design: a scalloped pastel tile counter, an espresso bar, a pastry case and window stools',
     still: CL + 'img/still-cafe.webp', open: CL + '#room=cafe', status: 'ready' },
   { group: 'commercial', name: 'Bistro', line: 'One design: a zinc-topped bar, an aged mirror and a mosaic floor, for 24',
-    open: CL + '#room=bistro', status: 'building' },
+    open: CL + '#room=bistro', still: CL + 'img/still-bistro.webp', status: 'ready' },
   { group: 'commercial', name: 'Meeting room', line: 'Walk in, raise and lower the blinds, switch four lights, day or evening',
     still: '../meeting-room/meeting-room-img/still.webp', open: '../meeting-room/', status: 'working' },
   { group: 'commercial', name: 'Office reception', line: 'Three looks: a stone monolith desk, a timber ribbon, a lit glass-block wall', status: 'next' },

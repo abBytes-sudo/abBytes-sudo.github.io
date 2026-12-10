@@ -15,6 +15,8 @@
   var LIGHTS = {
     warm: { shade: [1.25, .95, .55], bulb: [30, 21, 10], glass: [2.4, 1.85, 1.1], cove: [6.2, 4.4, 2.2], downlight: [22, 17, 10.5], led: [9, 6.6, 3.6], onyx: [.28, .21, .12], tint: [1.035, 1, .94] },
     neutral: { shade: [1.2, 1.0, .7], bulb: [28, 22, 14], glass: [2.3, 1.95, 1.35], cove: [5.9, 4.7, 2.9], downlight: [21, 17.5, 12.5], led: [8.6, 7, 4.6], onyx: [.27, .22, .14], tint: [1, 1, 1] },
+    sun: { shade: [1.05, 1.05, 1.02], bulb: [24, 24, 23], glass: [2.1, 2.1, 2.05], cove: [5.4, 5.4, 5.2], downlight: [19, 19, 18.5], led: [8.4, 8.4, 8.1], onyx: [.24, .24, .23], tint: [.96, .99, 1.03] },
+    amber: { shade: [1.3, .8, .36], bulb: [32, 17, 6], glass: [2.5, 1.5, .62], cove: [6.6, 3.7, 1.4], downlight: [23, 14, 6], led: [2.4, .86, .17], onyx: [.3, .18, .07], tint: [1.13, .93, .7] },
     paper: { shade: [1.08, 1.05, .95], bulb: [25, 24, 21], glass: [2.15, 2.1, 1.92], cove: [5.5, 5.3, 4.6], downlight: [19.5, 19, 17.5], led: [8, 7.8, 7], onyx: [.25, .24, .21], tint: [.95, .99, 1.05] },
     white: { shade: [1.12, 1.04, .86], bulb: [26, 23, 18], glass: [2.2, 2.05, 1.7], cove: [5.6, 5.0, 3.8], downlight: [20, 18.5, 15.5], led: [8.2, 7.6, 6.2], onyx: [.26, .23, .17], tint: [.965, .99, 1.035] }
   };
@@ -85,6 +87,7 @@
       out.mix = [out.mix[0] * (n.day === undefined ? .05 : n.day), out.mix[1] * (n.lamps || 1.5)];
       for (var e in NIGHT) out.emit[e] = NIGHT[e];
       out.exposure *= n.exposure || 1.08;
+      if (n.light && LIGHTS[n.light]) { var Ln = LIGHTS[n.light]; for (var mn in Ln) if (mn !== 'tint') out.emit[mn] = Ln[mn]; out.tint = Ln.tint; }   /* a look may change the lamp colour at night (the yoga disc goes amber) */
     } else if (x.dayExposure) out.exposure *= x.dayExposure;   // dark looks: brighter by day only
     return out;
   }
