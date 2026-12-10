@@ -360,13 +360,6 @@
 
     /* ---------------- ceiling ---------------- */
     K.flatCeiling(W, L, H, S.downs, S.slots, { gap: 1 });
-    /* each look's own ceiling: a moulded frame over the marble, timber slats over the spa,
-       oak beams over the zellige, a dark wood panel over the onyx (each cut round the lights and the rain head) */
-    var cutC = S.downs.concat([[27, 24, 7]]);
-    ({ statuario: function () { K.ceilingDetail('frame', W, L, H, { inset: 15, m: M.trim }); },
-       graphite: function () { K.ceilingDetail('slats', W, L, H, { area: [4, 10, W - 4, L - 4], w: 2.4, gap: 1.6, m: M.wood, downs: cutC }); },
-       sage: function () { K.ceilingDetail('beams', W, L, H, { n: 3, along: 'z', w: 4.5, d: 5, m: M.wood }); },
-       onyx: function () { K.ceilingDetail('panel', W, L, H, { inset: 12, m: M.wood, frameM: M.metal, downs: cutC }); } }[style] || function () {})();
     piece('light', 'none');
     K.rainHead(27, 24, H, 10, 5.5, M.metal, style === 'graphite' || style === 'onyx');
     S.downs.forEach(function (p) { glows.push([p[0], H - .5, p[1], 4.5, .3, 'ceil']); });
@@ -418,7 +411,7 @@
         ['nero', 'Black marble', ['#2b2a29', '#b6b2aa'], { floor: '#2b2a29', floorB: '#b6b2aa', floorKind: 0 }]
       ] },
       { id: 'wood', name: 'Vanity and cupboard', note: 'The vanity, the linen cupboard and the door', opts: [
-        ['walnut', 'Walnut', '#6b4a33', { wood: '#6b4a33', woodGrain: 1 }],
+        ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
         ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
         ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
         ['smoked', 'Smoked oak', '#4a3a2c', { wood: '#4a3a2c', woodGrain: .9 }],

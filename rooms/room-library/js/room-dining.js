@@ -212,12 +212,6 @@
 
     /* ---------------- ceiling ---------------- */
     K.ceiling(W, L, H, HC, TRAY, DOWN);
-    /* each look's own tray: walnut slats, a moulded frame and rose for the chandelier, teak beams, a charcoal panel */
-    var T6 = [TRAY[0] + 6, TRAY[1] + 6, TRAY[2] - 6, TRAY[3] - 6];
-    ({ walnut: function () { K.ceilingDetail('slats', W, L, H, { area: T6, w: 2.2, gap: 1.8, m: M.feature }); },
-       ivory: function () { K.ceilingDetail('frame', W, L, H, { rect: [TRAY[0] + 9, TRAY[1] + 9, TRAY[2] - 9, TRAY[3] - 9], m: M.trim, at: [CX, CZ], r: 18 }); },
-       teak: function () { K.ceilingDetail('beams', W, L, H, { n: 3, along: 'z', rect: [TRAY[0], TRAY[1] + .3, TRAY[2], TRAY[3] - .3], w: 5, d: 5, m: M.wood }); },
-       charcoal: function () { K.ceilingDetail('panel', W, L, H, { rect: [TRAY[0] + 10, TRAY[1] + 10, TRAY[2] - 10, TRAY[3] - 10], m: M.feature, frameM: M.black }); } }[style] || function () {})();
     DOWN.forEach(function (p) { glows.push([p[0], HC - .5, p[1], 5, .3, 'ceil']); });
     return { rug: S.rug, glows: glows };
   }
@@ -259,7 +253,7 @@
         ['sage', 'Sage', '#b7bea9', { paint: '#b7bea9' }]
       ] },
       { id: 'feature', name: 'Feature wall', note: 'The wall behind the sideboard', opts: [
-        ['walnut', 'Walnut', '#6d4b34', { feature: '#6d4b34', featureGrain: 1 }],
+        ['walnut', 'Walnut', '#5e402c', { feature: '#5e402c', featureGrain: 1 }],
         ['oak', 'Oak', '#a9875f', { feature: '#a9875f', featureGrain: 1 }],
         ['terracotta', 'Terracotta lime', '#b4735a', { feature: '#b4735a', featureGrain: 0 }],
         ['charcoal', 'Charcoal', '#3d3c3a', { feature: '#3d3c3a', featureGrain: 0 }],
@@ -275,7 +269,7 @@
         ['terrazzo', 'Terrazzo', ['#e2dcd1', '#9a8f80'], { floor: '#e2dcd1', floorB: '#9a8f80', floorKind: 4 }]
       ] },
       { id: 'joinery', name: 'Crockery unit and sideboard', note: 'The built-in unit and the sideboard', opts: [
-        ['walnut', 'Walnut', '#6b4a33', { joinery: '#6b4a33', joineryGrain: 1 }],
+        ['walnut', 'Walnut', '#5c3d29', { joinery: '#5c3d29', joineryGrain: 1 }],
         ['teak', 'Teak', '#8a6440', { joinery: '#8a6440', joineryGrain: 1 }],
         ['oak', 'Oak', '#b08a5c', { joinery: '#b08a5c', joineryGrain: 1 }],
         ['ivory', 'Ivory lacquer', '#e9e3d6', { joinery: '#e9e3d6', joineryGrain: 0 }],
@@ -283,7 +277,7 @@
         ['charcoal', 'Charcoal', '#3b3a38', { joinery: '#3b3a38', joineryGrain: 0 }]
       ] },
       { id: 'wood', name: 'Table and chair wood', note: 'The table, its base and the chair frames', opts: [
-        ['walnut', 'Walnut', '#6b4a33', { wood: '#6b4a33', woodGrain: 1 }],
+        ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
         ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
         ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
         ['ivory', 'Ivory paint', '#e8e2d5', { wood: '#e8e2d5', woodGrain: 0 }],

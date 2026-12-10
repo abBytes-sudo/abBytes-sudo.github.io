@@ -67,10 +67,7 @@
       within(facing([104, 0, 104], [-.55, 0, -.83]), function () { o.chair(); });
       piece('side', 'round'); K.pinTable(122, 82, 8, 21, M.wood, M.metal, {});
       K.reseed(37); K.bookStack(122, 21, 82, 2, 7, 5, .4);
-      piece('lamp', 'round');
-      ({ library: function () { K.floorLamp(124, 112, 60); }, scandi: function () { K.sphereLamp(124, 112, 56, { m: M.wood }); },
-         navy: function () { K.coneLamp(124, 112, 60, { m: M.metal }); }, studio: function () { K.coneLamp(124, 112, 62, { m: M.black }); } }[style] || function () { K.coneLamp(124, 112, 60, { m: M.metal }); })();
-      glow(124, 54, 112, 12, .12);
+      piece('lamp', 'round'); K.coneLamp(124, 112, 60, { m: M.metal }); glow(124, 54, 112, 12, .12);
     }
     function curtains() {
       group('tallB');
@@ -168,12 +165,6 @@
 
     /* ---------------- ceiling ---------------- */
     K.flatCeiling(W, L, H, DOWN, SLOTS, { gap: 1 });
-    /* each look's own ceiling, clear of the shelf wall and its slot: a moulded frame in the library, pale oak
-       slats over the scandi room, a navy panel in a brass frame, oak beams across the studio */
-    ({ library: function () { K.ceilingDetail('frame', W, L, H, { rect: [12, 32, W - 12, L - 12], m: M.trim }); },
-       scandi: function () { K.ceilingDetail('slats', W, L, H, { area: [10, 30, W - 10, L - 6], w: 2.2, gap: 1.8, m: M.wood, downs: DOWN }); },
-       navy: function () { K.ceilingDetail('panel', W, L, H, { rect: [14, 32, W - 14, L - 14], m: M.joinery, frameM: M.metal, downs: DOWN }); },
-       studio: function () { K.ceilingDetail('beams', W, L, H, { n: 2, rect: [.5, 30, W - .5, L - .5], shift: 4, w: 4.5, d: 5, m: M.wood }); } }[style] || function () {})();
     DOWN.forEach(function (p) { glows.push([p[0], H - .5, p[1], 4.5, .3, 'ceil']); });
     return { rug: S.rug, glows: glows };
   }
@@ -215,7 +206,7 @@
         ['ink', 'Ink blue', '#33405a', { paint: '#33405a' }]
       ] },
       { id: 'joinery', name: 'Shelves and cupboards', note: 'The shelving wall and the low cabinet', opts: [
-        ['walnut', 'Walnut', '#6b4a33', { joinery: '#6b4a33', joineryGrain: 1 }],
+        ['walnut', 'Walnut', '#5c3d29', { joinery: '#5c3d29', joineryGrain: 1 }],
         ['oak', 'Oak', '#b08a5c', { joinery: '#b08a5c', joineryGrain: 1 }],
         ['white', 'White lacquer', '#e8e4dc', { joinery: '#e8e4dc', joineryGrain: 0 }],
         ['navy', 'Navy lacquer', '#2e3b55', { joinery: '#2e3b55', joineryGrain: 0 }],
@@ -223,7 +214,7 @@
         ['charcoal', 'Charcoal', '#4b4946', { joinery: '#4b4946', joineryGrain: 0 }]
       ] },
       { id: 'wood', name: 'Desk', note: 'The desk and the tops', opts: [
-        ['walnut', 'Walnut', '#6b4a33', { wood: '#6b4a33', woodGrain: 1 }],
+        ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
         ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
         ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
         ['ash', 'Pale ash', '#cdb592', { wood: '#cdb592', woodGrain: .8 }],
