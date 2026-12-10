@@ -1,12 +1,12 @@
 /* The dental clinic (18 ft by 30 ft, 9 ft 6 in ceiling): one finished design, "Aquarium calm".
-   The shopfront and its double door on the south wall. The waiting room at the front: one curved sofa in ivory
-   boucle and two deep teal velvet tub chairs on bronze legs, turned toward the aquarium, a low oak table of
-   books, stone side tables; a fluted stone reception desk with a rounded end and a bronze line on the west
-   wall, beside a door with a blank bronze plate. Across the room a partition in deep sea green holds the
+   The shopfront and its double door on the south wall. The waiting room at the front: one curved sofa in taupe
+   boucle and two cognac velvet tub chairs on bronze legs, turned toward the aquarium, a low oak table of
+   books, stone side tables, on a wool rug; a fluted travertine reception desk with a rounded end and a bronze line on the west
+   wall before a backlit onyx panel, beside a door with a blank bronze plate. Across the room a partition in deep sage holds the
    aquarium: 14 ft of water behind low-iron glass in a flush bronze frame, a natural aquascape of a few large
    smooth stones, driftwood, fine planting and one school of small silver fish, lit from a hood inside the top.
-   Beside the tank a glazed door looks into the surgery: a dental chair in white and teal, an operating light on
-   an arm, a stool, a wall of flush white cabinets. West of the surgery, behind a glazed screen, the small
+   Beside the tank a glazed door looks into the surgery: a dental chair in white and cognac, an operating light on
+   an arm, a stool, a wall of flush warm-white cabinets. West of the surgery, behind a glazed screen, the small
    sterilising room.
    The sofa, chairs, tables, desk and lights are this room's own: they are built here, not in the kit.
    Built on js/kit.js, js/forms.js, js/fixtures.js, js/furniture.js and js/kit-commercial.js. After any change
@@ -460,10 +460,11 @@
         [[DOOR[1] + 2.2, SHOP[1]]].forEach(function (q) { K.blind(q[0] + 1, q[1] - 1, H - 22, 74, 'roller', { m: M.trim, tubeM: M.trim }); });
       },
       D: function () {
-        rail(0, L - PZ1);
-        /* reception: a blank white panel for the logo, door 2 beside it */
-        rbox(L - 314, 44, 0, L - 258, 86, 1.6, .25, M.brushed, 10);                                     // a large abstract in a thin bronze frame
-        surf([0, 1], [0, 1], function (s, t) { return [lerp(L - 312.8, L - 259.2, s), lerp(45.2, 84.8, t), 1.65]; }, M.art, { n: function () { return [0, 0, 1]; }, uv: function (s, t) { return [133 + s * .999, t]; } });
+        rail(0, L - 324); rail(L - 240, L - PZ1);
+        /* reception: a backlit onyx panel in a deep bronze frame behind the desk, door 2 beside it */
+        piece('onyx-panel', 'none');
+        rbox(L - 322, 34, 0, L - 242, 108, 3, .3, M.brushed, 10);
+        plane([L - 319, 37, 3.05], [74, 0, 0], [0, 68, 0], M.onyx, 10);
         flushDoor(D2[0], D2[1], DH, M.paint);
         rbox(D2[0] + 12, 58, 1.6, D2[0] + 22, 66, 1.95, .1, M.brushed, 4);                            // a blank bronze plate
         sterile(L - PZ0 + 6, L - 6);
@@ -585,6 +586,20 @@
       spot(q[0], y - q[3], q[1], 700, .55, .85);
     });
     DOWN.forEach(function (p) { glows.push([p[0], H - .5, p[1], 4, .2, 'ceil']); spot(p[0], H - 1, p[1], 1100); });
+    glow(4, 72, 282, 46, .14);
+    /* lamps at people height: a bronze floor lamp beside a tub chair, a pair of bronze sconces beside the art */
+    group('furn'); piece('floor-lamp', 'round'); K.floorLamp(198, 234, 56); foot(198, 234, 7, .35);
+    glow(198, 56, 234, 30, .12); spot(198, 54, 234, 520, .5, .8);
+    piece('sconce', 'none');
+    [222, 326].forEach(function (z) {
+      rbox(W - 1.2, 58, z - 2.4, W, 68, z + 2.4, .4, M.brushed, 6);
+      K.rodY(W - 3, z, 62, 63, .4, M.brushed, 6);
+      lathe(W - 4.6, z, [[3.2, 60], [3.6, 67.6], [3.4, 67.8], [3, 60.2]], 32, M.shade, { step: 99 });
+      lathe(W - 4.6, z, [[3.24, 59.8], [3.24, 60.3]], 32, M.brushed, { step: 99 });
+      glow(W - 5, 64, z, 22, .12); spot(W - 6, 64, z, 260, .45, .8);
+    });
+    /* a wool rug under the waiting group */
+    piece('rug', 'rug'); box(66, 0, 204, 206, .35, 338, M.rug, 8, 'y');
     return { rug: [W / 2, L / 2, W / 2, L / 2], glows: glows,
       finish: { art: 0, sun: .6, sunDir: [.35, -.8, -1], ao: .55, lamp: .42, soft: 220, boxes: BX, casters: [], lines: LN, blobs: BL, spots: SP, nightFill: .03 } };
   }
@@ -614,26 +629,26 @@
      parts below hold its finishes, one option each */
   spec.ui = {
     tab: 'Dental clinic', title: 'Dental clinic', single: true,
-    blurb: 'An 18 by 30 ft dental clinic, finished as one design: a waiting room in deep sea green with a curved ivory boucle sofa and teal velvet tub chairs facing a 14 ft aquarium in a flush bronze frame, a fluted stone reception desk, and a surgery seen through a glazed door beside the tank.',
+    blurb: 'An 18 by 30 ft dental clinic, finished as one design: a waiting room in deep sage on smoked oak, with a curved taupe boucle sofa and cognac velvet tub chairs on a wool rug facing a 14 ft aquarium in a flush bronze frame, a fluted travertine reception desk before a backlit onyx panel, bronze lamps and sconces, and a surgery seen through a glazed door beside the tank.',
     strip: [['paint', 1.2], ['water', 1], ['chair', .8], ['fittings', .7], ['floor', 1.2]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'Deep petrol teal in the waiting room', opts: [['seagreen', 'Petrol teal', '#264a4e', { paint: '#264a4e' }]] },
-      { id: 'feature', name: 'Surgery walls', note: 'A pale blue-white behind the partition', opts: [['pale', 'Pale blue-white', '#e9f1f1', { feature: '#e9f1f1', featureGrain: 0 }]] },
+      { id: 'paint', name: 'Walls', note: 'Deep sage limewash in the waiting room', opts: [['sage', 'Deep sage', '#26302a', { paint: '#26302a' }]] },
+      { id: 'feature', name: 'Surgery walls', note: 'A warm pale plaster behind the partition', opts: [['pale', 'Warm plaster', '#ebe5da', { feature: '#ebe5da', featureGrain: 0 }]] },
       { id: 'water', name: 'Water', note: 'The aquarium: deep blue-green, lit from above', opts: [['lagoon', 'Deep lagoon', '#03302e', { tile2: '#03302e' }]] },
-      { id: 'floor', name: 'Floor', note: 'Large pale stone slabs', opts: [['stone', 'Pale stone', ['#e7e1d6', '#d2c9b9'], { floor: '#e7e1d6', floorB: '#d2c9b9', floorKind: 3 }]] },
-      { id: 'solid', name: 'Solid surface', note: 'The dental chair, the worktops, the ceiling', opts: [['white', 'White', '#ffffff', { sanitary: '#ffffff', trim: '#fbfcfc' }]] },
-      { id: 'joinery', name: 'Cabinets', note: 'Flush white cabinets in the surgery', opts: [['white', 'White', '#f2f5f5', { joinery: '#f2f5f5', joineryGrain: 0 }]] },
-      { id: 'seats', name: 'Sofa', note: 'Ivory boucle', opts: [['ivory', 'Ivory boucle', '#e8e1d3', { fabric: '#e8e1d3' }]] },
-      { id: 'chair', name: 'Velvet', note: 'The tub chairs, a cushion, the dental chair', opts: [['teal', 'Deep teal velvet', '#245e60', { sofa: '#245e60', sheen: 1.1, gloss: .15 }]] },
-      { id: 'wood', name: 'Timber', note: 'The low table and the driftwood', opts: [['oak', 'Smoked oak', '#9a7652', { wood: '#9a7652', woodGrain: .6 }]] },
+      { id: 'floor', name: 'Floor', note: 'Smoked oak planks', opts: [['oak', 'Smoked oak', ['#5e4332', '#4f3728'], { floor: '#5e4332', floorB: '#4f3728', floorKind: 1 }]] },
+      { id: 'solid', name: 'Solid surface', note: 'The dental chair, the worktops, the ceiling', opts: [['white', 'Warm white', '#fbf8f3', { sanitary: '#fbf8f3', trim: '#e6d9c2' }]] },
+      { id: 'joinery', name: 'Cabinets', note: 'Flush warm-white cabinets in the surgery', opts: [['white', 'Warm white', '#e8e1d6', { joinery: '#e8e1d6', joineryGrain: 0 }]] },
+      { id: 'seats', name: 'Sofa', note: 'Taupe boucle', opts: [['oat', 'Taupe boucle', '#7a6650', { fabric: '#7a6650' }]] },
+      { id: 'chair', name: 'Velvet', note: 'The tub chairs, a cushion, the dental chair', opts: [['cognac', 'Cognac velvet', '#4a2414', { sofa: '#4a2414', sheen: 1.1, gloss: .15 }]] },
+      { id: 'wood', name: 'Timber', note: 'The low table and the driftwood', opts: [['walnut', 'Walnut', '#4e3424', { wood: '#4e3424', woodGrain: .6 }]] },
       { id: 'fittings', name: 'Metal', note: 'Brushed bronze: the tank frame, the door frames, the legs, the pendants', opts: [['bronze', 'Brushed bronze', '#8c6a46', { metal: [.4, .27, .15], rough: 1.6 }]] },
-      { id: 'light', name: 'Lamp light', note: 'Warm accents in the waiting room; the surgery and the tank stay cool', opts: [['neutral', 'Neutral white', '#f4f1ea', { light: 'neutral' }]] }
+      { id: 'light', name: 'Lamp light', note: 'Warm in the waiting room and the surgery', opts: [['warm', 'Warm white', '#f3e3c8', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'aquarium', name: 'Aquarium calm', line: 'Deep sea-green walls, a 14 ft aquarium of stones, driftwood and silver fish in a bronze frame, an ivory boucle sofa and teal velvet tub chairs, fluted stone, pale stone floor',
-        set: { paint: 'seagreen', feature: 'pale', water: 'lagoon', floor: 'stone', solid: 'white', joinery: 'white', seats: 'ivory', chair: 'teal', wood: 'oak', fittings: 'bronze', light: 'neutral' },
-        extra: { brushed: '#8a6a45', linen: '#857a60', stone: '#d9d0c1', vein: '#9c907e', pot: '#4b4844', ceramic: '#efe8dc', accent: '#9a7a55',
-          bark: '#3d6b35', drape: '#6f9a55', tile: '#8d999f', tileA: [0, [6, 6, 0, 0], '#dfe7ea'], art: ['#d9cdb8', '#8c6a46', '#1f3d3f'], tileB: [1, [200, 200, 0, 0], '#042a28'], c1: '#5e8a3e', c2: '#9a7450', c3: '#063a37',
+      { id: 'aquarium', name: 'Aquarium calm', line: 'Deep sage walls, a 14 ft aquarium of stones, driftwood and silver fish in a bronze frame, a backlit onyx panel behind a fluted travertine desk, a taupe boucle sofa and cognac velvet tub chairs, walnut, smoked oak',
+        set: { paint: 'sage', feature: 'pale', water: 'lagoon', floor: 'oak', solid: 'white', joinery: 'white', seats: 'oat', chair: 'cognac', wood: 'walnut', fittings: 'bronze', light: 'warm' },
+        extra: { brushed: '#8a6a45', linen: '#857a60', stone: '#cdb89c', vein: '#a88f72', onyx: '#d9bc92', emit: { onyx: [.5, .36, .19] }, rug: ['#7a6248', '#5e4a36', '#d6c8ae', 0], pot: '#4b4844', ceramic: '#efe8dc', accent: '#9a7a55',
+          bark: '#3d6b35', drape: '#6f9a55', tile: '#8d999f', tileA: [0, [6, 6, 0, 0], '#dfe7ea'], art: ['#d9cdb8', '#8c6a46', '#26302a'], tileB: [1, [200, 200, 0, 0], '#042a28'], c1: '#5e8a3e', c2: '#9a7450', c3: '#063a37',
           mix: [1.05, .45, .5], glaze: .35, night: { day: .02, lamps: 1.7, accent: 1.4, exposure: .4 }, exposure: 1 } }
     ]
   };
