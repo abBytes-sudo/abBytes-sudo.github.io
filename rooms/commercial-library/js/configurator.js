@@ -59,7 +59,7 @@
     if (x.art) out.art = x.art.map(lin);
     for (var k in x) if (typeof x[k] === 'string' && x[k][0] === '#') out.albedo[k] = lin(x[k]);
     if (x.emit) for (var em in x.emit) out.emit[em] = x.emit[em];        /* a look's own glow for a material (its alabaster, say) */
-    if (x.rug) out.rug = { a: lin(x.rug[0]), b: lin(x.rug[1]), c: lin(x.rug[2]), kind: x.rug[3] || 0 };   /* a look's own rug */
+    if (Array.isArray(x.rug)) out.rug = { a: lin(x.rug[0]), b: lin(x.rug[1]), c: lin(x.rug[2]), kind: x.rug[3] || 0 };   /* a look's own rug */
     if (x.tileA) out.tileA = { kind: x.tileA[0], size: x.tileA[1], v: lin(x.tileA[2]) };      /* a theme's own cladding; a part's option may still replace it */
     if (x.tileB) out.tileB = { kind: x.tileB[0], size: x.tileB[1], v: lin(x.tileB[2]) };
     if (x.glaze) out.glaze = x.glaze;                                                         /* gloss on glazed tile and pots, 0..1 */
