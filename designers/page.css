@@ -820,3 +820,27 @@ html.sh-on,html.vw-on{overflow:hidden}
 .vw-rm:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.vw-add .pill.pop,.vw-add span.pop,.vw-add .pill.pop .tk path{animation:none}}
 @media (max-width:760px){.vw-add{gap:10px}.vw-add .pill{padding:0 16px;font-size:14px}.vw-add span{font-size:12.5px}}
+/* pass 6: review fixes */
+.lad-n{margin:14px 0 4px;font-size:14.5px;line-height:1.55;color:var(--dim);max-width:62ch}
+.lad-n b{color:#fff;font-weight:600}
+.h.pl h2 span{font-family:inherit;font-style:normal;font-weight:inherit;letter-spacing:inherit;color:rgba(255,255,255,.62)}
+.capt .ex{display:inline-block;margin-left:10px;padding:3px 8px;border:1px solid var(--hair);border-radius:99px;font:500 10.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);vertical-align:2px}
+label .req{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--gold);margin-left:4px}
+.who{padding-top:0;padding-bottom:0}
+.whob{display:flex;gap:18px;align-items:center;padding:22px 24px;border:1px solid var(--hair);border-radius:20px;background:var(--glass);max-width:860px;margin:0 auto}
+.whob img{flex:0 0 auto}
+.whob b{display:block;font-size:17px;margin-bottom:4px}
+.whob span{color:var(--dim);font-size:15px;line-height:1.55}
+.shortv{font-size:13.5px;color:var(--dim);margin-right:14px;white-space:nowrap}
+.shortv:hover{color:#fff}
+.brand img,.fbrand img{width:141px;height:40px;flex:0 0 auto}
+.fbrand img{width:148px;height:42px}
+@media (max-width:760px){
+  .tchips>div{flex-wrap:wrap;overflow:visible;justify-content:center;gap:8px;padding:2px var(--pad);-webkit-mask-image:none;mask-image:none}
+  .tchips button{height:38px;padding:0 13px 0 10px;font-size:14px}
+  .room .tx small,.room .tx b,.lkline b{white-space:normal;overflow:visible;text-overflow:clip;-webkit-line-clamp:unset;display:block}
+  .hc>p .hx{display:none}
+  .shortv{display:none}
+  .whob{flex-direction:column;align-items:flex-start;padding:18px}
+  .brand img{width:120px;height:34px}
+}

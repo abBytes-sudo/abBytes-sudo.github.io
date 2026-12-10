@@ -1,0 +1,55 @@
+/* The short version: a lighter layout over the full page's parts (../page.css). */
+.lite .sec{padding-block:clamp(56px,8vw,104px)}
+.lite .hero .hc>p{max-width:46ch}
+.lchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lchips span{padding:7px 13px;border:1px solid var(--hair);border-radius:99px;background:var(--glass);font-size:14px;font-weight:600}
+.lite .rail{display:none}
+/* why: three tiles */
+.lt3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lt3>div{padding:20px;border:1px solid var(--hair);border-radius:20px;background:var(--glass)}
+.lt3 img{display:block;width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:16px;background:#000}
+.lt3 img.ph{object-fit:cover;object-position:top}
+.lt3 img.mk{object-fit:contain;padding:36px;background:rgba(255,255,255,.03)}
+.lt3 b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.lt3 span{color:var(--dim);font-size:15px;line-height:1.5}
+/* price in one line */
+.lprice{font-size:15.5px;line-height:1.7;color:var(--dim);max-width:none}
+.lprice b{color:#fff;font-weight:650}
+/* six featured rooms; the rest open on "See all rooms" */
+.lrooms .chips{display:none}
+.lrooms:not(.all) .room:not([data-card="Living room, seven looks"]):not([data-card="Bedroom, seven looks"]):not([data-card="Island kitchen with breakfast table"]):not([data-card="Master bathroom"]):not([data-card="Dining room for six"]):not([data-card="Home office"]){display:none}
+.lall{margin:16px auto 0;display:flex}
+.lrooms.all .lall{display:none}
+.lite .room:not(.on) .mode{display:none}
+.lite .room .tx{padding-right:16px;padding-bottom:10px}
+.lite .room u{position:static;display:block;width:auto;height:36px;margin:0 14px 14px;border-radius:99px;background:rgba(255,255,255,.1);text-align:center;line-height:36px;font-size:13.5px;font-weight:650}
+.lite .room u::before{content:"+ Add to your scope";position:static;width:auto;height:auto;background:none;transform:none;color:#fff}
+.lite .room u::after{display:none}
+.lite .room.on u{background:var(--gold)}
+.lite .room.on u::before{content:"✓ Added";color:#1a1204;width:auto;transform:none}
+.lite .room.on .mode{margin-top:-4px}
+.lcust{margin:22px 0 0;color:var(--dim);font-size:15px}
+.lx{margin-top:18px;border:1px solid var(--hair);border-radius:16px;background:var(--glass)}
+.lx summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:650}
+.lx summary::-webkit-details-marker{display:none}
+.lx summary i{display:inline-block;font-style:normal;transition:transform .2s;margin-left:4px}
+.lx[open] summary i{transform:rotate(90deg)}
+.lx .step{margin:0;padding:0 18px 12px;border:0;background:none}
+/* three steps */
+.l3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.l3 li{padding:22px;border:1px solid var(--hair);border-radius:20px;background:var(--glass)}
+.l3 i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;font:700 15px/1 var(--sans,inherit);font-style:normal;margin-bottom:14px}
+.l3 b{display:block;font-size:19px;margin-bottom:6px}
+.l3 span{color:var(--dim);font-size:15px;line-height:1.5}
+.lwho{display:flex;gap:12px;align-items:center;margin-top:22px;color:var(--dim);font-size:15px}
+.lfaq{max-width:760px}
+.lfoot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.lfoot .full{color:#fff;font-weight:600}
+@media (max-width:980px){.lt3,.l3{grid-template-columns:1fr}.lt3 img{height:120px}}
+@media (max-width:760px){.lite .sec{padding-block:48px}.lprice{font-size:14.5px}.lt3>div{padding:16px}.lt3{gap:10px}.l3{gap:10px}.l3 li{padding:16px}}
+/* shorter rhythm */
+.lite .sec{padding-block:clamp(40px,5vw,72px)}
+.lite .hero{min-height:0;padding-bottom:clamp(24px,4vw,48px)}
+.lite #themes .show{max-width:920px;margin-inline:auto}
+.lite .h{margin-bottom:clamp(18px,2.4vw,30px)}
+@media (max-width:760px){.lite .sec{padding-block:36px}.lt3 img{display:none}.lite .cpanel{display:none}}

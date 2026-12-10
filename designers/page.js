@@ -6,6 +6,7 @@
   'use strict';
   var d = document, w = window;
   var LIB = w.LIBRARY_BASE || '';
+  var AB = w.ASSET_BASE || '';        /* '../' on the short version in lite/ */
   var DEMOS = w.THEME_DEMOS || {};
   var THEMES = {
     studio: { name: 'Studio', note: 'Opens on a drawing that becomes a lit room. Bold type, a 3D room up front.', sw: '--a:#e9e2d4;--b:#b9893d' },
@@ -29,7 +30,7 @@
     { name: 'Master bathroom', status: 'building' }, { name: 'Dining room', status: 'next' }, { name: 'Home office', status: 'next' }, { name: 'Kids’ room', status: 'next' }
   ];
   /* Larger pictures kept with this page for the rooms it knows; any new room uses the library's own picture. */
-  var LOCAL = { 'Living room, seven looks': 'img/r-living.webp', 'Living & dining with bar': 'img/r-living-dining.webp', 'Bedroom, seven looks': 'img/r-bedroom.webp', 'Bedroom with panelled walls': 'img/r-bedroom-panelled.webp', 'Island kitchen with breakfast table': 'img/r-kitchen.webp', 'Study': 'img/r-study.webp' };
+  var LOCAL = { 'Living room, seven looks': AB + 'img/r-living.webp', 'Living & dining with bar': AB + 'img/r-living-dining.webp', 'Bedroom, seven looks': AB + 'img/r-bedroom.webp', 'Bedroom with panelled walls': AB + 'img/r-bedroom-panelled.webp', 'Island kitchen with breakfast table': AB + 'img/r-kitchen.webp', 'Study': AB + 'img/r-study.webp' };
   var SHORT = { 'Living room, seven looks': 'Living room', 'Living & dining with bar': 'Living & dining', 'Bedroom, seven looks': 'Bedroom', 'Bedroom with panelled walls': 'Panelled bedroom', 'Island kitchen with breakfast table': 'Island kitchen', 'Study': 'Study', 'Parallel kitchen with utility': 'Parallel kitchen', 'L-shaped kitchen with breakfast counter': 'L-shaped kitchen', 'Large island kitchen, wet and dry': 'Large island kitchen', 'Dining room for six': 'Dining room', 'Master bathroom': 'Master bathroom', 'Home office': 'Home office', 'Kids’ room': 'Kids’ room', 'Pooja room': 'Pooja room', 'Walk-in wardrobe': 'Walk-in wardrobe', 'Balcony sit-out': 'Balcony sit-out' };
   var GROUPS_FALLBACK = [{ id: 'living', name: 'Living rooms' }, { id: 'bedroom', name: 'Bedrooms' }, { id: 'kitchen', name: 'Kitchens' }, { id: 'more', name: 'Other rooms' }];
   var SWATCH = { 'marble-brass': ['#e6dccb', '#b9893d'], 'walnut': ['#6a4a35', '#c9bfae'], 'ivory-classic': ['#efe6d6', '#7a2e2e'], 'jaipur': ['#0f5c66', '#d2a544'], 'japandi': ['#e4dccb', '#a9a58b'], 'monochrome': ['#26262a', '#efeee9'], 'terracotta': ['#bd6a48', '#decbab'] };
@@ -44,7 +45,7 @@
   var and = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
   var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); };
 
-  var state = { theme: 'studio', picked: { 'Living room, seven looks': true, 'Island kitchen with breakfast table': true }, stage: '', lib: false, sel: {}, lk: {} };
+  var state = { theme: 'studio', picked: {}, stage: '', lib: false, sel: {}, lk: {} };
   /* What each extra look on a room adds. The room in one look is already in the ladder.
      The number comes from the 3D library's own data (window.PRICING.perTheme in models.js). */
   function perLook() { var p = w.PRICING; return p && +p.perTheme > 0 ? +p.perTheme : 1000; }
@@ -158,8 +159,8 @@
     d.documentElement.setAttribute('data-theme', k);
     $$('[data-t]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === k ? 'true' : 'false'); });
     $$('[data-t-add]').forEach(function (b) { b.innerHTML = THEMES[k].custom ? 'Custom theme added <i aria-hidden="true">✓</i>' : 'Add a custom theme'; b.classList.toggle('w', !!THEMES[k].custom); b.classList.toggle('l', !THEMES[k].custom); });
-    $$('[data-t-img]').forEach(function (i) { i.src = 'img/t-' + k + '.webp?v=' + IMGV; i.alt = THEMES[k].custom ? 'A custom theme: your own layout, type and colours' : THEMES[k].name + ' theme, shown with the demo studio'; });
-    $$('[data-t-phone]').forEach(function (i) { i.src = 'img/p-' + k + '.webp?v=' + IMGV; i.alt = (THEMES[k].custom ? 'A custom theme' : THEMES[k].name + ' theme') + ' on a phone'; });
+    $$('[data-t-img]').forEach(function (i) { i.src = AB + 'img/t-' + k + '.webp?v=' + IMGV; i.alt = THEMES[k].custom ? 'A custom theme: your own layout, type and colours' : THEMES[k].name + ' theme, shown with the demo studio'; });
+    $$('[data-t-phone]').forEach(function (i) { i.src = AB + 'img/p-' + k + '.webp?v=' + IMGV; i.alt = (THEMES[k].custom ? 'A custom theme' : THEMES[k].name + ' theme') + ' on a phone'; });
     $$('[data-t-name]').forEach(function (e) { e.textContent = THEMES[k].name; });
     $$('[data-t-note]').forEach(function (e) { e.textContent = THEMES[k].note; });
     $$('[data-t-link]').forEach(function (a) { if (DEMOS[k]) { a.href = DEMOS[k]; a.hidden = false; } else a.hidden = true; });
@@ -181,7 +182,7 @@
   function preloadThemes() {
     if (preloaded || LITE) return; preloaded = true;
     var pre = wide() ? 't-' : 'p-';
-    Object.keys(THEMES).forEach(function (k) { if (k !== state.theme) { var im = new Image(); im.decoding = 'async'; im.src = 'img/' + pre + k + '.webp?v=' + IMGV; } });
+    Object.keys(THEMES).forEach(function (k) { if (k !== state.theme) { var im = new Image(); im.decoding = 'async'; im.src = AB + 'img/' + pre + k + '.webp?v=' + IMGV; } });
   }
 
   /* ---- live theme previews: the real theme sites, scrolled together ----
@@ -371,7 +372,7 @@
       var on = !!state.picked[b.getAttribute('data-room')], c = b.closest('.room');
       b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? 'Added to your scope' : 'Add to your scope'; if (c) c.classList.toggle('on', on);
     });
-    $$('[data-mini-img]').forEach(function (i) { var src = 'img/t-' + state.theme + '.webp?v=' + IMGV; if (i.getAttribute('src') !== src) i.src = src; });
+    $$('[data-mini-img]').forEach(function (i) { var src = AB + 'img/t-' + state.theme + '.webp?v=' + IMGV; if (i.getAttribute('src') !== src) i.src = src; });
     $$('[data-mini-name]').forEach(function (e) { e.textContent = th.name; });
     $$('[data-mini-rooms]').forEach(function (box) {
       var had = (box.getAttribute('data-names') || '').split('|');
@@ -381,6 +382,7 @@
     if (VW.open) vwAdd();
     redraft();
     save();
+    if (typeof cbWhy !== 'undefined' && cbWhy) cbarSync();
   }
   function countWords() {
     var m = pickedRooms().length, x = last.extras || 0;
@@ -433,7 +435,7 @@
     h += '</div>';
     h += '<div class="c-tot"><div class="tot" data-out="total">' + (last.from ? '<span class="fr">from </span>' : '') + money(shownTotal) + '</div>' +
       '<div class="sub">One-time. <b data-out="half">' + (last.from ? 'from ' : '') + money(Math.round(shownTotal / 2)) + '</b> to start, the rest before it goes live.</div></div>' +
-      '<a class="pill w" href="#enquiry" data-ck="send" data-sheet-go>Send this as an enquiry</a>' +
+      '<a class="pill w" href="#enquiry" data-ck="send" data-sheet-go>Send my pick</a>' +
       '<small class="c-fine">No payment here. It only writes your message. Kept on this device.</small>';
     return h;
   }
@@ -617,7 +619,7 @@
 
   /* ---- the phone cart: a bar at the foot of the screen that opens into a sheet; it hands over to the cart in the final band ---- */
   var SH = $('[data-sheet]'), CB = $('[data-cbar]'), cbWhy = { past: false, end: false };
-  function cbarSync() { if (CB) CB.hidden = wide() || !cbWhy.past || cbWhy.end || (SH && !SH.hidden) || VW.open; }
+  function cbarSync() { if (CB) CB.hidden = wide() || !(last.total > 5000) || !cbWhy.past || cbWhy.end || (SH && !SH.hidden) || VW.open; }   /* only once something is in the scope */
   function openSheet() {
     if (!SH) return; SH.hidden = false; d.documentElement.classList.add('sh-on'); cbarSync();
     requestAnimationFrame(function () { SH.classList.add('in'); }); $('.sh-x', SH).focus({ preventScroll: true });
@@ -655,6 +657,7 @@
         }
         return;
       }
+      var la = tg.closest('[data-lall]'); if (la) { var lr = la.closest('[data-lrooms]'); if (lr) lr.classList.add('all'); return; }   /* short version: all rooms */
       if (tg.closest('[data-vw-rm]')) { setPicked(VW.name, false); var ab = $('[data-vw-add]', VW.el); if (ab) ab.focus(); return; }
       if (tg.closest('[data-vw-fs]')) {
         var el = VW.el;
