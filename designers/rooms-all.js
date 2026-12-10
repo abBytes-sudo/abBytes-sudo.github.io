@@ -91,10 +91,8 @@ window.MODELS = [
     looks: [['Teak swing', 'room=balcony&look=swing'], ['Garden', 'room=balcony&look=garden'],
             ['Lounge', 'room=balcony&look=lounge'], ['Baithak', 'room=balcony&look=baithak']] },
 
-  { group: 'commercial', name: 'Boardroom', line: 'Four looks: stone and skylight, glass and graphite, indigo studio, limewash and oak',
-    still: CL + 'img/still-boardroom.webp', open: CL + '#room=boardroom', status: 'ready',
-    looks: [['Stone & skylight', 'room=boardroom&look=stone'], ['Glass & graphite', 'room=boardroom&look=graphite'],
-            ['Indigo studio', 'room=boardroom&look=indigo'], ['Limewash & oak', 'room=boardroom&look=limewash']] },
+  { group: 'commercial', name: 'Boardroom', line: 'Four looks: indigo studio, stone and skylight, glass and graphite, limewash and oak', still: CL + 'img/still-boardroom.webp', open: CL + '#room=boardroom', status: 'ready',
+    looks: [['Indigo studio','room=boardroom&look=indigo'],['Stone & skylight','room=boardroom&look=stone'],['Glass & graphite','room=boardroom&look=graphite'],['Limewash & oak','room=boardroom&look=limewash']] },
   { group: 'commercial', name: 'Restaurant dining hall', line: 'Three looks: flared plaster columns over green terrazzo, a hall of lanterns, a painted mural hall',
     still: CL + 'img/still-restaurant.webp', open: CL + '#room=restaurant', status: 'ready',
     looks: [['Flared columns', 'room=restaurant&look=columns'], ['Lantern hall', 'room=restaurant&look=lantern'], ['Mural hall', 'room=restaurant&look=mural']] },
@@ -124,11 +122,12 @@ window.MODELS = [
     still: CL + 'img/still-coworking.webp', open: CL + '#room=coworking', status: 'ready' },
   { group: 'commercial', name: 'Pharmacy', line: 'One design: a bright modern pharmacy with lit coral aisle signs, stocked white aisles and a fluted oak prescription counter',
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },
+  { group: 'commercial', name: 'Cocktail bar', line: 'One design: an island bar in black oak and green marble under a canopy of hanging coupes, oxblood leather and brass lamps',
+    still: CL + 'img/still-cocktail.webp', open: CL + '#room=cocktail', status: 'ready' },
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks for 36 to 48 seats: newsroom, birch and felt, north-light studio', status: 'next' },
   { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
   { group: 'commercial', name: 'Eyewear store', line: 'A long mirror band with every frame on one glass ledge', status: 'next' },
   { group: 'commercial', name: 'Yoga studio', line: 'A plaster wall with a disc of light that dims from white to amber', status: 'next' },
-  { group: 'commercial', name: 'Cocktail bar', line: 'An island bar under a canopy of hanging glasses, with leather booths', status: 'next' },
   { group: 'commercial', name: 'Sneaker store', line: 'A scaffold display rig and a wall of lit cubbies', status: 'next' },
 ];
 
