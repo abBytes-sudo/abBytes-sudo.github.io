@@ -98,7 +98,7 @@ window.MODELS = [
     looks: [['Haveli courtyard', 'room=restaurant&look=haveli'], ['Coastal verandah', 'room=restaurant&look=coastal'],
             ['Smoke & ember', 'room=restaurant&look=ember'], ['Garden conservatory', 'room=restaurant&look=conservatory']] },
   { group: 'commercial', name: 'Coffee shop', line: 'One design: a scalloped pastel tile counter, an espresso bar, a pastry case and window stools',
-    open: CL + '#room=cafe', status: 'building' },
+    still: CL + 'img/still-cafe.webp', open: CL + '#room=cafe', status: 'ready' },
   { group: 'commercial', name: 'Bistro', line: 'One design: a zinc-topped bar, an aged mirror and a mosaic floor, for 24',
     open: CL + '#room=bistro', status: 'building' },
   { group: 'commercial', name: 'Office reception', line: 'Three looks: a stone monolith desk, a timber ribbon, a lit glass-block wall', status: 'next' },
