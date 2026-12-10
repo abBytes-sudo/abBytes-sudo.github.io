@@ -459,6 +459,7 @@
     ],
     view: {
       exposure: 1.5, balance: [1.0, .985, .965],
+      hdr: true, hdrExposure: 1.15,          // the shared finishing pipeline (js/upgrade.js): averaged frames, bloom, a true mirror
       start: { yaw: -34, pitch: 40 }, centre: [84, 26, 60],
       entry: [94, 112], look: [99, 38, 0], frame: 1.3,
       env: [90, 54, 66], rug: [80, 26, 118, 44],
