@@ -15,6 +15,7 @@
   var LIGHTS = {
     warm: { shade: [1.25, .95, .55], bulb: [30, 21, 10], glass: [2.4, 1.85, 1.1], cove: [6.2, 4.4, 2.2], downlight: [22, 17, 10.5], led: [9, 6.6, 3.6], onyx: [.28, .21, .12], tint: [1.035, 1, .94] },
     neutral: { shade: [1.2, 1.0, .7], bulb: [28, 22, 14], glass: [2.3, 1.95, 1.35], cove: [5.9, 4.7, 2.9], downlight: [21, 17.5, 12.5], led: [8.6, 7, 4.6], onyx: [.27, .22, .14], tint: [1, 1, 1] },
+    paper: { shade: [1.08, 1.05, .95], bulb: [25, 24, 21], glass: [2.15, 2.1, 1.92], cove: [5.5, 5.3, 4.6], downlight: [19.5, 19, 17.5], led: [8, 7.8, 7], onyx: [.25, .24, .21], tint: [.95, .99, 1.05] },
     white: { shade: [1.12, 1.04, .86], bulb: [26, 23, 18], glass: [2.2, 2.05, 1.7], cove: [5.6, 5.0, 3.8], downlight: [20, 18.5, 15.5], led: [8.2, 7.6, 6.2], onyx: [.26, .23, .17], tint: [.965, .99, 1.035] }
   };
   /* night: the window goes dark blue, the lamps carry the room */
@@ -57,6 +58,7 @@
     for (var k in x) if (typeof x[k] === 'string' && x[k][0] === '#') out.albedo[k] = lin(x[k]);
     if (x.tileA) out.tileA = { kind: x.tileA[0], size: x.tileA[1], v: lin(x.tileA[2]) };      /* a theme's own cladding; a part's option may still replace it */
     if (x.tileB) out.tileB = { kind: x.tileB[0], size: x.tileB[1], v: lin(x.tileB[2]) };
+    if (x.glaze) out.glaze = x.glaze;                                                         /* gloss on glazed tile and pots, 0..1 */
     r.ui.parts.forEach(function (p) {
       var v = r.optOf[p.id][st().choice[p.id]][3];
       for (var key in v) {

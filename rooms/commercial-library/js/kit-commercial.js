@@ -805,13 +805,17 @@
       var ms = o.ms || [m, m2];                                   // o.ms: the rows' materials in turn (three pastels, say)
       for (var r = 0; r < rows; r++) (function (r) {
         var off = r % 2 ? .5 : 0, top = y1 - r * h, S = [0, 1], k, j, v;
-        for (k = -1; k <= n; k++) for (j = 0; j < 6; j++) { v = (k + off + (1 - Math.cos(PI * j / 6)) / 2) / n; if (v > 1e-6 && v < 1 - 1e-6) S.push(v); }
+        var seg = o.seg || 6;                                     // o.seg: points per arc (6; 12 for close-up tile)
+        for (k = -1; k <= n; k++) for (j = 0; j < seg; j++) { v = (k + off + (1 - Math.cos(PI * j / seg)) / 2) / n; if (v > 1e-6 && v < 1 - 1e-6) S.push(v); }
         S.sort(function (a, b) { return a - b; });
         S = S.filter(function (v, i, all) { return !i || v - all[i - 1] > 1e-6; });
         surf(S, [0, 1], function (s, t) {
           var x = ((s * n - off) % 1 + 1) % 1 * 2 - 1, yb = Math.max(y0, top - h - h * .92 * Math.sqrt(Math.max(0, 1 - x * x)));
           return [lerp(u0, u1, s), lerp(top, yb, t), d0 + .12 + .5 * t];
-        }, ms[r % ms.length], { out: function () { return [0, 0, 1]; } });
+        }, ms[r % ms.length], o.dome ? { n: function (s, t) {     // o.dome: each tile shaded as a shallow dome, so it takes its own highlight
+          var x = ((s * n - off) % 1 + 1) % 1 * 2 - 1, l = Math.hypot(x * o.dome, (.5 - t) * o.dome, 1);
+          return [x * o.dome / l, (.5 - t) * o.dome / l, 1 / l];
+        } } : { out: function () { return [0, 0, 1]; } });
       })(r);
     }
     /* A shelf on a wall (wall axes): a board `dep` deep with its top at y, on brackets. Deep and at 42 it is a

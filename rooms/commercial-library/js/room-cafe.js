@@ -1,4 +1,4 @@
-/* The coffee shop (22 ft by 28 ft, 11 ft ceiling, seventeen seats): one finished design, "Pastel scallop".
+/* The coffee shop (22 ft by 28 ft, 11 ft ceiling, nineteen seats): one finished design, "Pastel scallop".
    The shopfront and its double door on the south wall; the coffee bar down the west wall, faced in fish-scale
    tile in three pastels under a maple top (the till by the door, a pastry case, the espresso machine, the
    pick-up end), with the back bar and the menu behind it and small globes on a looping pink rail above; a
@@ -26,7 +26,7 @@
   var NOOK = [100, 256], NT = [126, 178, 230];                         // the banquette on wall A, and its tables by x
   var WIN = [[96, 152], [200, 256]];
   var LEDGE = [84, 268], PERCH = [104, 140, 176, 212, 248];            // the window counter and its stools, by z
-  var MID = [[165, 134], [165, 210]];                                  // the tables in the middle
+  var MID = [[165, 134], [165, 210], [160, 282]];                                  // the tables in the middle
   var DOOR = [120, 168], SHOP = [16, 248], STAFF = [8, 44];
   var SHELF = [30, 100];                                               // the shelves of beans on wall D
   var DOWN = [[246, 122], [246, 176], [246, 230], [144, 302], [34, 272], [28, 92], [28, 162]];
@@ -59,7 +59,7 @@
       K.within(K.wallFrame(WALLS.B), function () {
         K.wallShelf(LEDGE[0], LEDGE[1], 42, 15, o);
         piece('counter-things', 'none');
-        K.cupSaucer(PERCH[0] + 5, 8, 42, M.trim); K.cupSaucer(PERCH[3] - 6, 7, 42, M.trim);
+        K.cupSaucer(PERCH[0] + 5, 8, 42, M.trim); K.cupSaucer(PERCH[3] - 6, 7, 42, M.trim); [PERCH[1] + 15, PERCH[3] + 15].forEach(function (u) { K.vase(u, 9, 42, 4.5, 2.2, M.pot, 0); K.stems(u, 9, 46.5, 7, 4); });   // two small pots on the window counter
         K.cupSaucer(PERCH[2] + 12, 6, 42, M.trim);
         T.mid((PERCH[0] + PERCH[1]) / 2, 4.5, 42); T.mid((PERCH[3] + PERCH[4]) / 2, 4.5, 42);
       });
@@ -159,7 +159,7 @@
     /* one small opal globe on a thin pink rod from the ceiling */
     function drop(x, z, len, r) {
       K.disc(x, z, H - .6, 1.8, .6, M.sofa, 10); K.rodY(x, z, H - len, H - .6, .24, M.sofa, 4);
-      K.orb(x, H - len - r + .4, z, r, M.glass, 12); glow(x, H - len - r, z, r * 3.2, .1);
+      K.orb(x, H - len - r + .4, z, r, M.glass, 22); glow(x, H - len - r, z, r * 3.2, .1);
     }
     /* the light over the coffee bar: a pink rail that loops three times along it, a globe in every loop and under
        every dip */
@@ -171,7 +171,7 @@
       for (var k = 0; k <= 2 * n; k++) (function (p, low) {
         var gy = low ? p[1] - 5.2 : yc;
         K.rodY(x, p[2], gy + 2.8, p[1], .22, M.sofa, 4);
-        K.orb(x, gy, p[2], 3.1, M.glass, 12); glow(x, gy, p[2], 10, .09);
+        K.orb(x, gy, p[2], 3.1, M.glass, 20); glow(x, gy, p[2], 10, .09);
         if (!low) { K.rodY(x, p[2], p[1], H - .6, .26, M.sofa, 4); K.disc(x, p[2], H - .6, 2, .6, M.sofa, 10); }
       })(at(PI * k), k % 2 === 0);
     }
@@ -189,7 +189,7 @@
       ledge: { m: M.wood, bracketM: M.feature, th: 1.6, drop: 12, every: 46 },
       A: function () {
         K.door(STAFF[0], STAFF[1], 84);
-        K.scallops(NOOK[0] - 4, NOOK[1] + 4, 40, 77, .1, { pitch: 7.4, ms: TILES });
+        K.scallops(NOOK[0] - 4, NOOK[1] + 4, 40, 77, .1, { pitch: 7.4, ms: TILES, seg: 12, dome: .55 });
         box(NOOK[0] - 4, 77, 0, NOOK[1] + 4, 78.4, 1.1, M.wood, 60, 'z');
         K.neon(178, 103, 15, 'cup'); glow(178, 103, 6, 24, .1, 'A');
         K.picture(58, 58, 88, 98, 0, M.wood, 3);
@@ -205,10 +205,11 @@
          front and on both ends, a maple top with a round edge */
       counter: function (len) {
         K.counter(len, { h: 38, d: CD, m: M.joinery, topM: M.wood, front: 'plain', over: 6, topTh: 2.2, toe: true });
-        var tile = function (u1) { K.scallops(0, u1, 4.4, 35.6, 0, { pitch: 5.8, ms: TILES }); };
+        var tile = function (u1) { K.scallops(0, u1, 4.4, 35.6, 0, { pitch: 5.8, ms: TILES, seg: 12, dome: .55 }); };
         K.nest(K.frameOf([0, 0, CD], [1, 0, 0], [0, 1, 0], [0, 0, 1]), function () { tile(len); });
         K.nest(K.frameOf([0, 0, 0], [0, 0, 1], [0, 1, 0], [-1, 0, 0]), function () { tile(CD); });
         K.nest(K.frameOf([len, 0, CD], [0, 0, -1], [0, 1, 0], [1, 0, 0]), function () { tile(CD); });
+        [0, len].forEach(function (x) { K.rodY(x, CD + .3, 4.2, 35.8, .75, M.wood, 10); });          // maple beads on the front corners
         dress(len, 38, { caseM: M.metal, machineM: M.accent, trimM: M.metal, trayM: M.wood, lidM: M.feature });
       },
       middle: rounds,
@@ -219,8 +220,10 @@
         piece('table-things', 'none'); K.cupSaucer(234, 310, 19, M.trim); T.mid(239, 314, 19);
       },
       decor: function () {
+        K.leafFine = true;
         piece('plant', 'round'); K.palm(24, 322, 8, 14, 58, 7, 5, M.trim);
         piece('plant', 'round'); K.bush(84, 16, 0, 7, 13, 34, 14, 33, M.trim);
+        K.leafFine = false;
       },
       ceiling: function () {
         K.flatCeiling(W, L, H, DOWN, [[NOOK[0], 6, NOOK[1], 9]]);
@@ -241,7 +244,7 @@
     K.floor(W, L, 4);
     group('furn');
     piece('banquette');
-    put(NOOK[0], bz, 0, 1, function () { K.banquette(NOOK[1] - NOOK[0], T.banq); });
+    put(NOOK[0], bz, 0, 1, function () { K.banquette(NOOK[1] - NOOK[0], T.banq); plane([0, 26, .25], [NOOK[1] - NOOK[0], 0, 0], [0, 21, 0], M.feature, 12); });   // mint behind the arched backs
     NT.forEach(nook);
     T.middle();
     /* the coffee bar: the staff between it and the wall, the till at the door end */
@@ -285,7 +288,7 @@
      parts below hold its finishes, one option each */
   spec.ui = {
     tab: 'Coffee shop', title: 'Coffee shop', single: true,
-    blurb: 'A 22 by 28 ft coffee shop for seventeen, finished as one design: a coffee bar faced in fish-scale tile in three pastels, a banquette with scalloped backs, a window counter with five stools, wire chairs at round tables on mint legs, and small globes on a looping pink rail.',
+    blurb: 'A 22 by 28 ft coffee shop for nineteen, finished as one design: a coffee bar faced in fish-scale tile in three pastels, a banquette with scalloped backs, a window counter with five stools, wire chairs at round tables on mint legs, and small globes on a looping pink rail.',
     strip: [['paint', 1], ['feature', 1], ['joinery', 1], ['seats', .8], ['floor', 1.2]],
     parts: [
       { id: 'paint', name: 'Walls', note: 'The paint on the walls', opts: [['blush', 'Blush', '#f6e2db', { paint: '#f6e2db' }]] },
@@ -297,12 +300,12 @@
       { id: 'joinery', name: 'Coffee bar', note: 'The counter and the cupboards behind it', opts: [['mint', 'Mint paint', '#bfdccb', { joinery: '#bfdccb', joineryGrain: 0 }]] },
       { id: 'stone', name: 'Table tops', note: 'White terrazzo', opts: [['terrazzo', 'White terrazzo', ['#f5f2ec', '#e3b3aa'], { stone: '#f5f2ec', vein: '#e3b3aa' }]] },
       { id: 'fittings', name: 'Metal', note: 'The pastry case and the handles', opts: [['chrome', 'Chrome', '#c9c9c6', { metal: [.6, .6, .59], rough: 1.3 }]] },
-      { id: 'light', name: 'Lamp light', note: 'The colour of the lamps', opts: [['soft', 'Soft white', '#fff0d8', { light: 'white' }]] }
+      { id: 'light', name: 'Lamp light', note: 'The colour of the lamps', opts: [['soft', 'Soft white', '#fff4e4', { light: 'paper' }]] }
     ],
     looks: [
       { id: 'scallop', name: 'Pastel scallop', line: 'A coffee bar and a banquette wall in fish-scale tile in pink, mint and butter, white terrazzo, maple, wire chairs and globes on a looping rail',
         set: { paint: 'blush', feature: 'mint', floor: 'terrazzo', wood: 'maple', seats: 'pink', accent: 'butter', joinery: 'mint', stone: 'terrazzo', fittings: 'chrome', light: 'soft' },
-        extra: { trim: '#fbf8f3', linen: '#f6f1ea', pot: '#f4c9c4', sanitary: '#bfdccb', ceramic: '#f2dfa6', cane: '#d9b48a', fabric: '#f0bfb8', tile: '#f7ded9', tileA: [2, [3, 3, .05, 0], '#f0c9c2'], art: ['#f6e2db', '#bfdccb', '#f2dfa6'], mix: [1.3, .7], night: { day: .04, lamps: 2.9, exposure: 1.12 }, exposure: 1 } }
+        extra: { trim: '#fbf8f3', linen: '#f6f1ea', pot: '#f4c9c4', sanitary: '#bfdccb', ceramic: '#f2dfa6', cane: '#d9b48a', fabric: '#f0bfb8', tile: '#f7ded9', tileA: [2, [3, 3, .05, 0], '#f0c9c2'], art: ['#f6e2db', '#bfdccb', '#f2dfa6'], mix: [1.3, .7], glaze: .8, night: { day: .1, lamps: 3.2, exposure: 1.38 }, exposure: 1 } }
     ]
   };
 

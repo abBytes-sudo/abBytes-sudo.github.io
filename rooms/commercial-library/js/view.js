@@ -293,7 +293,7 @@
        given(art[0]) || DEF.artA, given(art[1]) || DEF.artB, given(art[2]) || DEF.artC, given(look.tint) || DEF.tint].forEach(function (c) { out.push.apply(out, c); });
       var gr = look.grain || {}, so = look.sofa || {};
       out.push(clamp(+gr.wood || 0, 0, 1), clamp(+gr.feature || 0, 0, 1), clamp(so.sheen === undefined ? .6 : +so.sheen, 0, 4), clamp(+look.exposure || 1, .4, 2.5));
-      out.push(clamp(+so.gloss || 0, 0, 1), clamp(look.metalRough === undefined ? 1.2 : +look.metalRough, 0, 6), clamp(+gr.joinery || 0, 0, 1), 0);
+      out.push(clamp(+so.gloss || 0, 0, 1), clamp(look.metalRough === undefined ? 1.2 : +look.metalRough, 0, 6), clamp(+gr.joinery || 0, 0, 1), clamp(+look.glaze || 0, 0, 1));
       /* a cut edge is the wall's plaster seen end on: it follows the wall (or ceiling) colour */
       [1, 3, 5].forEach(function (k) {
         var q = EDGE[k], mm = G.MATS[G.M[q[1]]], now = albOf(mm);
@@ -753,7 +753,7 @@
         'vec4 t0=tileK(k2.x,tp,S,alb,B,nn),t1=tileK(k2.y,tp,S,alb,B,nb);vec4 t=mix(t0,t1,uKmix);nn=mix(nn,nb,uKmix);' +
         'vec3 nt=normalize(n+(abs(n.y)>.6?vec3(nn.x,0.,nn.y):vec3(nn.x*(abs(n.z)>.5?1.:0.),nn.y,nn.x*(abs(n.x)>.5?1.:0.))));vec3 rt=reflect(-v,nt);float ft=pow(1.-clamp(dot(nt,v),0.,1.),5.);' +
         'c=t.rgb*G+env(rt,mix(5.,.6,t.a))*t.a*(.035+.55*ft);}' +
-        'else if(vMat==' + m.sanitary + '){c=alb*G*(1.+.12*pow(1.-nv,2.))+env(r,3.2)*(.012+.26*fres)+alb*pow(max(dot(r,normalize(vec3(-.3,.9,.3))),0.),40.)*.25*G;}' +
+        'else if(vMat==' + m.sanitary + '){c=alb*G*(1.+.12*pow(1.-nv,2.))+env(r,3.2-2.*uQ.w)*(.012+(.26+.35*uQ.w)*fres)+alb*pow(max(dot(r,normalize(vec3(-.3,.9,.3))),0.),40.)*.25*G+pow(max(dot(r,normalize(vec3(-.3,.9,.3))),0.),60.)*.45*uQ.w*G;}' +
         'else if(vMat==' + m.clear + '){float g=pow(1.-nv,2.);c=env(r,1.)*(.04+.42*fres)+G*alb*.02+vec3(.16,.26,.21)*G*g*.35;al*=clamp(.09+.22*g+.5*fres,0.,.8);}' +
         'else if(vMat==' + m.frost + '){c=alb*(G*.6+.22*env(n,5.))+env(r,3.5)*(.03+.2*fres);al*=.88;}' +
         'else if(vMat==' + m.onyx + '){vec3 a=marble(tp*vec2(1.,.8)+9.,alb,alb*vec3(.5,.42,.3),18.,.9);c=a*(knee(uEm[vMat]*(.55+.45*fbm(tp*.07)))*1.3*mix(1.,.6,smoothstep(.2,.8,uMixL.x))+G*.35)+env(r,1.)*(.03+.4*fres);}' +
@@ -774,10 +774,10 @@
         'else if(vMat==' + m.drape + '){alb*=.92+.14*noise(vW.zy*vec2(3.1,.5))*noise(vW.xy*2.);c=alb*G*(1.+.55*pow(1.-nv,3.));}' +
         'else if(vMat==' + m.linen + '){alb*=.97+.05*noise(vW.xz*2.7+vW.y);c=alb*G*(1.+.2*pow(1.-nv,3.));}' +
         'else if(vMat==' + m.leaf + '){float h=hash(floor(vW.xz*1.3)+floor(vW.y*1.1));alb*=.7+.6*h;c=alb*G*1.15+alb*.08*G;}' +
-        'else if(vMat==' + m.pot + '||vMat==' + m.ceramic + '){alb*=.96+.06*noise(vW.xy*3.+vW.z);c=alb*G+env(r,2.2)*(.04+.4*fres);}' +
+        'else if(vMat==' + m.pot + '||vMat==' + m.ceramic + '){alb*=.96+.06*noise(vW.xy*3.+vW.z);c=alb*G+env(r,2.2-1.4*uQ.w)*(.04+(.4+.35*uQ.w)*fres)+pow(max(dot(r,normalize(vec3(-.3,.9,.3))),0.),60.)*.45*uQ.w*G;}' +
         'else if(vMat==' + m.art + '){c=art(vUv)*G;}' +
         'else if(vMat==' + m.book + '){float id=floor(vUv.x*16.+.5),h=hash(vec2(id*.137,4.1)),h2=hash(vec2(id*.291,9.7));vec3 b=h<.2?uAlb[' + m.accent + ']:h<.35?vec3(.62,.58,.5):h<.5?vec3(.08,.08,.08):h<.65?uAlb[' + m.sofa + ']*.85:h<.8?vec3(.2,.24,.2):vec3(.42,.3,.2);b*=.88+.24*h2;c=b*G+env(r,4.)*.02;}' +
-        'else if(vMat==' + m.mirror + '){if(uPass<.5){vec3 t=textureLod(uRefl,gl_FragCoord.xy/uRes,0.).rgb;c=t*t*4.*.74;}else c=env(r,0.)*.8;}' +
+        'else if(vMat==' + m.mirror + '){vec3 ag=uAlb[vMat]/.45*(.9+.1*fbm(vW.zy*.09+vW.x*.09));if(uPass<.5){vec3 t=textureLod(uRefl,gl_FragCoord.xy/uRes,0.).rgb;c=t*t*4.*.74*ag;}else c=env(r,0.)*.8*ag;}' +    /* a look can age the glass: extra.mirror tints it, a faint mottle */
         'else if(vMat==' + m.screen + '){float yy=fract(vY*.9);vec2 q=vec2(vW.x+vW.z,vY);float pic=.55+.45*noise(q*.35);c=env(r,1.)*(.035+.4*fres)+vec3(.05,.065,.085)*pic*(.35+.5*clamp(uMixL.y-.6,0.,1.5))*(.85+.15*step(.08,yy));}' +
         'else if(vMat==' + m.black + '||vMat==' + m.bark + '){c=alb*G+env(r,2.5)*(.03+.25*fres);}' +
         'else if(vMat==' + m.shade + '){float k=pow(nv,1.3);c=knee(uEm[vMat]*(.3+.7*k))*mix(vec3(1.,.66,.36),vec3(1.12),k)*1.15+alb*G*.25;}' +

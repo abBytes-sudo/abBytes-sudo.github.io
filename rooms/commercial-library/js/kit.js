@@ -495,7 +495,8 @@
       var d = norm(dir), side = norm(cross(d, Math.abs(d[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), up = cross(side, d);
       var tw = rnd() * PI;
       var sx = add(mul(side, Math.cos(tw)), mul(up, Math.sin(tw)));
-      surf([0, .5, 1], [0, .33, .66, 1], function (s, t) {
+      var F = K.leafFine;                                    // K.leafFine: a room may ask for rounder leaves (more points); off by default
+      surf(F ? [0, .25, .5, .75, 1] : [0, .5, 1], F ? [0, .14, .28, .43, .57, .71, .86, 1] : [0, .33, .66, 1], function (s, t) {
         var a = (s * 2 - 1) * w * Math.sin(PI * Math.min(.98, t * .9 + .05)), droop = t * t * l * .25;
         var q = add(add(p, mul(d, t * l)), mul(sx, a));
         return [q[0], q[1] - droop + .4 * (1 - (s * 2 - 1) * (s * 2 - 1)) * w, q[2]];
