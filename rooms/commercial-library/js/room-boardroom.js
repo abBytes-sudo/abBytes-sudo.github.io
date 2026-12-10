@@ -644,7 +644,10 @@
     ].concat(WIN.map(function (w) { return [[1.2, 1.1, .92], [W - 7, 30.5, w[0] + .5], [0, 0, w[1] - w[0] - 1], [0, 33, 0], [-.6, -.76, .25], 80]; })),
     view: {
       exposure: 1.45, balance: [1.0, .985, .965],
-      start: { yaw: 34, pitch: 36, mode: 'in' }, eye: 52, centre: [96, 30, 176],
+      start: { yaw: 34, pitch: 36, mode: 'in' }, eye: 52,
+      /* the finishing pipeline: travertine and timber pictures, velvet on the fabric, leather and brass with real sheen.
+         ?hdr=0 shows the room without it */
+      hdr: { stone: 'travertine', drawnTops: true, materials: { stone: .3, wood: .5, leather: .45, fabric: .35, metal: 1, carpet: 1 }, tone: { exposure: 1.2 } }, centre: [96, 30, 176],
       entry: [120, 281], look: [88, 46, 0],
       env: [96, 56, 156], rug: [CX, CZ, CX, CZ],
       glows: []

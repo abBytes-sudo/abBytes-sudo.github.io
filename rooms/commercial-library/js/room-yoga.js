@@ -289,7 +289,7 @@
   /* the page's controls (js/configurator.js). One design: `single` hides the theme and part-by-part lists */
   spec.ui = {
     tab: 'Yoga studio', title: 'Yoga studio', single: true,
-    blurb: 'A 24 by 40 ft yoga studio for twenty, finished as one design: a curved lime plaster wall with an 8 ft disc of light, white by day and amber at night, twenty mats in two arcs facing it, a cork floor, open ash cubbies of props, a tea counter, a shoes-off bench and two changing rooms.',
+    blurb: 'A 24 by 40 ft yoga studio for twenty, finished as one design: a curved lime plaster wall with an 8 ft disc of light, white by day and amber at night, twenty mats in two arcs facing it, wide oak boards, open ash cubbies of props, a tea counter, a shoes-off bench and two changing rooms.',
     strip: [['paint', 1.2], ['floor', 1.2], ['wood', 1], ['accent', .8]],
     parts: [
       { id: 'paint', name: 'Walls', note: 'Hand-finished lime plaster', opts: [['lime', 'Lime plaster', '#f1e9da', { paint: '#f1e9da' }]] },
@@ -302,7 +302,7 @@
       { id: 'light', name: 'Disc light', note: 'White by day, amber at night', opts: [['sun', 'Sun white', '#fff8ec', { light: 'sun' }]] }
     ],
     looks: [
-      { id: 'disc', name: 'Sun disc', line: 'A curved lime plaster wall with an 8 ft disc of light, white by day and amber at night, mats in two arcs, cork, pale ash and undyed cotton',
+      { id: 'disc', name: 'Sun disc', line: 'A curved lime plaster wall with an 8 ft disc of light, white by day and amber at night, mats in two arcs on wide oak boards, reeded lime plaster, pale ash and undyed cotton',
         set: { paint: 'lime', floor: 'cork', wood: 'ash', accent: 'ochre', seats: 'ochre', stone: 'river', fittings: 'brass', light: 'sun' },
         extra: { trim: '#f4eee2', linen: '#efe6d3', fabric: '#e4d6bb', joinery: '#b08a5e', joineryGrain: 0, c3: '#ebe3d5', c4: '#cbbca4', brushed: '#8a6a48', drape: '#ebe3d4', emit: { led: [3.3, 2.85, 2.2], shade: [3.4, 2.9, 2.1] }, ceramic: '#ece3d2', art: ['#e7dcc8', '#c9a77a', '#b46a3c'], mix: [1.2, .5], night: { day: .01, lamps: 1, exposure: .94, light: 'amber' }, exposure: 1 } }
     ]

@@ -14,7 +14,7 @@
   var NIGHT = [16 / 255, 19 / 255, 17 / 255];
   /* the finishing pipeline (js/upgrade.js: a half-float picture, settling frames, bloom, a soft shoulder) and the
      generated surface pictures are used by a room whose view asks for them with hdr; ?hdr=0 or ?hdr=1 overrides that */
-  var UP_TONE = { exposure: .82, saturation: 1.16, vignette: .16, glow: .32, cut: 1.25, knee: .5, grade: .5 }, upGlow = .55;
+  var UP_TONE = { exposure: 1.1, saturation: 1.16, vignette: .16, glow: .32, cut: 1.25, knee: .5, grade: .5 }, upGlow = .55;
   (function () {                                            // ?uptone=exposure:1.1,knee:.5 tries other tone settings
     var q = /[?&]uptone=([^&#]+)/.exec(window.location.search || '');
     if (q) decodeURIComponent(q[1]).split(',').forEach(function (kv) { kv = kv.split(':'); if (kv[0] === 'lamps') upGlow = +kv[1]; else UP_TONE[kv[0]] = +kv[1]; });
@@ -666,7 +666,8 @@
     function programs() {
       var G = S.G, V = S.view, m = G.M, n = G.MATS.length;
       /* view.hdr as an object picks the surface pictures and material functions: materials {stone, wood, leather: clear-coat
-         gloss 0..1; fabric: velvet sheen; metal, carpet: on}, stone 'travertine' or 'marble', tone {...} */
+         gloss 0..1; fabric: velvet sheen; metal, carpet: on}, stone 'travertine' or 'marble', drawnTops (the drawn veins on
+         free-standing stone, the picture on floors and walls), tone {...} */
       var UH = up && V.hdr && typeof V.hdr === 'object' ? V.hdr : {}, UP_MAT = UH.materials || {}, UP_STONE = UH.stone || 'travertine';
       var num = function (v) { return (+v).toFixed(6); };
       /* ported from room-configurator/js/view.js (the home rooms' finish), unchanged but for the day colour */
@@ -935,7 +936,9 @@
         'else if(vMat==' + m.accent + '){alb*=(.95+.07*noise(vW.xz*3.1+vW.y*2.3))*(.97+.05*noise(vW.xy*.3+vW.z*.2));c=alb*G*(1.+1.4*pow(1.-nv,3.))+env(r,5.)*(.01+.04*fres);}' +
         (up && UP_MAT.metal ? 'else if(vMat==' + m.metal + '){c=upMetal(uMetal,nv,env(r,uQ.y)*.95+env(r,uQ.y+2.)*.12,G,.9)+uMetal*pow(max(dot(r,normalize(vec3(-.5,.65,.4))),0.),28.)*.35*G;}' : '') +
         'else if(vMat==' + m.metal + '){vec3 F=uMetal;F=mix(F,vec3(.92,.88,.8),fres*.7);c=F*(env(r,uQ.y)*.95+G*.16)+F*pow(max(dot(r,normalize(vec3(-.5,.65,.4))),0.),28.)*.35*G+F*env(r,uQ.y+2.)*.12*fres;' + (F ? 'float mx=max(c.r,max(c.g,c.b));c/=1.+.45*max(mx-.8,0.);' : '') + '}' +
-        'else if(vMat==' + m.stone + '){vec3 a=' + (up && UP_MAT.stone !== undefined ? 'stoneT(flat2,alb,uVein)' : 'marble(flat2,alb,uVein,30.,.8)') + ';if(abs(n.y)<.6)a*=1.-.22*smoothstep(.14,.03,abs(vW.x+vW.z-SLAB));' +
+        'else if(vMat==' + m.stone + '){vec3 a=' + (up && UP_MAT.stone !== undefined ? (UH.drawnTops ?
+          /* drawnTops: the stone picture on the floor and on the walls, the drawn veins on what stands free (a table) */
+          '(vW.y<1.||min(min(vW.x,ROOM.x-vW.x),min(vW.z,ROOM.y-vW.z))<16.)?stoneT(flat2,alb,uVein):marble(flat2,alb,uVein,30.,.8)' : 'stoneT(flat2,alb,uVein)') : 'marble(flat2,alb,uVein,30.,.8)') + ';if(abs(n.y)<.6)a*=1.-.22*smoothstep(.14,.03,abs(vW.x+vW.z-SLAB));' +
         (up && UP_MAT.stone !== undefined ? 'c=upLacquer(a,G,nv,env(r,1.8),' + num(UP_MAT.stone) + ');}' : 'c=a*G+env(r,1.6)*(.04+.5*fres);}') +
         'else if(vMat==' + m.drape + '){alb*=.92+.14*noise(vW.zy*vec2(3.1,.5))*noise(vW.xy*2.);c=alb*G*(1.+.55*pow(1.-nv,3.));}' +
         'else if(vMat==' + m.linen + '){alb*=.97+.05*noise(vW.xz*2.7+vW.y);c=alb*G*(1.+.2*pow(1.-nv,3.));}' +
