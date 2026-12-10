@@ -5,6 +5,11 @@
   var vName = document.getElementById('v-name');
   var vLooks = document.getElementById('v-looks');
   var vTab = document.getElementById('v-tab');
+  var vLoad = document.getElementById('v-load');
+  var vLoadPic = document.getElementById('v-load-pic');
+  var loadTimer;
+  function loaded() { clearTimeout(loadTimer); vLoad.classList.add('out'); setTimeout(function () { vLoad.hidden = true; vLoad.classList.remove('out'); }, 350); }
+  frame.addEventListener('load', function () { if (frame.src !== 'about:blank' && !frame.src.endsWith('about:blank')) loaded(); });
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -16,6 +21,12 @@
 
   function open(m, hash) {
     var url = hash ? withHash(m.open, hash) : m.open;
+    var samePage = viewer.hidden === false && frame.src && frame.src.split('#')[0] === new URL(url, location.href).href.split('#')[0];
+    if (!samePage) {
+      vLoadPic.src = m.still || '';
+      vLoad.hidden = false;
+      clearTimeout(loadTimer); loadTimer = setTimeout(loaded, 20000);
+    }
     frame.src = url;
     vTab.href = url;
     vName.textContent = m.name;
@@ -31,6 +42,7 @@
   }
   function close() {
     viewer.hidden = true;
+    vLoad.hidden = true; clearTimeout(loadTimer);
     frame.src = 'about:blank';
     document.body.style.overflow = '';
   }
