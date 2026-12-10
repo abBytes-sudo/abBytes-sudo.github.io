@@ -21,9 +21,9 @@
 <link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page.css?v=32">
+<link rel="stylesheet" href="page.css?v=34">
 <link rel="stylesheet" href="lite-light/auto.css?v=3">
-<link rel="stylesheet" href="lite-light/light.css?v=7">
+<link rel="stylesheet" href="lite-light/light.css?v=8">
 </head>
 <body>
 <script>if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.className+=" fx";setTimeout(function(){if(!window.FX)document.documentElement.classList.remove("fx")},2500)}</script>
@@ -32,7 +32,7 @@
 <a class="skip" href="#build">Skip to the price</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#top"><img data-logo="lockup-horizontal" src="img/brand/lockup-horizontal.svg" alt="abBytes · Infinite Systems" width="141" height="40"></a>
-  <nav aria-label="On this page"><a href="#why">Why it works</a><a href="#themes">Themes</a><a href="#build">3D rooms</a><a href="#final">Price</a><a href="#need">What I need</a><a href="#faq">Questions</a></nav>
+  <nav aria-label="On this page"><a href="#why">Why it works</a><a href="#themes">Themes</a><a href="#build">3D rooms</a><a href="#enquiry">Price</a><a href="#need">What I need</a><a href="#faq">Questions</a></nav>
   <button class="thm" type="button" data-thm aria-label="Switch to light"></button><a class="pill l s" href="#build">Get your price</a>
 </div></header>
 
@@ -220,7 +220,7 @@
             <div><small>One look</small><b>From ₹1,500 a room</b><span>The room goes on your site in the one look you pick: ₹3,000 for the first, ₹2,000 each for the second and third, ₹1,500 each from the fourth. The first room includes setting up 3D on your site.</span></div>
             <div><small>Full configurator</small><b>+₹3,000 a room</b><span>Every look live, for visitors to restyle the room themselves. +₹2,000 a room from the 4th. Keep fewer looks at ₹1,000 each, never more than that.</span></div>
           </div>
-          <div data-rooms></div>
+          <div data-rooms data-rich></div>
           <p class="soon" data-soon></p>
         </div>
 
@@ -272,14 +272,15 @@
         </div>
       </article>
       <article>
-        <div class="cp tall"><img src="img/elevation.webp" alt="A five-storey building modelled in 3D from its elevations" width="716" height="956" loading="lazy"></div>
+        <a class="cp cpo" href="https://abbytes-sudo.github.io/samples/elevation/" target="_blank" rel="noopener" aria-label="Open the five-storey building in 3D (new tab)"><img src="img/elevation-3d.webp" srcset="img/elevation-3d-800.webp 800w, img/elevation-3d.webp 1600w" sizes="(max-width: 760px) 100vw, 600px" alt="A five-storey building modelled in 3D from its elevations" width="1600" height="1200" loading="lazy"><b><i aria-hidden="true">⤢</i>Turn it in 3D</b></a>
         <div class="ct">
           <div class="price"><b>₹20,000</b><span>a building, up to G+4</span></div>
           <h3>A building exterior</h3>
           <p>Each floor above G+4 is ₹2,000.</p>
           <h4>Send me</h4>
           <ul><li>All four elevations and every floor plan.</li><li>One section and the plot size.</li><li>A list of facade materials and colours.</li></ul>
-          <p class="fine">Without the elevations, I quote after seeing what you have. About 1–2 weeks. <a href="https://abbytes-sudo.github.io/samples/elevation/" target="_blank" rel="noopener">See a building made this way ↗</a></p>
+          <p class="fine">Without the elevations, I quote after seeing what you have. About 1–2 weeks.</p>
+          <a class="pill w s bopen" href="https://abbytes-sudo.github.io/samples/elevation/" target="_blank" rel="noopener">Open the building in 3D <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
@@ -414,20 +415,6 @@
   </div>
 </section>
 
-<!-- 15. Final call, with the cart -->
-<section class="fin" id="final">
-  <canvas class="bh bh-fin" data-bh="final" aria-hidden="true"></canvas>
-  <div class="wrap fin-in">
-    <div class="fin-c" data-rv>
-      <span class="k">Your pick</span>
-      <h2>Your rooms. <span>Their first impression.</span></h2>
-      <p>Pick a theme and your rooms, send it, and your studio is live in about a week.</p>
-      <div class="cta"><a class="pill w" href="#enquiry">Send your pick</a><button class="pill l" type="button" data-v3d="Living room, seven looks">Try a 3D room</button></div>
-    </div>
-    <div class="fcart" data-rv><div data-cart="final"></div></div>
-  </div>
-</section>
-
 <!-- 16. Enquiry -->
 <section class="sec" id="enquiry">
   <div class="wrap">
@@ -442,7 +429,7 @@
           <div class="rl">Rooms: <span data-out="roomlist"></span></div>
           <div class="tot" data-out="total">₹11,000</div>
           <div class="sub"><b data-out="half">₹5,500</b> to start, the rest before it goes live.</div>
-          <a href="#final">Change it ›</a>
+          <a href="#build">Change it ›</a>
         </div>
       </div>
       <form id="ef" novalidate>
@@ -520,9 +507,9 @@
 window.LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
 window.THEME_DEMOS = { studio: 'themes/studio-ardh/index.html', atlas: 'themes/atlas/index.html', reel: 'themes/reel/index.html', block: 'themes/block/index.html?palette=a' };
 </script>
-<script src="bh.js?v=32"></script>
-<script src="rooms-all.js?v=1796899578"></script>
-<script src="page.js?v=32"></script>
-<script src="fx.js?v=32" defer></script>
+<script src="bh.js?v=34"></script>
+<script src="rooms-all.js?v=1796900794"></script>
+<script src="page.js?v=34"></script>
+<script src="fx.js?v=34" defer></script>
 </body>
 </html>

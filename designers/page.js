@@ -332,6 +332,11 @@
     var a = selOf(r), n = r.lookList.length;
     return a.length < 2 ? '<b>' + esc(r.lookList[a[0]][0]) + '</b><i>in the price</i>' : '<b>' + (a.length === n ? 'All ' + n : a.length) + ' looks</b><i>+' + money(looksCost(r)) + '</i>';
   }
+  function addLabels() {
+    var m = pickedRooms().length;
+    $$('[data-addl]').forEach(function (b) { var n = b.getAttribute('data-room'), r = byName(n); if (!r) return;
+      b.innerHTML = state.picked[n] ? '<span class="tk" aria-hidden="true">✓</span> Added' : '+ Add · ' + money(sitePrice(m + 1) - sitePrice(m) + looksCost(r, m)); b.title = state.picked[n] ? 'Remove from your scope' : 'Add to your scope'; });
+  }
   function paintCard(name) {
     var r = byName(name); if (!r) return; var a = selOf(r);
     $$('[data-card]').forEach(function (c) {
@@ -407,6 +412,7 @@
       var on = !!state.picked[b.getAttribute('data-room')], c = b.closest('.room');
       b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? 'Added to your scope' : 'Add to your scope'; if (c) c.classList.toggle('on', on);
     });
+    addLabels();
     $$('[data-mini-img]').forEach(function (i) { var src = AB + 'img/t-' + state.theme + '.webp?v=' + IMGV; if (i.getAttribute('src') !== src) i.src = src; });
     $$('[data-mini-name]').forEach(function (e) { e.textContent = th.name; });
     $$('[data-mini-rooms]').forEach(function (box) {
@@ -500,7 +506,8 @@
   function render() {
     ALL = rooms();
     var live = ALL.filter(function (r) { return r.live; }), soon = ALL.filter(function (r) { return !r.live; });
-    function tile(r) {
+    function tile(r, rich) {
+      if (rich) return richTile(r);
       var sub = r.one ? 'One look now · more looks coming' : /looks:/i.test(r.line) ? r.line : r.looks ? r.looks + ' looks, day and night' : r.line;
       var n = r.lookList.length, k = state.lk[r.name] || 0, on = !!state.picked[r.name], a = selOf(r);
       var mode = n > 1 ? '<div class="mode"><div class="dots" role="group" aria-label="Looks for ' + esc(r.short) + ' on your site">' + r.lookList.map(function (l, i) {
@@ -510,14 +517,30 @@
       var v3d = r.open ? '<button class="v3d" type="button" data-v3d="' + esc(r.name) + '" aria-label="View the ' + esc(r.short.toLowerCase()) + ' in 3D, full screen"><i aria-hidden="true">⤢</i>3D</button>' : '';
       return '<div class="room' + (on ? ' on' : '') + '" data-card="' + esc(r.name) + '"><button class="rb" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '" title="' + (on ? 'Added to your scope' : 'Add to your scope') + '"><img src="' + esc(lookStill(r, k)) + '" data-fb="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525"><span class="tx"><b>' + esc(r.short) + '</b><small>' + esc(sub) + '</small></span><u></u></button>' + v3d + mode + '</div>';
     }
+    function richTile(r) {
+      var n = r.lookList.length, k = state.lk[r.name] || 0, on = !!state.picked[r.name], a = selOf(r);
+      var g = (w.GROUPS && w.GROUPS.length ? w.GROUPS : GROUPS_FALLBACK).filter(function (x) { return x.id === r.group; })[0];
+      var desc = r.line.replace(/^\w+ looks(, day and night)?:?\s*/i, ''); desc = desc ? desc.charAt(0).toUpperCase() + desc.slice(1) : r.name !== r.short ? r.name : '';
+      var meta = n > 1 ? '<span class="sw" aria-hidden="true">' + r.lookList.map(function (l) { return '<i style="' + dotStyle(l) + '"></i>'; }).join('') + '</span><span>' + n + ' looks, day and night</span>' :
+        '<span>One look now · more looks coming</span>';
+      var mode = n > 1 ? '<div class="mode"><div class="dots" role="group" aria-label="Looks for ' + esc(r.short) + ' on your site">' + r.lookList.map(function (l, i) {
+        return '<button type="button" data-pl="' + i + '" aria-label="' + esc(l[0]) + '" title="' + esc(l[0]) + '" aria-pressed="' + (a.indexOf(i) >= 0) + '" style="' + dotStyle(l) + '"></button>';
+      }).join('') + '</div><div class="lkline"><span data-lkline>' + lookLine(r) + '</span><button type="button" data-all>' + (a.length === n ? 'Just one' : 'All ' + n) + '</button></div></div>' : '';
+      return '<div class="room rich' + (on ? ' on' : '') + '" data-card="' + esc(r.name) + '"><button class="rb" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '"><img src="' + esc(lookStill(r, k)) + '" data-fb="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525">' +
+        '<span class="tx">' + (g ? '<em>' + esc(g.name) + '</em>' : '') + '<b>' + esc(r.short) + '</b><small>' + esc(desc) + '</small></span></button>' +
+        '<p class="rmeta">' + meta + '</p>' + mode +
+        '<div class="racts"><button class="pill s add" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '" data-addl></button>' +
+        (r.open ? '<button class="pill l s" type="button" data-v3d="' + esc(r.name) + '" aria-label="View the ' + esc(r.short.toLowerCase()) + ' in 3D, full screen">View in 3D <i aria-hidden="true">⤢</i></button>' : '') + '</div></div>';
+    }
     $$('[data-rooms]').forEach(function (el) {
+      var rich = el.hasAttribute('data-rich');
       var gs = (w.GROUPS && w.GROUPS.length ? w.GROUPS : GROUPS_FALLBACK).filter(function (g) { return live.some(function (r) { return r.group === g.id; }); });
       if (!state.grp || (state.grp !== 'all' && !gs.some(function (g) { return g.id === state.grp; }))) state.grp = 'all';
       function chip(id, name, n) { return '<button type="button" data-grp="' + esc(id) + '" aria-pressed="' + (state.grp === id) + '">' + esc(name) + ' <span>' + n + '</span></button>'; }
       var chips = gs.length > 1 ? '<div class="chips" role="group" aria-label="Kind of room">' + chip('all', 'All', live.length) +
         gs.map(function (g) { return chip(g.id, g.name, live.filter(function (r) { return r.group === g.id; }).length); }).join('') + '</div>' : '';
       var shown = state.grp === 'all' ? live : live.filter(function (r) { return r.group === state.grp; });
-      el.innerHTML = chips + '<div class="rooms">' + shown.map(tile).join('') + '</div>';
+      el.innerHTML = chips + '<div class="rooms' + (rich ? ' rich' : '') + '">' + shown.map(function (r) { return tile(r, rich); }).join('') + '</div>'; addLabels();
     });
     $$('[data-soon]').forEach(function (el) {
       var away = soon.filter(function (r) { return r.status === 'away'; }), next = soon.filter(function (r) { return r.status !== 'away'; });

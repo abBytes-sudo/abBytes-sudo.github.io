@@ -862,3 +862,40 @@ label .req{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--gol
 .light .thm::before{background:transparent;box-shadow:inset -5px -3px 0 0 var(--ink)}
 html:not(.light) .thm::before{inset:13px;background:var(--gold);box-shadow:0 0 0 3px rgba(244,181,86,.25),0 0 12px rgba(244,181,86,.6)}
 .top nav,.top .thm{margin-left:auto}
+/* full page room cards: 3 a row (2 on tablets), kind, description, looks, two buttons */
+.rooms.rich{grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px}
+.room.rich{border-radius:22px}
+.room.rich .rb{flex:none}
+.room.rich img{margin-bottom:0}
+.room.rich .tx{padding:14px 18px 0}
+.room.rich .tx em{display:block;margin-bottom:5px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+.room.rich .tx b{font-size:19px}
+.room.rich small{-webkit-line-clamp:3;font-size:14px;margin-top:5px;color:var(--dim)}
+.rmeta{display:flex;align-items:center;gap:8px;margin:12px 18px 0;font-size:13px;color:var(--mut)}
+.rmeta .sw{display:flex;flex:none}
+.rmeta .sw i{width:14px;height:14px;border-radius:50%;margin-right:-4px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1.5px var(--stage)}
+.rmeta .sw i:last-child{margin-right:4px}
+.room.rich.on .rmeta{display:none}
+.room.rich .mode{padding:12px 16px 0}
+.racts{display:flex;gap:8px;margin-top:auto;padding:16px 16px 16px}
+.racts .pill{flex:1 1 auto;min-width:0;height:42px;padding:0 14px;font-size:14px}
+.racts .pill i{font-style:normal}
+.racts .add{background:var(--ink);color:var(--void)}
+.racts .add[aria-pressed=true]{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.racts .add .rm{font-weight:500;opacity:.75}
+@media (max-width:600px){
+  .rooms.rich{grid-template-columns:1fr;gap:12px}
+  .room.rich .rb{display:grid;grid-template-columns:42% 1fr;align-items:center}
+  .room.rich img{width:100%;margin:0;height:100%;object-fit:cover}
+  .room.rich .tx{padding:14px 14px 10px}
+  .room.rich .tx b{font-size:17px}
+  .room.rich small{font-size:13px}
+  .rmeta{margin:12px 14px 0}
+  .racts{padding:12px 14px 14px}
+}
+/* the building card: the picture opens the live model */
+.cpo{position:relative;display:block}
+.cpo b{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:999px;background:rgba(5,4,8,.72);color:#fff;font-size:14.5px;font-weight:600;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,transform .2s}
+.cpo b i{font-style:normal}
+.cpo:hover b{background:rgba(5,4,8,.88);transform:translateY(-2px)}
+.bopen{margin-top:16px}

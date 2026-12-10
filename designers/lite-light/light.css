@@ -80,3 +80,5 @@
 .light .tl i{background:#fff;color:var(--ink)}
 .light .tl li.on i{background:var(--ink);color:var(--void)}
 .light .chips button[aria-pressed=true] span{color:rgba(243,238,229,.7)}
+.light .room.rich .rmeta .sw i{box-shadow:0 0 0 1.5px #fff}
+.light .room.rich small{color:var(--dim)}
