@@ -35,13 +35,20 @@
     var glow = function (x, y, z, r, k, tag) { glows.push([x, y, z, r, k, tag || null]); };
 
     /* ================= small things ================= */
-    /* a coupe hanging upside down: its foot at y (in a rail), the bowl below */
+    /* a coupe hanging upside down: its foot at y (in a rail), the bowl below. The bowl and foot are clear glass; the
+       stem and a fine band at the rim are a paler glass, so each one reads as a glass, not a smudge */
     function coupeDown(x, z, y) {
-      lathe(x, z, [[2.1, y - 6.4], [2, y - 5.7], [1.5, y - 4.7], [.7, y - 4.3], [.18, y - 4.1], [.16, y - .9], [1.5, y - .3], [1.55, y], [0, y + .05]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[2.1, y - 6.4], [2, y - 5.7], [1.5, y - 4.7], [.7, y - 4.3], [.18, y - 4.1]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[.18, y - 4.1], [.16, y - .9]], 8, M.frost, { step: 99 });
+      lathe(x, z, [[.16, y - .9], [1.5, y - .3], [1.55, y], [0, y + .05]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[2.12, y - 6.42], [2.12, y - 6.24]], 16, M.frost, { step: 99 });
     }
     /* a coupe standing on a bar or table */
     function coupeUp(x, z, y) {
-      lathe(x, z, [[0, y], [1.5, y], [1.45, y + .3], [.16, y + .9], [.18, y + 4.1], [.7, y + 4.3], [1.5, y + 4.7], [2, y + 5.7], [2.1, y + 6.4]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[0, y], [1.5, y], [1.45, y + .3], [.16, y + .9]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[.16, y + .9], [.18, y + 4.1]], 8, M.frost, { step: 99 });
+      lathe(x, z, [[.18, y + 4.1], [.7, y + 4.3], [1.5, y + 4.7], [2, y + 5.7], [2.1, y + 6.4]], 8, M.clear, { step: 99 });
+      lathe(x, z, [[2.12, y + 6.24], [2.12, y + 6.42]], 16, M.frost, { step: 99 });
     }
     function tumbler(x, z, y) { lathe(x, z, [[0, y], [1.5, y], [1.6, y + 3.4], [1.45, y + 3.4], [1.35, y + .5], [0, y + .5]], 10, M.clear, { step: 99 }); }
     /* a cut-glass ice bucket with a brass rim and tongs */
@@ -334,7 +341,7 @@
     looks: [
       { id: 'canopy', name: 'Glass canopy', line: 'An island bar under a canopy of three hundred hanging coupes, a back-lit spirit tower, oxblood booths with pleated lamps and high two-tops under a smoked mirror, in black-stained oak, green marble and antique brass',
         set: { paint: 'charcoal', wood: 'black', seats: 'oxblood', stone: 'green', fittings: 'brass', floor: 'oak', light: 'warm' },
-        extra: { trim: '#2a2522', linen: '#e9e0d0', black: '#100e0d', sanitary: '#9a9c9e', accent: '#2f5a3a', rug: '#3a1416', fabric: '#2a2a2a', shade: '#f2d9b0', onyx: '#eaa452', emit: { onyx: [1.5, 1.02, .5] }, mirror: '#968c7e', art: ['#5e1f1f', '#1e3a32', '#b08a4a'], mix: [1.45, .55], night: { day: .03, lamps: 4, exposure: 1.5 }, exposure: 1 } }
+        extra: { trim: '#2a2522', linen: '#e9e0d0', black: '#100e0d', sanitary: '#9a9c9e', accent: '#2f5a3a', rug: '#3a1416', fabric: '#2a2a2a', shade: '#f2d9b0', onyx: '#eaa452', emit: { onyx: [1.5, 1.02, .5] }, mirror: '#968c7e', frost: '#a89f90', art: ['#5e1f1f', '#1e3a32', '#b08a4a'], mix: [1.45, .55], night: { day: .03, lamps: 4, exposure: 1.5 }, exposure: 1 } }
     ]
   };
 

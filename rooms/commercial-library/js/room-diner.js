@@ -4,10 +4,10 @@
    The shopfront and its door on the south wall; four channel-tufted oxblood leather booths of four under the windows on the east
    wall, an alabaster saucer lamp low over each table; a 16 ft counter with eight fixed stools down the west
    wall, a stainless back bar behind it and, above that, the kitchen pass: a lit recess with a steel shelf, two
-   heat lamps, an order wheel and a bell, a board of blank lines over it, all framed in bronze. A band of brass
+   heat lamps, an order wheel and a bell, a long painted abstract over it in a slim black frame. A band of brass
    inlay with two enamel lines runs round the room and ends on the booth wall in a blank lit arrow pointing down the room.
    A dropped soffit over the counter, its underside one lit panel. At the north end the swing door to the
-   kitchen with a round window, a coat rail and a large antiqued bronze mirror. Cream marble with a walnut line along the counter.
+   kitchen with a round window, a coat rail and a large mirror of smoky bronze glass in a slim brass frame. Cream marble with a walnut line along the counter.
    Every piece of furniture is this room's own. No lettering anywhere.
    After any change here run:  node tools/overlap.js diner  then  node tools/bake.js diner 600 stripe
    World: x west to east, z from the kitchen wall (0) to the shopfront. */
@@ -31,6 +31,7 @@
   var STRIPE = [46, 60];                                               // the band: brass, two enamel lines, brass
   var SHOP = [8, 208], DOOR = [116, 152], KITCHEN = [8, 44];
   var SOFFIT = { x: 80, z: [50, 262], y: H - 14 };
+  var MIR = [62, 170, 68, 120, 1.8];                                   // the mirror on the kitchen wall: x0, x1, y0, y1, its face
 
   function make(K) {
     var M = K.M, box = K.box, rbox = K.rbox, tube = K.tube, lathe = K.lathe, plane = K.plane, surf = K.surf, piece = K.piece, group = K.group, put = K.put, inGroup = K.inGroup, lerp = K.lerp;
@@ -173,14 +174,10 @@
       K.rodZ(wu, PY[1], 1, 5, .3, M.metal, 4);
       lathe(wu, 5, [[0, wy - .5], [6, wy - .5], [6, wy], [0, wy]], 24, M.metal, { step: 99 });
       for (var k = 0; k < 10; k++) { var a = k * PI / 5; box(wu + 6.2 * Math.cos(a) - .9, wy - 3.6, 5 + 6.2 * Math.sin(a) - .05, wu + 6.2 * Math.cos(a) + .9, wy - .5, 5 + 6.2 * Math.sin(a) + .05, M.linen, 30); }
-      /* the board of blank lines over the pass */
-      var b0 = p0 + 6, b1 = p1 - 6, by0 = PY[1] + 6, by1 = SOFFIT.y - 2;
-      rbox(b0 - 1.5, by0 - 1.5, 0, b1 + 1.5, by1 + 1.5, 1.4, .3, M.joinery, 8);
-      plane([b0, by0, 1.45], [b1 - b0, 0, 0], [0, by1 - by0, 0], M.black, 8);
-      for (var y = by0 + 3; y < by1 - 2; y += 3.2) [[b0 + 4, (b0 + b1) / 2 - 4], [(b0 + b1) / 2 + 4, b1 - 4]].forEach(function (q, i) {
-        var w = (q[1] - q[0]) * (.55 + .4 * ((y * 7 + i * 3) % 5) / 5);
-        plane([q[0], y, 1.5], [w, 0, 0], [0, .7, 0], M.linen, 4);
-      });
+      /* over the pass a long painted abstract in a slim black frame: flat blocks of oxblood, cream and ochre
+         (the plain painted kind, its third composition) */
+      var b0 = p0 - 4, b1 = p1 + 4, by0 = PY[1] + 5, by1 = SOFFIT.y - 2;
+      K.picture(b0, by0, b1, by1, Math.round((b1 - b0) / (by1 - by0) * 10) * 10 + 2, M.black);
       /* coffee urns and stacked cups on the back bar */
       [L - 90, L - 226].forEach(function (u) {
         lathe(u, 10, [[0, 36.4], [6, 36.4], [6, 37.4], [5, 38.4], [5.4, 54], [4.6, 56], [1.4, 57.4], [1.4, 59], [0, 59]], 20, M.metal, { step: 99 });
@@ -230,11 +227,12 @@
       ring(dc, 62, 1.9, 5.4, .7, M.metal); plate(dc, 62, 1.75, 5, M.shade);
       glow(dc, 62, 3, 7, .08, 'A');
       rbox(KITCHEN[0] + 2, 30, 1.5, KITCHEN[1] - 2, 38, 1.9, .2, M.metal, 12);                   // a kick plate at hand height
-      /* one large antiqued bronze mirror in a walnut frame with a brass line, over the booths' end of the room */
-      var m0 = 62, m1 = 170, my0 = 68, my1 = 120;
-      rbox(m0 - 3, my0 - 3, 0, m1 + 3, my1 + 3, 1.6, .5, M.joinery, 8);
-      box(m0 - .6, my0 - .6, 1.5, m1 + .6, my1 + .6, 1.9, M.metal, 30);
-      inGroup('mirror', function () { plane([m0, my0, 1.95], [m1 - m0, 0, 0], [0, my1 - my0, 0], M.mirror, 6); });
+      /* one large antiqued mirror of smoky bronze glass in a slim brass frame, over the booths' end of the room: the
+         room's one reflecting mirror */
+      var m0 = MIR[0], m1 = MIR[1], my0 = MIR[2], my1 = MIR[3];
+      box(m0 - 1.6, my0 - 1.6, 0, m1 + 1.6, my1 + 1.6, .8, M.black, 30);                                    // a dark backing, its edge set back
+      [[m0 - 1.2, my0 - 1.2, m0, my1 + 1.2], [m1, my0 - 1.2, m1 + 1.2, my1 + 1.2], [m0, my0 - 1.2, m1, my0], [m0, my1, m1, my1 + 1.2]].forEach(function (q) { rbox(q[0], q[1], .6, q[2], q[3], 2.4, .3, M.metal, 30); });
+      inGroup('mirror', function () { plane([m0, my0, MIR[4]], [m1 - m0, 0, 0], [0, my1 - my0, 0], M.mirror, 6); });
       /* the coat rail: a walnut board with brass hooks */
       rbox(176, 62, 0, 208, 66, 1.2, .3, M.joinery, 8);
       for (var u = 181; u < 206; u += 8) tube(function (s) { return [u, 64 - 3 * Math.sin(PI * .8 * s), 1.2 + 3.4 * s]; }, .35, 4, 5, M.metal);
@@ -284,10 +282,13 @@
     piece('saucers', 'none');
     BOOTHS.forEach(function (c) { saucer(W - 2 - BL / 2 - 4, c, 60); });
     return { rug: [W / 2, L / 2, W / 2, L / 2], glows: glows,
-      finish: { sun: .62, sunDir: [-1, -.75, .3], ao: .55, lamp: .42, soft: 220, boxes: BX, casters: [], lines: LN, blobs: BLB, spots: SP, nightFill: .04 } };
+      mirror: MIRROR, finish: { art: 7, sun: .62, sunDir: [-1, -.75, .3], ao: .55, lamp: .42, soft: 220, boxes: BX, casters: [], lines: LN, blobs: BLB, spots: SP, nightFill: .04 } };
   }
 
   var DOORX = (DOOR[0] + DOOR[1]) / 2;
+  var MC = [(MIR[0] + MIR[1]) / 2, (MIR[2] + MIR[3]) / 2];
+  var MIRROR = { p: [MC[0], MC[1], MIR[4]], n: [0, 0, 1], gap: 6, wall: 'A',
+    pts: [[MIR[0], MIR[2], MIR[4]], [MIR[1], MIR[2], MIR[4]], [MIR[0], MIR[3], MIR[4]], [MIR[1], MIR[3], MIR[4]], [MC[0], MC[1], MIR[4]]] };
   var spec = {
     id: 'diner', name: 'Diner', WALLS: WALLS, size: [W, L], H: H, Hc: H, make: make, styles: STYLES,
     openings: WINS.map(function (w) { return { wall: 'B', u: w, kind: 'window', cols: 2, y: WY }; }).concat([
@@ -304,7 +305,7 @@
     view: {
       exposure: 1.45, balance: [1.0, .985, .965],
       start: { yaw: 214, pitch: 38, mode: 'in' }, eye: 52, centre: [W / 2, 30, L / 2],
-      entry: [134, 344], look: [134, 62, 144],
+      entry: [134, 344], look: [134, 62, 144], mirror: MIRROR,
       env: [W / 2, 60, L / 2], rug: [W / 2, L / 2, W / 2, L / 2],
       glows: []
     }
@@ -329,7 +330,7 @@
     looks: [
       { id: 'stripe', name: 'Oxblood line', line: 'Oxblood leather booths in walnut under alabaster saucers, a brass-edged marble counter with eight bronze stools, a kitchen pass framed in bronze, and a brass band with two enamel lines ending in a lit arrow',
         set: { paint: 'cream', sofa: 'oxblood', joinery: 'walnut', accent: 'enamel', wood: 'walnut', floor: 'marble', stone: 'marble', fittings: 'brass', light: 'warm' },
-        extra: { linen: '#f4ede0', ceramic: '#f6f1e6', pot: '#8a4a22', tile2: '#4e3324', onyx: '#efe2c8', mirror: '#8a7458', shade: '#f8eedc', black: '#1c1714', mix: [1.15, .9, 1], accentLight: 'warm', night: { day: .015, lamps: 1.6, exposure: .95 }, exposure: 1.05 } }
+        extra: { linen: '#f4ede0', ceramic: '#f6f1e6', pot: '#8a4a22', tile2: '#4e3324', onyx: '#efe2c8', mirror: '#685e53', art: ['#e2d0ad', '#4a1315', '#93622c'], shade: '#f8eedc', black: '#1c1714', mix: [1.15, .9, 1], accentLight: 'warm', night: { day: .015, lamps: 1.6, exposure: .95 }, exposure: 1.05 } }
     ]
   };
 

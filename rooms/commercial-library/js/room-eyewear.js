@@ -5,7 +5,8 @@
    cove along the top of each long wall washes the ceiling. In the middle a fitting bar in fluted stone with a
    cognac leather top, six cognac stools on bronze and six small tilting mirrors. At the back the eye-test room
    behind a sliding door of fluted glass left half open, its chart of plain rings glowing at the far end, and the
-   dispensing desk beside it. Deep olive linen walls, warm stone, walnut, bronze, cognac leather, dark frames.
+   dispensing desk beside it. Deep olive linen walls, a floor of honed travertine in herringbone inside a green marble
+   border, walnut, bronze, cognac leather, dark frames.
    All the furniture and fittings are this room's own; only the shell and small helpers come from the kit.
    After any change here run:  node tools/overlap.js eyewear  then  node tools/bake.js eyewear 600 band
    World: x west to east, z from the back wall (0) to the shopfront (L). */
@@ -15,10 +16,10 @@
   var W = 168, L = 384, H = 120;
   var STYLES = ['band'];
   var WALLS = {
-    A: { len: W, o: [0, 0, 0], U: [1, 0, 0], N: [0, 0, 1] },          // the back wall: the letter chart
+    A: { len: W, o: [0, 0, 0], U: [1, 0, 0], N: [0, 0, 1] },          // the back wall: the sight chart
     B: { len: L, o: [W, 0, 0], U: [0, 0, 1], N: [-1, 0, 0] },         // east: the mirror band (u = z)
     C: { len: W, o: [W, 0, L], U: [-1, 0, 0], N: [0, 0, -1] },        // the shopfront (u = W - x)
-    D: { len: L, o: [0, 0, L], U: [0, 0, -1], N: [1, 0, 0] }          // west: the blue glass band (u = L - z)
+    D: { len: L, o: [0, 0, L], U: [0, 0, -1], N: [1, 0, 0] }          // west: the bronze glass band (u = L - z)
   };
   var SHOP = [12, 156], DOOR = [66, 102];                              // the shopfront and its door, by x
   var EB = [112, 362], WB = [130, 362];                                // the two bands, by z (east, west)
@@ -31,6 +32,53 @@
   function make(K, style) {
     var M = K.M, box = K.box, rbox = K.rbox, tube = K.tube, lathe = K.lathe, plane = K.plane, surf = K.surf, piece = K.piece, group = K.group, put = K.put, inGroup = K.inGroup, lerp = K.lerp;
     var glows = [];
+
+    /* ================= the floor: honed travertine in herringbone inside a green marble border and a brass fillet ================= */
+    /* The herringbone is laid as a lattice of planks (l = 4w) turned 45 degrees, so its zigzag runs down the room;
+       each plank is set in by a fine joint over a grout bed and clipped exactly at the fillet. */
+    function herringbone() {
+      group('floor'); piece('floor', 'none');
+      /* along the long walls the border runs in front of the drawers, so it is seen there too */
+      var B = 9, F = .6, w = 4.5, l = 18, g = .09, R2 = Math.SQRT1_2, up = function () { return [0, 1, 0]; };
+      var S = CAB + B, X0 = S + F, X1 = W - S - F, Z0 = B + F, Z1 = L - B - F, cx = W / 2, cz = L / 2;
+      /* the border, the fillet and the grout bed */
+      [[0, 0, W, B], [0, L - B, W, L], [0, B, S, L - B], [W - S, B, W, L - B]].forEach(function (q) { plane([q[0], 0, q[3]], [q[2] - q[0], 0, 0], [0, 0, q[1] - q[3]], M.tile, 6); });
+      [[S, B, W - S, B + F], [S, L - B - F, W - S, L - B], [S, B + F, S + F, L - B - F], [W - S - F, B + F, W - S, L - B - F]].forEach(function (q) { plane([q[0], .05, q[3]], [q[2] - q[0], 0, 0], [0, 0, q[1] - q[3]], M.metal, 30); });
+      plane([X0, 0, Z1], [X1 - X0, 0, 0], [0, 0, Z0 - Z1], M.floor, 6);
+      var tri = function (A, Bp, C) {
+        var u = [Bp[0] - A[0], Bp[1] - A[1]], v = [C[0] - A[0], C[1] - A[1]];
+        if (u[1] * v[0] - u[0] * v[1] < 0) { var T = Bp; Bp = C; C = T; }
+        var P = [[A[0], .06, A[1]], [Bp[0], .06, Bp[1]], [C[0], .06, C[1]]];
+        surf([0, 1], [0, 1], function (ss, t) { return ss ? (t ? P[2] : P[1]) : (t ? P[2] : P[0]); }, M.tile2, { n: up });
+      };
+      var clip = function (poly, inside, cut) {                                // one edge of Sutherland-Hodgman
+        var out = [];
+        for (var i = 0; i < poly.length; i++) {
+          var a = poly[i], b = poly[(i + 1) % poly.length], ia = inside(a), ib = inside(b);
+          if (ia) out.push(a);
+          if (ia !== ib) out.push(cut(a, b));
+        }
+        return out;
+      };
+      var cutX = function (x) { return function (a, b) { var t = (x - a[0]) / (b[0] - a[0]); return [x, a[1] + t * (b[1] - a[1])]; }; };
+      var cutZ = function (z) { return function (a, b) { var t = (z - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), z]; }; };
+      var world = function (a, b) { return [cx + (a - b) * R2, cz + (a + b) * R2]; };
+      var plank = function (a0, a1, b0, b1) {
+        var poly = [world(a0 + g, b0 + g), world(a1 - g, b0 + g), world(a1 - g, b1 - g), world(a0 + g, b1 - g)];
+        var xs = poly.map(function (p) { return p[0]; }), zs = poly.map(function (p) { return p[1]; });
+        if (Math.max.apply(null, xs) <= X0 || Math.min.apply(null, xs) >= X1 || Math.max.apply(null, zs) <= Z0 || Math.min.apply(null, zs) >= Z1) return;
+        poly = clip(poly, function (p) { return p[0] >= X0; }, cutX(X0));
+        poly = clip(poly, function (p) { return p[0] <= X1; }, cutX(X1));
+        poly = clip(poly, function (p) { return p[1] >= Z0; }, cutZ(Z0));
+        poly = clip(poly, function (p) { return p[1] <= Z1; }, cutZ(Z1));
+        for (var i = 1; i + 1 < poly.length; i++) tri(poly[0], poly[i], poly[i + 1]);
+      };
+      var N = Math.ceil((W + L) / w) + 4, Kn = Math.ceil((W + L) / l) + 2;
+      for (var i = -N; i <= N; i++) for (var k = -Kn; k <= Kn; k++) {
+        plank(i * w + k * l, i * w + k * l + l, i * w - k * l, i * w - k * l + w);                            // along the first diagonal
+        plank(l + i * w + k * l, l + i * w + k * l + w, (i + 1) * w - l - k * l, (i + 1) * w - k * l);        // along the second
+      }
+    }
 
     /* ================= a pair of frames ================= */
     /* (own frame: centred between the lenses, at the bottom of the rims; front facing +z, temples going back to -z).
@@ -272,7 +320,7 @@
     K.walls(spec, function (k) { piece('wall', 'none'); T[k](); }, { skirt: {}, step: 4 });
 
     /* ================= floor and furniture ================= */
-    K.floor(W, L, 4);
+    herringbone();
     group('furn');
     /* the two bands are built as furniture standing against their walls, so a wall cut away for the overview leaves them whole */
     K.within(K.wallFrame(WALLS.B), function () { band(EB[0], EB[1], true, 0); });
@@ -322,7 +370,7 @@
       { id: 'stone', name: 'Stone', note: 'The fluted fitting bar and the desk top', opts: [['travertine', 'Warm travertine', ['#c4b08c', '#a8936e'], { stone: '#c4b08c', vein: '#a8936e' }]] },
       { id: 'seats', name: 'Leather', note: 'The stools, the chairs and the bar top', opts: [['cognac', 'Cognac', '#55301a', { sofa: '#55301a', sheen: .2, gloss: .45 }]] },
       { id: 'band', name: 'Glass band', note: 'The west wall\'s band, opposite the mirror', opts: [['bronze', 'Bronze glass', '#5a4a38', { feature: '#5a4a38', featureGrain: 0 }]] },
-      { id: 'floor', name: 'Floor', note: 'Warm stone', opts: [['stone', 'Travertine and green marble chequer', ['#bba67f', '#2c3629'], { floor: '#bba67f', floorB: '#2c3629', floorKind: 6 }]] },
+      { id: 'floor', name: 'Floor', note: 'Honed travertine in herringbone, a green marble border and a brass fillet', opts: [['stone', 'Travertine herringbone, green marble border', ['#c1aa83', '#2c3629'], { tile2: '#c1aa83', tileB: [1, [997, 997, 0, 0], '#a58e68'], tile: '#2c3629', tileA: [0, [997, 997, 0, 0], '#7d8f7c'], floor: '#7c6c54', floorB: '#73644e', floorKind: 15 }]] },
       { id: 'frames', name: 'Frames', note: 'Black, tortoiseshell, fine gold and one oxblood', opts: [['mixed', 'Mixed', '#111111', { black: '#111111', wood: '#5a3520', woodGrain: .6, accent: '#6a1d20' }]] },
       { id: 'light', name: 'Lamp light', note: 'The colour of the lamps', opts: [['warm', 'Warm white', '#fff1dc', { light: 'neutral' }]] }
     ],
