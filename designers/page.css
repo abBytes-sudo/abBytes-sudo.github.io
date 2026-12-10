@@ -854,3 +854,5 @@ label .req{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--gol
 .vers>div>*{padding:9px 12px;border-radius:9px;white-space:nowrap}
 .vers>div a:hover{background:rgba(255,255,255,.08)}
 .vers>div b{color:var(--gold);font-weight:600}
+.qrow .qsum{display:block;margin-top:3px;font-weight:650;color:var(--gold)}
+.qrow .qsum[hidden]{display:none}

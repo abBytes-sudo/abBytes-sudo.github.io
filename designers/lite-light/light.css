@@ -62,3 +62,4 @@
 .light .lfoot .full{color:var(--ink)}
 .light .vers>div{background:#fff;box-shadow:0 20px 50px -20px rgba(40,30,20,.35)}
 .light .l3 i{background:var(--ink);color:var(--void)}
+.light .qty.on,.light .qty.on button,.light .qty.on output{color:#fff}

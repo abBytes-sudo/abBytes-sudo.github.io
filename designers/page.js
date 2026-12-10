@@ -759,6 +759,8 @@
     var max = +wq.getAttribute('data-max') || 10, bs = $$('button', wq);
     wq.setAttribute('data-n', n); $('output', wq).textContent = n; wq.classList.toggle('on', n > 0);
     bs[0].disabled = n <= 0; bs[1].disabled = n >= max;
+    var u = wq.getAttribute('data-unit'), row = wq.closest('.qrow'), sm = row && $('[data-qsum]', row);   /* running sum, e.g. "3 pages · ₹3,000" */
+    if (u && sm) { sm.hidden = !n; sm.textContent = n ? n + ' ' + u + (n > 1 ? 's' : '') + ' · ₹' + inr(n * (+wq.getAttribute('data-price') || 0)) : ''; }
   }
   $$('[data-qty]').forEach(function (q) { setQty(q, 0); });
   d.addEventListener('change', function (e) { if (e.target.matches('input[data-add]')) calc(); });
