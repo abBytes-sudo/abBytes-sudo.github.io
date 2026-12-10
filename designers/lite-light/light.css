@@ -58,7 +58,7 @@
 .light .lite .enq input,.light .lite .enq select,.light .lite .enq textarea{color-scheme:dark}
 
 /* footer */
-.light .foot{color:var(--mut)}
+.light .lite .foot{color:var(--mut)}
 .light .lfoot .full{color:var(--ink)}
 .light .vers>div{background:#fff;box-shadow:0 20px 50px -20px rgba(40,30,20,.35)}
 .light .l3 i{background:var(--ink);color:var(--void)}

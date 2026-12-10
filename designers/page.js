@@ -332,10 +332,18 @@
     var a = selOf(r), n = r.lookList.length;
     return a.length < 2 ? '<b>' + esc(r.lookList[a[0]][0]) + '</b><i>in the price</i>' : '<b>' + (a.length === n ? 'All ' + n : a.length) + ' looks</b><i>+' + money(looksCost(r)) + '</i>';
   }
+  function richHint(r) {
+    var a = selOf(r), n = r.lookList.length;
+    return a.length < 2 ? 'On your site: <b>' + esc(r.lookList[a[0]][0]) + '</b>. Tap a colour to change it.' :
+      '<b>' + (a.length === n ? 'All ' + n : a.length + ' of ' + n) + ' looks live</b>, +' + money(looksCost(r)) + '. Tap a colour to drop it.';
+  }
   function addLabels() {
     var m = pickedRooms().length;
     $$('[data-addl]').forEach(function (b) { var n = b.getAttribute('data-room'), r = byName(n); if (!r) return;
       b.innerHTML = state.picked[n] ? '<span class="tk" aria-hidden="true">✓</span> Added' : '+ Add · ' + money(sitePrice(m + 1) - sitePrice(m) + looksCost(r, m)); b.title = state.picked[n] ? 'Remove from your scope' : 'Add to your scope'; });
+    $$('.room.rich[data-card]').forEach(function (c) { var r = byName(c.getAttribute('data-card')); if (!r) return;
+      $$('[data-capl]', c).forEach(function (e) { e.textContent = '+' + money(capAt(posOf(r))).replace(/<[^>]+>/g, '') + ' · all ' + r.lookList.length + ' live'; });
+      $$('[data-rhint]', c).forEach(function (e) { e.innerHTML = richHint(r); }); });
   }
   function paintCard(name) {
     var r = byName(name); if (!r) return; var a = selOf(r);
@@ -343,6 +351,8 @@
       if (c.getAttribute('data-card') !== name) return;
       $$('[data-pl]', c).forEach(function (b) { b.setAttribute('aria-pressed', a.indexOf(+b.getAttribute('data-pl')) >= 0 ? 'true' : 'false'); });
       $$('[data-lkline]', c).forEach(function (e) { e.innerHTML = lookLine(r); });
+      $$('[data-rmode]', c).forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-rmode') === 'full') === (a.length > 1) ? 'true' : 'false'); });
+      $$('[data-rhint]', c).forEach(function (e) { e.innerHTML = richHint(r); });
       $$('[data-all]', c).forEach(function (b) { b.textContent = a.length === r.lookList.length ? 'Just one' : 'All ' + r.lookList.length; });
     });
   }
@@ -523,9 +533,12 @@
       var desc = r.line.replace(/^\w+ looks(, day and night)?:?\s*/i, ''); desc = desc ? desc.charAt(0).toUpperCase() + desc.slice(1) : r.name !== r.short ? r.name : '';
       var meta = n > 1 ? '<span class="sw" aria-hidden="true">' + r.lookList.map(function (l) { return '<i style="' + dotStyle(l) + '"></i>'; }).join('') + '</span><span>' + n + ' looks, day and night</span>' :
         '<span>One look now · more looks coming</span>';
-      var mode = n > 1 ? '<div class="mode"><div class="dots" role="group" aria-label="Looks for ' + esc(r.short) + ' on your site">' + r.lookList.map(function (l, i) {
+      var mode = n > 1 ? '<div class="mode"><div class="rseg" role="group" aria-label="How the ' + esc(r.short.toLowerCase()) + ' goes on your site">' +
+        '<button type="button" data-rmode="one" aria-pressed="' + (a.length < 2) + '"><b>Single look</b><small>Included</small></button>' +
+        '<button type="button" data-rmode="full" aria-pressed="' + (a.length > 1) + '"><b>Full configurator</b><small data-capl></small></button></div>' +
+        '<div class="dots" role="group" aria-label="Looks for ' + esc(r.short) + ' on your site">' + r.lookList.map(function (l, i) {
         return '<button type="button" data-pl="' + i + '" aria-label="' + esc(l[0]) + '" title="' + esc(l[0]) + '" aria-pressed="' + (a.indexOf(i) >= 0) + '" style="' + dotStyle(l) + '"></button>';
-      }).join('') + '</div><div class="lkline"><span data-lkline>' + lookLine(r) + '</span><button type="button" data-all>' + (a.length === n ? 'Just one' : 'All ' + n) + '</button></div></div>' : '';
+      }).join('') + '</div><p class="rhint" data-rhint>' + richHint(r) + '</p></div>' : '';
       return '<div class="room rich' + (on ? ' on' : '') + '" data-card="' + esc(r.name) + '"><button class="rb" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '"><img src="' + esc(lookStill(r, k)) + '" data-fb="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525">' +
         '<span class="tx">' + (g ? '<em>' + esc(g.name) + '</em>' : '') + '<b>' + esc(r.short) + '</b><small>' + esc(desc) + '</small></span></button>' +
         '<p class="rmeta">' + meta + '</p>' + mode +
@@ -762,7 +775,14 @@
     if (cq) { var qw = $$('[data-qty]').filter(function (q) { return q.getAttribute('data-add') === cq.getAttribute('data-c-q'); })[0]; if (qw) { setQty(qw, Math.max(0, Math.min(+qw.getAttribute('data-max') || 10, (+qw.getAttribute('data-n') || 0) + (+cq.getAttribute('data-d') || 0)))); calc(); } return; }
     var s = tg.closest('[data-stage]'); if (s) { setStage(s.getAttribute('data-stage')); return; }
     var sl = tg.closest('[data-slook]'); if (sl) { setLook(state.stage, +sl.getAttribute('data-slook')); return; }
+    var rmo = tg.closest('[data-rmode]');
+    if (rmo) { var cn = rmo.closest('[data-card]').getAttribute('data-card'), cr = byName(cn); if (!cr) return;
+      state.sel[cn] = rmo.getAttribute('data-rmode') === 'full' ? cr.lookList.map(function (l, i) { return i; }) : [state.lk[cn] || 0]; paintCard(cn); calc(); return; }
     var pl = tg.closest('[data-pl]');
+    if (pl && pl.closest('.room.rich')) {      /* single look: the tap swaps it; configurator: the tap drops or adds one, never below 2 */
+      var rn = pl.closest('[data-card]').getAttribute('data-card'), k = +pl.getAttribute('data-pl'), sa = selOf(byName(rn)).slice(), at = sa.indexOf(k);
+      if (sa.length < 2) sa = [k]; else if (at < 0) sa.push(k); else if (sa.length > 2) sa.splice(at, 1); else return;
+      state.sel[rn] = sa; paintCard(rn); if (sa.indexOf(k) >= 0) setLook(rn, k); calc(); return; }
     if (pl) { pickLook(pl.closest('[data-card]').getAttribute('data-card'), +pl.getAttribute('data-pl')); return; }
     var al = tg.closest('[data-all]');
     if (al) { allLooks(al.closest('[data-card]').getAttribute('data-card')); return; }
