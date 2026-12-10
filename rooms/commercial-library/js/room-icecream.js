@@ -36,6 +36,7 @@
     var range = function (n) { var a = []; for (var i = 0; i <= n; i++) a.push(i / n); return a; };
     var FLAVOURS = [M.linen, M.pot, M.sanitary, M.ceramic, M.feature, M.fabric];
 
+
     /* ================= the tent ================= */
     /* the cloth's height at x (straight from the ridge to the eave), less a soft sag between the seams */
     function tentY(x, z) {
@@ -50,28 +51,24 @@
           surf(range(6), range(4), function (s, t) { var x = lerp(h[0], h[1], s), z = lerp(z0, z1, t); return [x, tentY(x, z === z1 && z1 % STRIPE === 0 ? z1 - .001 : z), z]; }, m,
             { out: function (p) { return [p[0] > W / 2 ? .26 : -.26, -1, 0]; } });
         });
-        /* the valance on both sides: one scallop to a stripe */
-        [[1.2, 1], [W - 1.2, -1]].forEach(function (e) {
-          surf(range(6), range(2), function (s, t) { var z = lerp(z0, z1, s), drop = 4 + 3.2 * Math.sin(PI * s); return [e[0], lerp(EAVE, EAVE - drop, t), z]; }, m, { out: function () { return [e[1], 0, 0]; } });
-        });
       })(z0, Math.min(L, z0 + STRIPE), k % 2 ? M.accent : M.linen);
       /* a white batten along the ridge, and the plain ceiling above the cloth */
       rbox(W / 2 - 1.6, RIDGE - 1.2, 0, W / 2 + 1.6, RIDGE + .8, L, .5, M.trim, 40);
       [[0, 1], [W - 3, -1]].forEach(function (e) { box(e[0], EAVE - 1, 0, e[0] + 3, EAVE + 1.4, L, M.trim, 40); });
       K.plainCeiling(W, L, H, M.trim);
     }
-    /* bare round bulbs along the ridge and the two seams */
+    /* small opal globes along the ridge */
     function bulbs() {
       group('furn'); piece('light', 'none');
-      [W / 2, W / 4 + 2, 3 * W / 4 - 2].forEach(function (x, line) {
+      [W / 2].forEach(function (x, line) {
         var y0 = tentY(x, 0) - (line ? .6 : 1.4);
         K.rodZ(x, y0, 6, L - 6, .14, M.black, 4);
-        for (var z = 9 + (line ? 6 : 0); z < L - 6; z += line ? 26 : 13) {
+        for (var z = 9; z < L - 6; z += 26) {
           if (!line && Math.abs(z - PZ) < 8) continue;                  // the pole meets the ridge here
           var y = tentY(x, z) - (line ? .6 : 1.4);
           lathe(x, z, [[0, y], [.7, y], [.7, y - 1.6], [0, y - 1.6]], 8, M.black, { step: 99 });
-          K.orb(x, y - 3, z, 1.5, M.bulb, 10);
-          glow(x, y - 4, z, line ? 9 : 11, line ? .05 : .07);
+          K.orb(x, y - 3.6, z, 2.2, M.glass, 14);
+          glow(x, y - 4, z, 12, .06);
         }
       });
     }
@@ -168,9 +165,7 @@
       rbox(92, 36, 2, 112, 62, 20, 1.2, M.metal, 12); box(94, 52, 20, 110, 60, 20.3, M.screen, 30); rbox(93, 36, 18, 111, 37.4, 26, .3, M.black, 30); [97, 107].forEach(function (u) { K.rodY(u, 21, 44, 49, .8, M.metal, 8); rbox(u - 1.4, 49, 19, u + 1.4, 52, 22, .4, M.metal, 99); });
       lathe(126, 10, [[0, 36], [3, 36], [3.2, 42], [2.6, 43], [0, 43]], 14, M.black, { step: 99 }); inGroup('clear', function () { lathe(126, 10, [[2.4, 43], [3, 53], [0, 53.5]], 14, M.clear, { step: 99 }); });
       for (u = 136; u < 158; u += 6) { lathe(u, 10, [[0, 36], [2.4, 36], [2.6, 41], [0, 41.2]], 12, M.trim, { step: 99 }); }
-      board(18, 64, W - 18, 98);
-      plane([18, 101, 3.5], [W - 36, 0, 0], [0, 0, 2], M.led, 30);
-      box(16, 100, 0, W - 16, 101.2, 6, M.metal, 30, 'z');
+      mirrorArch(W / 2 - 34, W / 2 + 34, 40);
     }
 
     /* ================= this room's seats and tables ================= */
@@ -202,15 +197,37 @@
         surf(range(32), range(1), function (s, t) { var a = -s * 2 * PI; return [7.2 * t * Math.cos(a), 5 * t * Math.sin(a), -.6]; }, M.sofa, { out: function () { return [0, 0, -1]; } });
       });
     }
-    /* the walls inside the tent: the cloth comes down in loose pleats to the dado, a chrome rail along its hem (wall axes) */
-    function wallStripes(k, len) {
-      piece('stripes', 'none');
-      for (var u0 = 0, i = 0; u0 < len - .01; u0 += STRIPE, i++) (function (u0, u1, m) {
-        var top = function (u) { return k === 'A' ? tentY(u, 0) - .4 : EAVE; };
-        surf(range(4), range(2), function (s, t) { var u = lerp(u0, u1, s); return [u, lerp(DADO + .8, top(u), t), .35 + .5 * Math.sin(PI * s)]; }, m, { out: function () { return [0, 0, 1]; } });
-      })(u0, Math.min(len, u0 + STRIPE), (k === 'D' ? (Math.floor((L - u0 - .01) / STRIPE)) : i) % 2 ? M.accent : M.linen);
+    /* the walls under the tent: ivory fluted plaster from the dado to the eave between two brass rails, panel mouldings
+       below, and a brass globe sconce at people height every so often (wall axes) */
+    function wallFlutes(k, len, sconces) {
+      piece('fluted-plaster', 'none');
+      K.flutes(0, len, DADO + .8, EAVE - 1.6, .2, { pitch: 3.2, depth: .7, gap: .25, m: M.trim });
       K.rodX(0, len, DADO + .4, 1.1, .6, M.metal, 6);
-      for (var p = 3; p + 20 < len; p += 24) { box(p, 6, 0, p + 20, 6.8, .5, M.joinery, 99, 'z'); box(p, DADO - 6.8, 0, p + 20, DADO - 6, .5, M.joinery, 99, 'z'); box(p, 6.8, 0, p + .8, DADO - 6.8, .5, M.joinery, 99, 'z'); box(p + 19.2, 6.8, 0, p + 20, DADO - 6.8, .5, M.joinery, 99, 'z'); }   // panel mouldings
+      K.rodX(0, len, EAVE - 1.2, 1.1, .5, M.metal, 6);
+      for (var p = 3; p + 20 < len; p += 24) { box(p, 6, 0, p + 20, 6.8, .5, M.accent, 99, 'z'); box(p, DADO - 6.8, 0, p + 20, DADO - 6, .5, M.accent, 99, 'z'); box(p, 6.8, 0, p + .8, DADO - 6.8, .5, M.accent, 99, 'z'); box(p + 19.2, 6.8, 0, p + 20, DADO - 6.8, .5, M.accent, 99, 'z'); }   // panel mouldings
+      (sconces || []).forEach(function (u) { sconce(u, 64); });
+    }
+    /* a brass sconce with an opal globe (wall axes) */
+    function sconce(u, y) {
+      piece('sconce', 'none');
+      nest(K.frameOf([u, y, 0], [1, 0, 0], [0, 0, 1], [0, -1, 0]), function () { lathe(0, 0, [[0, 0], [2.8, 0], [2.8, .7], [2.4, 1], [0, 1]], 16, M.metal, { step: 99 }); });
+      tube(function (t) { return [u, y + 4 * t * t, .8 + 5.4 * t]; }, .35, 6, 6, M.metal);
+      lathe(u, 6.2, [[0, y + 3.8], [1.4, y + 3.8], [1.6, y + 5], [0, y + 5.2]], 12, M.metal, { step: 99 });
+      K.orb(u, y + 9, 6.2, 4, M.glass, 20);
+    }
+    /* the counter's back wall: an arched antique mirror in a brass frame, a globe sconce either side (wall axes) */
+    function mirrorArch(u0, u1, y0) {
+      piece('mirror-arch', 'none');
+      var uc = (u0 + u1) / 2, r = (u1 - u0) / 2, ys = 88, top = function (u) { return ys + Math.sqrt(Math.max(0, r * r - (u - uc) * (u - uc))); };
+      surf(range(40), range(1), function (s, t) { var u = lerp(u0, u1, s); return [u, lerp(y0, top(u), t), 1.2]; }, M.mirror, { out: function () { return [0, 0, 1]; } });
+      tube(function (t) {
+        var per = 2 * (ys - y0) + PI * r, d = t * per;
+        if (d < ys - y0) return [u0, y0 + d, 1.7];
+        d -= ys - y0; if (d < PI * r) { var a = PI - d / r; return [uc + r * Math.cos(a), ys + r * Math.sin(a), 1.7]; }
+        d -= PI * r; return [u1, ys - d, 1.7];
+      }, 1, 64, 8, M.metal);
+      box(u0 - 2, y0 - 1.6, 0, u1 + 2, y0, 4, M.metal, 30, 'z');
+      sconce(u0 - 14, 66); sconce(u1 + 14, 66);
     }
     /* the round banquette: a white base with a chrome kick, a red vinyl seat all round, a channelled back round the pole */
     function banquette() {
@@ -226,11 +243,13 @@
       lathe(PX, PZ, [[21.6, 39.2], [21.2, 40.2], [18.6, 40.6], [15, 40]], 64, M.sofa, { step: 99 });
       K.tube(function (s) { var a = 2 * PI * s; return [PX + 21.4 * Math.cos(a), 39.6, PZ + 21.4 * Math.sin(a)]; }, .45, 64, 6, M.metal);   // chrome piping round the top of the back
       lathe(PX, PZ, [[0, 40.1], [15.2, 40.1], [15, 40.8], [0, 40.8]], 40, M.trim, { step: 99 });
-      /* the pole: red and white bands to the ridge, a chrome collar where it leaves the banquette */
-      piece('pole', 'none');
-      lathe(PX, PZ, [[0, 40.8], [4.2, 40.8], [4.2, 43], [0, 43]], 24, M.metal, { step: 99 });
-      for (var y = 43, k = 0; y < RIDGE - 1.5; y += 7, k++) lathe(PX, PZ, [[0, y], [3, y], [3, Math.min(RIDGE - 1.2, y + 7)], [0, Math.min(RIDGE - 1.2, y + 7)]], 24, k % 2 ? M.linen : M.accent, { step: 99 });
-      lathe(PX, PZ, [[0, EAVE - 3], [4, EAVE - 3], [4, EAVE - 1], [0, EAVE - 1]], 24, M.metal, { step: 99 });
+      /* the column: ivory, fluted, on a brass base ring, a brass capital where it meets the ridge */
+      piece('column', 'none');
+      lathe(PX, PZ, [[0, 40.8], [5, 40.8], [5, 42.4], [4.2, 43.4], [0, 43.4]], 32, M.metal, { step: 99 });
+      lathe(PX, PZ, [[0, 43.4], [3.6, 43.4], [3.6, RIDGE - 7], [0, RIDGE - 7]], 32, M.trim, { step: 99 });
+      for (var f = 0; f < 16; f++) { var fa = f * 2 * PI / 16; K.rodY(PX + 3.75 * Math.cos(fa), PZ + 3.75 * Math.sin(fa), 44.6, RIDGE - 8.2, .42, M.trim, 6); }
+      lathe(PX, PZ, [[0, RIDGE - 7], [4.2, RIDGE - 7], [5.4, RIDGE - 4.6], [5.4, RIDGE - 3.4], [0, RIDGE - 3.4]], 32, M.metal, { step: 99 });
+      lathe(PX, PZ, [[0, RIDGE - 3.4], [1.6, RIDGE - 3.4], [1.6, RIDGE], [0, RIDGE]], 16, M.metal, { step: 99 });
     }
     /* a two-top: a white top with a red band round its edge on a chrome column and a four-point foot */
     function table(cx, cz) {
@@ -286,9 +305,9 @@
 
     /* ================= walls ================= */
     var D = {
-      A: function () { wallStripes('A', W); piece('wall', 'none'); backWall(); },
+      A: function () { wallFlutes('A', W); piece('wall', 'none'); backWall(); },
       B: function () {
-        wallStripes('B', L);
+        wallFlutes('B', L, [70, 150, 230]);
         piece('wall', 'none');
       },
       C: function () {
@@ -301,18 +320,19 @@
         box(u1 - 13.5, 40, 2.2, u1 - .5, 41, 3, M.metal, 30); box(u1 - 13.5, 83, 2.2, u1 - .5, 84, 3, M.metal, 30);
       },
       D: function () {
-        wallStripes('D', L);
+        wallFlutes('D', L, [40, 150, 240]);
+        piece('picture', 'none');
+        K.picture(66, 54, 124, 98, 41, M.metal, 3);
         piece('wall', 'none');
-        box(60, 66, 0, 116, 67.4, 7, M.trim, 30, 'z');                          // a shelf of tall sundae glasses
-        inGroup('clear', function () { for (var u = 64; u < 114; u += 7) lathe(u, 3.5, [[0, 67.4], [1.6, 67.4], [.4, 68], [.4, 70.5], [2.2, 72], [2.4, 77], [0, 76.6]], 12, M.clear, { step: 99 }); });
       }
     };
-    var bands = function (k) { return k === 'C' ? [[0, EAVE, M.joinery], [EAVE, H, M.trim]] : [[0, DADO, M.joinery], [DADO, H, M.trim]]; };
+    var bands = function (k) { return k === 'C' ? [[0, EAVE, M.joinery], [EAVE, H, M.trim]] : [[0, DADO, M.accent], [DADO, H, M.trim]]; };
     K.walls(spec, function (k) { piece('wall', 'none'); D[k](); }, { skirt: {}, step: 4, bands: bands });
 
     /* ================= floor and furniture ================= */
     K.floor(W, L, 4);
     piece('border', 'none');
+    surf(range(64), range(1), function (s, t) { var a = -s * 2 * PI, rr = lerp(45.4, 46.6, t); return [PX + rr * Math.cos(a), .07, PZ + rr * Math.sin(a)]; }, M.metal, { out: function () { return [0, 1, 0]; } });   // a brass ring let into the terrazzo
     [[8, 8, W - 8, 16], [8, L - 16, W - 8, L - 8], [8, 16, 16, L - 16], [W - 16, 16, W - 8, L - 16]].forEach(function (q) { plane([q[0], .06, q[1]], [0, 0, q[3] - q[1]], [q[2] - q[0], 0, 0], M.accent, 24); });
     group('furn');
     piece('counter');
@@ -321,10 +341,11 @@
     TAB.forEach(twoTop);
     ledge();
     hatch();
-    K.leafFine = true;
-    piece('plant', 'round'); K.bush(W - 12, 116, 0, 7.5, 15, 34, 24, 44, M.metal);
-    K.leafFine = false;
 
+    /* the sconce globes in the world: two by the mirror on the back wall, three down each long wall */
+    var SCONCES = [[W / 2 - 48, 75, 6.2], [W / 2 + 48, 75, 6.2]];
+    [70, 150, 230].forEach(function (u) { SCONCES.push([W - 6.2, 73, u]); });
+    [40, 150, 240].forEach(function (u) { SCONCES.push([6.2, 73, L - u]); });
     /* ================= the tent and its bulbs ================= */
     tent();
     bulbs();
@@ -334,6 +355,7 @@
     var line = function (a, b, k) { LN.push(a.concat(b, [k])); };
     var foot = function (x, z, r, k) { BL.push([x, z, r, k || .35]); };
     for (var sz = 22; sz < L; sz += 52) spot(W / 2, RIDGE - 6, sz, 320, .45, .85);
+    SCONCES.forEach(function (g) { glow(g[0], g[1], g[2], 22, .1); spot(g[0], g[1], g[2], 420, .2, .7); });
     TAB.forEach(function (t) { foot(t[0], t[1], 14, .45); });
     foot(PX, PZ, 41, .5);
     PERCH.forEach(function (x) { foot(x, L - 24, 8); });
@@ -367,22 +389,22 @@
 
   spec.ui = {
     tab: 'Ice-cream parlour', title: 'Ice-cream parlour', single: true,
-    blurb: 'A 14 by 26 ft ice-cream parlour finished as one design: an oxblood and ivory striped tent under the ceiling with bulbs along its ridge, a round channel-tufted velvet seat around a striped pole, a glowing counter with brass flutes and a marble top under a curved glass screen, ivory panelled walls under a brass rail, brass-footed two-tops, stools at the window, and ivory terrazzo with an oxblood border.',
+    blurb: 'A 14 by 26 ft ice-cream parlour finished as one design: an oxblood and ivory striped tent under the ceiling with opal globes along its ridge, ivory fluted plaster walls between brass rails over an oxblood lacquered panelled dado, a round channel-tufted oxblood velvet seat around an ivory fluted column, a glowing counter with brass flutes and a marble top under a curved glass screen, an arched antique mirror in a brass frame behind it, brass globe sconces at people height, a framed abstract painting, brass-footed two-tops, stools at the window, and honed travertine terrazzo with a brass ring and an oxblood border.',
     strip: [['accent', 1], ['paint', 1], ['fittings', .8], ['seats', .8], ['floor', 1.2]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'Ivory walls above the panelling', opts: [['tile', 'Ivory', '#ffffff', { paint: '#f6f2ea' }]] },
-      { id: 'floor', name: 'Floor', note: 'Ivory terrazzo with an oxblood border', opts: [['terrazzo', 'Ivory terrazzo', ['#ece3d3', '#c9b79c'], { floor: '#ece3d3', floorB: '#c9b79c', floorKind: 4 }]] },
+      { id: 'paint', name: 'Walls', note: 'Ivory fluted plaster above the panelling', opts: [['tile', 'Ivory', '#ffffff', { paint: '#f6f2ea' }]] },
+      { id: 'floor', name: 'Floor', note: 'Ivory terrazzo with an oxblood border', opts: [['terrazzo', 'Honed travertine terrazzo', ['#d8c8ad', '#9a7f62'], { floor: '#d8c8ad', floorB: '#9a7f62', floorKind: 4 }]] },
       { id: 'accent', name: 'Oxblood', note: 'The tent stripes, the floor border and the table bands', opts: [['red', 'Oxblood', '#4e0c16', { accent: '#4e0c16' }]] },
       { id: 'seats', name: 'Velvet', note: 'The round seat and the stools', opts: [['red', 'Oxblood velvet', '#420e18', { sofa: '#420e18', sheen: 1, gloss: 0 }]] },
       { id: 'fittings', name: 'Brass', note: 'The counter flutes, the posts, the collars and the rails', opts: [['chrome', 'Brass', '#b48c45', { metal: [.54, .43, .21], rough: .9 }]] },
       { id: 'joinery', name: 'Counter', note: 'The counter carcass and the cupboards', opts: [['white', 'Ivory', '#efe6d4', { joinery: '#efe6d4', joineryGrain: 0 }]] },
-      { id: 'light', name: 'Lamp light', note: 'The colour of the bulbs', opts: [['warm', 'Warm', '#fff3dc', { light: 'warm' }]] }
+      { id: 'light', name: 'Lamp light', note: 'The ridge globes and the sconces', opts: [['warm', 'Warm', '#fff3dc', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'tent', name: 'Striped tent', line: 'Oxblood and ivory stripes with bulbs on the ridge, a tufted velvet seat round the pole, a glowing counter with brass flutes, ivory panelling and terrazzo with an oxblood border',
+      { id: 'tent', name: 'Striped tent', line: 'An oxblood and ivory striped tent over ivory fluted plaster, a tufted velvet seat round a fluted column, an arched antique mirror, globe sconces, and honed terrazzo with a brass ring',
         set: { paint: 'tile', floor: 'terrazzo', accent: 'red', seats: 'red', fittings: 'chrome', joinery: 'white', light: 'warm' },
-        extra: { trim: '#efe5d3', linen: '#ece2cd', stone: '#f2ece2', vein: '#c4b2a0', pot: '#6b3f2a', cane: '#d9a066', sanitary: '#b9d39a', ceramic: '#f2a7b5', feature: '#f6c36b', fabric: '#a493c8',
-          tile: '#fbfaf7', tileA: [7, [4, 4, .09, 0], '#d24a4a'], art: ['#f4efe4', '#c62828', '#f2a7b5'], mix: [1.3, .7], glaze: .9,
+        extra: { trim: '#efe5d3', linen: '#ece2cd', stone: '#f2ece2', vein: '#c4b2a0', pot: '#5a3626', cane: '#b07a44', sanitary: '#7f8f52', ceramic: '#7e2f3a', feature: '#a8682c', fabric: '#5c3340', mirror: '#8f877a',
+          tile: '#fbfaf7', tileA: [7, [4, 4, .09, 0], '#d24a4a'], art: ['#efe6d4', '#5a1420', '#b08a52'], mix: [1.3, .7], glaze: .9,
           night: { day: .06, lamps: 1.5, exposure: 1.1, light: 'neutral' }, exposure: 1 } }
     ]
   };
