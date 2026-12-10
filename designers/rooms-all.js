@@ -96,6 +96,8 @@ window.MODELS = [
   { group: 'commercial', name: 'Restaurant dining hall', line: 'Three looks: flared plaster columns over green terrazzo, a hall of lanterns, a painted mural hall',
     still: CL + 'img/still-restaurant.webp', open: CL + '#room=restaurant', status: 'ready',
     looks: [['Flared columns', 'room=restaurant&look=columns'], ['Lantern hall', 'room=restaurant&look=lantern'], ['Mural hall', 'room=restaurant&look=mural']] },
+  { group: 'commercial', name: 'Hotel lobby', line: 'One design: a hardwood pavilion over a black reflecting pool, stepping stones to a sandstone reception, lanterns and a gallery above',
+    still: CL + 'img/still-lobby.webp', open: CL + '#room=lobby', status: 'ready' },
   { group: 'commercial', name: 'Coffee shop', line: 'Being redesigned', status: 'building' },
   { group: 'commercial', name: 'Diner', line: 'One design: a walnut counter banded in oxblood and brass, channel-back oxblood booths and a chequered marble floor',
     still: CL + 'img/still-diner.webp', open: CL + '#room=diner', status: 'ready' },
@@ -121,7 +123,7 @@ window.MODELS = [
     still: CL + 'img/still-icecream.webp', open: CL + '#room=icecream', status: 'ready' },
   { group: 'commercial', name: 'Dental clinic', line: 'One design: a 14 ft glowing aquarium in a petrol-teal wall, a fluted stone desk and an ivory curved sofa',
     still: CL + 'img/still-dental.webp', open: CL + '#room=dental', status: 'ready' },
-  { group: 'commercial', name: 'Co-working lounge', line: 'One design: oxblood velvet seating steps lit under every nosing, bronze rails, clay limewash and linen',
+  { group: 'commercial', name: 'Co-working lounge', line: 'One design: a long walnut table on smoked oak, oxblood velvet steps under fluted walnut, a bottle-green and cognac lounge corner',
     still: CL + 'img/still-coworking.webp', open: CL + '#room=coworking', status: 'ready' },
   { group: 'commercial', name: 'Pharmacy', line: 'One design: a bright modern pharmacy with lit coral aisle signs, stocked white aisles and a fluted oak prescription counter',
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },
@@ -133,8 +135,6 @@ window.MODELS = [
     still: CL + 'img/still-yoga.webp', open: CL + '#room=yoga', status: 'ready' },
   { group: 'commercial', name: 'Sneaker store', line: 'One design: a wall of lit ivory lacquer boxes with one shoe in each, a bronze rig and a leather try-on bench on dark terrazzo',
     still: CL + 'img/still-sneaker.webp', open: CL + '#room=sneaker', status: 'ready' },
-  { group: 'commercial', name: 'Hotel lobby', line: 'One design: a hardwood pavilion over a black reflecting pool, stepping stones to a sandstone reception, lanterns and a gallery above',
-    still: CL + 'img/still-lobby.webp', open: CL + '#room=lobby', status: 'ready' },
 ];
 
 /* Public snapshot: finished rooms only */
