@@ -309,7 +309,7 @@
     }
     function kindOf() {
       return { floor: clamp(Math.round(+look.floorKind || 0), 0, 11), rug: clamp(Math.round(+(look.rug && look.rug.kind) || 0), 0, 4),
-        tileA: clamp(Math.round(+((look.tileA || {}).kind) || 0), 0, 6), tileB: clamp(Math.round(+((look.tileB || {}).kind) || 0), 0, 6) };
+        tileA: clamp(Math.round(+((look.tileA || {}).kind) || 0), 0, 7), tileB: clamp(Math.round(+((look.tileB || {}).kind) || 0), 0, 7) };
     }
     function kindsFrom(k, prev, from) {
       var o = {};
@@ -705,9 +705,10 @@
         'else if(k<4.5){c=A*(.97+.05*fbm(q*.05));float a=step(.72,noise(q*5.6+h*3.)),b=step(.77,noise(q*8.3+11.)),d=step(.84,noise(q*13.+5.)),w=step(.8,noise(q*6.9+23.));c=mix(c,B,a*.8);c=mix(c,mix(A,B,.45),b);c=mix(c,vec3(.93,.91,.86),w*.85);c=mix(c,vec3(.7,.66,.6),d*.6);gl=.55;}' +
         'else if(k<5.5){vec2 r=vec2(1.,1.732)*s.x;vec2 a=mod(q,r)-r*.5,b=mod(q-r*.5,r)-r*.5;vec2 g=dot(a,a)<dot(b,b)?a:b;vec2 gi=q-g;float hh=hash(floor(gi*1.01));' +
         'vec2 ag=abs(g);float hx=max(dot(ag,normalize(vec2(1.,1.732))),ag.x);jn=s.x*.5-hx;c=mix(A,B,step(.78,hh)*.8)*(.93+.12*hash(gi+3.));gl=.7;}' +
-        /* 6: brick in running bond, A the brick, B the mortar */
+        /* 6: brick in running bond, A the brick, B the mortar; 7: square glazed tile in a grid, A the tile (about 3% variation), B the grout */
+        'else if(k>6.5){c=A*(.97+.06*h)*(.985+.03*noise(q*.8+h*20.));float pil=smoothstep(0.,.5,jn);n2=(f-.5)*.25*(1.-pil);gl=.95;}' +
         'else{c=A*(.74+.5*h)*(.9+.2*noise(q*.7+h*40.));c=mix(c,A*vec3(.5,.46,.48),step(.84,h2)*.65);c*=.92+.12*noise(q*3.1);n2=vec2(noise(q*2.+h*9.)-.5,noise(q*2.+h*19.)-.5)*.3;gl=.05;}' +
-        'float jw=max(S.z,.02);float j=1.-smoothstep(jw*.45,jw,jn);vec3 gr=mix(A,B,.35)*.86;if(k>1.5&&k<2.5)gr=vec3(.62,.6,.56)*(A+.25)*.8;if(k>5.5)gr=B*(.88+.16*noise(q*1.7));c=mix(c,gr,j);gl*=1.-j*.85;return vec4(c,gl);}' +
+        'float jw=max(S.z,.02);float j=1.-smoothstep(jw*.45,jw,jn);vec3 gr=mix(A,B,.35)*.86;if(k>1.5&&k<2.5)gr=vec3(.62,.6,.56)*(A+.25)*.8;if(k>5.5)gr=B*(.88+.16*noise(q*1.7));if(k>6.5)gr=B*(.96+.06*noise(q*1.3));c=mix(c,gr,j);gl*=1.-j*.85;return vec4(c,gl);}' +
         /* the rug: 0 bordered, 1 classic with a medallion, 2 lattice, 3 abstract, 4 stripes */
         'vec3 rugK(float k,vec2 uv){vec2 p=uv*RUG,c=RUG*.5,q=abs(p-c);float e=min(min(p.x,RUG.x-p.x),min(p.y,RUG.y-p.y));vec3 col=uRugA;' +
         'if(k<.5){col=mix(uRugA,uRugB,smoothstep(6.,6.6,e)*(1.-smoothstep(11.,11.6,e)));col=mix(col,uRugC,smoothstep(14.,14.4,e)*(1.-smoothstep(15.,15.4,e)));col*=.96+.08*fbm(p*.08);}' +

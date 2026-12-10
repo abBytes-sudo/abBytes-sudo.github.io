@@ -89,8 +89,10 @@ window.MODELS = [
     looks: [['Teak swing', 'room=balcony&look=swing'], ['Garden', 'room=balcony&look=garden'],
             ['Lounge', 'room=balcony&look=lounge'], ['Baithak', 'room=balcony&look=baithak']] },
 
-  { group: 'commercial', name: 'Boardroom', line: 'Four looks: glass and graphite, limewash and oak, stone and skylight, indigo studio',
-    open: CL + '#room=boardroom', status: 'building' },
+  { group: 'commercial', name: 'Boardroom', line: 'Four looks: stone and skylight, glass and graphite, indigo studio, limewash and oak',
+    still: CL + 'img/still-boardroom.webp', open: CL + '#room=boardroom', status: 'ready',
+    looks: [['Stone & skylight', 'room=boardroom&look=stone'], ['Glass & graphite', 'room=boardroom&look=graphite'],
+            ['Indigo studio', 'room=boardroom&look=indigo'], ['Limewash & oak', 'room=boardroom&look=limewash']] },
   { group: 'commercial', name: 'Restaurant dining hall', line: 'Four looks: banquettes, a bar counter, pendants over every table',
     still: CL + 'img/still-restaurant.webp', open: CL + '#room=restaurant', status: 'ready',
     looks: [['Haveli courtyard', 'room=restaurant&look=haveli'], ['Coastal verandah', 'room=restaurant&look=coastal'],
