@@ -101,6 +101,8 @@
   mat('accent', [.36, .12, .055], 0, 'velvet');       // the theme's accent cloth
   /* added for the bedroom's themes */
   mat('ribglow', [.66, .64, .58], [.85, .72, .50], 'shade');   // fluted glass lit from behind: a lit wardrobe bay
+  mat('bulbDine', [.9, .8, .6], [34, 22, 10], 'emit');         // the bulb, for a light that needs its own night level (the classic dining chandelier)
+  mat('bulbLow', [.9, .8, .6], [34, 22, 10], 'emit');          // the bulb, for lamps kept low at night (the classic sofa-end lamps)
 
   /* `spec` is a room: spec.WALLS, spec.H, spec.make(K); optional spec.albedo / spec.emit change colours for that room only */
   function build(wantJitter, spec) {

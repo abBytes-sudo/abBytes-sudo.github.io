@@ -30,7 +30,10 @@
     fan: [384, 1664, 256, 384],    // deco: a fan of rays
     /* the bedroom's other themes (japandi reuses rugJ and enso, deco rugR and fan) */
     abstractW: [640, 1664, 256, 384],  // walnut: a large abstract in rust, oatmeal and umber
-    rugW: [1472, 1568, 576, 480]       // walnut: a quiet wool rug with a wide tonal border
+    rugW: [1472, 1568, 576, 480],      // walnut: a quiet wool rug with a wide tonal border
+    /* the living room, after the design review */
+    rugP: [896, 1792, 576, 256],       // classic: a faded traditional rug, a small all-over repeat inside a border (drawn 100 in by 88 in)
+    rugRP: [960, 1024, 256, 256]       // deco, plum colour: the round rug in plum, ivory and brass
   };
   /* (s, t) over a surface, s left to right and t bottom to top, to atlas uv; a little in from the edges */
   function uv(name) {

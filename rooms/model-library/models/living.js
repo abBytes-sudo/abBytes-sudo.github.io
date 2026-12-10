@@ -130,8 +130,13 @@
       surf(range(16), [0, 1], function (s, t) { var th = s * 2 * PI, q = t ? r : 0; return [x + q * Math.cos(th), y - .1, z + q * Math.sin(th)]; }, M.downlight, { n: function () { return [0, -1, 0]; } });
       surf(range(16), [0, 1], function (s, t) { var th = s * 2 * PI, q = t ? r * 1.6 : r; return [x + q * Math.cos(th), y - .15, z + q * Math.sin(th)]; }, M.black, { n: function () { return [0, -1, 0]; } });
     }
+    /* a cushion stood up against a back: it faces 'E' (+x), 'W', 'S' (+z) or 'N' and leans back a little */
+    function cush(x, y, z, face, a, b, c, m, roll, lean) {
+      var Z = face === 'E' ? [1, 0, 0] : face === 'W' ? [-1, 0, 0] : face === 'N' ? [0, 0, -1] : [0, 0, 1];
+      K.within(K.frameOf([x, y, z], [Z[2], 0, -Z[0]], [0, 1, 0], Z), function () { K.pillow(0, 0, 0, a, b, c, lean === undefined ? .26 : lean, m, roll || 0); });
+    }
     return { panes: panes, reveal: reveal, skirting: skirting, reeded: reeded, frame: frame, picture: picture, door: door, drape: drape, olive: olive, palm: palm,
-      bowl: bowl, vase: vase, downlight: downlight };
+      bowl: bowl, vase: vase, downlight: downlight, cush: cush };
   }
 
   function make(K, F) {
@@ -177,16 +182,21 @@
         reveal(KITCHEN, 6, M.paint);
         plane([KITCHEN[0], 0, -5.9], [KITCHEN[2] - KITCHEN[0], 0, 0], [0, KITCHEN[3], 0], M.tex, 6, pic('kitchen'));
         skirting(0, KITCHEN[0], M.walnut); skirting(KITCHEN[2], L, M.walnut);
-        picture('fields', 56, 48, 106, 84, 1.1, 1.6, M.walnut);
+        if (F.art === 'enso') picture('enso', 62, 44, 100, 82, 1, 1.6, M.oak);                  // one ink circle, square
+        else if (F.art === 'hills') picture('hills', 62, 40, 100, 90, 1.1, 1.6, M.oak);          // a tall landscape
+        else picture('fields', 56, 48, 106, 84, 1.1, 1.6, M.walnut);
       },
       C: function () {                                 // grasscloth with a walnut line, the black doors, a pair of ink studies over the console
         var DOORS = [[204, 240], [284, 320]], cuts = [0].concat(DOORS[0], DOORS[1], [W]);
         panes(W, DOORS.map(function (d) { return [d[0], 0, d[1], 84]; }), M.weave, 0);
         for (var c = 0; c < cuts.length; c += 2) { box(cuts[c], 51.4, 0, cuts[c + 1], 52.6, .35, M.walnut, 6, 'z'); skirting(cuts[c], cuts[c + 1], M.walnut); }
         DOORS.forEach(function (d) { door(d[0], d[1], 84); });
-        picture('ink', 143, 44, 168, 78, 1, 1.3, M.oak);
-        frame(173, 44, 198, 78, 1, 1.3, M.oak);
-        plane([174, 45, .45], [23, 0, 0], [0, 32, 0], M.tex, 6, function (s, t) { return pic('ink')(1 - s, t); });
+        if (F.prints === 'bot') { picture('botA', 142, 46, 169, 73, 1, 1.3, M.oak); picture('botB', 172, 46, 199, 73, 1, 1.3, M.oak); }      // a pair of botanical prints, square
+        else {
+          picture('ink', 143, 44, 168, 78, 1, 1.3, M.oak);
+          frame(173, 44, 198, 78, 1, 1.3, M.oak);
+          plane([174, 45, .45], [23, 0, 0], [0, 32, 0], M.tex, 6, function (s, t) { return pic('ink')(1 - s, t); });
+        }
       },
       D: function () {                                 // honed stone, a lit fluted panel with a plaster relief
         var F0 = 52, F1 = 112;                         // the fluted panel, centred on the sofa
@@ -305,13 +315,16 @@
     sofaRun(frameOf([0, 0, 146], [0, 0, -1], [0, 1, 0], [1, 0, 0]), 102, 38, [true, false]);
     sofaRun(frameOf([38, 0, 44], [1, 0, 0], [0, 1, 0], [0, 0, 1]), 80, 38, [false, true]);
     /* cushions: knotted brown, olive and oatmeal */
-    K.pillow(22, 31, 136, 9, 8, 3.6, -1.1, M.cushBrown, PI / 2);
-    K.pillow(20, 31, 116, 9.5, 9, 3.8, -1.05, M.cushOlive, PI / 2 + .1);
-    K.pillow(21, 31, 80, 9.5, 8.6, 3.6, -1.1, M.cushBrown, PI / 2 - .1);
-    K.pillow(22, 31, 60, 10, 9, 3.8, -1.05, M.cushBeige, PI / 2);
-    K.pillow(60, 31, 58, 10, 9, 3.8, .95, M.cushBrown, 0);
-    K.pillow(84, 31, 57, 10, 9, 3.8, .95, M.cushOlive, 0);
-    K.pillow(106, 31, 58, 9.5, 8.5, 3.6, 1, M.cushBeige, .1);
+    X.cush(20.6, 30.6, 136, 'E', 9, 8, 3.6, M.cushBrown, .05);                // stood up against the back cushions
+    X.cush(20.8, 31.4, 117, 'E', 9.5, 9, 3.8, M.cushOlive, -.08, .3);
+    X.cush(20.6, 31, 84, 'E', 9.5, 8.6, 3.6, M.cushBrown, .06);
+    X.cush(21, 31.4, 63, 'E', 10, 9, 3.8, M.cushBeige, -.05, .32);
+    X.cush(62, 31.4, 64.6, 'S', 10, 9, 3.8, M.cushBrown, .05);
+    X.cush(85, 31.4, 64.8, 'S', 10, 9, 3.8, M.cushOlive, -.07, .3);
+    X.cush(106, 30.9, 64.4, 'S', 9.5, 8.5, 3.6, M.cushBeige, .08);
+    /* a throw, folded on the seat by the arm and falling over the front */
+    rbox(97, 21.2, 62, 110, 23.2, 80.5, 1, M.throw, 4);
+    rbox(97.4, 11, 80.6, 109.6, 22.6, 82.6, .9, M.throw, 4);
 
     /* coffee table: a soft-cornered white stone top on a walnut block; a round stone side table */
     oval(88, 104, 15, 23, 15.4, 17.2, M.whitestone, { n: 2.6, round: .6 });
@@ -338,7 +351,16 @@
     /* a rust velvet tub chair angled to the sofa, a boucle pouf and a drum side table */
     (function (x, z, a) {                              // centred on (x, z), its front turned to face along yaw a
       var X = [Math.cos(a), 0, -Math.sin(a)], Z = [Math.sin(a), 0, Math.cos(a)];
-      within(frameOf([x - 16 * X[0] - 15.5 * Z[0], 0, z - 16 * X[2] - 15.5 * Z[2]], X, [0, 1, 0], Z), function () { K.tubChair(32, 31, M.rust, { legM: M.walnut, backH: 30, armH: 23 }); });
+      within(frameOf([x - 16 * X[0] - 15.5 * Z[0], 0, z - 16 * X[2] - 15.5 * Z[2]], X, [0, 1, 0], Z), function () {
+        K.tubChair(32, 31, M.rust, { legM: M.walnut, backH: 30, armH: 23 });
+        /* a piped seam along the top of the shell, and a small cushion against the back */
+        var pw = function (v, e) { return (v < 0 ? -1 : 1) * Math.pow(Math.abs(v), e); };
+        tube(function (s) {
+          var u = .04 + .92 * s, an = PI * u, k = Math.max(0, Math.min(1, (Math.sin(an) - .52) / .44));
+          return [16 - 13.4 * pw(Math.cos(an), .62), 23 + 7 * k * k * (3 - 2 * k) + .05, 28.2 - 25.6 * pw(Math.sin(an), .62)];
+        }, .3, 44, 6, M.cushBrown);
+        K.pillow(16, 24.3, 14.6, 7, 6.2, 2.6, .3, M.cushBeige, .06);
+      });
     })(76, 150, -2.62);
     lathe(60, 128, [[0, 0], [9.5, 0], [10.5, 3], [11, 8], [10.2, 13], [7, 15.2], [0, 15.6]], 28, M.boucle);
     lathe(104, 160, [[0, 0], [8, 0], [8, 19.4], [7.6, 20], [0, 20]], 28, M.walnut);
@@ -440,7 +462,7 @@
     drape(18, 48, 1.5, 9, 0); drape(122, 152, 1.5, 9, 1);
     var SH = range(90);
     group('sheer');
-    surf(SH, range(12), function (s, t) { return [lerp(46, 124, s), .4 + (DROP - 1) * t, 3 + .5 * Math.sin(s * 2 * PI * 26)]; }, M.sheer, { out: function () { return [0, 0, 1]; } });
+    surf(SH, range(12), function (s, t) { return [lerp(58, 124, s), .4 + (DROP - 1) * t, 3 + .5 * Math.sin(s * 2 * PI * 26)]; }, M.sheer, { out: function () { return [0, 0, 1]; } });
     group('atA');
     box(14, DROP - 1.6, 0, 156, DROP, 7, M.ceilp, 6, 'zY');
 
@@ -483,7 +505,7 @@
       if (n === 0) { lathe(330, 120, [[0, y], [2.6, y + .1], [3.4, y + 5], [2, y + 10], [1.2, y + 11], [0, y + 11]], 16, M.ceramic); lathe(331, 133, [[0, y], [3, y + .1], [3.4, y + 3], [2.2, y + 9], [0, y + 9]], 16, M.ceramic); return; }
       for (var k = 0; k < 4; k++) {
         var z = 117 + k * 6.6;
-        if (n % 2) lathe(331, z, [[0, y], [.8, y + .1], [.25, y + .4], [.25, y + 3], [1.4, y + 4.4], [1.5, y + 6.6], [0, y + 6.6]], 10, M.glass);
+        if (n % 2) lathe(331, z, [[0, y], [1.05, y + .05], [1.2, y + 3.4], [0, y + 3.4]], 10, M.glass);          // tumblers
         else within(frameOf([336, y, z], [0, 0, 1], [-.25, .97, 0], [-.97, -.25, 0]), function () { lathe(0, 0, [[0, -.2], [4.6, -.1], [5, .5], [0, .5]], 22, r() < .5 ? M.ceramic : M.gold); });
       }
     });
@@ -598,9 +620,10 @@
     K.within(K.frameOf([x - w / 2 * X[0] - d / 2 * Z[0], 0, z - w / 2 * X[2] - d / 2 * Z[2]], X, [0, 1, 0], Z), fn);
   }
   /* wall A: the window with its glazing bars, skirting each side of it, the two doors */
-  function shellA(K, X, wall, skirt, skirtH, doorSkip) {
+  function shellA(K, X, wall, skirt, skirtH, doorSkip, wall2, split) {
     var M = K.M, plane = K.plane, box = K.box, WIN = SH.WIN;
-    X.panes(W, [WIN], wall, 0);
+    if (wall2) { X.panes(split, [WIN], wall, 0); plane([split, 0, 0], [W - split, 0, 0], [0, H, 0], wall2, 3); }
+    else X.panes(W, [WIN], wall, 0);
     X.reveal(WIN, 4, wall);
     plane([WIN[0], 0, -4], [WIN[2] - WIN[0], 0, 0], [0, WIN[3], 0], M.daylight, 6);
     [WIN[0] + 1, WIN[0] + 37, WIN[0] + 73, WIN[2] - 3].forEach(function (u) { box(u, 0, -4, u + 2, WIN[3], -2.6, M.black, 8, 'z'); });
@@ -626,22 +649,27 @@
     for (var c = 0; c < cuts.length; c += 2) if (skirt) X.skirting(cuts[c], cuts[c + 1], skirt, skirtH);
     if (!doorSkip) D.forEach(function (d) { X.door(d[0], d[1], 84); });
   }
-  /* the curtains each side of the window and the sheer between, hung from `top` (they go down with wall A) */
+  /* the curtains each side of the window and the sheer between, hung from `top` (they go down with wall A);
+     the sheer stops 10 in short of the west curtain, so a strip of the window itself shows from the sofa */
   function curtains(K, X, top) {
     K.group('atA');
     X.drape(18, 48, 1.5, 9, 0, top); X.drape(122, 152, 1.5, 9, 1, top);
     K.group('sheer');
-    K.surf(K.range(90), K.range(12), function (s, t) { return [K.lerp(46, 124, s), .4 + (top - 1) * t, 3 + .5 * Math.sin(s * 2 * PI * 26)]; }, K.M.sheer, { out: function () { return [0, 0, 1]; } });
+    K.surf(K.range(90), K.range(12), function (s, t) { return [K.lerp(58, 124, s), .4 + (top - 1) * t, 3 + .5 * Math.sin(s * 2 * PI * 26)]; }, K.M.sheer, { out: function () { return [0, 0, 1]; } });
     K.group('atA');
   }
-  /* timber boards along the room (x), `w` wide, in random lengths and three tones */
+  /* timber boards along the room (x), `w` wide, in random lengths and three tones; their vertices sit on one 4 in grid */
   function boards(K, w, seed, y) {
     var r = K.rng(seed), M = K.M, tones = [M.boardA, M.boardB, M.boardC];
     for (var z = 0; z < L - .01; z += w) {
       var z1 = Math.min(L, z + w), x = -r() * 60;
       while (x < W) {
-        var x1 = Math.min(W, x + 40 + r() * 70), x0 = Math.max(0, x);
-        K.plane([x0, y || 0, z1], [x1 - x0, 0, 0], [0, 0, z - z1], tones[Math.floor(r() * 3) % 3], 4);
+        var x1 = Math.min(W, x + 40 + r() * 70), x0 = Math.max(0, x), S = [0];
+        for (var g = Math.ceil((x0 + .6) / 4) * 4; g < x1 - .6; g += 4) S.push((g - x0) / (x1 - x0));
+        S.push(1);
+        (function (x0, x1, z, z1) {
+          K.surf(S, [0, .5, 1], function (s, t) { return [x0 + (x1 - x0) * s, y || 0, z1 + (z - z1) * t]; }, tones[Math.floor(r() * 3) % 3], { n: function () { return [0, 1, 0]; } });
+        })(x0, x1, z, z1);
         x = x1;
       }
     }
@@ -672,7 +700,7 @@
     /* ---------------- walls ---------------- */
     var DETAIL = {
       A: function () {                                 // the window, the two doors, a low floating oak shelf between them
-        shellA(K, X, M.paint, M.oak, 4.5);
+        shellA(K, X, M.paint, M.oak, 4.5, false, M.stone, 191);      // the dining end can take its own limewash (M.stone)
         rbox(250, 36, 0, 290, 37.6, 9, .3, M.oak, 5);
         X.bowl(258, 5, 37.6, 4.2, 2.6, M.ceramic); X.bowl(266.5, 4.6, 37.6, 3, 2, M.potdark);
         X.vase(281, 4.4, 37.6, 9, 2.6, M.ceramic);
@@ -682,8 +710,13 @@
         shellB(K, X, M.paint, M.oak, 4.5);
         X.picture('enso', 56, 40, 106, 90, .8, 1.3, M.oak);
       },
-      C: function () {                                 // plaster and the two doors
+      C: function () {                                 // plaster and the two doors; over the sideboard an ink study and a paper wall light
         shellC(K, X, M.paint, M.oak, 4.5);
+        X.picture('ink', 153, 40, 176, 70, .8, 1.3, M.oak);
+        tube(function (s) { return [190, 63.5, 5.4 * s]; }, .28, 4, 6, M.black);
+        lathe(190, 5.4, [[0, 64.6], [1.5, 64.4], [1.5, 63.6], [0, 63.6]], 12, M.black);
+        K.ellipsoid(190, 58, 5.4, 4.2, 5.8, 4.2, M.shade, 20, 14);
+        K.ellipsoid(190, 58, 5.4, .9, 1.6, .9, M.bulb, 8, 6);
       },
       D: function () {                                 // full-height oak slats behind the sofa on a dark backing, a long recessed niche lit from above
         var B = 3, S = 4.6;
@@ -738,10 +771,10 @@
     }
     platformRun(frameOf([6, 0, 146], [0, 0, -1], [0, 1, 0], [1, 0, 0]), 102, 34, [true, false], 3);
     platformRun(frameOf([40, 0, 44], [1, 0, 0], [0, 1, 0], [0, 0, 1]), 76, 34, [false, true], 11);
-    K.pillow(14, 27, 128, 8.4, 8, 3.2, -1.1, M.accent, PI / 2);
-    K.pillow(13, 27, 110, 8.8, 8.4, 3.2, -1.05, M.cushBeige, PI / 2 + .08);
-    K.pillow(58, 27, 52, 8.8, 8.4, 3.2, 1.05, M.cushBeige, 0);
-    K.pillow(98, 27, 52.5, 8.4, 8, 3.2, 1.1, M.accent, .06);
+    X.cush(21.8, 27.5, 128, 'E', 8.4, 8, 3.2, M.accent, .05);
+    X.cush(22, 27.9, 110, 'E', 8.8, 8.4, 3.2, M.cushBeige, -.07, .3);
+    X.cush(58, 27.9, 60, 'S', 8.8, 8.4, 3.2, M.cushBeige, .05);
+    X.cush(98, 27.5, 59.8, 'S', 8.4, 8, 3.2, M.accent, -.06, .3);
     box(8, 19.5, 132, 30, 20.6, 144, M.throw, 6);                                       // a folded throw on the end
     box(8, 20.6, 133, 30, 21.4, 143.5, M.throw, 6);
 
@@ -768,7 +801,7 @@
       rbox(2.2, 7, 5, 25.8, 8.4, 26, .4, M.oak, 6);
       K.soft(2.4, 8.4, 5, 25.6, 13.4, 27.4, 2.2, M.sofa, { crown: .8, seed: 77 });
       K.soft(2.6, 11.8, 1.4, 25.4, 29, 7.2, 2.4, M.sofa, { crown: .3, belly: .8, shear: -.25, seed: 79 });
-      K.pillow(14, 20, 7, 7, 6.6, 2.6, -1.2, M.cushBeige, .05);
+      K.pillow(14, 20.9, 11.4, 7, 6.6, 2.6, .34, M.cushBeige, .05);
     });
 
     /* a paper floor lamp at the end of the sofa: a black foot and stem, a tall paper shade */
@@ -794,10 +827,18 @@
     box(189.4, H - 3, 34, 192.6, H, 112, M.oak, 8, 'Y');
     X.bowl(184.5, 104, 18, 3.6, 2.2, M.ceramic); X.vase(184.6, 40, 18, 7, 1.9, M.potdark);
 
-    /* a low oak bench along the south wall, a folded throw and books */
-    rbox(142, 14.2, 161, 182, 16, 174, .4, M.oak, 5);
-    [146, 178].forEach(function (x) { rbox(x - 1, 0, 162, x + 1, 14.2, 173, .3, M.oak, 6); });
-    box(152, 16, 163, 166, 18.4, 172, M.throw, 6); box(170, 16, 164, 179, 17.4, 171, M.bookC, 6); box(170.5, 17.4, 164.5, 178, 18.2, 170.5, M.bookD, 6);
+    /* a long low oak sideboard on the south wall: three sliding doors, two jars, a tray of cups, books and a bowl */
+    box(142, 0, 163.5, 194, 4, 174, M.walnut, 8, 'y');
+    rbox(140, 4, 161.5, 196, 22, 175.6, .5, M.oak, 5);
+    [158.6, 177.3].forEach(function (x) { box(x - .12, 6, 161.4, x + .12, 20, 161.6, M.walnut, 8); });
+    X.vase(149, 169, 22, 16, 3.8, M.potdark); X.vase(156, 167.6, 22, 7, 2.3, M.terracotta);
+    rbox(160, 22, 164.5, 174, 22.6, 173.5, .3, M.oak, 6);
+    [163, 167, 171].forEach(function (x) { lathe(x, 169, [[0, 22.6], [1.3, 22.6], [1.5, 24.8], [0, 24.6]], 12, M.ceramic); });
+    box(177, 22, 165, 187, 23.4, 172.5, M.bookD, 6); box(177.6, 23.4, 165.5, 186, 24.3, 172, M.bookB, 6);
+    X.bowl(182, 168.6, 24.3, 3.4, 1.8, M.potdark);
+    X.vase(191, 170, 22, 9, 2.7, M.ceramic);
+    /* a second, smaller olive in a clay pot where the two rooms meet */
+    X.olive(210, 166, 66, 23, [[0, 0], [7.4, 0], [8.4, 5], [8, 13], [7.4, 14], [6.8, 14], [6.8, 12.6], [0, 12.6]]);
 
     /* ---------------- dining ---------------- */
     /* a plank-top oak table on two trestles with a stretcher */
@@ -858,7 +899,9 @@
         }
       });
     })();
-    /* the low oak sideboard under the ink circle: three sliding doors, a tray of cups, a jar with a sprig */
+    /* the low oak sideboard under the ink circle: three sliding doors, a tray of cups, a jar with a sprig.
+       It and the tall vase are `furn`, not `atB`: they stay when wall B is cut away, so their shadows are not left bare */
+    group('furn');
     box(324, 0, 54, 338, 4, 106, M.walnut, 8, 'y');
     rbox(322, 4, 52, 340, 24, 108, .5, M.oak, 5);
     [70.6, 89.3].forEach(function (z) { box(321.9, 6, z - .12, 322.1, 22, z + .12, M.walnut, 8); });
@@ -881,13 +924,13 @@
       K.foliage(tips, 5, 14, 412, M.olive, M.trunk, 2.8);
     })();
 
-    group('atC');
-    /* a long low oak ledge on the south wall of the dining end: stacked bowls, two jars, a floor cushion */
+    /* a long low oak ledge on the south wall of the dining end: stacked bowls, two jars (they stay when wall C is cut away) */
     rbox(232, 13, 163, 304, 15, 175, .4, M.oak, 5);
     [236, 268, 300].forEach(function (x) { rbox(x - 1.4, 0, 164, x + 1.4, 13, 174, .3, M.oak, 6); });
     X.vase(246, 169, 15, 16, 3.6, M.potdark); X.vase(254, 169.5, 15, 10, 2.8, M.ceramic);
     X.bowl(284, 169, 15, 4.6, 1.8, M.ceramic); X.bowl(284, 169, 16.8, 3.8, 1.6, M.ceramic); X.bowl(294, 169, 15, 2.6, 2, M.potdark);
-    K.soft(222, 0, 160, 238, 4.5, 174, 1.8, M.cushBeige, { crown: .8, seed: 91 });
+    group('atC');
+    K.soft(222, 0, 160, 238, 4.5, 174, 1.8, M.cushBeige, { crown: .8, seed: 91 });   // the floor cushion goes with the wall
 
     group('atD');
     box(.5, 0, .5, 1, .5, 1, M.oak, 4);
@@ -1028,12 +1071,12 @@
 
     /* ---------------- free-standing things ---------------- */
     group('furn');
-    /* rugs: a bordered medallion rug under the seating, a plainer bordered one under the table */
+    /* rugs: a faded traditional rug with a small all-over repeat under the seating, a plainer bordered one under the table */
     function rug(name, r, edge) {
       plane([r[0], .5, r[3]], [r[2] - r[0], 0, 0], [0, 0, r[1] - r[3]], M.tex, 4, ATLAS.uv(name));
       box(r[0], 0, r[1], r[2], .5, r[3], edge, 8, 'yY');
     }
-    rug('rugC', [24, 46, 124, 134], M.bookInk);
+    rug('rugP', [24, 46, 124, 134], M.bookInk);
     rug('rugCD', [212, 48, 316, 128], M.walnut);
 
     /* two roll-arm sofas facing each other across the table, on turned legs */
@@ -1057,18 +1100,18 @@
     }
     rollSofa(frameOf([30, 0, 28], [1, 0, 0], [0, 1, 0], [0, 0, 1]), 76, 34, 41);
     rollSofa(frameOf([106, 0, 152], [-1, 0, 0], [0, 1, 0], [0, 0, -1]), 76, 34, 51);
-    K.pillow(43, 26, 40, 8.4, 8, 3.2, 1.1, M.accent, .1); K.pillow(93, 26, 40, 8.4, 8, 3.2, 1.1, M.cushBeige, -.1);
-    K.pillow(93, 26, 140, 8.4, 8, 3.2, -1.1, M.accent, -.1); K.pillow(43, 26, 140, 8.4, 8, 3.2, -1.1, M.cushBeige, .1);
+    X.cush(46, 28.6, 45.6, 'S', 8.4, 8, 3.2, M.accent, .06); X.cush(90, 28.6, 45.6, 'S', 8.4, 8, 3.2, M.cushBeige, -.06);
+    X.cush(90, 28.6, 134.4, 'N', 8.4, 8, 3.2, M.accent, .06); X.cush(46, 28.6, 134.4, 'N', 8.4, 8, 3.2, M.cushBeige, -.06);
 
-    /* the brass and glass coffee table, books and a bowl on it, books on its shelf */
+    /* the coffee table: a stone top on a brass frame with a walnut shelf, books and a bowl on it, books on its shelf */
     (function (x0, z0, x1, z1, h) {
       [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].forEach(function (p) { tube(function (s) { return [p[0], h * (1 - s), p[1]]; }, .5, 4, 8, M.brass); });
       [[h - .4, 1], [4, .8]].forEach(function (y) {
         tube(function (s) { return [lerp(x0, x1, s), y[0], z0]; }, .45 * y[1], 6, 8, M.brass); tube(function (s) { return [lerp(x0, x1, s), y[0], z1]; }, .45 * y[1], 6, 8, M.brass);
         tube(function (s) { return [x0, y[0], lerp(z0, z1, s)]; }, .45 * y[1], 4, 8, M.brass); tube(function (s) { return [x1, y[0], lerp(z0, z1, s)]; }, .45 * y[1], 4, 8, M.brass);
       });
-      box(x0 - .8, h, z0 - .8, x1 + .8, h + .6, z1 + .8, M.clearglass, 8);
-      box(x0, 4.4, z0, x1, 4.8, z1, M.clearglass, 8);
+      rbox(x0 - 1.2, h - .6, z0 - 1.2, x1 + 1.2, h + .6, z1 + 1.2, .4, M.stone, 5);
+      box(x0, 4.2, z0, x1, 4.8, z1, M.walnut, 8);
       box(x0 + 4, 4.8, z0 + 3, x0 + 14, 6.4, z0 + 11, M.bookC, 6); box(x0 + 4.5, 6.4, z0 + 3.5, x0 + 13.5, 7.4, z0 + 10.5, M.bookA, 6);
       box(x0 + 22, h + .6, z0 + 6, x0 + 31, h + 1.8, z0 + 14, M.bookInk, 6); box(x0 + 22.5, h + 1.8, z0 + 6.5, x0 + 30, h + 2.6, z0 + 13.5, M.bookD, 6);
       lathe(x0 + 10, z0 + 10, [[0, h + .6], [2, h + .6], [4.6, h + 2.6], [4.8, h + 3.2], [4.4, h + 3.2], [0, h + 1.2]], 20, M.brass);
@@ -1101,22 +1144,27 @@
       lathe(p[0], p[1], [[0, 24.4], [2.4, 24.4], [2.6, 25.4], [4.2, 29], [4.4, 33], [2.4, 37], [1, 38], [0, 38.4]], 20, M.ceramic);
       lathe(p[0], p[1], [[0, 38.4], [.4, 38.4], [.4, 43], [0, 43]], 6, M.brass);
       lathe(p[0], p[1], [[8, 39.5], [5.4, 49]], 48, M.shade, { step: 1.5, wave: function (th) { return 1 + .035 * Math.abs(Math.cos(th * 18)); } });
-      lathe(p[0], p[1], [[0, 41], [1, 41.4], [1, 45], [0, 45]], 8, M.bulb);
+      lathe(p[0], p[1], [[0, 41], [1, 41.4], [1, 45], [0, 45]], 8, M.bulbLow);          // kept low at night
     });
 
-    /* the portal between the two rooms: two square panelled columns and a beam, a low bookcase each side */
-    CL.PORTAL.forEach(function (z) {
-      rbox(184, 0, z[0] - 1, 198, 8, z[1] + 1, .4, M.trim, 5);
-      box(185, 8, z[0], 197, 86, z[1], M.trim, 8, 'yY');
-      rbox(184, 86, z[0] - 1, 198, 90, z[1] + 1, .4, M.trim, 5);
-      face([185, 0, 0], [0, 0, 1], [-1, 0, 0], function () { run(rect(z[0] + 2.4, 12, z[1] - 2.4, 82), OGEE, M.trim, 0, false, 6); });
-      face([197, 0, 0], [0, 0, -1], [1, 0, 0], function () { run(rect(-z[1] + 2.4, 12, -z[0] - 2.4, 82), OGEE, M.trim, 0, false, 6); });
-      face([0, 0, z[0]], [-1, 0, 0], [0, 0, -1], function () { run(rect(-197 + 2.4, 12, -185 - 2.4, 82), OGEE, M.trim, 0, false, 6); });
-      face([0, 0, z[1]], [1, 0, 0], [0, 0, 1], function () { run(rect(185 + 2.4, 12, 197 - 2.4, 82), OGEE, M.trim, 0, false, 6); });
+    /* the portal between the two rooms: two slim panelled piers on plinth blocks, each with a moulded capital, under a panelled
+       header; a low bookcase each side */
+    var PX0 = 186.5, PX1 = 195.5, PTOP = 96;
+    [[27, 36], [102, 111]].forEach(function (z) {
+      rbox(PX0 - 1.2, 0, z[0] - 1.2, PX1 + 1.2, 9, z[1] + 1.2, .4, M.trim, 5);
+      rbox(PX0 - .6, 9, z[0] - .6, PX1 + .6, 10.4, z[1] + .6, .5, M.trim, 5);
+      box(PX0, 10.4, z[0], PX1, PTOP - 4.6, z[1], M.trim, 8, 'yY');
+      rbox(PX0 - .5, PTOP - 7.4, z[0] - .5, PX1 + .5, PTOP - 6.2, z[1] + .5, .5, M.trim, 5);       // the necking
+      rbox(PX0 - 1, PTOP - 4.6, z[0] - 1, PX1 + 1, PTOP - 2.6, z[1] + 1, .8, M.trim, 5);           // the capital, in two steps
+      rbox(PX0 - 1.8, PTOP - 2.6, z[0] - 1.8, PX1 + 1.8, PTOP, z[1] + 1.8, .4, M.trim, 5);
+      face([PX0, 0, 0], [0, 0, 1], [-1, 0, 0], function () { run(rect(z[0] + 1.8, 14, z[1] - 1.8, PTOP - 11), OGEE, M.trim, 0, false, 6); });
+      face([PX1, 0, 0], [0, 0, -1], [1, 0, 0], function () { run(rect(-z[1] + 1.8, 14, -z[0] - 1.8, PTOP - 11), OGEE, M.trim, 0, false, 6); });
+      face([0, 0, z[0]], [-1, 0, 0], [0, 0, -1], function () { run(rect(-PX1 + 1.8, 14, -PX0 - 1.8, PTOP - 11), OGEE, M.trim, 0, false, 6); });
+      face([0, 0, z[1]], [1, 0, 0], [0, 0, 1], function () { run(rect(PX0 + 1.8, 14, PX1 - 1.8, PTOP - 11), OGEE, M.trim, 0, false, 6); });
     });
-    box(185, 90, 25, 197, H, 113, M.trim, 8, 'Y');
-    face([185, 0, 0], [0, 0, 1], [-1, 0, 0], function () { run(rect(40, 94, 98, 104), OGEE, M.trim, 0, false, 6); });
-    face([197, 0, 0], [0, 0, -1], [1, 0, 0], function () { run(rect(-98, 94, -40, 104), OGEE, M.trim, 0, false, 6); });
+    box(PX0, PTOP, 25.2, PX1, H, 112.8, M.trim, 8, 'Y');
+    face([PX0, 0, 0], [0, 0, 1], [-1, 0, 0], function () { run(rect(40, PTOP + 3, 98, PTOP + 10), OGEE, M.trim, 0, false, 6); });
+    face([PX1, 0, 0], [0, 0, -1], [1, 0, 0], function () { run(rect(-98, PTOP + 3, -40, PTOP + 10), OGEE, M.trim, 0, false, 6); });
     function bookcase(z0, z1, seed) {
       box(184, 0, z0, 198, 3, z1, M.trim, 8, 'y');
       box(184, 3, z0, 198, 40, z0 + 1.4, M.trim, 8); box(184, 3, z1 - 1.4, 198, 40, z1, M.trim, 8);
@@ -1242,7 +1290,7 @@
         var e = arm(1);
         lathe(e[0], e[2], [[0, e[1] - .6], [1.3, e[1] - .4], [1.5, e[1] + .8], [0, e[1] + .8]], 12, M.brass);
         lathe(e[0], e[2], [[0, e[1] + .8], [.5, e[1] + .8], [.5, e[1] + 4.6], [0, e[1] + 4.6]], 8, M.pale);
-        lathe(e[0], e[2], [[0, e[1] + 4.2], [.7, e[1] + 4.6], [.7, e[1] + 6], [0, e[1] + 6.2]], 8, M.bulb);
+        lathe(e[0], e[2], [[0, e[1] + 4.2], [.7, e[1] + 4.6], [.7, e[1] + 6], [0, e[1] + 6.2]], 8, c === CL.CHAND[1] ? M.bulbDine : M.bulb);   // the dining one has its own night level
         lathe(e[0], e[2], [[3.4, e[1] + 3.6], [2.2, e[1] + 8.4]], 30, M.shade, { step: 1.2, wave: function (th) { return 1 + .04 * Math.abs(Math.cos(th * 10)); } });
       })(k / 6 * 2 * PI + PI / 6);
     });
@@ -1251,7 +1299,7 @@
   /* ================= Deco lounge: deep plaster, arches and ribs, a curved velvet sofa, round trays in the ceiling, a bar ================= */
   var DE = { LC: [100, 94], DC: [244, 94], TRAYS: [[100, 94, 54, 38, 56], [244, 94, 42, 28, 44]], BAR: [340, 66, 34, 22],
     NICHES: [32.5, 77.5, 122.5], PILASTERS: [10, 55, 100, 145], ARCH_D: [82, 38, 66],
-    DOWN: [[12, 12], [12, 164], [172, 12], [172, 164], [316, 12], [330, 164]], CHAIRS: [[146, 60], [146, 104]], LAMP: [80, 160] };
+    DOWN: [[20, 20], [20, 156], [172, 20], [172, 156], [316, 20], [322, 150]], CHAIRS: [[146, 60], [146, 104]], LAMP: [80, 160] };
 
   function makeDeco(K, F) {
     var M = K.M, surf = K.surf, plane = K.plane, box = K.box, rbox = K.rbox, lathe = K.lathe, tube = K.tube, along = K.along,
@@ -1266,10 +1314,14 @@
       K.ellipsoid(u, y + 4, d0 + 4.6, 3.1, 3.1, 3.1, M.alabaster, 18, 12);
     }
 
+    /* a tall brass plate behind each door's lever (wall axes) */
+    function plate(d) { var hx = d[1] - 4.5; rbox(hx - 1.5, 31, .5, hx + 1.5, 49, .8, .3, M.brass, 4); }
+
     /* ---------------- walls ---------------- */
     var DETAIL = {
       A: function () {                                 // the window, the doors, the print of stacked arcs between them
         shellA(K, X, M.paint, M.walnut, 5);
+        SH.DOORS_A.forEach(plate);
         X.picture('arcs', 257, 38, 283, 86, 1, 1.4, M.brass);
       },
       B: function () {                                 // the kitchen opening, the fan print over the credenza
@@ -1278,6 +1330,7 @@
       },
       C: function () {                                 // three tall arched niches, softly lit, between half-round ribbed pilasters
         shellC(K, X, M.paint, M.walnut, 5);
+        SH.DOORS_C.forEach(plate);
         var D = 8, U0 = 4, U1 = 150, HW = 13, SP = 79, NB = 6, top = DROP;
         var holes = DE.NICHES.map(function (c) { return [c - HW, c + HW]; }), u = U0;
         holes.forEach(function (h, n) {
@@ -1294,11 +1347,15 @@
           tube(function (s) { return [lerp(h[0], h[1], s), 45.2, D - .7]; }, .18, 8, 4, M.brass);
           plane([h[0] + .05, NB + 2, D - 1.4], [0, SP - NB - 4, 0], [0, 0, 1], M.strip, 6);
           plane([h[1] - .05, NB + 2, D - .4], [0, SP - NB - 4, 0], [0, 0, -1], M.strip, 6);
-          /* what stands in them */
-          if (n === 1) { X.vase(c, 3.6, NB, 22, 5, M.ceramic); X.bowl(c, 3.8, 45.2, 5, 2.4, M.brass); }
+          /* lit from inside as well: a strip under the shelf, and one at the back of the niche floor that grazes up the back */
+          plane([h[0] + 1.5, 43.95, 1], [h[1] - h[0] - 3, 0, 0], [0, 0, 1.6], M.strip, 6);
+          plane([h[0] + 2, NB + .06, 2.4], [h[1] - h[0] - 4, 0, 0], [0, 0, -1.6], M.strip, 6);
+          /* what stands in them: brass and glass */
+          if (n === 1) { X.vase(c, 3.6, NB, 22, 5, M.ceramic); X.bowl(c, 3.8, 45.2, 5, 2.4, M.brass); coupe(c - 8, 4, 45.2); coupe(c + 8, 3.6, 45.2); }
           else {
-            X.vase(c - 3, 3.6, NB, 14 - n, 3.4, n ? M.potdark : M.ceramic); K.ellipsoid(c + 5, NB + 3.2, 3.8, 3.2, 3.2, 3.2, M.brass, 16, 10);
-            lathe(c, 3.8, [[0, 45.2], [2.2, 45.2], [2.2, 46.6], [.6, 47.4], [.6, 49]], 12, M.potdark); K.ellipsoid(c, 52.4, 3.8, 3.4, 3.4, 3.4, M.ceramic, 18, 12);
+            X.vase(c - 3, 3.6, NB, 14 - n, 3.4, n ? M.brass : M.ceramic); K.ellipsoid(c + 5, NB + 3.2, 3.8, 3.2, 3.2, 3.2, M.brass, 16, 10);
+            lathe(c - 5, 3.8, [[0, 45.2], [2.2, 45.2], [2.2, 46.6], [.6, 47.4], [.6, 49]], 12, M.brass); K.ellipsoid(c - 5, 52.4, 3.8, 3.4, 3.4, 3.4, M.alabaster, 18, 12);
+            K.bottle(c + 4, 45.2, 3.8, 11, 1.6, n ? M.bottleA : M.bottleG, true); coupe(c + 8.6, 4.4, 45.2);
           }
           u = h[1];
         });
@@ -1345,7 +1402,7 @@
     /* the round rug in concentric bands */
     var RR = 52;
     surf(range(72), range(10), function (s, t) { var a = s * 2 * PI; return [LC[0] + RR * t * Math.cos(a), .5, LC[1] + RR * t * Math.sin(a)]; }, M.tex,
-      { n: function () { return [0, 1, 0]; }, uv: function (s, t) { var a = s * 2 * PI; return ATLAS.uv('rugR')(.5 + .5 * t * Math.cos(a), .5 + .5 * t * Math.sin(a)); } });
+      { n: function () { return [0, 1, 0]; }, uv: function (s, t) { var a = s * 2 * PI; return ATLAS.uv(F.rug === 'plum' ? 'rugRP' : 'rugR')(.5 + .5 * t * Math.cos(a), .5 + .5 * t * Math.sin(a)); } });
     lathe(LC[0], LC[1], [[RR, 0], [RR, .5]], 72, M.potdark);
 
     /* the curved sofa in velvet: an arc round the table on a recessed plinth, three seat cushions, a tight back */
@@ -1549,7 +1606,7 @@
 
   var THEMEVIEW = {
     japandi: function () {
-      return { spots: [], glows: JA.DOWN.map(function (p) { return [p[0], H - 1, p[1], 5, .3]; }).concat([[JA.LAMP[0], 56, JA.LAMP[1], 13, .12]]) };
+      return { spots: [], glows: JA.DOWN.map(function (p) { return [p[0], H - 1, p[1], 5, .3]; }).concat([[JA.LAMP[0], 56, JA.LAMP[1], 13, .12], [150, 58, L - 5.4, 9, .12, 2]]) };
     },
     classic: function () {                             // the picture lights throw pools on the landscape and the gallery
       return { spots: [[334, 97, 78, 340, 60, 78, .8], [268, 98, 170, 268, 60, 176, .8]],
@@ -1557,7 +1614,7 @@
     },
     deco: function () {                                // the globe sconces wash the wall under them; the cluster and the lamps glow
       var sc = [[W - 55, 70, L - 17.8, 2], [W - 100, 70, L - 17.8, 2], [6.8, 68, L - (DE.ARCH_D[0] - DE.ARCH_D[1] - 12), 3], [6.8, 68, L - (DE.ARCH_D[0] + DE.ARCH_D[1] + 12), 3]];
-      return { spots: sc.map(function (p) { return p[3] === 2 ? [p[0], p[1], p[2], p[0], 20, L, .5] : [p[0], p[1], p[2], 0, 20, p[2], .5]; }),
+      return { spots: sc.map(function (p) { return p[3] === 2 ? [p[0], p[1], p[2], p[0], 20, L, .32] : [p[0], p[1], p[2], 0, 20, p[2], .32]; }),
         glows: sc.map(function (p) { return [p[0], p[1], p[2], 7, .12, p[3]]; }).concat(DE.DOWN.map(function (p) { return [p[0], DROP - 1, p[1], 5, .3]; }),
           [[DE.LC[0], 92, DE.LC[1], 24, .08], [DE.LAMP[0], 37, DE.LAMP[1], 10, .12], [331, 42, 132, 10, .12, 1]]) };
     }
@@ -1584,7 +1641,7 @@
       entry: [150, 132], look: [20, 44, 96],
       env: [150, 60, 100],
       skirtEnds: {},
-      spots: SPOTS.map(function (s) { return [s[0], DROP - 3.4, s[1], s[2], DROP - 53.4, s[3]]; }),
+      spots: SPOTS.concat([[170, 160, 170, 190], [200, 160, 200, 190], [118, 160, 118, 190], [38, 160, 38, 190]]).map(function (s) { return [s[0], DROP - 3.4, s[1], s[2], DROP - 53.4, s[3]]; }),
       glows: []
     }
   };

@@ -50,6 +50,30 @@
   function image(url) {
     return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(url)); }; im.src = url; });
   }
+  /* How much of a room has arrived, for the loading pill. Each file is first pulled through fetch, which counts its bytes and
+     fills the browser's cache; the script or picture is then loaded from there as before. A pull that fails is ignored. */
+  var pulls = {}, watchers = [], drawnOnce = false, GUESS = 150000;
+  function told() { watchers.forEach(function (fn) { fn(); }); }
+  function pull(url) {
+    if (pulls[url]) return pulls[url].done;
+    var p = pulls[url] = { got: 0, all: 0, over: false };
+    p.done = (window.fetch && window.ReadableStream ? fetch(url) : Promise.reject(new Error('no fetch'))).then(function (r) {
+      if (!r.ok || !r.body) throw new Error(url);
+      p.all = +r.headers.get('content-length') || 0;
+      var reader = r.body.getReader();
+      return (function next() { return reader.read().then(function (x) { if (x.done) return; p.got += x.value.length; told(); return next(); }); })();
+    }).catch(function () { /* the plain load that follows decides */ }).then(function () { p.over = true; told(); });
+    return p.done;
+  }
+  function received(list) {                                 // 0 to 1 of the listed files
+    var got = 0, all = 0;
+    list.forEach(function (u) {
+      var p = pulls[u], a = !p ? GUESS : p.over ? Math.max(p.got, 1) : Math.max(p.all, p.got * 1.25, 1);
+      all += a; got += !p ? 0 : p.over ? a : Math.min(p.got, a);
+    });
+    return all ? got / all : 0;
+  }
+  function files(urls) { return [urls.geo, urls.looks, urls.atlasjs, urls.room, urls.atlas].concat(FLAT ? [] : [urls.light]); }
   /* everything the viewer needs to know about a room that is not geometry */
   function params(spec) {
     var V = spec.view;
@@ -59,10 +83,12 @@
   function load(room, urls, look, night, colour) {
     var key = room + '|' + look + '|' + colour + '|' + (night ? 'n' : 'd');           // one loaded model per room, look and time of day
     if (cache[key]) return cache[key];
-    cache[key] = addScript(urls.geo, function () { return !!window.LibGeo; })
-      .then(function () { return addScript(urls.looks, function () { return !!window.LibLooks; }); })
-      .then(function () { return addScript(urls.atlasjs, function () { return !!window.LibAtlas; }); })
-      .then(function () { return addScript(urls.room, function () { return !!(window.LibRooms && window.LibRooms[room]); }); })
+    files(urls).forEach(pull);                               // all at once, so the pill has the whole size early
+    cache[key] = pull(urls.geo).then(function () { return addScript(urls.geo, function () { return !!window.LibGeo; }); })
+      .then(function () { return pull(urls.looks); }).then(function () { return addScript(urls.looks, function () { return !!window.LibLooks; }); })
+      .then(function () { return pull(urls.atlasjs); }).then(function () { return addScript(urls.atlasjs, function () { return !!window.LibAtlas; }); })
+      .then(function () { return pull(urls.room); }).then(function () { return addScript(urls.room, function () { return !!(window.LibRooms && window.LibRooms[room]); }); })
+      .then(function () { return Promise.all([FLAT ? null : pull(urls.light), pull(urls.atlas)]); })
       .then(function () { return Promise.all([FLAT ? null : image(urls.light), image(urls.atlas)]); })
       .then(function (got) {
         var G = window.LibGeo, spec = window.LibLooks.variant(G.MATS, window.LibRooms[room], look, night, colour);
@@ -306,6 +332,62 @@
     [inBtn, outBtn, minus, plus, fullBtn].forEach(function (b) { bar.appendChild(b); });
     outBtn.hidden = true; bar.hidden = true;
     [hint, ring, bar, say].forEach(function (e) { box.appendChild(e); });
+
+    /* ---------------- loading: a pill while a room arrives, a note when only the picture can be shown ---------------- */
+    var SHOT = /[?&]shot\b/.test(location.search);
+    var pill = el('p', 'bv-load'), pillText = el('span', 'bv-load-t'), pillPct = el('span', 'bv-load-n'), note = el('p', 'bv-note', 'Showing a picture while this room updates');
+    var spin = el('span', 'bv-spin'); spin.setAttribute('aria-hidden', 'true'); pillPct.setAttribute('aria-hidden', 'true');
+    pill.setAttribute('role', 'status'); note.setAttribute('role', 'status');
+    [spin, pillText, pillPct].forEach(function (e) { pill.appendChild(e); });
+    box.appendChild(pill); box.appendChild(note);
+    var loading = '', pct = 0, wanted = [], switchText = '', old = null, fading = false;
+    function percent() {
+      if (loading !== 'first') return;
+      pct = Math.max(pct, Math.min(99, Math.round(received(wanted) * 100)));
+      pillPct.textContent = pct ? pct + '%' : '';
+    }
+    watchers.push(percent);
+    function showLoad(kind, text) {
+      loading = kind; pct = 0; pillPct.textContent = '';
+      pillText.textContent = text;
+      pill.className = 'bv-load on ' + (kind === 'first' ? 'is-first' : 'is-switch');
+      note.classList.remove('on');
+    }
+    function hideLoad() { loading = ''; pill.classList.remove('on'); }
+    /* what a switch is called on the pill: the theme if that changed, else the colour, else the time of day */
+    function nameOf(a, night, c, was) {
+      var LL = window.LibLooks, now = LL && LL.resolve(key, a, c), then = LL && LL.resolve(key, was[0], was[2]);
+      if (!now) return '';
+      if (then && then.key === now.key && !!was[1] !== !!night) return (now.colour.label || now.theme.label) + (night ? ' by night' : ' by day');
+      return then && then.theme.id !== now.theme.id ? now.theme.label : (now.colour.label || now.theme.label);
+    }
+    /* a switch: the picture on screen stays, frozen, until the new room fades in over it */
+    function hold() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; last = 0; ready = false;
+      dropOld();
+      old = { canvas: canvas, gl: gl };
+      if (canvas === document.activeElement) canvas.blur();
+      canvas.classList.remove('is-drag'); canvas.classList.add('bv-old'); canvas.tabIndex = -1;
+      canvas = null; gl = null; refl = {}; depthT = null; sized = '';
+      bar.hidden = true; hint.classList.remove('on'); ring.classList.remove('on');
+      root.classList.remove('is-ready'); box.classList.remove('is-ready');
+    }
+    function dropOld() {
+      if (!old) return;
+      var had = old.canvas, g = old.gl; old = null;
+      had.remove();
+      if (g && !g.isContextLost()) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
+    }
+    /* the first frame of a room is drawn: the pill goes, and the room fades in over the still or the last room */
+    function reveal() {
+      var c = canvas;
+      drawnOnce = true; hideLoad();
+      if (calm || SHOT) { dropOld(); return; }
+      c.classList.add('bv-new'); fading = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('on'); }); });
+      setTimeout(function () { fading = false; c.classList.remove('bv-new', 'on'); if (c === canvas) dropOld(); }, 460);
+    }
     function icon() {
       var NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
       s.setAttribute('viewBox', '0 0 20 20'); s.setAttribute('width', '18'); s.setAttribute('height', '18'); s.setAttribute('aria-hidden', 'true');
@@ -727,7 +809,7 @@
       if (!gl) return;
       var w = box.clientWidth || 1, h = box.clientHeight || 1;
       Wd = w; Ht = h;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2600000 / (w * h)));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((SHOT ? 6400000 : 2600000) / (w * h)));          // ?shot (the picture tools) may draw a larger picture
       var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
       if (cw + 'x' + ch === sized) return;
       sized = cw + 'x' + ch;
@@ -1081,8 +1163,8 @@
       });
       canvas.addEventListener('keyup', function (ev) { var key = ev.key.length === 1 ? ev.key.toLowerCase() : ev.key; if (WALK[key]) delete state.keys[WALK[key]]; });
       canvas.addEventListener('blur', function () { state.keys = {}; });
-      canvas.addEventListener('webglcontextlost', function () {
-        if (!canvas) return;
+      canvas.addEventListener('webglcontextlost', function (ev) {
+        if (!canvas || ev.target !== canvas) return;
         release();
         if (++retries > 2) broken = true;
       });
@@ -1122,12 +1204,17 @@
       if (busy || ready || broken) return;
       busy = true;
       var wantLook = lookNow(), wantNight = nightNow(), wantColour = colourNow();
-      addScript(urls.looks, function () { return !!window.LibLooks; }).then(function () {
-        return load(key, { geo: urls.geo, atlasjs: urls.atlasjs, room: urls.room, looks: urls.looks, atlas: urls.atlas, light: lightUrl() }, wantLook, wantNight, wantColour);
+      wanted = files(urls);
+      if (!drawnOnce && !old) showLoad('first', 'Loading 3D room\u2026');
+      else showLoad('switch', 'Loading ' + (switchText || NAME) + '\u2026');
+      pull(urls.looks).then(function () { return addScript(urls.looks, function () { return !!window.LibLooks; }); }).then(function () {
+        var all = { geo: urls.geo, atlasjs: urls.atlasjs, room: urls.room, looks: urls.looks, atlas: urls.atlas, light: lightUrl() };
+        wanted = files(all); percent();
+        return load(key, all, wantLook, wantNight, wantColour);
       }).then(function (got) {
         busy = false;
         if (wantLook !== lookNow() || wantNight !== nightNow() || wantColour !== colourNow()) { start(); return; }       // the look changed while this one was loading
-        if (!near && !full) return;
+        if (!near && !full) { hideLoad(); dropOld(); return; }
         S = got;
         W = S.P.W; L = S.P.L; HIGH = S.P.HIGH; START = S.P.START; CENTRE = S.P.CENTRE; ENTRY = S.P.ENTRY; LOOK = S.P.LOOK; VIEW = S.P.VIEW;
         NAME = root.getAttribute('data-name') || S.P.NAME || NAME;
@@ -1147,10 +1234,13 @@
         draw();
         bar.hidden = false; labels();
         root.classList.add('is-ready'); box.classList.add('is-ready');
+        switchText = '';
+        reveal();
         tip('out');
         paint();
       }).catch(function (e) {
         busy = false; broken = true; release();
+        note.classList.add('on');
         if (window.console) console.warn(key + ' room: ' + e.message);
       });
     }
@@ -1160,6 +1250,7 @@
       if (raf) cancelAnimationFrame(raf);
       raf = 0; last = 0; ready = false;
       var had = canvas, g = gl;
+      hideLoad(); dropOld(); fading = false;
       var focused = box.contains(document.activeElement);
       canvas = null; gl = null; refl = {}; depthT = null; sized = '';
       if (had) had.remove();
@@ -1187,16 +1278,18 @@
     /* for checking from outside, and for the little plan (plan.js) */
     root.bedroom = {
       state: function () { return state; }, ready: function () { return ready; }, camera: function () { return camera(); },
-      settled: function () { return ready && !raf && !state.move && !state.walk && state.headTo === null; },
+      settled: function () { return ready && !raf && !fading && !state.move && !state.walk && state.headTo === null; },
       /* change the look or the time of day: the room is rebuilt with that look's furniture, colours and baked light */
       look: function (id, night, colour) {
         var a = id || '', b = night ? '1' : '', c = colour || '';
         if (lookNow() === a && (root.getAttribute('data-night') || '') === b && colourNow() === c) return;
+        switchText = nameOf(a, !!night, c, [lookNow(), nightNow(), colourNow()]);
+        if (busy && loading === 'switch') pillText.textContent = 'Loading ' + (switchText || NAME) + '\u2026';
         if (c) root.setAttribute('data-colour', c); else root.removeAttribute('data-colour');
         if (a) root.setAttribute('data-look', a); else root.removeAttribute('data-look');
         if (b) root.setAttribute('data-night', b); else root.removeAttribute('data-night');
-        broken = false;
-        if (ready) release();
+        broken = false; note.classList.remove('on');
+        if (ready && (near || full)) hold(); else if (ready) release();
         if (near || full) start();
       },
       walk: function () { return S && S.walk; }, walkTo: walkTo, room: function () { return S && S.P; },
@@ -1205,7 +1298,13 @@
   }
 
   function boot() {
-    if (!window.WebGL2RenderingContext || !window.IntersectionObserver || !window.Promise) return;
+    if (!window.WebGL2RenderingContext || !window.IntersectionObserver || !window.Promise) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-model] .bv-box'), function (box) {
+        if (box.querySelector('.bv-note')) return;
+        var n = document.createElement('p'); n.className = 'bv-note on'; n.textContent = 'Showing a picture while this room updates'; box.appendChild(n);
+      });
+      return;
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-model]'), function (root) {
       if (!root.bedroom && root.querySelector('.bv-box')) Bedroom(root);
     });

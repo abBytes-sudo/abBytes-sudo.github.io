@@ -44,7 +44,7 @@ html.bv-lock{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bv-box .bv-bar button,.bv-box .bv-hint{transition:none}}
 @media print{.bv-box canvas,.bv-box .bv-bar,.bv-box .bv-hint,.bv-box .bv-ring{display:none}}
 /* the little floor plan (plan.js), as the bedrooms have it */
-.bv-box .bv-plan{position:absolute;z-index:2;left:12px;bottom:42px;width:clamp(104px,24cqi,210px);padding:6px;background:rgba(14,12,10,.88);box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:crosshair;touch-action:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.bv-box .bv-plan{position:absolute;z-index:2;left:12px;bottom:42px;width:clamp(92px,16.5cqi,210px);box-sizing:border-box;padding:6px;background:rgba(14,12,10,.88);box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:crosshair;touch-action:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .bv-box .bv-plan.on{opacity:1;visibility:visible}
 .bv-plan svg{display:block;width:100%;height:auto;overflow:visible}
 .bv-plan path,.bv-plan rect{fill:none;stroke:#f2ead9;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
@@ -74,3 +74,22 @@ html.embed .bv-tag{max-width:46%}
 .lk-chips-in{display:flex;gap:4px}
 .lk-chip.lk-c{padding:4px 6px}
 .lk-chip.lk-c b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ---- loading: a pill with a ring while a room arrives (centred with a percentage on the first load, small and top left
+   on a switch), the new room fading in, and a note when only the picture can be shown. The pill is the same in every viewer. ---- */
+.bv-box .bv-load,.bv-box .bv-note{position:absolute;z-index:3;margin:0;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;font:600 14px/1.2 var(--sans,sans-serif);white-space:nowrap;color:#f3f0ea;background:rgba(15,18,17,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.bv-box .bv-load.on,.bv-box .bv-note.on{opacity:1;visibility:visible}
+.bv-box .bv-load.is-first{left:50%;top:50%;transform:translate(-50%,-50%)}
+.bv-box .bv-load.is-switch,.bv-box .bv-note{left:12px;top:12px;max-width:calc(100% - 24px)}
+.bv-box .bv-load-t{overflow:hidden;text-overflow:ellipsis}
+.bv-box .bv-load-n{font-variant-numeric:tabular-nums}
+.bv-box .bv-spin{flex:none;box-sizing:border-box;width:18px;height:18px;border:2px solid rgba(243,240,234,.25);border-top-color:#f3f0ea;border-radius:50%;animation:bv-spin .8s linear infinite}
+@keyframes bv-spin{to{transform:rotate(360deg)}}
+.bv-box canvas.bv-old{pointer-events:none}
+.bv-box canvas.bv-new{opacity:0;transition:opacity .35s ease}
+.bv-box canvas.bv-new.on{opacity:1}
+/* embedded with look chips along the top: the small pill and the note sit above the label instead */
+@container (max-width:640px){html.embed .bv-box .bv-load.is-switch,html.embed .bv-box .bv-note{top:auto;bottom:44px}}
+.bv-box.is-full .bv-load.is-switch,.bv-box.is-full .bv-note{left:max(12px,env(safe-area-inset-left));top:calc(env(safe-area-inset-top) + 44px)}
+@media (prefers-reduced-motion:reduce){.bv-box .bv-load,.bv-box .bv-note,.bv-box canvas.bv-new{transition:none}.bv-box .bv-spin{animation:none}}
+@media print{.bv-box .bv-load,.bv-box .bv-note{display:none}}
