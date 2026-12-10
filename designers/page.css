@@ -917,3 +917,10 @@ body:not(.lite) .foot::before{content:"";position:absolute;top:0;bottom:0;left:c
 .rhint{margin:10px 2px 0;font-size:13px;line-height:1.35;color:var(--dim)}
 .rhint b{color:var(--ink);font-weight:600}
 @media (max-width:760px){.modes.m3{grid-template-columns:1fr}}
+/* full page, wide screens: use the width (10 Dec). Phones unchanged. */
+@media (min-width:1100px){
+  body:not(.lite) .faq{max-width:none}
+  body:not(.lite) .vsl{max-width:none}
+  body:not(.lite) .h{max-width:1100px}
+  body:not(.lite) .cpanel,body:not(.lite) .capt{max-width:none}
+}
