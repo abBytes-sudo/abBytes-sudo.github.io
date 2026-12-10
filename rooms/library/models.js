@@ -116,7 +116,7 @@ window.MODELS = [
     still: CL + 'img/still-retail.webp', open: CL + '#room=retail', status: 'ready' },
   { group: 'commercial', name: 'Salon', line: 'One design: oxblood fluted walls, a terrazzo wash island floating on light, velvet wash chairs and a backlit onyx mirror',
     still: CL + 'img/still-salon.webp', open: CL + '#room=salon', status: 'ready' },
-  { group: 'commercial', name: 'Gym', line: 'One design: a 40 ft black steel rig under a line of light, oxblood leather pads and a bronze mirror wall',
+  { group: 'commercial', name: 'Gym', line: 'One design: a members-club gym with a 40 ft black steel rig under fluted walnut, brass, cognac leather and dark smoked oak',
     still: CL + 'img/still-gym.webp', open: CL + '#room=gym', status: 'ready' },
   { group: 'commercial', name: 'Ice-cream parlour', line: 'One design: a striped tented ceiling over ivory fluted plaster, an oxblood velvet seat round a fluted column and an arched bronze mirror',
     still: CL + 'img/still-icecream.webp', open: CL + '#room=icecream', status: 'ready' },

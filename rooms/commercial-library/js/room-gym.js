@@ -1,12 +1,13 @@
-/* The gym (40 ft by 60 ft, 14 ft to the soffit): one finished design, "Iron black". Along the north wall, one black
-   steel rig 40 ft long holds two squat racks on lifting platforms, pull-up bars, plate storage and a twin cable
-   station in a single frame, a mirror on the wall behind it with red lines at its edges and one hard line of light
-   over its whole length. In front: adjustable benches and a 12 ft dumbbell rack. In the middle, plate-loaded
-   machines in black with red pads, two rows of five. Along the south windows (blinds down), the cardio row: six
-   treadmills, three cross-trainers and three bikes. The west end: a steel-fronted reception and juice counter with a
-   rubber top and four stools, a retail rail, the way to the lockers, and a wall of chalk marks. The east end: a turf
-   lane with a sled, kettlebells, battle ropes and plyo boxes behind a chain-link divider, and a glass-fronted studio.
-   Black rubber floor with a red fleck, matte black walls and soffit, rows of linear lights.
+/* The gym (40 ft by 60 ft, 14 ft to the soffit): one finished design, "Iron club", a members' club gym. Along the
+   north wall, one black steel rig 40 ft long holds two squat racks on lifting platforms, pull-up bars, plate storage
+   and a twin cable station in a single frame, a bronze-tinted mirror on the wall behind it with oxblood lines at its
+   edges, and above it, up to the soffit, a wall of fluted walnut lit from a cove at its head. In front: adjustable
+   benches and a 12 ft dumbbell rack. In the middle, plate-loaded machines in black with cognac leather pads, two
+   rows of five. Along the south windows (blinds down), the cardio row: six treadmills, three cross-trainers and
+   three bikes. The west end: a fluted dark stone reception and juice counter under three brass pendants, with four
+   stools, a retail rail, the way to the lockers, and brass sconces. The east end: a turf lane
+   lit by brass sconces, with a sled, kettlebells, battle ropes and plyo boxes behind a chain-link divider, and a
+   glass-fronted studio. Smoked oak floor, warm charcoal walls and soffit, brass fittings, rows of linear lights.
    Everything in it is this room's own: built here, not in the kit.
    Built on js/kit.js, js/forms.js, js/fixtures.js, js/furniture.js and js/kit-commercial.js. After any change
    here run:  node tools/bake.js gym 600 iron
@@ -90,7 +91,7 @@
         /* a squat rack: a lifting platform, J-hooks and safety arms on the front posts, a loaded bar */
         piece('platform');
         box(x0 - 6, 0, 0, x1 + 6, 1.4, 112, M.black, 20);
-        box(xm - 24, 1.4, 4, xm + 24, 1.6, 108, M.wood, 20);
+        box(xm - 24, 1.4, 4, xm + 24, 1.6, 108, M.c1, 20);
         piece('rig', 'none');
         [x0, x1].forEach(function (x, s) {
           var sd = s ? -1 : 1;
@@ -225,9 +226,9 @@
       box(-11, 7, -34, 11, 7.4, 30, M.black, 99);
       box(-11, 7.4, -34, 11, 7.6, 30, M.fabric, 99);
       [-1, 1].forEach(function (sd) {
-        box(sd * 13 - 2, 7, -36, sd * 13 + 2, 7.6, 32, M.metal, 30);
+        box(sd * 13 - 2, 7, -36, sd * 13 + 2, 7.6, 32, M.black, 30);
         tube(function (t) { return [sd * 14, lerp(7, 56, t), lerp(28, 34, t)]; }, 1.2, 4, 6, M.black);
-        tube(function (t) { return [sd * 14, lerp(48, 46, t), lerp(34, 12, t)]; }, .7, 4, 6, M.metal);
+        tube(function (t) { return [sd * 14, lerp(48, 46, t), lerp(34, 12, t)]; }, .7, 4, 6, M.black);
       });
       rbox(-16, 52, 28, 16, 60, 38, 1.4, M.black, 30);
       plane([10, 53.4, 28.1], [-20, 0, 0], [0, 5.4, -1.4], M.screen, 30);
@@ -280,7 +281,7 @@
       piece('back-counter', 'none');
       box(u0, 0, 0, u1, 4, 22, M.black, 30, 'z');
       box(u0, 4, 0, u1, 34.4, 23, M.black, 12, 'z');
-      for (var u = u0; u < u1 - 1; u += (u1 - u0) / 5) box(u + .2, 6, 23, u + (u1 - u0) / 5 - .2, 33.6, 23.3, M.metal, 30);
+      for (var u = u0; u < u1 - 1; u += (u1 - u0) / 5) box(u + .2, 6, 23, u + (u1 - u0) / 5 - .2, 33.6, 23.3, M.stone, 30);
       rbox(u0 - 1, 34.4, 0, u1 + 1, 36, 24, .3, M.black, 30);
       [u0 + 16, u0 + 30].forEach(function (u) { rbox(u - 4, 36, 6, u + 4, 42, 14, 1, M.black, 30); inGroup('clear', function () { lathe(u, 10, [[2.4, 42], [3.4, 52], [0, 52.4]], 12, M.clear, { step: 99 }); }); });
       for (var i = 0; i < 3; i++) { lathe(u0 + 50 + i * 12, 12, [[0, 36], [4.6, 36], [5, 39], [0, 38.6]], 16, M.linen, { step: 99 }); for (var k = 0; k < 4; k++) K.orb(u0 + 48 + i * 12 + (k % 2) * 3, 39.6 + Math.floor(k / 2) * 1.6, 11 + (k % 2) * 2, 1.6, [M.accent, M.feature, M.leaf][i], 8); }
@@ -357,10 +358,10 @@
     function chalk(u0, u1, y0, y1) {
       for (var k = 0; k < 46; k++) {
         var cu = lerp(u0 + 10, u1 - 10, K.rnd()), cy = lerp(y0 + 8, y1 - 8, K.rnd()), kind = Math.floor(K.rnd() * 4), sz = 4 + K.rnd() * 9, a = K.rnd() * PI;
-        if (kind === 0) tube(function (t) { return [cu + sz * Math.cos(a) * (t - .5) * 2, cy + sz * Math.sin(a) * (t - .5) * 2, .2]; }, .35, 1, 3, M.linen);
-        else if (kind === 1) tube(function (t) { var b = t * 2 * PI * .92; return [cu + sz * .6 * Math.cos(b), cy + sz * .6 * Math.sin(b), .2]; }, .3, 14, 3, M.linen);
-        else if (kind === 2) { for (var j = 0; j < 4; j++) (function (j) { tube(function (t) { return [cu - 4 + j * 2.4, cy - 4 + 8 * t, .2]; }, .3, 1, 3, M.linen); })(j); tube(function (t) { return [cu - 5 + 11 * t, cy + 3 - 6 * t, .2]; }, .3, 1, 3, M.linen); }
-        else tube(function (t) { return [cu - sz + 2 * sz * t, cy + 2 * Math.sin(t * PI * 3), .2]; }, .3, 8, 3, M.linen);
+        if (kind === 0) tube(function (t) { return [cu + sz * Math.cos(a) * (t - .5) * 2, cy + sz * Math.sin(a) * (t - .5) * 2, .2]; }, .35, 1, 3, M.paint);
+        else if (kind === 1) tube(function (t) { var b = t * 2 * PI * .92; return [cu + sz * .6 * Math.cos(b), cy + sz * .6 * Math.sin(b), .2]; }, .3, 14, 3, M.paint);
+        else if (kind === 2) { for (var j = 0; j < 4; j++) (function (j) { tube(function (t) { return [cu - 4 + j * 2.4, cy - 4 + 8 * t, .2]; }, .3, 1, 3, M.paint); })(j); tube(function (t) { return [cu - 5 + 11 * t, cy + 3 - 6 * t, .2]; }, .3, 1, 3, M.paint); }
+        else tube(function (t) { return [cu - sz + 2 * sz * t, cy + 2 * Math.sin(t * PI * 3), .2]; }, .3, 8, 3, M.paint);
       }
     }
     /* a black steel door in a black frame, a vision strip and a steel pull (wall axes) */
@@ -373,7 +374,16 @@
       box(u0 + .2, 0, 1.6, u1 - .2, 8, 1.8, M.metal, 30, 'z');
     }
     var D = {
-      A: function () { juiceBar(6, 150); },
+      A: function () {
+        juiceBar(6, 150);
+        /* over the rig, from the mirror's head to the soffit: fluted walnut, lit from a cove at the top */
+        piece('fluted-wall', 'none');
+        box(150, 106, 0, 640, 108, 2.6, M.metal, 30, 'z');
+        for (var fu = 152; fu < 638; fu += 3) rbox(fu, 108, 0, fu + 2.5, H - 8, 2, 1, M.wood, 12);
+        for (fu = MIR[1] + 4; fu < 638; fu += 3) rbox(fu, 0, 0, fu + 2.5, 106, 2, 1, M.wood, 12);   // and down beside the mirror
+        box(146, H - 8, 0, 644, H - 6, 7, M.paint, 12, 'z');
+        plane([148, H - 8.05, 2.2], [494, 0, 0], [0, 0, 4], M.led, 20);
+      },
       B: function () {},
       C: function () { windows(); },
       D: function () {
@@ -419,6 +429,25 @@
     [40, 70, 100, 130].forEach(function (x) { piece('stool', 'round'); put(x, REC[2] + 40, 0, 1, stool); });
     lane();
     studio();
+    /* lamps at people height: brass sconces down the west wall and along the turf lane, brass pendants over the counter */
+    piece('sconces', 'none');
+    var LAMPS = [];
+    [[0, 140, 1], [0, 226, 1], [0, 346, 1], [W, 70, -1], [W, 160, -1], [W, 240, -1]].forEach(function (q) {
+      var x = q[0], z = q[1], n = q[2], xc = x + n * 5.4;
+      box(Math.min(x, x + n * 1.2), 60, z - 2.6, Math.max(x, x + n * 1.2), 72, z + 2.6, M.metal, 30);
+      K.rodX(Math.min(x + n * 1.2, xc), Math.max(x + n * 1.2, xc), 66, z, .35, M.metal, 6);
+      lathe(xc, z, [[3.4, 62], [4, 71], [3.8, 71.2], [3.2, 62.2]], 32, M.shade, { step: 99 });
+      lathe(xc, z, [[3.44, 61.8], [3.44, 62.4]], 32, M.metal, { step: 99 });
+      glow(xc, 66, z, 26, .14); LAMPS.push([xc, 66, z]);
+    });
+    piece('pendants', 'none');
+    [50, 90, 130].forEach(function (x) {
+      var y = 84, z = 112;
+      K.rodY(x, z, y + 9, H, .15, M.metal, 4);
+      lathe(x, z, [[0, y + 9], [1.4, y + 9], [8, y + .4], [7.6, y], [.8, y + 8.4]], 40, M.metal, { step: 99 });
+      lathe(x, z, [[0, y + 1], [6.4, y + .3], [0, y]], 20, M.shade, { step: 99 });
+      glow(x, y - 4, z, 34, .12); LAMPS.push([x, y - 2, z]);
+    });
     K.leafFine = true;
     piece('plant', 'round'); K.bush(18, 220, 0, 8.5, 17, 48, 34, 50, M.black);
     K.leafFine = false;
@@ -447,6 +476,8 @@
     var line = function (a, b, k) { LN.push(a.concat(b, [k])); };
     var foot = function (x, z, r, k) { BL.push([x, z, r, k || .35]); };
     DOWN.forEach(function (p) { spot(p[0], H - 1, p[1], 1300); });
+    LAMPS.forEach(function (p) { spot(p[0], p[1], p[2], 480, .5, .8); });
+    line([150, H - 9, 4], [640, H - 9, 4], 14);
     LINES.forEach(function (z) { line([RIG[0], H - 30, z], [W - 20, H - 30, z], 18); });
     BENCH.forEach(function (b) { foot(b[0], b[1] + 20, 12); });
     MZ.forEach(function (z, r) { MX.forEach(function (x) { foot(x, r ? z - 2 : z - 12, 22, .4); }); });
@@ -482,23 +513,23 @@
   /* the page's controls (js/configurator.js). One design: `single` hides the theme and part-by-part lists */
   spec.ui = {
     tab: 'Gym', title: 'Gym', single: true,
-    blurb: 'A 40 by 60 ft gym finished as one design: one black steel rig 40 ft long with squat racks, pull-up bars, plate storage and a cable station under a single line of light against a bronze-tinted mirror, black plate-loaded machines with oxblood leather pads, a cardio row at the windows, a forest-green turf lane, a glass-fronted studio, and a fluted dark stone reception with towel shelves over a leather bench, on black rubber.',
+    blurb: 'A 40 by 60 ft gym finished as one design, a members\' club: one black steel rig 40 ft long with squat racks, pull-up bars, plate storage and a cable station against a bronze-tinted mirror, under a wall of fluted walnut lit from a cove, black plate-loaded machines with cognac leather pads, a cardio row at the windows, a forest-green turf lane lit by brass sconces, a glass-fronted studio, and a fluted dark stone reception under brass pendants with walnut towel shelves over a leather bench, on smoked oak.',
     strip: [['floor', 1.2], ['paint', 1], ['fittings', .8], ['accent', .8], ['seats', .6]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'Matte black walls and soffit', opts: [['black', 'Matte black', '#232427', { paint: '#232427' }]] },
-      { id: 'floor', name: 'Floor', note: 'Black rubber with a faint dark fleck', opts: [['rubber', 'Black rubber', ['#161618', '#241a1a'], { floor: '#161618', floorB: '#241a1a', floorKind: 14 }]] },
-      { id: 'fittings', name: 'Bronze', note: 'Dark bronze: the bars, the mesh, the rails', opts: [['bronze', 'Dark bronze', '#7a5a3a', { metal: [.44, .32, .19], rough: 1.0 }]] },
+      { id: 'paint', name: 'Walls', note: 'Warm charcoal walls and soffit', opts: [['charcoal', 'Warm charcoal', '#2b2724', { paint: '#2b2724' }]] },
+      { id: 'floor', name: 'Floor', note: 'Smoked oak planks', opts: [['oak', 'Smoked oak', ['#261b13', '#1f160f'], { floor: '#261b13', floorB: '#1f160f', floorKind: 1 }]] },
+      { id: 'fittings', name: 'Brass', note: 'Brushed brass: the bars, the mesh, the rails, the lamps', opts: [['brass', 'Brushed brass', '#a8874e', { metal: [.58, .43, .22], rough: 1.0 }]] },
       { id: 'accent', name: 'Oxblood', note: 'The trims, the plyo boxes and the mirror lines', opts: [['red', 'Oxblood', '#260a0c', { accent: '#260a0c' }]] },
-      { id: 'seats', name: 'Pads', note: 'The pads on the machines and the benches', opts: [['red', 'Oxblood leather', '#22090b', { sofa: '#22090b', sheen: .6, gloss: .45 }]] },
+      { id: 'seats', name: 'Pads', note: 'The pads on the machines and the benches', opts: [['cognac', 'Cognac leather', '#2a1208', { sofa: '#2a1208', sheen: .6, gloss: .45 }]] },
       { id: 'stone', name: 'Stone', note: 'The fluted reception front and top', opts: [['dark', 'Dark veined stone', ['#1f1d1c', '#6a5640'], { stone: '#1f1d1c', vein: '#6a5640' }]] },
-      { id: 'wood', name: 'Platforms', note: 'The lifting platform inserts and the studio floor', opts: [['oak', 'Dark walnut', '#2c2119', { wood: '#2c2119', woodGrain: .45 }]] },
-      { id: 'light', name: 'Lamp light', note: 'Hard-edged 3500 K', opts: [['neutral', 'Neutral', '#fff0dc', { light: 'neutral' }]] }
+      { id: 'wood', name: 'Walnut', note: 'The fluted feature wall, the platform inserts, the towel shelves and the studio floor', opts: [['walnut', 'Walnut', '#5a3c28', { wood: '#5a3c28', woodGrain: .55 }]] },
+      { id: 'light', name: 'Lamp light', note: 'Warm white', opts: [['warm', 'Warm white', '#f3e3c8', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'iron', name: 'Iron black', line: 'One 40 ft black steel rig under a single line of light, plate-loaded machines with oxblood leather pads, matte black walls, dark bronze, fluted dark stone and black rubber',
-        set: { paint: 'black', floor: 'rubber', fittings: 'bronze', accent: 'red', seats: 'red', stone: 'dark', wood: 'oak', light: 'neutral' },
-        extra: { trim: '#2a2b2e', linen: '#d9d6cf', fabric: '#2a2b2e', joinery: '#1d1e21', feature: '#e8b33a', cane: '#c79a4d', ceramic: '#9aa0a6', pot: '#2a2b2e', sanitary: '#e9e7e2',
-          stone: '#1f1d1c', vein: '#6a5640', mirror: '#9a7c58', black: '#0b0b0c', leaf: '#1d3a28', art: ['#232427', '#d2232a', '#8e9399'], mix: [1.2, 1.25],
+      { id: 'iron', name: 'Iron club', line: 'A members\' club gym: one 40 ft black steel rig before a bronze mirror under a lit wall of fluted walnut, cognac leather pads, brass, brass sconces and pendants, fluted dark stone, smoked oak',
+        set: { paint: 'charcoal', floor: 'oak', fittings: 'brass', accent: 'red', seats: 'cognac', stone: 'dark', wood: 'walnut', light: 'warm' },
+        extra: { trim: '#2a2b2e', linen: '#d9d6cf', fabric: '#2a2b2e', joinery: '#1d1e21', feature: '#7a5a34', cane: '#c79a4d', ceramic: '#9aa0a6', pot: '#2a2b2e', sanitary: '#e9e7e2',
+          stone: '#1f1d1c', vein: '#6a5640', mirror: '#9a7c58', black: '#0b0b0c', leaf: '#0f2219', c1: '#2e2018', art: ['#232427', '#d2232a', '#8e9399'], mix: [1.2, 1.25],
           night: { day: .04, lamps: 2.4, exposure: 1.15 }, exposure: 1, dayExposure: 1.8 } }
     ]
   };
