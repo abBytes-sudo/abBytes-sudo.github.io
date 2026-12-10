@@ -1,0 +1,13 @@
+/* the little floor plan in a 3D bedroom (themes/e-plan.js), as the opening's .types-plan */
+.bv-box .bv-plan{position:absolute;z-index:2;left:12px;bottom:42px;width:clamp(104px,24cqi,210px);padding:6px;background:rgba(14,12,10,.88);box-shadow:0 10px 40px rgba(0,0,0,.35);cursor:crosshair;touch-action:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.bv-box .bv-plan.on{opacity:1;visibility:visible}
+.bv-plan svg{display:block;width:100%;height:auto;overflow:visible}
+.bv-plan path,.bv-plan rect{fill:none;stroke:#f2ead9;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.bv-plan .walls{stroke-opacity:.9}
+.bv-plan .openings{stroke-opacity:.6}
+.bv-plan .things{stroke-opacity:.62}
+.bv-plan .top{stroke-opacity:.26}
+.bv-plan .rug{stroke-opacity:.22;stroke-dasharray:3 3}
+.bv-plan .cone{fill:#e9b566;fill-opacity:.24;stroke:none}
+.bv-plan .dot{fill:#e9b566;stroke:#0e0c0a;stroke-width:1.5px;vector-effect:non-scaling-stroke}
+@media (prefers-reduced-motion:reduce){.bv-box .bv-plan{transition:none}}

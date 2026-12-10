@@ -1,0 +1,111 @@
+/* The interactive meeting room, as a block. Everything is under #meeting-room or an mr- class so
+   that it can sit in any page that has site.css. Colours and type follow DESIGN.md: lit and soft text,
+   the lamp colour as the only accent, Fraunces headings (from site.css), Hanken elsewhere, no boxes.
+   How the section sits on the page (space above it, its ground) is left to site.css. */
+.mr .mr-head h2{margin-bottom:12px}
+.mr .mr-head p{max-width:60ch;margin-bottom:24px;color:var(--soft,#b4a995)}
+.mr-stage{position:relative;background:var(--sheet,#0a0d12);color:var(--lit,#f2ead9)}
+.mr-view{position:relative;height:clamp(420px,min(calc(100vh - 140px),60vw),1100px);height:clamp(420px,min(calc(100svh - 140px),60vw),1100px);overflow:hidden;background:var(--night,#0e0c0a)}
+.mr-view picture,.mr-view img,.mr-view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mr-view img{max-width:none;object-fit:cover}
+/* a finger moving up or down always scrolls the page; only sideways turns the room */
+.mr-view canvas{opacity:0;transition:opacity .6s;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.mr-view canvas.mr-point{cursor:pointer}
+.mr-view canvas.mr-held{cursor:grabbing}
+.mr-view canvas:focus-visible{outline:2px solid var(--lamp,#e9b566);outline-offset:-4px}
+.mr-ready .mr-view canvas{opacity:1}
+.mr-ready .mr-view picture{visibility:hidden;transition:visibility 0s .6s}
+.mr:not(.mr-live) .mr-view canvas{visibility:hidden}
+/* words on the picture: the site's tag, square and flush */
+.mr .mr-tag,.mr .mr-hint,.mr .mr-label{position:absolute;margin:0;background:rgba(14,12,10,.78);color:var(--lit,#f2ead9);pointer-events:none}
+.mr .mr-tag{z-index:3;left:0;bottom:0;padding:8px 12px;font:500 11px/1.2 var(--sans,sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.mr .mr-hint{z-index:1;top:12px;left:50%;transform:translateX(-50%);display:none;padding:8px 12px;font:400 14px/1.3 var(--sans,sans-serif);white-space:nowrap}
+.mr-ready .mr-hint{display:block}
+
+/* the choices: words, not boxes. The chosen one has a line of lamp light under it */
+.mr-panel{display:flex;flex-wrap:wrap;gap:18px 34px;padding:18px var(--pad,20px) 24px}
+.mr-panel fieldset{border:0;margin:0;padding:0;min-width:0}
+.mr-panel legend{float:left;width:100%;margin:0 0 4px;padding:0;font:500 12px/1.4 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--soft,#b4a995)}
+.mr-row{clear:both;display:flex;flex-wrap:wrap;gap:2px 14px}
+.mr-panel button,.mr-pick span{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;padding:2px 4px 0;font:500 15px/1.2 var(--sans,sans-serif);color:var(--soft,#b4a995);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;cursor:pointer;transition:color .3s,border-color .3s}
+.mr-panel button:hover,.mr-pick:hover span{color:var(--lit,#f2ead9)}
+.mr-panel button[aria-pressed=true],.mr-pick input:checked+span{color:var(--lit,#f2ead9);border-bottom-color:var(--lamp,#e9b566)}
+.mr-pick{position:relative;display:block}
+.mr-pick input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.mr-panel button:focus-visible,.mr-pick input:focus-visible+span,.mr-panel input[type=range]:focus-visible{outline:2px solid var(--lamp,#e9b566);outline-offset:3px}
+.mr-pick i{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:50%;box-shadow:0 0 0 1px rgba(242,234,217,.3)}
+.mr-walnut{background:#59301c}.mr-teak{background:#8a5a2c}.mr-oak{background:#b99a6c}
+.mr-black{background:linear-gradient(135deg,#cdbb97 50%,#231d18 50%)}.mr-white{background:linear-gradient(135deg,#dddbd6 50%,#6c6d70 50%)}.mr-green{background:linear-gradient(135deg,#cdbb97 50%,#24493a 50%)}
+.mr-blue{background:#2c425c}.mr-rust{background:#8a4326}.mr-sage{background:#66775a}
+.mr-slide{clear:both;display:flex;align-items:center;gap:10px;min-height:44px;font:400 14px/1 var(--sans,sans-serif);color:var(--soft,#b4a995)}
+.mr-slide input{flex:1;min-width:130px;height:44px;margin:0;accent-color:var(--lamp,#e9b566);background:transparent}
+/* a light is a bulb: lit when on */
+.mr-light span::before{content:"";width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--dim,#6d6455);transition:background .3s,box-shadow .3s}
+.mr-pick.mr-light input:checked+span{border-bottom-color:transparent}
+.mr-light input:checked+span::before{background:var(--lamp,#e9b566);box-shadow:0 0 10px 2px rgba(233,181,102,.7)}
+
+/* what the viewer adds to the picture: the full-screen button, the name of what is under the pointer,
+   dots on touch screens, and the words a screen reader hears */
+.mr .mr-fullbtn{position:absolute;z-index:2;top:0;right:0;display:none;min-height:44px;padding:0 14px;border:0;background:rgba(14,12,10,.78);color:var(--lit,#f2ead9);font:500 11px/1 var(--sans,sans-serif);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.mr .mr-fullbtn:hover{color:var(--lamp,#e9b566)}
+.mr .mr-fullbtn:focus-visible{outline:2px solid var(--lamp,#e9b566);outline-offset:-4px}
+.mr-ready .mr-fullbtn{display:block}
+.mr .mr-label{z-index:2;transform:translateX(-50%);padding:8px 11px;font:500 14px/1.1 var(--sans,sans-serif);white-space:nowrap}
+.mr .mr-dot{position:absolute;z-index:1;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;background:transparent;cursor:pointer}
+.mr .mr-dot::after{content:"";position:absolute;left:15px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--lit,#f2ead9);box-shadow:0 0 0 4px rgba(14,12,10,.45),0 0 14px 6px rgba(233,181,102,.75)}
+.mr .mr-help{position:absolute;z-index:1;min-height:36px;padding:0 13px;border:0;background:rgba(14,12,10,.86);color:var(--lit,#f2ead9);font:500 14px/1.1 var(--sans,sans-serif);white-space:nowrap;cursor:pointer;animation:mr-help .35s both}
+.mr .mr-help:hover{color:var(--lamp,#e9b566)}
+.mr .mr-help::before{content:"";position:absolute;background:var(--lamp,#e9b566);left:var(--mr-stem,50%);top:100%;width:2px;height:32px;box-shadow:0 0 0 1px rgba(14,12,10,.4)}
+.mr .mr-help-side::before{left:auto;right:100%;top:50%;width:22px;height:2px}
+.mr .mr-help-flip::before{right:auto;left:100%}
+@keyframes mr-help{from{opacity:0}}
+@media (pointer:coarse){.mr .mr-help{min-height:44px}.mr .mr-help:not(.mr-help-side)::before{height:42px}}
+.mr .mr-say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* two groups of choices open from their own words where the bar lies over the picture */
+.mr-more{position:relative}
+.mr-panel .mr-open{display:none}
+.mr-pop{display:flex;flex-wrap:wrap;gap:18px 34px}
+
+/* full screen: every drag looks around */
+html.mr-noscroll,html.mr-noscroll body{overflow:hidden}
+.mr.mr-full .mr-view{position:fixed;z-index:1000;left:0;top:0;width:100vw;height:100vh;height:100dvh;max-height:none;min-height:0;box-shadow:none}
+.mr.mr-full .mr-view canvas{touch-action:none}
+.mr.mr-full .mr-fullbtn{top:env(safe-area-inset-top)}
+.mr.mr-full .mr-tag{bottom:env(safe-area-inset-bottom)}
+
+/* wide screens: the picture takes the whole width and the choices lie over its foot, on the shade
+   that site pictures carry under their titles. Narrower than this they would cover too much of the room,
+   so they go below. */
+@media (min-width:1100px){
+  .mr-panel{position:absolute;z-index:2;left:0;right:0;bottom:0;flex-wrap:nowrap;justify-content:center;gap:0 clamp(26px,3vw,48px);padding:56px 104px 10px;background:linear-gradient(rgba(14,12,10,0),rgba(14,12,10,.66) 38%,rgba(14,12,10,.9));pointer-events:none}
+  .mr-panel>*{pointer-events:auto}
+  .mr-panel button,.mr-pick span{min-height:40px}
+  .mr-slide,.mr-slide input{min-height:40px;height:40px}
+  .mr-panel .mr-open{display:flex;align-self:flex-end;margin-top:21px;color:var(--lit,#f2ead9)}
+  .mr-panel .mr-open::after{content:"";width:6px;height:6px;margin-left:9px;border:solid currentColor;border-width:1.5px 0 0 1.5px;transform:translateY(2px) rotate(45deg)}
+  .mr-panel .mr-more.mr-on .mr-open{border-bottom-color:var(--lamp,#e9b566)}
+  .mr-pop{position:absolute;right:-16px;bottom:calc(100% + 18px);display:none;flex-direction:column;gap:14px;width:max-content;padding:14px 16px;background:rgba(14,12,10,.94)}
+  .mr-more.mr-on .mr-pop{display:flex}
+  /* a link straight to the room lands with the whole picture and its choices on screen */
+  #meeting-room{scroll-margin-top:calc(14px - clamp(48px,7vw,96px))}
+}
+/* narrow screens: choices below, and the picture stays in sight while they scroll under it */
+@media (max-width:900px){
+  .mr-view{position:sticky;top:52px;z-index:3;height:54vh;height:54svh;min-height:320px;box-shadow:0 10px 14px -9px rgba(0,0,0,.75)}
+  .mr-panel .mr-blinds{flex:1 1 100%}
+  .mr-panel .mr-more{flex:1 1 100%}
+  .mr .mr-hint{top:56px}
+}
+@media (max-width:900px) and (orientation:landscape){
+  .mr-view{position:relative;height:84vh;height:84svh;min-height:240px}
+}
+/* until the room is running the choices do nothing, so they are not shown */
+.mr:not(.mr-js) .mr-panel{display:none}
+.mr.mr-full .mr-panel{visibility:hidden}
+@media (min-width:1100px){ .mr.mr-full .mr-panel{visibility:visible;position:fixed;z-index:1001} .mr.mr-full .mr-tag{top:0;bottom:auto} }
+.mr:not(.mr-live) .mr-panel{visibility:hidden}
+.mr.mr-failed .mr-panel{display:none}
+@media (prefers-reduced-motion:reduce){
+  .mr-view canvas,.mr-ready .mr-view picture{transition:none}
+}

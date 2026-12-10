@@ -1,0 +1,125 @@
+{
+  "title": "Rooftop Restaurants",
+  "back": "work/rooftop-restaurants.html",
+  "intro": { "heading": "From the arch to the terrace", "scroll": "Scroll to walk in", "tap": "Tap to walk in" },
+  "maps": {
+    "plan": { "src": "walk-img/map-plan-light.webp", "size": [960, 403], "title": "Floor plan" },
+    "long": { "src": "walk-img/map-long-light.webp", "size": [960, 339], "title": "Long section" },
+    "stair": { "src": "walk-img/map-stair-light.webp", "size": [960, 624], "title": "Section through the stair" }
+  },
+  "stops": [
+    {
+      "id": "arch", "place": "Entrance", "level": "Downstairs", "map": "plan",
+      "img": { "base": "img/p/s45", "widths": [640, 960, 1280, 1600], "size": [1600, 1200] },
+      "alt": "Layered white plaster arch around black glazed doors, with a striped stone floor",
+      "portal": [0.503, 0.318, 0.186, 0.452], "shape": "arch"
+    },
+    {
+      "id": "reception", "place": "Reception", "level": "Downstairs", "map": "plan",
+      "img": { "base": "img/p/s46_1", "widths": [640, 960, 1200], "size": [1200, 1600] },
+      "alt": "Lit script sign inside a wall of dried palm, beside terracotta jars and a doorway",
+      "portal": [0.645, 0.535, 0.108, 0.275]
+    },
+    {
+      "id": "cafe", "place": "Café corner", "level": "Downstairs", "map": "plan",
+      "img": { "base": "img/p/s43_1", "widths": [640, 960], "size": [960, 1280] },
+      "alt": "Dark panelled corner with framed pictures, red velvet seating, a bead curtain and brass lanterns",
+      "portal": [0.19, 0.25, 0.19, 0.44]
+    },
+    {
+      "id": "hall-1", "place": "Dining hall", "level": "Downstairs", "map": "plan",
+      "img": { "base": "img/p/s51", "widths": [640, 960, 1280, 1600], "size": [1600, 1200] },
+      "alt": "Clusters of fringed cane pendants under a timber-slat ceiling",
+      "portal": [0.69, 0.52, 0.12, 0.21]
+    },
+    {
+      "id": "hall-2", "place": "Dining hall", "level": "Downstairs", "map": "plan",
+      "img": { "base": "walk-img/s50", "widths": [640, 960, 1280], "size": [1280, 648] },
+      "alt": "The pendant clusters seen along the length of the hall",
+      "portal": [0.35, 0.76, 0.11, 0.24], "shape": "arch"
+    },
+    {
+      "id": "hall-3", "place": "Dining hall", "level": "Downstairs", "map": "plan",
+      "img": { "base": "walk-img/s49", "widths": [640, 960, 1160], "size": [1160, 1200] },
+      "alt": "Dining hall looking to the bar, with rope-backed chairs and a long banquette",
+      "portal": [0.25, 0.36, 0.34, 0.26], "fill": true, "focus": [0.5, 0.41]
+    },
+    {
+      "id": "blue-1", "place": "Blue dining room", "level": "Downstairs", "map": "plan",
+      "img": { "base": "walk-img/s52", "widths": [640, 867], "size": [867, 1052] },
+      "alt": "Deep blue room with an arched opening, a wall of niches holding vessels, and a brass light",
+      "portal": [0.01, 0.15, 0.31, 0.46], "shape": "arch"
+    },
+    {
+      "id": "blue-2", "place": "Blue dining room", "level": "Downstairs", "map": "plan",
+      "img": { "base": "walk-img/s53_1", "widths": [640, 867], "size": [867, 1594] },
+      "alt": "Table with a striped banquette in front of planting and a patterned arched wall",
+      "portal": [0.09, 0.17, 0.35, 0.155], "shape": "arch"
+    },
+    {
+      "id": "blue-3", "place": "Blue dining room", "level": "Downstairs", "map": "plan",
+      "img": { "base": "img/p/s54", "widths": [640, 872], "size": [872, 1600] },
+      "alt": "Round table under a cane cone light, facing arched windows",
+      "portal": [0.478, 0.405, 0.185, 0.18], "shape": "arch"
+    },
+    {
+      "id": "domes", "place": "Domes", "level": "Upstairs", "map": "long", "dot": [0.752, 0.285],
+      "img": { "base": "img/p/s56", "widths": [640, 960, 1280], "size": [1280, 960] },
+      "alt": "Three oversized woven dome lights hanging in a double-height space",
+      "portal": [0.04, 0.55, 0.36, 0.18],
+      "notes": [
+        { "x": 0.462, "y": 0.30, "tx": 0.30, "ty": 0.17, "page": 15, "text": "OVERSIZED DOME HANGING LIGHTS IN ROPE" },
+        { "x": 0.19, "y": 0.625, "tx": 0.27, "ty": 0.77, "page": 20, "text": "METAL & GLASS RAILING" }
+      ]
+    },
+    {
+      "id": "bar", "place": "Round bar", "level": "Upstairs", "map": "long",
+      "img": { "base": "walk-img/s57", "widths": [640, 816], "size": [816, 960] },
+      "alt": "Round bar under a circular timber frame, crossed by a white slanting column",
+      "portal": [0.02, 0.55, 0.31, 0.185],
+      "notes": [
+        { "x": 0.286, "y": 0.505, "tx": -0.05, "ty": 0.17, "page": 16, "text": "SUSPENDED BULKHEAD IN VENEER & CANE SAME AS REFERENCE" },
+        { "x": 0.529, "y": 0.80, "tx": 1.03, "ty": 0.64, "page": 16, "text": "BAR APRON IN NATURAL STONE" }
+      ]
+    },
+    {
+      "id": "stair", "place": "Stair", "level": "Upstairs", "map": "stair", "dot": [0.665, 0.80],
+      "img": { "base": "img/p/s58", "widths": [640, 960], "size": [960, 1280] },
+      "alt": "Curved stair with light under each tread, beside a draped timber pergola",
+      "portal": [0.52, 0.17, 0.30, 0.155], "focus": [0.4, 0.5],
+      "notes": [
+        { "x": 0.20, "y": 0.172, "tx": -0.06, "ty": 0.12, "page": 15, "text": "RAMMED EARTH WALL FINISH" },
+        { "x": 0.22, "y": 0.327, "tx": -0.06, "ty": 0.42, "page": 17, "text": "WOODEN PERGOLA IN SHEER DRAPES (PDR)" }
+      ]
+    },
+    {
+      "id": "canopy-1", "place": "Canopy", "level": "Upstairs", "map": "long", "dot": [0.571, 0.148],
+      "img": { "base": "walk-img/s59", "widths": [640, 960, 1280], "size": [1280, 960] },
+      "alt": "Slanting white column and curved stair under a sculpted fabric canopy",
+      "portal": [0.54, 0.225, 0.13, 0.335], "shape": "arch",
+      "notes": [
+        { "x": 0.425, "y": 0.135, "tx": 0.26, "ty": 0.20, "page": 17, "text": "DOUBLE HT ARCHITRAVE IN FIBER FINISHED IN PAINT & A FIXED GLASS FACADE" },
+        { "x": 0.125, "y": 0.345, "tx": 0.21, "ty": 0.52, "page": 20, "text": "METAL & GLASS RAILING" }
+      ]
+    },
+    {
+      "id": "canopy-2", "place": "Canopy", "level": "Upstairs", "map": "long", "dot": [0.571, 0.148],
+      "img": { "base": "walk-img/s61", "widths": [640, 960, 1280], "size": [1280, 862] },
+      "alt": "The white canopy hung from the truss over both levels",
+      "portal": [0.45, 0.12, 0.40, 0.50],
+      "notes": [
+        { "x": 0.715, "y": 0.735, "tx": 0.54, "ty": 0.69, "page": 16, "text": "DOUBLE HT WALL IN RAMMED EARTH" },
+        { "x": 0.785, "y": 0.885, "tx": 0.62, "ty": 0.93, "page": 15, "text": "NICHES TO DISPLAY BOTTLES" }
+      ]
+    },
+    {
+      "id": "terrace", "place": "Terrace", "level": "Upstairs", "map": "long",
+      "img": { "base": "walk-img/s60", "widths": [640, 960, 1280], "size": [1280, 960] },
+      "alt": "Open terrace at night with a glass balustrade, white lamps and a kidney-shaped lit step",
+      "notes": [
+        { "x": 0.13, "y": 0.455, "tx": 0.20, "ty": 0.31, "page": 20, "text": "METAL & GLASS RAILING" },
+        { "x": 0.73, "y": 0.235, "tx": 0.61, "ty": 0.33, "page": 17, "text": "MS COLUMN IN TEXTURE PAINT FINISH" }
+      ]
+    }
+  ]
+}

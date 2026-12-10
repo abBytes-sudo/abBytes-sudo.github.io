@@ -1,0 +1,18 @@
+/* shared by the three trial themes: reset, and the bar for comparing them (not part of any design) */
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4{font-weight:inherit;text-wrap:balance}
+p{text-wrap:pretty}
+.jump{position:absolute;left:-999px}
+.jump:focus{left:8px;top:8px;z-index:99;background:#fff;color:#000;padding:10px 14px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.switch{position:fixed;z-index:50;right:16px;bottom:16px;display:flex;align-items:center;gap:2px;padding:4px;background:#1b1b1b;color:#fff;border-radius:8px;font:500 13px/1 system-ui,sans-serif}
+.switch span{padding:0 6px 0 10px;color:#b5b5b5}
+.switch a{padding:10px 11px;border-radius:5px;text-decoration:none;white-space:nowrap}
+.switch a:hover{background:#383838}
+.switch a[aria-current]{background:#fff;color:#111}
+@media(max-width:560px){.switch{left:10px;right:10px;bottom:10px;justify-content:space-between}.switch span{display:none}.switch a{padding:11px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,40 @@
+/* A section through the rooftop: his drawing on its light sheet, measured by pointing at it, beside the photograph of the part
+   you choose. Drawing and photograph are always the same height. Uses the tokens in site.css; section.js does the measuring. */
+.sect{padding-bottom:var(--room)}
+.sect-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:20px;align-items:last baseline;padding-bottom:clamp(24px,3.4vw,48px)}
+.sect-h h2{grid-column:1/9}
+.sect-h p{grid-column:9/-1;color:var(--soft);max-width:44ch;text-wrap:pretty}
+.sect-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--gap)}
+.sect-d{grid-column:1/9;position:relative;overflow:hidden;background:var(--paper);aspect-ratio:2212/1676}
+.sect-in{position:absolute;inset:0;transform:translateX(var(--pan,0))}
+.sect-in img{width:100%;height:100%}
+.js .sect-in{cursor:crosshair}
+.sect-in svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sect-in line{stroke:#0e0c0a;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.sect-in .tick{stroke-width:2.5}
+.sect-in .who{fill:#0e0c0a}
+.sect-spot{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 2px #0e0c0a;pointer-events:none}
+.sect-n{position:absolute;left:0;top:0;padding:5px 9px;background:#0e0c0a;color:var(--lit);font:500 14px/1.2 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.sect-p{grid-column:9/-1;position:relative;overflow:hidden;background:#000}
+.sect-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease)}
+.sect-p img.on{opacity:1}
+.p-s57{object-position:88% 50%}.p-s56{object-position:62% 50%}.p-s61{object-position:66% 50%}.sect-p .p-s58{object-position:60% 70%;transform:scale(1.03)}
+/* four parts under the drawing, two columns each, so every edge is one of the grid's */
+.sect-b{grid-column:1/9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gap);align-content:start}
+.sect-b button{min-height:52px;padding:0;text-align:left;font:500 16px/1.25 var(--sans);color:var(--soft);border-top:2px solid var(--rule);transition:color .3s,border-color .3s}
+.sect-b button:hover{color:var(--lit)}
+.sect-b button[aria-pressed="true"]{color:var(--lit);border-color:var(--lamp)}
+.sect-say{grid-column:9/-1;display:grid;min-height:6.4em}
+.sect-say p{grid-area:1/1;color:var(--soft);border-top:2px solid var(--rule);padding-top:13px;font-size:16px;line-height:1.55;text-wrap:pretty;visibility:hidden}
+.sect-say p.on{visibility:visible}
+.sect-go{padding-top:clamp(16px,2vw,28px)}
+@media(max-width:820px){
+  .sect-h h2,.sect-h p{grid-column:1/-1}
+  .sect-g{display:flex;flex-direction:column}
+  .sect-d{aspect-ratio:1}
+  .sect-in{right:auto;aspect-ratio:2212/1676;height:100%;transition:transform .7s var(--ease)}
+  .sect-in img{max-width:none}
+  .sect-b{grid-template-columns:1fr 1fr}
+  .sect-p{aspect-ratio:1;order:2}.sect-say{order:3}
+}
+@media(prefers-reduced-motion:reduce){.sect-p img,.sect-in{transition:none}}

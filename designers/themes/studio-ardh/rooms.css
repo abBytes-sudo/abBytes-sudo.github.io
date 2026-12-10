@@ -1,0 +1,166 @@
+/* "Browse every room" (rooms.html). Colours, fonts, header and closing block come from site.css.
+   Without script: the heading and a wall of pictures. rooms.js adds .rm-on to <html> and builds the rest. */
+.rooms-page{--ground:var(--night);--faint:rgba(242,234,217,.4)}
+.rooms-page .top{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.rm-title{padding:clamp(28px,5vw,56px) var(--pad) 22px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.rm-title h1{font:320 clamp(1.9rem,3.4vw,2.8rem)/1.05 var(--serif);letter-spacing:-.02em}
+.rm-title p{color:var(--soft);font-size:15px}
+
+/* ---------- the wall ---------- */
+.rm-wall{padding:0 var(--pad) clamp(48px,8vw,96px)}
+.rm-grid{--h:150px;display:flex;flex-wrap:wrap;gap:6px}
+.rm-grid::after{content:"";flex:1000 1 0}
+.rm-row{display:contents}
+.rm-fill{display:none}
+.rm-group{font-family:var(--serif);font-weight:320;letter-spacing:-.02em;flex:.7 1 calc(.7*var(--h));height:var(--h);display:flex;flex-direction:column;justify-content:flex-end;padding:0 12px 6px 2px;font-size:clamp(1.5rem,2.6vw,2.4rem);line-height:1.05}
+.rm-group i{font:400 14px/2 var(--sans);letter-spacing:0;font-style:normal;color:var(--soft)}
+.rm-tile{position:relative;height:var(--h);overflow:hidden;background:#17130f}
+.s55{--a:.55}.s75{--a:.75}.s100{--a:1}.s120{--a:1.2}.s135{--a:1.35}.s150{--a:1.5}.s180{--a:1.8}
+.rm-tile{flex:var(--a) 1 calc(var(--a)*var(--h))}
+@media(min-width:900px){
+  .rm-grid{flex-direction:column;flex-wrap:nowrap}
+  .rm-grid::after{display:none}
+  .rm-row{display:flex;gap:6px}
+  .rm-row .rm-tile{flex:var(--a) 1 0;height:auto;aspect-ratio:var(--a);min-width:0}
+  .rm-row .rm-group{flex:.7 1 0;height:auto;min-width:0}
+  .rm-fill{display:block;flex:1 1 0}
+  .rm-fill.f2{flex-grow:2}.rm-fill.f3{flex-grow:3}
+}
+.rm-pick{display:block;width:100%;height:100%;text-decoration:none;color:var(--lit)}
+.rm-pick img{width:100%;height:100%;object-fit:cover;transition:filter .4s cubic-bezier(.2,.7,.2,1)}
+.rm-pick:hover{color:var(--lit)}
+.rm-pick:focus-visible{outline-offset:-4px}
+.rm-tcap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(14,12,10,.88));pointer-events:none}
+.rm-tcap b{font:320 1.2rem/1.2 var(--serif);letter-spacing:-.01em}
+.rm-tcap span{font-size:12px;line-height:1.4;color:var(--lit)}
+.rm-tsheet{position:absolute;right:0;top:0;padding:8px 11px;background:rgba(14,12,10,.86);color:var(--lit);font-size:12.5px;text-decoration:none}
+
+/* script is on its way: keep the wall folded so it neither flashes nor fetches 50 pictures,
+   and unfold it if rooms.js never comes */
+@media(scripting:enabled){html:not(.rm-on) .rm-wall{overflow:clip;animation:rm-late 0s 4s both}}
+@keyframes rm-late{from{max-height:0;visibility:hidden}to{max-height:200000px;visibility:visible}}
+
+/* ---------- with script ---------- */
+.rm-head .rm-title{padding:0;margin-bottom:2px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.rm-on .rm{position:relative;display:block}
+.rm-pin{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--ground)}
+.rm-view{position:absolute;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rm-layer{position:absolute;inset:0;overflow:hidden;background:var(--ground)}
+.rm-pic{position:absolute;inset:0;will-change:transform}
+.rm-pic img{-webkit-user-drag:none;max-width:none}
+.bleed-room .rm-pic img{width:100%;height:100%;object-fit:cover}
+/* a picture too small, or too upright, to fill the screen: hung smaller on the dark, under an arch if upright */
+.composed .rm-pic{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,28px)}
+.composed figure{flex:none;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.composed figure.arch{border-radius:999px 999px 0 0}
+.composed figure img{width:100%;height:100%;object-fit:cover}
+.wide-room .rm-pic{bottom:auto;transform-origin:50% 100%}
+.wide-room .rm-pic img{position:absolute;top:0;left:50%;height:100%;width:auto}
+.wide-room::after{content:"";position:absolute;left:0;right:0;height:110px;margin-top:-110px;top:var(--cut);background:linear-gradient(transparent,var(--ground))}
+.rm-scrim{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(14,12,10,.84),rgba(14,12,10,.56) 24%,rgba(14,12,10,.1) 42%,transparent 52%),
+  linear-gradient(rgba(14,12,10,.84),rgba(14,12,10,.6) 19%,transparent 31%),
+  linear-gradient(270deg,rgba(14,12,10,.55),transparent 7%),
+  linear-gradient(transparent 80%,rgba(14,12,10,.74))}
+
+.rm-head{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:calc(var(--top,104px) + 8px)}
+.rm-types{display:flex;text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.8);overflow-x:auto;white-space:nowrap;scrollbar-width:none;touch-action:pan-x}
+.rm-types::-webkit-scrollbar{display:none}
+.rm-types button,.rm-acts button,.rm-all,.rm-sheetcap button,.rm-close{background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;font-family:var(--sans)}
+.rm-types button{flex:none;min-height:40px;font-size:14.5px;color:rgba(242,234,217,.74)}
+.rm-types button+button::before{content:"·";padding:0 11px;color:var(--faint)}
+.rm-types button i{font-style:normal;font-size:12px;color:var(--faint);margin-left:2px}
+.rm-types button:hover,.rm-types button[aria-pressed="true"]{color:var(--lit)}
+.rm-types button[aria-pressed="true"] i{color:var(--lamp)}
+.rm-types button[aria-pressed="true"] b{font-weight:400;border-bottom:1px solid var(--lamp);padding-bottom:3px}
+
+@media(min-width:900px){.rm-types{flex-wrap:wrap;overflow:visible}.rm-types button{min-height:34px}}
+
+/* the names */
+.rm-window{position:absolute;z-index:1;left:0;top:calc(var(--top,104px) + 112px);bottom:132px;width:min(52vw,680px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 82%,transparent)}
+.rm-names{padding:3.2em var(--pad);font:300 clamp(1.9rem,3.1vw,2.9rem)/1.1 var(--serif);letter-spacing:-.015em;transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.rm-names li{list-style:none}
+.rm-names button{display:block;max-width:100%;background:none;border:0;margin:0;padding:.11em 0;font:inherit;letter-spacing:inherit;text-align:left;color:var(--faint);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s,transform .45s cubic-bezier(.3,.7,.2,1);text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.rm-names button small{font:400 12px/1 var(--sans);letter-spacing:.02em;margin-left:14px;vertical-align:middle;opacity:.8}
+.rm-names button:hover{color:rgba(242,234,217,.78)}
+.rm-names button[aria-current="true"]{color:var(--lit);transform:translateX(18px)}
+
+.rm-foot{position:absolute;z-index:2;left:var(--pad);bottom:30px;max-width:calc(100% - 260px);pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.rm-big{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rm-line,.rm-acts{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:center}
+.rm-line a,.rm-acts button{pointer-events:auto;min-height:34px;display:inline-flex;align-items:center}
+.rm-line{font-size:15px}
+.rm-status{color:var(--lit);font-size:14px}
+.rm-acts button{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:.35em;text-decoration-color:var(--lamp)}
+.rm-acts button:hover,.rm-all:hover,.rm-sheetcap button:hover,.rm-close:hover{color:var(--lamp)}
+.rm-all{position:absolute;z-index:2;right:calc(var(--pad) + 30px);bottom:30px;min-height:44px;font:320 clamp(1.25rem,2vw,1.7rem)/1.2 var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.rm-all::after{content:" →"}
+
+/* one mark for every room: point or drag anywhere along it */
+.rm-rail{position:absolute;z-index:3;right:6px;top:calc(var(--top,104px) + 100px);bottom:90px;width:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;touch-action:none;cursor:pointer}
+.rm-rail i{display:block;flex:0 1 11px;min-height:3px;width:30px;position:relative}
+.rm-rail i::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:1px;background:rgba(242,234,217,.75);box-shadow:0 0 3px #000;transition:width .25s}
+.rm-rail i.start{margin-top:7px}
+.rm-rail i.on::after{width:24px;height:2px;background:var(--lamp)}
+
+/* the drawing, drawn across the room */
+.rm-sheet{position:absolute;inset:0;z-index:4;background:var(--night);display:grid;grid-template-rows:minmax(0,1fr) auto;padding:calc(var(--top,104px) + 8px) var(--pad) 18px}
+.rm-paper{--sheet:4/3;position:relative;min-height:0;background:var(--paper)}
+.rm-paper img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;cursor:zoom-in;mix-blend-mode:multiply}
+.rm-sheetcap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-top:12px;font-size:14px}
+.rm-sheetcap span{margin-right:auto;font:320 1.2rem/1.3 var(--serif)}
+.rm-sheetcap button{min-height:40px;font-size:15px;font-weight:600}
+.rm-edge{position:absolute;left:0;top:0;bottom:0;width:2px;margin-left:-2px;background:var(--lamp);pointer-events:none;opacity:0}
+
+/* the wall, opened over the room */
+.rm-on .rm-wall{display:none}
+.rm-on .rm-wall.open{display:block;position:fixed;inset:0;z-index:30;overflow:auto;overscroll-behavior:contain;background:var(--ground);padding:0 clamp(8px,1.4vw,20px) 60px}
+.rm-close{position:sticky;top:0;z-index:2;display:block;margin-left:auto;min-height:60px;padding:0 18px;background:radial-gradient(closest-side,rgba(10,8,6,.82),transparent) !important;font:320 1.5rem/1 var(--serif);text-shadow:0 1px 10px #000,0 0 4px #000}
+.rm-wall.open .rm-tsheet{display:none}
+.rm-wall.open .rm-grid{margin-top:-14px}
+
+/* mouse and a wide screen: scrolling walks the rooms, so the header stays put */
+.rm-scroll .rm-pin{position:sticky;top:0}
+.rm-on .rooms-page{position:relative}
+.rm-on .rooms-page .top{border:0}
+.rm-on .rooms-page.wall-open{overflow:hidden}
+
+/* ---------- narrow screens: the name large at the bottom, types along the top ---------- */
+/* lights off */
+.rm-view img{transition:filter .4s cubic-bezier(.2,.7,.2,1)}
+
+@media(max-width:899px){
+  .rooms-page .top:not(.bar){padding-block:9px;gap:0 18px}
+  .rooms-page .top:not(.bar) .mark b{font-size:1.12rem}
+  .rooms-page .mark span{display:none}
+  .rooms-page .top:not(.bar) nav a{font-size:14px}
+  .rm-head .rm-title{gap:0 10px}
+  .rm-title h1{font-size:1.45rem}
+  .rm-title p{font-size:.95rem}
+  .rm-head{top:calc(var(--top,104px) + 4px);right:0}
+  .rm-types{padding-right:var(--pad)}
+  .rm-window{display:none}
+  .rm-scrim{background:linear-gradient(rgba(14,12,10,.9),rgba(14,12,10,.66) 22%,transparent 36%),linear-gradient(transparent 58%,rgba(14,12,10,.55) 72%,rgba(14,12,10,.92))}
+  .rm-foot{right:var(--pad);bottom:76px;max-width:none}
+  .rm-big{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:6px;font:300 clamp(2.3rem,11.5vw,3.4rem)/1.02 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+  .rm-all{left:var(--pad);right:auto;bottom:30px;font-size:1.2rem;min-height:40px}
+  .rm-rail{left:var(--pad);right:var(--pad);top:auto;bottom:2px;width:auto;height:30px;flex-direction:row;justify-content:flex-start;align-items:center}
+  .rm-rail i{flex:1 1 0;min-width:0;width:auto;height:30px;min-height:0}
+  .rm-rail i::after{left:0;right:1px;top:50%;width:auto;height:2px;background:rgba(242,234,217,.28);box-shadow:none}
+  .rm-rail i.start{margin:0}
+  .rm-rail i.start:not(:first-child)::after{left:2px}
+  .rm-rail i.on::after{left:-1px;right:-1px;width:auto;height:6px;margin-top:-2px}
+  .rm-sheet{padding-inline:10px}
+  /* the paper takes the drawing's own shape, so a wide sheet is not lost in a tall page */
+  .rm-paper{align-self:center;width:100%;max-height:100%;aspect-ratio:var(--sheet,4/3)}
+  .rm-paper img{inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+  .rm-sheetcap span{flex:1 0 100%;font-size:1.05rem}
+  .rm-grid{gap:4px}
+  .rm-group{padding-left:2px;font-size:1.35rem}
+  .rm-tcap{padding:28px 8px 7px}
+  .rm-tcap b{font-size:.95rem}
+  .rm-tcap span{font-size:11px}
+}
+
+@media(prefers-reduced-motion:reduce){.rm-names,.rm-names button,.rm-view img,.rm-pick img,.rm-rail i::after{transition:none}}

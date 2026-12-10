@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-palette="a">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ardh · Interior design, New Delhi</title>
+<meta name="description" content="Tara Bhasin, interior designer in New Delhi. Homes, restaurants, offices and gyms.">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="preload" href="fonts/archivo-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme.css">
+<script>(function(d){d.className='js';try{var m=/[?&]palette=([abc])(&|$)/.exec(location.search),p=m?m[1]:sessionStorage.getItem('block-palette');if(m)sessionStorage.setItem('block-palette',p);if(p==='a'||p==='b'||p==='c')d.setAttribute('data-palette',p)}catch(e){}})(document.documentElement);</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- Top bar: studio name on the studio colour, navigation on paper -->
+<header class="bar">
+  <a class="bar__name" href="index.html" aria-label="Studio Ardh, home"><b>Studio Ardh</b><small>Interior design, New Delhi</small></a>
+  <button class="bar__toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+  <nav class="bar__nav" id="nav" aria-label="Main">
+    <a href="index.html#work"><i>01</i>Work</a>
+    <a href="index.html#services"><i>02</i>Services</a>
+    <a href="index.html#about"><i>03</i>About</a>
+    <a href="index.html#contact"><i>04</i>Contact</a>
+  </nav>
+  <i class="bar__prog" aria-hidden="true"></i>
+</header>
+<main id="main">
+
+<!-- Hero: a block of the studio colour beside a tall photograph. The line model in the block
+     rearranges itself for each kind of space (drawn by theme.js on one small canvas). -->
+<section class="hero" id="hero" data-hero aria-label="Studio Ardh">
+  <div class="hero__block blk blk--brand" data-spot>
+    <canvas class="hero__model" data-model aria-hidden="true"></canvas>
+    <p class="hero__who"><span>Tara Bhasin, senior interior designer</span><span>In interiors since 2011</span></p>
+    <h1 class="hero__say"><span class="hero__for">Interior design for</span><span class="say is-on" style="--i:0"><span class="say__m"><span class="say__t">Homes,</span></span></span> <span class="say" style="--i:1"><span class="say__m"><span class="say__t">restaurants,</span></span></span> <span class="say" style="--i:2"><span class="say__m"><span class="say__t">offices</span></span></span> <span class="say" style="--i:3"><span class="say__m"><span class="say__t">and gyms.</span></span></span> </h1>
+    <div class="hero__foot">
+      <p>I plan the space, model it in 3D, draw it for the site, work out the cost and see it built.</p>
+      <a class="btn" href="#contact"><span class="btn__t">Start a project</span><span class="btn__i"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+  <div class="hero__photo">
+    <div class="slides" data-drift>
+      <figure class="slide is-on">
+        <picture>
+          <source media="(max-width: 899px)" srcset="img/hero-homes-w-780.webp" width="780" height="600">
+          <img src="img/hero-homes-t-1080.webp" srcset="img/hero-homes-t-640.webp 640w, img/hero-homes-t-1080.webp 1080w" sizes="50vw" width="1080" height="1200" alt="Living room seating with a mustard lounge chair" fetchpriority="high">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 899px)" data-srcset="img/hero-restaurants-w-960.webp" width="960" height="720">
+          <img data-src="img/hero-restaurants-t-864.webp" data-srcset="img/hero-restaurants-t-640.webp 640w, img/hero-restaurants-t-864.webp 864w" sizes="50vw" width="864" height="960" alt="Oversized woven dome lights hanging in the double height">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 899px)" data-srcset="img/hero-offices-w-780.webp" width="780" height="600">
+          <img data-src="img/hero-offices-t-1080.webp" data-srcset="img/hero-offices-t-640.webp 640w, img/hero-offices-t-1080.webp 1080w" sizes="50vw" width="1080" height="1200" alt="Managing director’s lounge framed by a scalloped arch">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 899px)" data-srcset="img/hero-gyms-w-780.webp" width="780" height="585">
+          <img data-src="img/hero-gyms-t-864.webp" data-srcset="img/hero-gyms-t-640.webp 640w, img/hero-gyms-t-864.webp 864w" sizes="50vw" width="864" height="960" alt="Cardio floor with treadmills facing a glazed wall">
+        </picture>
+      </figure>
+    </div>
+    <div class="switch">
+      <div class="switch__nums" role="group" aria-label="Change the photograph"><button type="button" aria-pressed="true" aria-label="01, Contemporary Apartment">01</button><button type="button" aria-pressed="false" aria-label="02, Rooftop Restaurants">02</button><button type="button" aria-pressed="false" aria-label="03, Satara Office">03</button><button type="button" aria-pressed="false" aria-label="04, Two Gyms">04</button></div>
+      <a class="switch__cap" href="project.html"><span class="switch__txt"><b>Contemporary Apartment</b><small>Homes · Delhi</small></span><span class="go"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a class="switch__cap" href="project.html" hidden><span class="switch__txt"><b>Rooftop Restaurants</b><small>Restaurants · Photographed on site</small></span><span class="go"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a class="switch__cap" href="project.html" hidden><span class="switch__txt"><b>Satara Office</b><small>Offices · Satara, Maharashtra</small></span><span class="go"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+      <a class="switch__cap" href="project.html" hidden><span class="switch__txt"><b>Two Gyms</b><small>Gyms · Photographed on site</small></span><span class="go"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- A moving band of the four kinds of space (decorative: the hero heading already says it) -->
+<div class="tick blk blk--ink" aria-hidden="true"><div class="tick__run"><span>Homes</span><span>Restaurants</span><span>Offices</span><span>Gyms</span><span>Homes</span><span>Restaurants</span><span>Offices</span><span>Gyms</span><span>Homes</span><span>Restaurants</span><span>Offices</span><span>Gyms</span><span>Homes</span><span>Restaurants</span><span>Offices</span><span>Gyms</span></div></div>
+
+<!-- Work: a chequerboard of photograph blocks and text blocks -->
+<section id="work" aria-labelledby="work-h">
+  <header class="head blk blk--paper">
+    <div><p class="label" data-rv>Work</p><h2 id="work-h" data-rv>Seven projects</h2></div>
+    <div class="head__side"><p data-rv>Grouped by the kind of space. Each one says what my part was.</p></div>
+  </header>
+  <article class="proj blk blk--paper">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-rooftop-1200.webp" srcset="img/work-rooftop-640.webp 640w, img/work-rooftop-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Dining hall with clusters of cane pendants under a timber-slat ceiling" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>01 / 07</b><span>Restaurants</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Rooftop Restaurants</a></h3>
+        <p data-rv>Dining halls, a double-height rooftop and the entrances that lead to them.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>My part</dt><dd>Design concept, working drawings and site work</dd></div><div><dt>Pictures</dt><dd>Photographed on site</dd></div><div><dt>Drawings</dt><dd>5 sheets</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Rooftop Restaurants"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--ink">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-apartment-1200.webp" srcset="img/work-apartment-640.webp 640w, img/work-apartment-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Living room with a fluted television wall dividing it from dining" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>02 / 07</b><span>Homes</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Contemporary Apartment</a></h3>
+        <p data-rv>A warm, contemporary flat: living, dining, bedroom and study.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>Location</dt><dd>Delhi</dd></div><div><dt>My part</dt><dd>Design concept and materials</dd></div><div><dt>Pictures</dt><dd>3D view</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Contemporary Apartment"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--brand">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-navi-1200.webp" srcset="img/work-navi-640.webp 640w, img/work-navi-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Reception with a suspended timber screen and marble floor" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>03 / 07</b><span>Offices</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Navi Mumbai Office</a></h3>
+        <p data-rv>A reception, director’s rooms and meeting rooms in marble and timber.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>Location</dt><dd>Navi Mumbai</dd></div><div><dt>My part</dt><dd>Design concept and materials</dd></div><div><dt>Pictures</dt><dd>3D view</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Navi Mumbai Office"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--paper">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-gurugram-1200.webp" srcset="img/work-gurugram-640.webp 640w, img/work-gurugram-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Living room under a lit geometric false ceiling" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>04 / 07</b><span>Homes</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Gurugram Residence</a></h3>
+        <p data-rv>A large apartment with a patterned light ceiling, a built bar and curved bedroom walls.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>Location</dt><dd>Gurugram</dd></div><div><dt>My part</dt><dd>Design concept, materials and site work</dd></div><div><dt>Pictures</dt><dd>Photographed on site</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Gurugram Residence"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--ink">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-satara-1200.webp" srcset="img/work-satara-640.webp 640w, img/work-satara-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Director’s desk with a fireplace and the arch beyond" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>05 / 07</b><span>Offices</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Satara Office</a></h3>
+        <p data-rv>Pitched timber roofs, scalloped arches and a long boardroom.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>Location</dt><dd>Satara, Maharashtra</dd></div><div><dt>My part</dt><dd>Design concept and materials</dd></div><div><dt>Pictures</dt><dd>3D view</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Satara Office"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--brand">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-gyms-1200.webp" srcset="img/work-gyms-640.webp 640w, img/work-gyms-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Studio floor with built-in shelving and a mirrored wall" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>06 / 07</b><span>Gyms</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Two Gyms</a></h3>
+        <p data-rv>Two gyms, finished: cardio floor, studio, storage and reception.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>My part</dt><dd>Design concept, materials and site work</dd></div><div><dt>Pictures</dt><dd>Photographed on site</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Two Gyms"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+  <article class="proj blk blk--paper">
+    <a class="proj__photo" href="project.html" tabindex="-1" aria-hidden="true" data-rv="wipe" data-tilt data-par data-cur="View"><img src="img/work-bungalow-1200.webp" srcset="img/work-bungalow-640.webp 640w, img/work-bungalow-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="1000" alt="Double stair wrapping the entrance hall under a crystal chandelier" loading="lazy" decoding="async"></a>
+    <div class="proj__text">
+      <p class="proj__no" data-rv><b>07 / 07</b><span>Homes</span></p>
+      <div class="proj__main">
+        <h3 data-rv><a href="project.html">Classical Bungalow</a></h3>
+        <p data-rv>A classical house planned around a double stair.</p>
+      </div>
+      <div class="proj__foot" data-rv>
+        <dl class="facts"><div><dt>Location</dt><dd>Maharashtra</dd></div><div><dt>My part</dt><dd>Design concept, working drawings and materials</dd></div><div><dt>Pictures</dt><dd>3D view</dd></div></dl>
+        <a class="go" href="project.html" aria-label="View project: Classical Bungalow"><span>View project</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Services: ink, large numerals -->
+<section id="services" class="blk blk--ink" aria-labelledby="svc-h">
+  <header class="head">
+    <div><p class="label" data-rv>Services</p><h2 id="svc-h" data-rv>How I can help</h2></div>
+    <div class="head__side"><p data-rv>I can take a project from the first idea to the finished space, or pick it up at any stage.</p></div>
+  </header>
+  <ol class="svc">
+    <li data-rv><span class="svc__n" aria-hidden="true">01</span><div><h3>Design planning</h3><p>I work out the layout and the look, and how people will use the space.</p></div></li>
+    <li data-rv><span class="svc__n" aria-hidden="true">02</span><div><h3>Client coordination</h3><p>I stay in touch from the first meeting to the last decision.</p></div></li>
+    <li data-rv><span class="svc__n" aria-hidden="true">03</span><div><h3>3D modelling</h3><p>I model the design in SketchUp, so it can be seen before it is built.</p></div></li>
+    <li data-rv><span class="svc__n" aria-hidden="true">04</span><div><h3>Working drawings</h3><p>I draw the plans, sections, ceilings and joinery, with the dimensions the site team needs.</p></div></li>
+    <li data-rv><span class="svc__n" aria-hidden="true">05</span><div><h3>Project estimates</h3><p>I work out what it will cost, and I can handle the billing and tenders.</p></div></li>
+    <li data-rv><span class="svc__n" aria-hidden="true">06</span><div><h3>Site supervision</h3><p>I’m on site at every stage, and I check the work before the next trade covers it.</p></div></li>
+  </ol>
+</section>
+
+<!-- About teaser -->
+<section id="about" class="about" aria-labelledby="about-h">
+  <div class="about__photo" data-rv="wipe" data-par><img src="img/about-portrait-800.webp" srcset="img/about-portrait-480.webp 480w, img/about-portrait-800.webp 800w" sizes="(min-width: 900px) 50vw, 100vw" width="800" height="950" alt="Tara Bhasin" loading="lazy" decoding="async"></div>
+  <div class="about__text blk blk--paper">
+    <p class="about__top" data-rv><span>About</span><span>Tara Bhasin</span></p>
+    <div class="about__main">
+      <h2 id="about-h" data-rv>Fifteen years in interiors.</h2>
+      <p data-rv>I’ve worked in design studios and on site, for homes and for businesses. Across them I’ve planned, modelled, drawn, estimated and supervised, so I can pick up a project at any stage.</p>
+      <a class="go" href="index.html#about" data-rv><span>More about me</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <ol class="years" data-rv>
+      <li><b>2011</b><span>In the drawing office</span></li>
+      <li><b>2015</b><span>Whole projects</span></li>
+      <li><b>2020</b><span>Studio Ardh</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3D room slot: the still shows until "Turn it in 3D" is pressed; then one frame loads inside [data-room] -->
+<section class="room blk blk--stage" id="room" aria-labelledby="room-h">
+  <div class="room__stage" data-room="bedroom" data-look="ivory-classic" data-looks="1" data-title="Gold bedroom, live 3D view">
+    <div class="room__floor" aria-hidden="true"></div>
+    <img class="room__still" src="img/room-gold-1400.webp" srcset="img/room-gold-780.webp 780w, img/room-gold-1400.webp 1400w" sizes="(min-width: 900px) 66vw, 100vw" width="1400" height="1050" alt="3D view of a cream and gold bedroom, seen from above with the near walls cut away" loading="lazy" decoding="async">
+    <i class="room__corner" aria-hidden="true"></i>
+    <p class="room__tag label">Gold bedroom</p>
+    <p class="room__hud label" aria-hidden="true"><span>Still</span><span>Press to load the live room</span></p>
+    <div class="room__live" hidden></div>
+    <p class="room__state" role="status" aria-live="polite"></p>
+    <button class="turn" type="button"><span class="turn__i"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21.5 13a8.5 8.5 0 1 1-2.6-6.1M19.5 3v4.4h-4.4"/></svg></span><span class="turn__t">Turn it in 3D</span></button>
+    <button class="room__close" type="button" hidden><span>Close the 3D view</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+  </div>
+  <div class="room__text">
+    <p class="label" data-rv>3D room</p>
+    <div class="room__main">
+      <h2 id="room-h" data-rv>See it before it’s built.</h2>
+      <p data-rv>You can look at a room from every side before any work starts. Turn it, change the look, then step inside and walk around.</p>
+    </div>
+    <dl class="facts"><div><dt>Room</dt><dd>Bedroom</dd></div><div><dt>In the live view</dt><dd>Turn it, step inside</dd></div><div><dt>Look</dt><dd>Seven to try</dd></div></dl>
+  </div>
+</section>
+
+<!-- Contact: a four-step enquiry form. It posts to Web3Forms only when FORM_KEY is set at the top of theme.js;
+     with the key empty (this demo) nothing is sent and the sent state is shown as a demonstration. -->
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="contact__head blk blk--brand" data-spot>
+    <p class="contact__top"><span>Contact</span><span>New Delhi</span></p>
+    <h2 id="contact-h" data-rv="lines"><span class="ln"><span>What are you</span></span> <span class="ln"><span>planning?</span></span></h2>
+  </div>
+  <div class="contact__grid">
+    <div class="brief blk blk--brand" data-brief>
+      <p class="label">Your brief, as you fill it in</p>
+      <p class="brief__say">I’m planning <span class="slot" data-slot="space" data-empty="a space">a space</span>. It’s <span class="slot" data-slot="kind" data-empty="new, or a refit">new, or a refit</span>, and I need <span class="slot" data-slot="help" data-empty="some help">some help</span>, starting <span class="slot" data-slot="start" data-empty="sometime">sometime</span>.<span class="brief__by" data-by hidden></span></p>
+      <p class="brief__alt"><span>Rather write?</span> <a href="mailto:hello@studio-ardh.example">hello@studio-ardh.example</a></p>
+    </div>
+
+    <form class="enq blk blk--stage" data-enquiry novalidate aria-label="Enquiry">
+      <ol class="enq__steps" aria-label="Steps"><li><button type="button" data-go="0" aria-current="step"><b>01</b><span>Space</span></button></li><li><button type="button" data-go="1" disabled><b>02</b><span>Scope</span></button></li><li><button type="button" data-go="2" disabled><b>03</b><span>Details</span></button></li><li><button type="button" data-go="3" disabled><b>04</b><span>You</span></button></li></ol>
+      <i class="enq__bar" aria-hidden="true"></i>
+      <div class="enq__body">
+        <fieldset class="step is-on" data-step>
+          <legend><span class="label">Step 1 of 4</span><span class="step__q" tabindex="-1">What kind of space is it?</span></legend>
+          <div class="chips" data-group="space" data-need="Pick the kind of space to carry on."><label class="chip2"><input type="radio" name="space" value="Home" data-say="a home"><span>Home</span></label><label class="chip2"><input type="radio" name="space" value="Restaurant or café" data-say="a restaurant or café"><span>Restaurant or café</span></label><label class="chip2"><input type="radio" name="space" value="Office" data-say="an office"><span>Office</span></label><label class="chip2"><input type="radio" name="space" value="Gym or studio" data-say="a gym or studio"><span>Gym or studio</span></label><label class="chip2"><input type="radio" name="space" value="Something else" data-say="something else"><span>Something else</span></label></div>
+          <p class="err" id="err-space" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <legend><span class="label">Step 2 of 4</span><span class="step__q" tabindex="-1">What needs doing?</span></legend>
+          <p class="step__sub" id="lab-kind">The work is</p>
+          <div class="chips" role="radiogroup" aria-labelledby="lab-kind" data-group="kind" data-need="Say whether it is new, a renovation or a refit."><label class="chip2"><input type="radio" name="kind" value="New build" data-say="a new build"><span>New build</span></label><label class="chip2"><input type="radio" name="kind" value="Renovation" data-say="a renovation"><span>Renovation</span></label><label class="chip2"><input type="radio" name="kind" value="Refit" data-say="a refit"><span>Refit</span></label></div>
+          <p class="err" id="err-kind" hidden></p>
+          <p class="step__sub" id="lab-help">I need</p>
+          <div class="chips" role="radiogroup" aria-labelledby="lab-help" data-group="help" data-need="Pick what you need from me."><label class="chip2"><input type="radio" name="help" value="Design only" data-say="design only"><span>Design only</span></label><label class="chip2"><input type="radio" name="help" value="Design and site work" data-say="design and site work"><span>Design and site work</span></label><label class="chip2"><input type="radio" name="help" value="Not sure yet" data-say="help deciding"><span>Not sure yet</span></label></div>
+          <p class="err" id="err-help" hidden></p>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <legend><span class="label">Step 3 of 4</span><span class="step__q" tabindex="-1">A few details, if you have them.</span></legend>
+          <p class="step__sub" id="lab-start">I’d like to start</p>
+          <div class="chips" role="radiogroup" aria-labelledby="lab-start" data-group="start"><label class="chip2"><input type="radio" name="start" value="Within a month" data-say="within a month"><span>Within a month</span></label><label class="chip2"><input type="radio" name="start" value="In one to three months" data-say="in one to three months"><span>In one to three months</span></label><label class="chip2"><input type="radio" name="start" value="Later this year" data-say="later this year"><span>Later this year</span></label><label class="chip2"><input type="radio" name="start" value="No date yet" data-say="when the time is right"><span>No date yet</span></label></div>
+          <div class="field">
+            <label for="f-size">Rough size <small>optional</small></label>
+            <input id="f-size" name="size" type="text" autocomplete="off" maxlength="80" placeholder="Three bedrooms, or the floor area">
+            <i class="field__line" aria-hidden="true"></i>
+          </div>
+          <div class="field">
+            <label for="f-msg">Anything else about the space <small>optional</small></label>
+            <textarea id="f-msg" name="message" rows="3" maxlength="1200" placeholder="What it is now, and what you want it to be"></textarea>
+            <i class="field__line" aria-hidden="true"></i>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <legend><span class="label">Step 4 of 4</span><span class="step__q" tabindex="-1">Where do I reply?</span></legend>
+          <div class="field" data-field>
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name">
+            <i class="field__line" aria-hidden="true"></i><span class="field__ok" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg></span>
+            <p class="err" id="err-name" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label for="f-mail">Email</label>
+            <input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required aria-describedby="err-mail">
+            <i class="field__line" aria-hidden="true"></i><span class="field__ok" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg></span>
+            <p class="err" id="err-mail" hidden></p>
+          </div>
+          <div class="field" data-field>
+            <label for="f-tel">Phone or WhatsApp <small>optional</small></label>
+            <input id="f-tel" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="err-tel">
+            <i class="field__line" aria-hidden="true"></i><span class="field__ok" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg></span>
+            <p class="err" id="err-tel" hidden></p>
+          </div>
+        </fieldset>
+        <!-- Honeypot: people never see or reach this; a bot that ticks it is dropped. -->
+        <div class="hp" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+      </div>
+      <p class="enq__fail" role="alert" hidden></p>
+      <div class="enq__nav">
+        <button class="enq__back" type="button" hidden><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg><span>Back</span></button>
+        <p class="enq__hint" aria-hidden="true"><kbd>Enter</kbd> carries on</p>
+        <button class="btn enq__next" type="submit"><span class="btn__t">Next</span><span class="btn__i"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></button>
+      </div>
+
+      <div class="enq__done" data-done hidden>
+        <span class="done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8"/></svg><span class="done__burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <h3 class="done__h" tabindex="-1">Sent.</h3>
+        <p class="done__p" data-done-text></p>
+        <p class="done__demo" data-done-demo hidden>This is a demonstration site, so nothing was sent anywhere.</p>
+        <button class="go enq__again" type="button"><span>Start another brief</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+      </div>
+    </form>
+
+    <!-- Shown only when scripts are off: the form needs them. -->
+    <div class="contact__plain blk blk--stage">
+      <p>Write to me, with a few lines about the space. I’m based in New Delhi.</p>
+      <a class="btn" href="mailto:hello@studio-ardh.example"><span class="btn__t">Email the studio</span><span class="btn__i"><svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot blk blk--ink">
+  <div class="foot__name"><b>Studio Ardh</b><span>Tara Bhasin · Interior designer · New Delhi</span></div>
+  <div>
+    <nav class="foot__nav" aria-label="Footer">
+      <a href="index.html#work">Work</a><a href="index.html#services">Services</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="mailto:hello@studio-ardh.example">hello@studio-ardh.example</a>
+    </nav>
+    <p class="foot__note">A demonstration site. The studio and the designer are invented; the projects are a real designer’s work, shown anonymised.</p>
+  </div>
+  <!-- Demo only: the three colourways of this theme. A client site ships with one. -->
+  <div class="foot__pal" role="group" aria-label="Colours of this demo"><span class="label">This theme in three colourways</span><button type="button" data-set-palette="a" aria-pressed="false"><i></i><span class="vh">Colours A: </span><span>Volt</span></button><button type="button" data-set-palette="b" aria-pressed="false"><i></i><span class="vh">Colours B: </span><span>Ember</span></button><button type="button" data-set-palette="c" aria-pressed="false"><i></i><span class="vh">Colours C: </span><span>Moss</span></button></div>
+  <p class="foot__mark" aria-hidden="true">Studio Ardh</p>
+</footer>
+<script src="theme.js" defer></script>
+<script src="../preview-sync.js" defer></script>
+</body>
+</html>

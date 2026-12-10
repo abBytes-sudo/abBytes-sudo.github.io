@@ -1,0 +1,23 @@
+/* Studio on the pages other than Home (copied to studio/ by themes-tools/promote.py). e.css carries the look;
+   this file only settles what those pages have and Home doesn't. */
+/* words over photographs (Work's tiles, each project's opening picture) and the drawings' 3D stage keep night tokens */
+.t-page :is(.proj,.phead,.walk-cta,.rm){--night:#101311;--paper:#f6f0e4;--lit:#f1efe9;--soft:#c9cdc6;--dim:#8d928b;--rule:rgba(241,239,233,.2);--lamp:#d9b57a;color:var(--lit);color-scheme:dark}
+.t-page :is(.proj,.phead) :is(h1,h2,.title,.lede,.label){color:var(--lit)}
+.t-page :is(.proj,.phead) .btn{background:#f1efe9;color:#101311}
+.t-page :is(.proj,.phead) .btn:hover{background:#fff}
+.t-page .phead .back{color:var(--lit)}
+
+/* Home's rounded screens: photographs sit inside the page edge with round corners */
+.t-page .proj{margin-inline:var(--edge);border-radius:var(--r);overflow:hidden;isolation:isolate}
+.t-page .proj-pair{margin-inline:var(--edge);gap:var(--edge)}
+.t-page .proj-pair .proj{margin-inline:0}
+.t-page .proj+.proj,.t-page .proj+.proj-pair,.t-page .proj-pair+.proj{margin-top:var(--edge)}
+.t-page .phead{margin:var(--edge) var(--edge) 0;border-radius:var(--r);overflow:hidden;isolation:isolate}
+
+/* "What I can do" on each project: one of Home's dark screens */
+.t-page .can{--night:#101311;--paper:#f6f0e4;--lit:#f1efe9;--soft:#aab0a8;--dim:#6b706a;--rule:rgba(241,239,233,.16);--lamp:#d9b57a;color-scheme:dark;color:var(--lit);
+  margin:var(--room) var(--edge) 0;border:0;border-radius:var(--r);background:#101311}
+.t-page .can .btn{background:#f1efe9;color:#101311}
+.t-page .can .btn.line{background:transparent;color:var(--lit)}
+/* the short note under a project's words: a paragraph, not the gallery grid that shares its class name */
+.t-page .about p.rest{display:block;padding:0;margin-top:14px;color:var(--soft)}

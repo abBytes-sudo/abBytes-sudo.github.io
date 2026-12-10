@@ -1,0 +1,126 @@
+/* The walk. Every rule is under .walk (or .walk-page for the standalone page), so it can be mounted beside site.css.
+   walk.html loads site.css first for the closing block and the footer. Colours are the site's. */
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:"Hanken";src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+.walk-page{margin:0;background:#0e0c0a;color:#f2ead9;font:400 17px/1.55 "Hanken",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.walk-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.walk{--ground:#0e0c0a;--cream:#f2ead9;--gold:#e9b566;--dim:#b4a995;position:relative;background:var(--ground);color:var(--cream);
+  font:400 17px/1.55 "Hanken",system-ui,sans-serif}
+.walk *,.walk *::before,.walk *::after{box-sizing:border-box}
+.walk a{color:inherit;text-underline-offset:.18em}
+.walk :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.walk h1,.walk h2,.walk p,.walk ol,.walk figure{margin:0;padding:0}
+.walk img{display:block;max-width:none;border:0}
+
+/* ---------- stills: no script, or reduced motion ---------- */
+.walk-stills-head{padding:36px 20px 28px;max-width:40em;display:grid;gap:12px}
+.walk-back-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.walk-stills-head h1{font:320 clamp(2.2rem,6vw,4rem)/1.04 "Fraunces",Georgia,serif;letter-spacing:-.02em}
+.walk-stills-head p{color:var(--dim)}
+.walk-stills figure{margin-bottom:clamp(28px,5vw,56px)}
+.walk-still-pic{position:relative}
+.walk .walk-still-pic img{width:100%;height:auto}
+.walk-still-pic svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.walk-still-pic circle{fill:#0e0c0a;stroke:#e9b566;stroke-width:2;vector-effect:non-scaling-stroke}
+.walk-still-pic text{fill:#f2ead9;text-anchor:middle;font-family:"Hanken",system-ui,sans-serif}
+.walk-stills figcaption{padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+.walk-stills figcaption b{font:320 1.35rem/1.3 "Fraunces",Georgia,serif}
+.walk-stills figcaption span{font:500 12px/1.5 "Hanken",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.walk .walk-stills figcaption ol{flex-basis:100%;padding:6px 0 0 1.4em;list-style:decimal;font:400 13px/1.7 "Hanken",system-ui,sans-serif;letter-spacing:.04em;color:var(--gold)}
+.walk.is-live .walk-stills,.walk-pending .walk[data-walk] .walk-stills{display:none}
+.walk-pending .walk[data-walk]{min-height:100vh}
+
+/* ---------- the stage ---------- */
+.walk-pin{position:sticky;top:0;height:100vh;height:100svh;min-height:420px;overflow:hidden;background:var(--ground);isolation:isolate}
+.walk-field{position:absolute;inset:0;z-index:0}
+.walk-text b{font-weight:400}
+.walk-map-art{transition:opacity .4s}
+.walk-map-here{transition:transform .45s}
+.walk-layer,.walk-clip,.walk-inner,.walk-scene{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+.walk-layer{display:none;overflow:hidden}
+.walk-layer.is-a{display:block;z-index:1}
+.walk-layer.is-b{display:block;z-index:2}
+.walk-clip{overflow:hidden;background:var(--ground)}
+.walk-clip.is-arch{border-radius:50% 50% 0 0/36% 36% 0 0}
+/* the window's edges are feathered while it is a window; it ends 6% outside the screen, so the feather is never left behind */
+.walk-layer.is-b .walk-clip{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+/* a tiny copy of the same picture, stretched: soft colour behind a picture that does not fill the screen */
+.walk .walk-back{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.walk .walk-photo{position:absolute;left:0;top:0;transform-origin:0 0}
+
+.walk-shade{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(14,12,10,.66),transparent 17%),linear-gradient(to top,rgba(14,12,10,.5),transparent 24%)}
+
+/* lights off: the photographs go dark, the drawing in the corner stays */
+.walk-field,.walk .walk-still-pic img{transition:filter .4s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- notes ---------- */
+.walk-notes{position:absolute;inset:0;z-index:4;pointer-events:none}
+.walk-dot,.walk-line,.walk-text{position:absolute;left:0;top:0;transform-origin:0 50%}
+.walk-dot{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(14,12,10,.7);transform-origin:50% 50%}
+.walk-line{height:1.5px;width:100px;margin-top:-.75px;background:var(--gold);box-shadow:0 0 3px rgba(0,0,0,.8)}
+.walk-text{width:max-content;max-width:17em;padding:6px 9px;background:rgba(14,12,10,.82);
+  font:400 12.5px/1.5 "Hanken",system-ui,sans-serif;letter-spacing:.07em;color:var(--cream)}
+.walk-text i{font-style:normal;visibility:hidden}
+
+/* ---------- furniture ---------- */
+.walk-head{position:absolute;z-index:6;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px 0;
+  font:500 15px/1.3 "Hanken",system-ui,sans-serif;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.walk-head a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.walk-head a:first-child{margin-right:auto}
+.walk-head a:hover{color:var(--gold)}
+.walk .walk-ticks{position:absolute;z-index:7;left:12px;right:12px;top:10px;display:flex;gap:4px;list-style:none}
+.walk-ticks li{flex:1;height:3px;background:rgba(242,234,217,.28);overflow:hidden}
+.walk-ticks li.is-gap{margin-left:9px}
+.walk-ticks i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 0}
+
+.walk-intro{position:absolute;z-index:5;right:24px;bottom:30px;max-width:min(31rem,calc(100% - 48px));text-align:right;pointer-events:none;
+  text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.walk-intro h2{font:320 clamp(2rem,4.4vw,3.6rem)/1.05 "Fraunces",Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.walk-intro p{margin-top:10px;font:500 12px/1.5 "Hanken",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+.walk-map{position:absolute;z-index:6;left:20px;bottom:20px;width:clamp(230px,23vw,340px);padding:0;margin:0;border:1px solid rgba(242,234,217,.34);
+  background:rgba(14,12,10,.93);color:inherit;font:inherit;text-align:left;display:block}
+.walk-map-sheet{position:relative;display:block;width:100%;aspect-ratio:2/1;overflow:hidden;background:#f6f0e4}
+.walk-map[hidden],.walk-map .walk-map-sheet[hidden]{display:none}
+.walk-map-art{position:absolute;left:0;top:0;transform-origin:0 0;background:#f6f0e4}
+.walk .walk-map-art img{width:100%;height:100%;mix-blend-mode:multiply}
+.walk-map-here{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--gold);
+  border:2px solid #fff;box-shadow:0 0 0 3px rgba(14,12,10,.85),0 0 14px 4px rgba(233,181,102,.9)}
+.walk-map-here[hidden]{display:none}
+.walk-map-label{display:block;padding:9px 11px 10px;border-top:1px solid rgba(242,234,217,.2)}
+.walk-map-label b{display:block;font:320 1.2rem/1.25 "Fraunces",Georgia,serif}
+.walk-map-label span{display:block;margin-top:2px;font:500 10.5px/1.6 "Hanken",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+.walk-skip{white-space:nowrap}
+.walk-again{position:absolute;z-index:6;right:24px;bottom:24px;min-height:44px;padding:0 18px;background:rgba(14,12,10,.84);color:var(--cream);
+  border:1px solid rgba(242,234,217,.5);font:500 14px/1 "Hanken",system-ui,sans-serif;cursor:pointer}
+.walk-again[hidden]{display:none}
+.walk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- phones: stories ---------- */
+.walk.is-stories .walk-pin{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.walk.is-stories .walk-head{padding:18px 14px 0;font-size:14px}
+.walk.is-stories .walk-skip{display:none}
+/* the room's name sits under the header row: shade deep enough to read it over a white wall */
+.walk.is-stories .walk-shade{background:linear-gradient(to bottom,rgba(14,12,10,.86),rgba(14,12,10,.66) 12%,transparent 26%),linear-gradient(to top,rgba(14,12,10,.5),transparent 24%)}
+.walk.is-stories .walk-ticks{left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));gap:3px}
+.walk.is-stories .walk-ticks li.is-gap{margin-left:6px}
+.walk.is-stories .walk-map{left:auto;right:12px;bottom:auto;top:72px;width:88px;height:88px;border-radius:50%;overflow:hidden;border-width:1.5px;cursor:pointer}
+.walk.is-stories .walk-map-sheet{height:100%;aspect-ratio:auto}
+.walk.is-stories .walk-map-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.walk.is-stories .walk-map.is-open{left:12px;right:12px;width:auto;height:auto;border-radius:0}
+.walk.is-stories .walk-map.is-open .walk-map-sheet{height:auto;aspect-ratio:8/5}
+.walk.is-stories .walk-map.is-open .walk-map-label{position:static;width:auto;height:auto;clip-path:none}
+.walk-place{position:absolute;z-index:5;left:14px;top:72px;max-width:calc(100% - 128px);pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.walk-place b{display:block;font:320 1.55rem/1.2 "Fraunces",Georgia,serif}
+.walk-place span{display:block;font:500 10.5px/1.7 "Hanken",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.walk:not(.is-stories) .walk-place{display:none}
+.walk.is-stories .walk-intro{right:16px;left:16px;max-width:none;bottom:calc(26px + env(safe-area-inset-bottom,0px));text-align:left}
+.walk.is-stories .walk-text{max-width:min(16em,72vw);font-size:11.5px}
+.walk.is-stories .walk-again{right:auto;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+
+@media(prefers-reduced-motion:reduce){.walk-field,.walk .walk-still-pic img{transition:none}}
