@@ -964,11 +964,11 @@
       access_key: KEY,
       subject: 'Designer site enquiry from ' + name + ': ' + th + ', ' + roomWords(m) + ', ' + estimate(),
       from_name: name + ' via the designers page',
-      name: name, email: em.value.trim()
+      name: name, whatsapp: wa.value.trim()
     };
     if (st.value.trim()) o.studio = st.value.trim();
     if (city.value.trim()) o.city = city.value.trim();
-    if (wa.value.trim()) o.whatsapp = wa.value.trim();
+    if (em.value.trim()) o.email = em.value.trim();   /* WhatsApp is required (decided 10 Dec), email optional */
     o.theme = th === THEMES.custom.name ? 'Custom theme (+₹10,000)' : th;
     o['3d rooms'] = m ? last.roomsFull.join(', ') : 'None';
     o['add-ons'] = addOns().join(', ') || 'None';
@@ -988,14 +988,17 @@
     rew.addEventListener('click', function () { redraft(true); msg.focus(); });
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (busy) return;
-      var noName = !nm.value.trim(), noMail = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
-      bad(nm, noName); bad(em, noMail);
-      if (noName || noMail) { err.textContent = noName && noMail ? 'Add your name and an email address so I can reply.' : noName ? 'Add your name so I know who to reply to.' : 'That email address does not look complete.'; err.hidden = false; (noName ? nm : em).focus(); return; }
+      var digits = wa.value.replace(/\D/g, '').length, noName = !nm.value.trim(), noWa = digits < 10 || digits > 15,
+        noMail = !!em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
+      bad(nm, noName); bad(wa, noWa); bad(em, noMail);
+      if (noName || noWa || noMail) { err.textContent = noName && noWa ? 'Add your name and your WhatsApp number so I can reply.' : noName ? 'Add your name so I know who to reply to.' :
+        noWa ? (digits ? 'That WhatsApp number looks incomplete. Add the full number, with the country code if outside India.' : 'Add your WhatsApp number so I can reply.') : 'That email address does not look complete. Fix it or leave it empty.';
+        err.hidden = false; (noName ? nm : noWa ? wa : em).focus(); return; }
       err.hidden = true; fail.hidden = true;
       var o = payload();
-      mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.message + '\n\n' + summary(o) + (o.whatsapp ? '\nWhatsApp: ' + o.whatsapp : ''));
+      mail.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(o.subject) + '&body=' + encodeURIComponent(o.message + '\n\n' + summary(o) + '\nWhatsApp: ' + o.whatsapp + (o.email ? '\nEmail: ' + o.email : ''));
       function done() {
-        f.hidden = true; ok.hidden = false; $('#ef-ok-mail').textContent = o.email; $('#ef-ok-sum').textContent = summary(o); ok.focus();
+        f.hidden = true; ok.hidden = false; $('#ef-ok-mail').textContent = 'WhatsApp ' + o.whatsapp + (o.email ? ' and ' + o.email : ''); $('#ef-ok-sum').textContent = summary(o); ok.focus();
       }
       if ($('.hp', f).checked) { done(); return; }                    // a bot ticked the hidden box: say thanks, send nothing
       busy = true; send.disabled = true; stat.textContent = 'Sending…';
