@@ -132,7 +132,7 @@
     caps: { A: [[132, 0, W, 25]], B: [[W - 25, 62, W, 92]], D: [[0, L - 36, 25, L - 12]] },
     softboxes: [[[.2, .205, .215], [40, H - 3, 40], [120, 0, 0], [0, 0, 108], [0, -1, 0]],
       [[.1, .103, .108], [72, 46, 3], [36, 0, 0], [0, 40, 0], [0, 0, 1]]],
-    view: { exposure: 1.45, balance: [1, .985, .965], start: { yaw: 54, pitch: 38 }, centre: [96, 30, 84], entry: [176, 156], look: [40, 42, 44],
+    view: { hdr: true, exposure: 1.45, balance: [1, .985, .965], start: { yaw: 54, pitch: 38 }, centre: [96, 30, 84], entry: [176, 156], look: [40, 42, 44],
       env: [96, 56, 84], rug: null, slab: L - HOBU, glows: [] }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = spec;

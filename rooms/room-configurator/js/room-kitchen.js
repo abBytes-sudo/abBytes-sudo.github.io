@@ -361,6 +361,8 @@
       [[.1, .103, .108], [3, 24, 32], [0, 0, 150], [0, 70, 0], [1, 0, 0]]
     ],
     view: {
+      hdr: true,
+      chart: [[0, 0, RUN, DEEP + 1, TOP], [ISL[0], ISL[1], ISL[2], ISL[3], TOP]],   // the worktops, lit per texel (tools/bake.js)
       finish: {
         ao: .85, lamp: .42, soft: 260, grade: [.2, 1.06], vignette: .3, tray: [35, 35, 205, 159],
         boxes: [

@@ -231,16 +231,16 @@
   var KLOOKS = [
     { id: 'warm-wood', name: 'Warm wood & brass', line: 'Fluted walnut, long brass pulls, a clad hood, brass domes, a lit tray ceiling',
       set: { base: 'walnut', wall: 'ivory', tall: 'walnut', top: 'quartzite', splash: 'match', hardware: 'brass', floor: 'ash', stools: 'boucle', pendants: 'brass' },
-      extra: { paint: '#e9e2d5', trim: '#efeae1', wood: '#8c7259', linen: '#efe9df', pot: '#b89a76', ceramic: '#efe8dc', accent: '#d8b03a', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: 1.0, dayExp: 1.1 } },
+      extra: { paint: '#e9e2d5', trim: '#efeae1', wood: '#8c7259', linen: '#efe9df', pot: '#b89a76', ceramic: '#efe8dc', accent: '#d8b03a', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: 1.0, dayExp: 1.1, upFloor: [5, '#a88d6c', '#6e5843'] } },
     { id: 'black-stone', name: 'Charcoal & stone', line: 'Handleless charcoal oak, matt graphite tall units, honed black marble, leather sling stools',
       set: { base: 'charcoal', wall: 'charcoal', tall: 'graphite', top: 'nero', splash: 'match', hardware: 'bronze', floor: 'limestone', stools: 'cognac', pendants: 'black' },
-      extra: { paint: '#d9d5cd', trim: '#e9e7e2', wood: '#5e4634', coveK: 2.2, linen: '#ebe6dc', pot: '#3a3632', ceramic: '#e3ded4', accent: '#d2ab3c', art: ['#d6d0c5', '#8c5130', '#2a2927'], exposure: 1.12, dayExp: 1.2 } },
+      extra: { paint: '#d9d5cd', trim: '#e9e7e2', wood: '#5e4634', coveK: 2.2, linen: '#ebe6dc', pot: '#3a3632', ceramic: '#e3ded4', accent: '#d2ab3c', art: ['#d6d0c5', '#8c5130', '#2a2927'], exposure: 1.12, dayExp: 1.2, upFloor: [4, '#9a9388', '#5f5a52'] } },
     { id: 'white-marble', name: 'White & marble', line: 'Shaker doors and nickel knobs, a plaster canopy, a marble ledge, opal globes, a coffered ceiling',
       set: { base: 'white', wall: 'white', tall: 'white', top: 'calacatta', splash: 'match', hardware: 'nickel', floor: 'ash', stools: 'camel', pendants: 'nickel' },
-      extra: { paint: '#f0ede7', trim: '#f4f1eb', wood: '#c4a47c', linen: '#f1ece2', pot: '#d9d2c6', ceramic: '#f1eee8', accent: '#d7b23c', art: ['#ece8e0', '#283147', '#a9a39a'], exposure: .97, dayExp: 1.08 } },
+      extra: { paint: '#f0ede7', trim: '#f4f1eb', wood: '#c4a47c', linen: '#f1ece2', pot: '#d9d2c6', ceramic: '#f1eee8', accent: '#d7b23c', art: ['#ece8e0', '#283147', '#a9a39a'], exposure: .97, dayExp: 1.08, upFloor: [4, '#c9b79c', '#93806a'] } },
     { id: 'sage-oak', name: 'Sage & earthy oak', line: 'Grooved sage doors, lit glass uppers, cane stools, rattan pendants, oak beams, zellige',
       set: { base: 'sage', wall: 'ash', tall: 'ash', top: 'limestone', splash: 'ivory', hardware: 'gold', floor: 'limestone', stools: 'oatmeal', pendants: 'white' },
-      extra: { paint: '#e8e1d3', trim: '#eee8dc', wood: '#b9a283', linen: '#eee7da', pot: '#a8653f', ceramic: '#ebe4d6', accent: '#d4ad3a', art: ['#ebe2cf', '#9b4a2a', '#5f6b55'], exposure: 1.0 } }
+      extra: { paint: '#e8e1d3', trim: '#eee8dc', wood: '#b9a283', linen: '#eee7da', pot: '#a8653f', ceramic: '#ebe4d6', accent: '#d4ad3a', art: ['#ebe2cf', '#9b4a2a', '#5f6b55'], exposure: 1.0, upFloor: [3, '#c4ae8e', '#8f7a5f'] } }
   ];
   /* the kitchen's light: how much of each baked layer by day, how far the lamps come up at night, the window */
   /* kitchens: by day a cool, bright window fill with the lamps well down; by night the lamps carry the room */
@@ -327,6 +327,8 @@
     if (night && x.coveK) out.emit.cove = out.emit.cove.map(function (v) { return v * x.coveK; });
     out.tint = L.tint;
     if (!night) { out.dayC = T.dayC; out.dayGlow = T.dayGlow; }
+    /* the floor the finishing pipeline gives the look's own floor choice (js/view.js uses it only with that pipeline on) */
+    if (x.upFloor && X.choice.floor === own.set.floor) out.upFloor = { kind: x.upFloor[0], floor: lin(x.upFloor[1]), floorB: lin(x.upFloor[2]) };
     X.parts.forEach(function (p) {
       var v = X.optOf[p.id][X.choice[p.id]][3];
       if (p.slot !== undefined) {

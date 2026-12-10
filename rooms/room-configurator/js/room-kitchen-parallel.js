@@ -157,7 +157,7 @@
     softboxes: [[[.2, .205, .215], [30, H - 3, 60], [66, 0, 0], [0, 0, 140], [0, -1, 0]],
       [[.1, .103, .108], [W - 3, 46, 128], [0, 0, 44], [0, 40, 0], [-1, 0, 0]],
       [[.08, .083, .088], [30, 46, 3], [58, 0, 0], [0, 40, 0], [0, 0, 1]]],
-    view: { exposure: 1.45, balance: [1, .985, .965], start: { yaw: -128, pitch: 40 }, centre: [63, 30, 108], entry: [64, 211], look: [62, 33, 70],
+    view: { hdr: true, exposure: 1.45, balance: [1, .985, .965], start: { yaw: -128, pitch: 40 }, centre: [63, 30, 108], entry: [64, 211], look: [62, 33, 70],
       env: [63, 56, 130], rug: null, slab: L - HOBU, glows: [] }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = spec;

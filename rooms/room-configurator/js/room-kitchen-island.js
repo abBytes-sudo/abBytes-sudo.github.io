@@ -172,7 +172,7 @@
       [[.14, .145, .152], [8, H - 3, 6], [206, 0, 0], [0, 0, 60], [0, -1, 0]],
       [[.1, .103, .108], [62, 46, 3], [32, 0, 0], [0, 40, 0], [0, 0, 1]],
       [[.1, .103, .108], [W - 96, 30, L - 3], [-72, 0, 0], [0, 58, 0], [0, 0, -1]]],
-    view: { nightLift: 1.16, exposure: 1.45, balance: [1, .985, .965], start: { yaw: -36, pitch: 40 }, centre: [132, 30, 114], entry: [46, 206], look: [210, 46, 110],
+    view: { hdr: true, nightLift: 1.16, exposure: 1.45, balance: [1, .985, .965], start: { yaw: -36, pitch: 40 }, centre: [132, 30, 114], entry: [46, 206], look: [210, 46, 110],
       env: [132, 56, 140], rug: null, slab: HOBX, glows: [] }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = spec;
