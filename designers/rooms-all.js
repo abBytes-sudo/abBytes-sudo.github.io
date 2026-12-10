@@ -108,13 +108,16 @@ window.MODELS = [
   { group: 'commercial', name: 'Office reception', line: 'Three looks: a green stone desk on a line of light, a slatted timber ribbon, a backlit glass-block wall',
     still: CL + 'img/still-reception.webp', open: CL + '#room=reception', status: 'ready',
     looks: [['Green stone', 'room=reception&look=stone'], ['Timber ribbon', 'room=reception&look=ribbon'], ['Glass block', 'room=reception&look=glassblock']] },
+  { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks: a newsroom round a fluted walnut hub, arched velvet alcoves in birch, a north-light drafting studio',
+    still: CL + 'img/still-workspace.webp', open: CL + '#room=workspace', status: 'ready',
+    looks: [['Newsroom', 'room=workspace&look=newsroom'], ['Birch & felt', 'room=workspace&look=birch'], ['Studio north-light', 'room=workspace&look=studio']] },
   { group: 'commercial', name: 'Retail store', line: 'One design: a gallery-white fashion boutique, a camel coat against a tobacco plaster screen on travertine',
     still: CL + 'img/still-retail.webp', open: CL + '#room=retail', status: 'ready' },
   { group: 'commercial', name: 'Salon', line: 'One design: a dark terrazzo wash island with oxblood chips, ivory leather loungers and clay-rose walls',
     still: CL + 'img/still-salon.webp', open: CL + '#room=salon', status: 'ready' },
   { group: 'commercial', name: 'Gym', line: 'One design: a 40 ft black steel rig under a line of light, oxblood leather pads and a bronze mirror wall',
     still: CL + 'img/still-gym.webp', open: CL + '#room=gym', status: 'ready' },
-  { group: 'commercial', name: 'Ice-cream parlour', line: 'One design: an oxblood and ivory striped tent room, a tufted velvet pole seat and a fluted brass counter',
+  { group: 'commercial', name: 'Ice-cream parlour', line: 'One design: a striped tented ceiling over ivory fluted plaster, an oxblood velvet seat round a fluted column and an arched bronze mirror',
     still: CL + 'img/still-icecream.webp', open: CL + '#room=icecream', status: 'ready' },
   { group: 'commercial', name: 'Dental clinic', line: 'One design: a 14 ft glowing aquarium in a petrol-teal wall, a fluted stone desk and an ivory curved sofa',
     still: CL + 'img/still-dental.webp', open: CL + '#room=dental', status: 'ready' },
@@ -130,8 +133,8 @@ window.MODELS = [
     still: CL + 'img/still-yoga.webp', open: CL + '#room=yoga', status: 'ready' },
   { group: 'commercial', name: 'Sneaker store', line: 'One design: a wall of lit ivory lacquer boxes with one shoe in each, a bronze rig and a leather try-on bench on dark terrazzo',
     still: CL + 'img/still-sneaker.webp', open: CL + '#room=sneaker', status: 'ready' },
-  { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks for 36 to 48 seats: newsroom, birch and felt, north-light studio', status: 'next' },
-  { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
+  { group: 'commercial', name: 'Hotel lobby', line: 'One design: a hardwood pavilion over a black reflecting pool, stepping stones to a sandstone reception, lanterns and a gallery above',
+    still: CL + 'img/still-lobby.webp', open: CL + '#room=lobby', status: 'ready' },
 ];
 
 /* Public snapshot: finished rooms only */
