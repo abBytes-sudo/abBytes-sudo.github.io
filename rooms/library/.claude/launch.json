@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "room-library-hub",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8165",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/macbook16/Personal/Cyberpunk Repo/showcases"
+      ],
+      "port": 8165,
+      "url": "http://127.0.0.1:8165"
+    }
+  ]
+}

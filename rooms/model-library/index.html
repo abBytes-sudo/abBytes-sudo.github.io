@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Room models · Living &amp; dining, bedroom, study in 3D</title>
+<meta name="description" content="Three furnished rooms in 3D: turn each one, zoom in, then step inside and walk around.">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<script src="js/embed.js"></script>
+<link rel="stylesheet" href="css/view.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="models/looks.js" defer></script>
+<script src="js/looks.js" defer></script>
+<script src="models/view.js" defer></script>
+<script src="models/plan.js" defer></script>
+<script src="js/tabs.js" defer></script>
+</head>
+<body>
+<header class="ml-top">
+  <p class="ml-mark"><b>Room models</b><span>3D</span></p>
+  <p class="ml-top-note">Drag a room to turn it</p>
+</header>
+<main id="main">
+  <section class="ml-intro">
+    <h1>Three rooms to walk through</h1>
+    <p>Each room is furnished, lit and finished in full, in four looks, by day or by night. Pick a look, turn the room, zoom in, then step inside and walk around, with a small plan to show where you stand.</p>
+  </section>
+
+  <section class="ml-panel" aria-label="Rooms">
+    <div class="ml-tabs" role="tablist" aria-label="Rooms">
+      <button type="button" role="tab" id="t-living" aria-controls="p-living" aria-selected="true"><b>Living &amp; dining</b><small>With a bar</small></button>
+      <button type="button" role="tab" id="t-bedroom" aria-controls="p-bedroom" aria-selected="false" tabindex="-1"><b>Bedroom</b><small>With wardrobes</small></button>
+      <button type="button" role="tab" id="t-study" aria-controls="p-study" aria-selected="false" tabindex="-1"><b>Study</b><small>With bookshelves</small></button>
+    </div>
+
+    <div class="ml-pane" id="p-living" role="tabpanel" aria-labelledby="t-living">
+      <div class="ml-text">
+        <h2>Living &amp; dining</h2>
+        <p>One open room: a deep L-shaped sofa round a stone table, a fluted media wall that divides the space, and a table for six on its own rug under a slatted pendant, with a bar and a walnut-battened wall beyond.</p>
+        <dl>
+          <div><dt>Size</dt><dd>28′ × 15′, 10′ ceiling</dd></div>
+          <div><dt>Palette</dt><dd>Warm stone, cream and walnut, with a rust velvet chair</dd></div>
+          <div><dt>Walls</dt><dd>Grasscloth, stone panels, walnut battens and a fluted divider</dd></div>
+          <div><dt>Lighting</dt><dd>Track lights, lit coves and a tiered alabaster chandelier</dd></div>
+        </dl>
+      </div>
+      <div class="ml-view">
+        <div class="bv" data-model="living" data-name="living and dining room"><div class="bv-box"><img class="bv-still" src="img/still-living-1400.webp" srcset="img/still-living-700.webp 700w, img/still-living-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1050" alt="A living and dining room in 3D, seen from above with the near walls cut away" decoding="async"><p class="bv-tag">3D view</p></div></div>
+      </div>
+    </div>
+
+    <div class="ml-pane" id="p-bedroom" role="tabpanel" aria-labelledby="t-bedroom" hidden>
+      <div class="ml-text">
+        <h2>Bedroom</h2>
+        <p>Cane, pale oak and soft sage, with moulded panels under a lit, fluted frieze and an arched opening through to the wardrobes.</p>
+        <dl>
+          <div><dt>Size</dt><dd>13′ × 15′, 10′ ceiling</dd></div>
+          <div><dt>Palette</dt><dd>Sage white, pale oak and cane, with brass and oat linen</dd></div>
+          <div><dt>Walls</dt><dd>Moulded panels under a fluted, lit frieze</dd></div>
+          <div><dt>Furniture</dt><dd>A cane bed, an oak chest and a walk-through wardrobe</dd></div>
+        </dl>
+      </div>
+      <div class="ml-view">
+        <div class="bv" data-model="bedroom" data-name="bedroom"><div class="bv-box"><img class="bv-still" src="img/still-bedroom-1400.webp" srcset="img/still-bedroom-700.webp 700w, img/still-bedroom-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1050" alt="A bedroom in 3D, seen from above with the near walls cut away" loading="lazy" decoding="async"><p class="bv-tag">3D view</p></div></div>
+      </div>
+    </div>
+
+    <div class="ml-pane" id="p-study" role="tabpanel" aria-labelledby="t-study" hidden>
+      <div class="ml-text">
+        <h2>Study</h2>
+        <p>Built-in shelves lit from within, a desk for two with a pair of leather tub chairs, and a linen roman blind, under a moulded tray ceiling.</p>
+        <dl>
+          <div><dt>Size</dt><dd>11′ × 12′, 10′ ceiling</dd></div>
+          <div><dt>Palette</dt><dd>Greige joinery, cream, tobacco leather and clay</dd></div>
+          <div><dt>Walls</dt><dd>Panelled, with a moulded tray ceiling</dd></div>
+          <div><dt>Furniture</dt><dd>A desk for two, tub chairs and shelves all round</dd></div>
+        </dl>
+      </div>
+      <div class="ml-view">
+        <div class="bv" data-model="study" data-name="study"><div class="bv-box"><img class="bv-still" src="img/still-study-1400.webp" srcset="img/still-study-700.webp 700w, img/still-study-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1050" alt="A study in 3D, seen from above with the near walls cut away" loading="lazy" decoding="async"><p class="bv-tag">3D view</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ml-how" aria-labelledby="ml-how-h">
+    <h2 id="ml-how-h">Getting around</h2>
+    <ul>
+      <li><b>Turn</b><span>Drag sideways. Use + and − to zoom.</span></li>
+      <li><b>Step inside</b><span>Press Step inside, then drag to look round.</span></li>
+      <li><b>Walk</b><span>Click the floor, or use the arrow keys. Click the small plan to jump there.</span></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

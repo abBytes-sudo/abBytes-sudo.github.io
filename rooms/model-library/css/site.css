@@ -1,0 +1,116 @@
+/* The page: warm stone, Archivo, deep green and brass, the rooms in one dark panel with pill tabs. */
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-100-900.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --page:#f3f1ec;--ink:#141613;--soft:#5a5f59;--rule:rgba(20,22,19,.12);
+  --green:#1d4a38;--brass:#b8894a;--screen:#101311;--lit:#f1efe9;--lit-soft:rgba(241,239,233,.66);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --edge:clamp(10px,1.6vw,24px);--pad:clamp(16px,3vw,44px);--r:22px;
+  --night:#0d100e;--lamp:#e3b874;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--page);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* the bar on top */
+.ml-top{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:0 calc(var(--edge) + 10px);max-width:1680px;margin:0 auto}
+.ml-mark{display:flex;align-items:center;gap:10px}
+.ml-mark b{font:700 17px/1.1 var(--sans);letter-spacing:-.02em}
+.ml-mark span{padding:3px 10px;border-radius:999px;background:rgba(29,74,56,.1);color:var(--green);font:600 11.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.ml-top-note{color:var(--soft);font-size:14px}
+
+/* the opening words */
+.ml-intro{max-width:1440px;margin:0 auto;padding:clamp(18px,4vw,56px) var(--pad) clamp(22px,3vw,40px)}
+.ml-intro h1{max-width:16ch;font:700 clamp(34px,5.6vw,72px)/1 var(--sans);letter-spacing:-.035em}
+.ml-intro p{max-width:56ch;margin-top:clamp(14px,1.6vw,22px);color:var(--soft);font-size:clamp(16px,1.3vw,18.5px)}
+
+/* the dark panel */
+.ml-panel{width:calc(100% - var(--edge)*2);max-width:1440px;margin:0 auto;border-radius:var(--r);background:var(--screen);color:var(--lit);box-shadow:0 40px 90px -60px rgba(16,19,17,.9);overflow:hidden}
+.ml-tabs{position:relative;display:flex;gap:4px;margin:clamp(12px,1.6vw,20px);padding:5px;border-radius:999px;background:rgba(241,239,233,.07);box-shadow:inset 0 0 0 1px rgba(241,239,233,.1);overflow-x:auto;scrollbar-width:none}
+.ml-tabs::-webkit-scrollbar{display:none}
+.ml-tabs button{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;padding:10px 22px;border:0;border-radius:999px;background:transparent;color:rgba(241,239,233,.72);cursor:pointer;transition:background .35s,color .35s}
+.ml-tabs b{font:600 15.5px/1.2 var(--sans);letter-spacing:-.01em}
+.ml-tabs small{font-size:12.5px;line-height:1.2;color:rgba(241,239,233,.5);transition:color .35s}
+.ml-tabs button:hover{color:#fff}
+.ml-tabs button[aria-selected="true"]{background:var(--lit);color:var(--screen)}
+.ml-tabs button[aria-selected="true"] small{color:var(--soft)}
+.ml-tabs button:focus-visible{outline:2px solid var(--lit);outline-offset:2px}
+
+.ml-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(8px,1.6vw,20px) var(--pad) clamp(24px,3.4vw,52px)}
+.ml-pane[hidden]{display:none}
+.ml-pane.in{animation:ml-in .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes ml-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ml-text h2{font:700 clamp(28px,3.2vw,44px)/1.05 var(--sans);letter-spacing:-.03em}
+.ml-text p{margin-top:14px;max-width:44ch;color:var(--lit-soft);font-size:clamp(15.5px,1.15vw,17px)}
+.ml-text dl{margin-top:clamp(18px,2.4vw,30px);border-top:1px solid rgba(241,239,233,.14)}
+.ml-text dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid rgba(241,239,233,.14);font-size:15px}
+.ml-text dt{color:rgba(241,239,233,.56)}
+.ml-view{min-width:0}
+.ml-view .bv{border-radius:14px;overflow:hidden}
+
+/* how to get around */
+.ml-how{max-width:1440px;margin:0 auto;padding:clamp(28px,4vw,60px) var(--pad) clamp(40px,6vw,90px)}
+.ml-how h2{font:700 clamp(20px,1.8vw,24px)/1.2 var(--sans);letter-spacing:-.02em}
+.ml-how ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--edge);margin-top:18px}
+.ml-how li{display:grid;gap:4px;padding:18px 20px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,22,19,.06)}
+.ml-how b{font-weight:600}
+.ml-how span{color:var(--soft);font-size:15px}
+
+@media (max-width:900px){
+  .ml-pane{grid-template-columns:minmax(0,1fr)}
+  .ml-view{order:-1;margin-inline:calc(var(--pad)*-1 + 6px)}
+  .ml-how ul{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .ml-top-note{display:none}
+  .ml-tabs button{padding:8px 12px}
+  .ml-tabs small{display:none}
+  .ml-text dl div{grid-template-columns:6.5em minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ml-pane.in{animation:none}
+  .ml-tabs button,.ml-tabs small{transition:none}
+}
+
+/* embed mode (js/embed.js): only the chosen room's 3D view, filling the frame, nothing to scroll */
+html.embed,html.embed body{height:100%;margin:0;overflow:hidden;background:var(--night)}
+html.embed .ml-top,html.embed .ml-intro,html.embed .ml-how,html.embed .ml-tabs,html.embed .ml-text{display:none}
+html.embed main,html.embed .ml-panel{height:100%}
+html.embed .ml-panel{width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none;background:var(--night)}
+html.embed .ml-pane{display:block;height:100%;padding:0;animation:none}
+html.embed .ml-pane[hidden]{display:none}
+html.embed .ml-view{height:100%;margin:0}
+html.embed .ml-view .bv{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+
+/* ---- looks: four whole-room schemes and a day / night switch, under each room's notes ---- */
+.lk{margin-top:clamp(18px,2.2vw,28px)}
+.lk-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px;max-width:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,239,233,.56)}
+.lk-h em{font-style:normal;letter-spacing:0;text-transform:none;font-size:14.5px;color:var(--lit)}
+.lk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lk-b{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid rgba(241,239,233,.22);border-radius:12px;background:rgba(241,239,233,.04);color:var(--lit);font:500 14.5px/1.2 var(--sans);text-align:left;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lk-b b{font-weight:500;min-width:0}
+.lk-b:hover{border-color:rgba(241,239,233,.6)}
+.lk-b[aria-pressed=true]{background:var(--lit);border-color:var(--lit);color:#14120f}
+.lk-sw{display:inline-flex;flex:none}
+.lk-sw i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(20,18,15,.55),0 0 0 2.5px rgba(241,239,233,.28)}
+.lk-sw i+i{margin-left:-6px}
+.lk-cols{margin-top:14px}
+.lk-cols[hidden]{display:none}
+.lk-h2{margin:0 0 8px;max-width:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,239,233,.56)}
+.lk-crow{display:flex;flex-wrap:wrap;gap:6px}
+.lk-cb{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px 6px 8px;border:1px solid rgba(241,239,233,.2);border-radius:99px;background:none;color:var(--lit);font:500 13.5px/1.1 var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.lk-cb b{font-weight:500}
+.lk-cb:hover{border-color:rgba(241,239,233,.6)}
+.lk-cb[aria-pressed=true]{background:var(--lit);border-color:var(--lit);color:#14120f}
+.lk-cb:focus-visible{outline:2px solid #f2c66b;outline-offset:2px}
+.lk-time{display:inline-flex;margin-top:12px;padding:3px;border-radius:99px;background:rgba(241,239,233,.08);border:1px solid rgba(241,239,233,.16)}
+.lk-tb{min-width:72px;min-height:36px;padding:6px 16px;border:0;border-radius:99px;background:none;color:var(--lit-soft);font:500 14px/1 var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.lk-tb[aria-pressed=true]{background:var(--lit);color:#14120f}
+.lk-b:focus-visible,.lk-tb:focus-visible{outline:2px solid #f2c66b;outline-offset:2px}
+@media (max-width:420px){.lk-b{padding:8px 10px;font-size:13.5px}.lk-sw i{width:15px;height:15px}}

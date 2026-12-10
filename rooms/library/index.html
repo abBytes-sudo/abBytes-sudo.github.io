@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D room library</title>
+<link rel="stylesheet" href="library.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>3D room library</h1>
+    <p>Every room model in one place. Click a room to turn it, step inside and try its looks.</p>
+  </div>
+  <p class="count" id="count"></p>
+</header>
+
+<main id="groups"></main>
+
+<div class="viewer" id="viewer" hidden>
+  <div class="bar">
+    <strong id="v-name"></strong>
+    <div class="looks" id="v-looks"></div>
+    <a class="btn" id="v-tab" href="#" target="_blank" rel="noopener">Open in a new tab</a>
+    <button class="btn close" id="v-close" type="button" aria-label="Close">Close</button>
+  </div>
+  <iframe id="v-frame" title="3D room" allow="fullscreen"></iframe>
+</div>
+
+<script src="models.js?v=2"></script>
+<script src="library.js?v=3"></script>
+</body>
+</html>

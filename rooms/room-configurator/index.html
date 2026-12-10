@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Room configurator · Try finishes on a 3D room</title>
+<meta name="description" content="Turn a 3D living room, bedroom or kitchen, step inside, and try whole-room looks or one finish at a time.">
+<meta name="theme-color" content="#f3f1ec">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-100-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/view.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/embed.js"></script>
+<script src="js/kit.js" defer></script>
+<script src="js/forms.js" defer></script>
+<script src="js/room-living.js" defer></script>
+<script src="js/room-bedroom.js" defer></script>
+<script src="js/kitchen-kit.js" defer></script>
+<script src="js/room-kitchen.js" defer></script>
+<script src="js/room-kitchen-parallel.js" defer></script>
+<script src="js/room-kitchen-l.js" defer></script>
+<script src="js/room-kitchen-island.js" defer></script>
+<script src="js/view.js" defer></script>
+<script src="js/configurator.js" defer></script>
+<script src="js/plans.js" defer></script>
+<script src="js/plan.js" defer></script>
+</head>
+<body class="cf">
+<a class="cf-skip" href="#cf-controls">Skip to the finishes</a>
+<header class="cf-top">
+  <p class="cf-mark"><b>Room configurator</b></p>
+  <p class="cf-top-note">Drag the room to turn it</p>
+</header>
+<main class="cf-main" id="main">
+  <section class="cf-stage" data-cf-stage aria-label="The room in 3D">
+    <div class="cf-rooms" data-cf-rooms aria-label="Room"></div>
+    <div class="cf-layouts" data-cf-layouts hidden></div>
+    <div class="cf-screen">
+      <div class="bv" data-room-view data-room="living" data-light="light/living.webp"><div class="bv-box"><img class="bv-still" src="img/still-living.webp" width="1400" height="1050" alt="A living room in 3D, seen from above with the near walls cut away" decoding="async"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="bedroom" data-light="light/bedroom.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-bedroom.webp" width="1400" height="1050" alt="A bedroom in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen" data-light="light/kitchen.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen.webp" width="1400" height="1050" alt="A kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-parallel" data-light="light/kitchen-parallel.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-parallel.webp" width="1400" height="1050" alt="A parallel kitchen with a utility in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-l" data-light="light/kitchen-l.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-l.webp" width="1400" height="1050" alt="An L-shaped kitchen with a breakfast counter in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+      <div class="bv" data-room-view data-room="kitchen-island" data-light="light/kitchen-island.webp" hidden><div class="bv-box"><img class="bv-still" src="img/still-kitchen-island.webp" width="1400" height="1050" alt="An island kitchen with a wet kitchen in 3D, seen from above with the near walls cut away" decoding="async" loading="lazy"><p class="bv-tag">3D view</p></div></div>
+    </div>
+    <div class="cf-now">
+      <p class="cf-now-t"><span>Now showing</span> <b data-cf-now>Warm marble &amp; brass</b></p>
+      <div class="cf-now-b">
+        <button type="button" class="cf-pill" data-cf-copy><span>Copy link</span></button>
+        <button type="button" class="cf-pill cf-ghost" data-cf-reset>Reset</button>
+      </div>
+    </div>
+    <p class="cf-no3d" data-cf-no3d hidden>This browser cannot show the 3D view, so the picture stays as it is. The looks below still change the link you can share.</p>
+  </section>
+
+  <section class="cf-panel" id="cf-controls" aria-labelledby="cf-h" data-cf-controls>
+    <div class="cf-intro">
+      <h1 id="cf-h">Try finishes on a 3D room</h1>
+      <p>Pick a look and the whole room changes, or change one part at a time. Turn the room, zoom in, or step inside and walk around.</p>
+    </div>
+    <div class="cf-block">
+      <h2 id="cf-looks-h">Looks</h2>
+      <div class="cf-looks" data-cf-looks aria-labelledby="cf-looks-h"></div>
+    </div>
+    <div class="cf-block">
+      <h2 id="cf-parts-h">Part by part</h2>
+      <div class="cf-parts" data-cf-parts></div>
+    </div>
+    <p class="cf-small">Three made-up rooms, modelled for this page. The light is worked out ahead of time for pale finishes, so very dark ones are an approximation, and colours are on-screen impressions, not paint or fabric matches.</p>
+  </section>
+</main>
+<footer class="cf-foot"><p>Designed and built by Abhishek, web designer, New Delhi. Plain HTML, CSS and WebGL, made by hand.</p></footer>
+<p class="cf-say" data-cf-say aria-live="polite"></p>
+</body>
+</html>
