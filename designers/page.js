@@ -31,7 +31,7 @@
     { name: 'Master bathroom', status: 'building' }, { name: 'Dining room', status: 'next' }, { name: 'Home office', status: 'next' }, { name: 'Kids’ room', status: 'next' }
   ];
   /* Larger pictures kept with this page for the rooms it knows; any new room uses the library's own picture. */
-  var LOCAL = { 'Living room, seven looks': AB + 'img/r-living.webp', 'Living & dining with bar': AB + 'img/r-living-dining.webp', 'Bedroom, seven looks': AB + 'img/r-bedroom.webp', 'Bedroom with panelled walls': AB + 'img/r-bedroom-panelled.webp', 'Island kitchen with breakfast table': AB + 'img/r-kitchen.webp', 'Study': AB + 'img/r-study.webp' };
+  var LOCAL = { 'Living room, seven looks': AB + 'img/r-living.webp?v=16', 'Living & dining with bar': AB + 'img/r-living-dining.webp?v=16', 'Bedroom, seven looks': AB + 'img/r-bedroom.webp?v=16', 'Bedroom with panelled walls': AB + 'img/r-bedroom-panelled.webp?v=16', 'Island kitchen with breakfast table': AB + 'img/r-kitchen.webp?v=16', 'Study': AB + 'img/r-study.webp?v=16' };
   var SHORT = { 'Living room, seven looks': 'Living room', 'Living & dining with bar': 'Living & dining', 'Bedroom, seven looks': 'Bedroom', 'Bedroom with panelled walls': 'Panelled bedroom', 'Island kitchen with breakfast table': 'Island kitchen', 'Study': 'Study', 'Parallel kitchen with utility': 'Parallel kitchen', 'L-shaped kitchen with breakfast counter': 'L-shaped kitchen', 'Large island kitchen, wet and dry': 'Large island kitchen', 'Dining room for six': 'Dining room', 'Master bathroom': 'Master bathroom', 'Home office': 'Home office', 'Kids’ room': 'Kids’ room', 'Pooja room': 'Pooja room', 'Walk-in wardrobe': 'Walk-in wardrobe', 'Balcony sit-out': 'Balcony sit-out' };
   var GROUPS_FALLBACK = [{ id: 'living', name: 'Living rooms' }, { id: 'bedroom', name: 'Bedrooms' }, { id: 'kitchen', name: 'Kitchens' }, { id: 'more', name: 'Other rooms' }];
   var SWATCH = { 'marble-brass': ['#e6dccb', '#b9893d'], 'walnut': ['#6a4a35', '#c9bfae'], 'ivory-classic': ['#efe6d6', '#7a2e2e'], 'jaipur': ['#0f5c66', '#d2a544'], 'japandi': ['#e4dccb', '#a9a58b'], 'monochrome': ['#26262a', '#efeee9'], 'terracotta': ['#bd6a48', '#decbab'] };
@@ -79,7 +79,7 @@
   }
   function lookNames(r) { return selOf(r).map(function (k) { return r.lookList[k][0]; }); }
   var CALM = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var LITE = CALM || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+  var LITE = CALM || d.documentElement.classList.contains('lite') || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   var wide = function () { return w.innerWidth > 980; };
   /* Two colours for a look's dot, read from the words in its name. */
   var TINT = { marble: '#e6dccb', brass: '#b9893d', walnut: '#6a4a35', ivory: '#efe6d6', oak: '#c8a97a', sage: '#9aa58a', black: '#26262a', graphite: '#3a3d42', charcoal: '#33343a', onyx: '#1d1b1e', ink: '#1c2233', midnight: '#1b2238', stone: '#b8b2a6', white: '#f1efea', teak: '#a8743f', cane: '#d9b98a', navy: '#1f2d4a', forest: '#26473a', cognac: '#9a5a2c', leather: '#7a4a2a', tan: '#c79a6a', blush: '#e3b8b0', linen: '#e6dfd0', limewash: '#dcd6c8', bronze: '#8a6a3a', terracotta: '#bd6a48', jaipur: '#0f5c66', japandi: '#e4dccb', monochrome: '#26262a', statuario: '#f1efea', zellige: '#7fa08a', greige: '#b9b0a2', pale: '#e0d2b8', spa: '#5f6a6a', classic: '#7a2e2e', modern: '#c9bfae', wood: '#8a5a3a', jewel: '#d2a544', soft: '#a9a58b', luxe: '#efeee9', sand: '#decbab', earthy: '#b08a5a', warm: '#c9a25a' };
@@ -119,8 +119,12 @@
      The public copy of this page also carries the full list (window.MODELS_ALL, made by site-src/build-designers.sh):
      its statuses win, and a room the public library does not serve yet is listed as being finished instead of shown. */
   function rooms() {
-    var src = w.MODELS && w.MODELS.length ? w.MODELS : FALLBACK;
-    state.lib = !!(w.MODELS && w.MODELS.length);
+    /* Until the live list answers, the copy baked into the public page (MODELS_ALL) stands in for it, so the first screen
+       already shows the library's own pictures (no second picture swapped in a moment later, nothing fetched twice).
+       If the library cannot be reached, the built-in list and the pictures kept with this page take over. */
+    var lib = w.MODELS && w.MODELS.length ? w.MODELS : LIB && !state.libFail && w.MODELS_ALL && w.MODELS_ALL.length ? w.MODELS_ALL : null;
+    var src = lib || FALLBACK;
+    state.lib = !!lib;
     state.away = [];
     if (state.lib && w.MODELS_ALL && w.MODELS_ALL.length) {
       var here = {}; src.forEach(function (m) { here[m.name] = m; });
@@ -299,7 +303,7 @@
     var r = byName(name); if (!r) return;
     state.stage = name;
     var k = state.lk[name] || 0;
-    $$('[data-stage-img]').forEach(function (i) { i.src = r.lookList.length ? lookStill(r, k) : r.big; i.setAttribute('data-fb', r.pic); i.alt = r.name + ', shown from above'; });
+    $$('[data-stage-img]').forEach(function (i) { var s = r.lookList.length ? lookStill(r, k) : r.big; if (i.src !== s) i.src = s; i.setAttribute('data-fb', r.pic); i.alt = r.name + ', shown from above'; });
     $$('[data-stage-name]').forEach(function (e) { e.textContent = r.short; });
     $$('[data-stage-line]').forEach(function (e) { e.textContent = r.one ? 'One look now · more looks coming' : r.looks ? r.looks + ' looks, day and night' : r.line; });
     $$('[data-stage]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-stage') === name ? 'true' : 'false'); });
@@ -919,6 +923,9 @@
   /* The black hole: behind the hero room and behind the final call. Each runs only while on screen. */
   (function () {
     if (!w.BH) return;
+    var idle = function () { if ('requestIdleCallback' in w) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 300); };
+    if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle, { once: true });   /* never competes with the first screen */
+    function go() {
     var hero = $('[data-bh="hero"]'), fin = $('[data-bh="final"]');
     if (hero) w.BH.mount(hero, { dist: 33, lift: 6.5, roll: -.22, fov: 44, scale: w.innerWidth < 760 ? .3 : .42, steps: w.innerWidth < 760 ? 90 : 140 });
     if (fin) {
@@ -930,6 +937,7 @@
       };
       place(); var rt; w.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(place, 160); });
       if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
+    }
     }
   })();
 
@@ -1032,11 +1040,31 @@
   render();
   setTheme(state.theme);
   booted = true;
-  if (LIB && !(w.MODELS && w.MODELS.length)) {
+  if (LIB && !(w.MODELS && w.MODELS.length)) w.MODELS_ALL && w.MODELS_ALL.length ? afterLoad(liveList) : liveList();
+  function afterLoad(fn) { if (d.readyState === 'complete') setTimeout(fn, 0); else w.addEventListener('load', fn, { once: true }); }
+  /* The live room list. Where the page carries the baked list, that list already drew the page, so the live one is only
+     fetched once the page has loaded, to refresh it (a room withdrawn since the build disappears then). */
+  function liveList() {
     var sc = d.createElement('script');
     sc.src = LIB + 'library/models.js';
     sc.onload = function () { if (w.MODELS && w.MODELS.length) render(); };
-    sc.onerror = function () { VW.libFail = true; if (VW.open && VW.pending) vwLoading('The 3D rooms could not load', 'Check your connection and try again in a moment.'); };
+    sc.onerror = function () { VW.libFail = true; if (!state.libFail) { state.libFail = true; render(); } if (VW.open && VW.pending) vwLoading('The 3D rooms could not load', 'Check your connection and try again in a moment.'); };
     d.head.appendChild(sc);
   }
+
+  /* Pictures below the first screen are sent without their address (data-lsrc, data-lsrcset) and get it once the page has
+     loaded, or at the first scroll, tap or key, so they never compete with the first screen. They still load lazily. */
+  (function () {
+    var done = false;
+    function go() {
+      if (done) return; done = true;
+      $$('img[data-lsrc]').forEach(function (i) {
+        var ss = i.getAttribute('data-lsrcset'); if (ss) { i.setAttribute('srcset', ss); i.removeAttribute('data-lsrcset'); }
+        i.src = i.getAttribute('data-lsrc'); i.removeAttribute('data-lsrc');
+      });
+    }
+    if (location.hash.length > 1) { go(); return; }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (t) { w.addEventListener(t, go, { once: true, passive: true }); });
+    afterLoad(function () { setTimeout(go, 200); });
+  })();
 })();

@@ -5,7 +5,7 @@
   var d = document, root = d.documentElement, w = window;
   w.FX = true;
   var CALM = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var LOW = !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+  var LOW = root.classList.contains('lite') || !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   var FINE = !!(w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches);
   function $$(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
 
@@ -123,6 +123,8 @@
     w.addEventListener('pointermove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
     d.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
   }
-  d.addEventListener('visibilitychange', function () { go(true); });
-  go(true);
+  /* the sky is drawn once now and starts moving once the page has loaded and the browser is idle */
+  var idle = function () { d.addEventListener('visibilitychange', function () { go(true); }); go(true); };
+  var later = function () { if ('requestIdleCallback' in w) requestIdleCallback(idle, { timeout: 1500 }); else setTimeout(idle, 300); };
+  if (d.readyState === 'complete') later(); else w.addEventListener('load', later, { once: true });
 })();

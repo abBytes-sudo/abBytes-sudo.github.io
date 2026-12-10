@@ -13,6 +13,7 @@
   var CALM = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var LOW = !!(navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2);
   var PHONE = w.innerWidth < 760;
+  var LITE = d.documentElement.classList.contains('lite');   /* low-end or data-saving device (set in the page head): no WebGL at all */
 
   var FS = 'precision highp float;uniform vec2 R,S;uniform float T,F,K,Q;uniform vec3 C,BX,BY,BZ;' +
     'float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
@@ -34,7 +35,7 @@
   function mount(cv, o) {
     o = o || {};
     var gl = null;
-    try { gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); } catch (e) { gl = null; }
+    try { if (!LITE) gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power', preserveDrawingBuffer: false }); } catch (e) { gl = null; }
     var api = { ok: false, draw: function () {}, fall: function () { return Promise.resolve(); }, hover: function () {}, stop: function () {}, start: function () {}, set: function () {} };
     if (!gl) { cv.hidden = true; return api; }
     function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
