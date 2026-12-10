@@ -131,7 +131,8 @@ window.MODELS = [
     still: CL + 'img/still-yoga.webp', open: CL + '#room=yoga', status: 'ready' },
   { group: 'commercial', name: 'Sneaker store', line: 'One design: a wall of lit ivory lacquer boxes with one shoe in each, a bronze rig and a leather try-on bench on dark terrazzo',
     still: CL + 'img/still-sneaker.webp', open: CL + '#room=sneaker', status: 'ready' },
-  { group: 'commercial', name: 'Hotel lobby', line: 'A timber pavilion over a reflecting pool, in a double-height hall', status: 'next' },
+  { group: 'commercial', name: 'Hotel lobby', line: 'One design: a hardwood pavilion over a black reflecting pool, stepping stones to a sandstone reception, lanterns and a gallery above',
+    still: CL + 'img/still-lobby.webp', open: CL + '#room=lobby', status: 'ready' },
 ];
 
 /* Public snapshot: finished rooms only */
