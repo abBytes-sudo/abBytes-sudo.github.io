@@ -114,7 +114,7 @@ window.MODELS = [
     looks: [['Newsroom', 'room=workspace&look=newsroom'], ['Birch & felt', 'room=workspace&look=birch'], ['Studio north-light', 'room=workspace&look=studio']] },
   { group: 'commercial', name: 'Retail store', line: 'One design: a gallery-white fashion boutique, a camel coat against a tobacco plaster screen on travertine',
     still: CL + 'img/still-retail.webp', open: CL + '#room=retail', status: 'ready' },
-  { group: 'commercial', name: 'Salon', line: 'One design: a dark terrazzo wash island with oxblood chips, ivory leather loungers and clay-rose walls',
+  { group: 'commercial', name: 'Salon', line: 'One design: oxblood fluted walls, a terrazzo wash island floating on light, velvet wash chairs and a backlit onyx mirror',
     still: CL + 'img/still-salon.webp', open: CL + '#room=salon', status: 'ready' },
   { group: 'commercial', name: 'Gym', line: 'One design: a 40 ft black steel rig under a line of light, oxblood leather pads and a bronze mirror wall',
     still: CL + 'img/still-gym.webp', open: CL + '#room=gym', status: 'ready' },

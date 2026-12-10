@@ -1,14 +1,16 @@
 /* The salon (18 ft by 36 ft, 10 ft 6 in ceiling, six styling chairs): one finished design, "Terrazzo splash".
-   Clay-rose limewash walls, a warm stone floor, walnut joinery, bronze throughout. The south wall has the glazed
-   entry door and a window: a cream bouclé sofa under the window on the left, a pill-shaped walnut reception desk
-   on the right with lit retail shelves behind it. Down the west wall, six styling stations at 4 ft 6 in centres:
+   Chocolate lime plaster walls, fluted floor to ceiling in the wash bay and between the back doors, travertine
+   casings and ceiling, a honed travertine floor, walnut joinery, bronze and brass throughout. The south wall has the
+   glazed entry door and a window: an oat bouclé sofa under the window on the left, a pill-shaped walnut reception
+   desk on the right with lit retail shelves behind it. Down the west wall, six styling stations at 4 ft 6 in centres:
    a bronze-framed pill mirror lit round its edge, a terrazzo shelf with a power and tool slot, a footrest and a
-   ivory leather chair on a bronze base. Down the east wall, past the desk: two oxblood velvet pedicure seats with
-   foot basins, the oxblood lacquer colour bar (tubes on show over a mixing counter, kept low so the island is seen
-   from the door), and in a calmer bay under a pill-shaped raft the hero: a three-basin wash island cast as one
-   block of dark large-chip terrazzo (oxblood, cream and black chips), standing clear of the wall on a line of
-   light, with three leather wash chairs and one large artwork over it. At the north end the treatment room door,
-   the staff door, and a towel and store niche. A 5 ft aisle runs clear down the middle under alabaster capsules.
+   cognac leather chair on a bronze base. Down the east wall, past the desk: two oxblood velvet pedicure seats with
+   foot basins, the oxblood lacquer colour bar (kept low so the island is seen from the door), and in the fluted bay
+   under a pill-shaped raft the hero: a three-basin wash island cast as one block of cream terrazzo with oxblood,
+   black and brass chips, standing clear of the floor on a line of light, with three oxblood velvet wash loungers, a
+   pill of backlit onyx in a brass frame over it, brass sconces either side and a tall oxblood vessel of branches.
+   At the north end the treatment room door, the staff door, and a towel and store niche. A 5 ft aisle runs clear
+   down the middle under alabaster capsules.
    The island, the chairs, the sofa, the desk, the stations, the colour bar and the lamps are this room's own:
    they are built here, not in the kit.
    Built on js/kit.js, js/forms.js, js/fixtures.js, js/furniture.js and js/kit-commercial.js. After any change
@@ -146,12 +148,12 @@
         K.disc(tx, cz + 9.2, y1 + .3, .9, .4, M.brushed, 10);
         /* the chips on this cell's top, clear of the bowl */
         chips([x0, y1, R[1]], [1, 0, 0], [0, 0, 1], [0, 1, 0], x1 - x0, R[3] - R[1], {
-          r: [.8, 3.4], cover: .34, seed: 11 + i * 7,
+          r: [.35, 1.4], cover: .3, seed: 11 + i * 7,
           skip: function (u, v, r) { var dx = x0 + u - cx, dz = R[1] + v - cz; return Math.pow(Math.abs(dx) / (HX + r + .4), P) + Math.pow(Math.abs(dz) / (HZ + r + .4), P) < 1 || (u < 4.2 && Math.abs(dz) < 5.5 + r) || (u > 21 && Math.abs(dz) < 2.2 + r); }
         });
       });
       /* large chips on every face: the cut faces at the ends read as bold terrazzo up close */
-      var C = { r: [.9, 4.4], cover: .36 };
+      var C = { r: [.4, 1.8], cover: .28 };
       chips([x0, y0, z1], [1, 0, 0], [0, 1, 0], [0, 0, 1], x1 - x0, y1 - y0, Object.assign({ seed: 3 }, C));        // the south end, seen from the door
       chips([x1, y0, z0], [-1, 0, 0], [0, 1, 0], [0, 0, -1], x1 - x0, y1 - y0, Object.assign({ seed: 5 }, C));      // the north end
       chips([x0, y0, z0], [0, 0, 1], [0, 1, 0], [-1, 0, 0], z1 - z0, y1 - y0, Object.assign({ seed: 7 }, C));        // the long face to the chairs
@@ -196,7 +198,7 @@
     /* a wash chair: one white moulded shell from the neck to the foot, on a pedestal, with two arms (own frame:
        the head end at z = 0 against the island, the feet to +z) */
     function washChair() {
-      var m = M.sofa, Wd = 10.5, th = 2.6;
+      var m = M.accent, Wd = 10.5, th = 2.6;
       var P = K.spline([[0, 1.2, 33.4], [.12, 5, 31], [.34, 16.5, 19.6], [.42, 21, 18.4], [.62, 33, 18.8], [.72, 37.5, 18.4], [.9, 45, 13.6], [1, 48.5, 11.8]]);
       var crown = function (s) { var u = 2 * s - 1; return 1.2 * (1 - u * u * u * u); };
       var S = range(8), T = range(36);
@@ -325,7 +327,7 @@
     }
 
     /* ================= the walls ================= */
-    CHIPS = [M.pot, M.ceramic, M.pot, M.ceramic, M.sanitary, M.pot, M.ceramic, M.sanitary];          // oxblood, cream, black
+    CHIPS = [M.pot, M.pot, M.pot, M.black, M.black, M.brushed];                                      // oxblood, black and brass on a cream ground
     var skirt = function (u0, u1) { box(u0, 0, 0, u1, 3.6, .55, M.trim, 12, 'zy'); };
     var DET = {
       A: function () {
@@ -333,7 +335,7 @@
         flushDoor(TREAT[0], TREAT[1], 84, M.wood, true);
         flushDoor(STAFF[0], STAFF[1], 84, M.wood, true);
         rbox(STAFF[0] + 3, 3, 1.5, STAFF[1] - 3, 11, 1.75, .1, M.brushed, 30);
-        K.picture(120, 50, 164, 94, 1, M.trim, 3);
+        K.flutes(TREAT[1] + 2.6, STAFF[0] - 2.6, 3.8, H - .4, 0, { pitch: 3.2, depth: .9, gap: .2, m: M.paint });
         /* the towel and store niche: a white built-in, cupboards under, open shelves of towels */
         var u0 = NICHE[0], u1 = NICHE[1], d = 16;
         box(u0, 0, 0, u1, 88, .3, M.joinery, 12, 'z');
@@ -354,8 +356,15 @@
       },
       B: function () {
         skirt(0, L);
-        /* one large artwork over the wash island, so the bay wall is not blank */
-        K.picture(ISL[1] + 22, 54, ISL[3] - 22, 100, 0, M.brushed, 3.5);
+        /* the wash bay in fluted lime plaster, floor to ceiling, up to the colour bar */
+        K.flutes(2, CBAR[0] - 6, 3.8, H - .4, 0, { pitch: 3.2, depth: .9, gap: .2, m: M.paint });
+        /* over the island: a pill of backlit onyx in a brass frame, the room's glow */
+        var oc = (ISL[1] + ISL[3]) / 2, oy = 84, oa = 20, ob = 32;
+        pillFill(oa, ob, function (p) { return [oc + p[0], oy + p[1], 1.7]; }, M.onyx, [0, 0, 1], 56);
+        pillSide(oa + 1.3, ob + 1.3, 0, 2.3, function (p, h) { return [oc + p[0], oy + p[1], h]; }, M.brushed, 56);
+        tube(function (s) { var e = pillPt(s, oa + .65, ob + .65); return [oc + e[0], oy + e[1], 2.3]; }, .65, 72, 8, M.brushed);
+        /* brass sconces either side, at the height of a seated client's eye */
+        [ISL[1] - 14, ISL[3] + 14].forEach(function (u) { K.sconce(u, 64); });
         /* the colour bar: coral drawers, a white top, a rack of colour tubes on show, a strip of light over it */
         var u0 = CBAR[0], u1 = CBAR[1], k;
         box(u0 + .8, 0, 0, u1 - .8, 4, 21.4, M.black, 60, 'zY');
@@ -510,6 +519,8 @@
     piece('table-things', 'none');
     box(87, 20.6, 414, 95, 21.2, 425, M.feature, 12, 'y'); box(87.6, 21.2, 413.4, 95.4, 21.6, 424, M.linen, 12, 'y');
     piece('plant', 'round'); K.vase(142, 13, 0, 21, 8.5, M.stone, 0); K.leafFine = true; K.reseed(31); K.stems(142, 13, 20.5, 50, 7);
+    /* past the island's south end: a tall oxblood vessel of branches against the fluting */
+    piece('plant', 'round'); K.vase(201, 199, 0, 27, 8.4, M.pot, 1); K.reseed(47); K.stems(201, 199, 26.5, 52, 8);
     K.leafFine = false;
 
     /* ================= the ceiling, the raft over the wash bay, the lamps ================= */
@@ -539,6 +550,9 @@
     line([ISL[0] + 4, 5, ISL[3] + 4.5], [ISL[2] - 4, 5, ISL[3] + 4.5], 14);
     line([RC[0], ry + 5, RC[1] - 70], [RC[0], ry + 5, RC[1] + 70], 20);
     line([W - 10, 74, CBAR[0] + 4], [W - 10, 74, CBAR[1] - 4], 16);
+    /* the sconces either side of the island, and the onyx between them */
+    [ISL[1] - 14, ISL[3] + 14].forEach(function (z) { spot(W - 5.2, 66, z, 420, .1, .5); glow(W - 6, 64, z, 10, .3); });
+    glow(W - 3, 84, (ISL[1] + ISL[3]) / 2, 46, .05);
     [42, 57, 72, 87].forEach(function (y) { line([W - 16, y, RETAIL[0] + 4], [W - 16, y, RETAIL[1] - 4], 8); });
     ST.forEach(function (z) { foot(CHX, z, 13); foot(13, z, 6, .25); });
     BAS.forEach(function (z) { foot(ISL[0] - 25, z, 12); });
@@ -561,7 +575,7 @@
       { wall: 'A', u: TREAT, kind: 'door' }, { wall: 'A', u: STAFF, kind: 'door' }],
     skirt: {},
     through: ['sheer', 'daylight', 'frost'],
-    emit: { daylight: [2.3, 2.4, 2.6] },
+    emit: { daylight: [2.3, 2.4, 2.6], onyx: [2.4, 1.7, .9] },
     softboxes: [
       [[.4, .41, .44], [W - WIN[1], 10, L - 6], [WIN[1] - ENTRY[0], 0, 0], [0, WTOP - 10, 0], [0, 0, -1]],
       [[.1, .1, .104], [30, H - 3, 30], [W - 60, 0, 0], [0, 0, L - 60], [0, -1, 0]],
@@ -581,25 +595,25 @@
      parts below hold its finishes, one option each */
   spec.ui = {
     tab: 'Salon', title: 'Salon', single: true,
-    blurb: 'An 18 by 36 ft salon with six styling chairs, finished as one design: a three-basin wash island cast as one block of dark large-chip terrazzo with oxblood and cream chips, bronze-framed pill mirrors over terrazzo shelves, ivory leather chairs and wash loungers on bronze bases, clay-rose limewash walls under an ivory ceiling, a warm stone floor, an oxblood colour bar, velvet pedicure seats and a bouclé sofa.',
+    blurb: 'An 18 by 36 ft salon with six styling chairs, finished as one design: a three-basin wash island cast in cream terrazzo with oxblood, black and brass chips under a pill of backlit onyx, fluted chocolate lime plaster, oxblood velvet wash loungers, cognac leather styling chairs at bronze-framed pill mirrors, and a honed travertine floor.',
     strip: [['paint', 1.2], ['terrazzo', 1], ['oxblood', .8], ['seats', .8], ['floor', 1]],
     parts: [
-      { id: 'paint', name: 'Walls', note: 'Clay-rose limewash; the ceiling, the raft, the casings and the skirting ivory', opts: [['clay', 'Clay-rose limewash', ['#bd8576', '#efe7da'], { paint: '#bd8576', trim: '#efe7da' }]] },
-      { id: 'terrazzo', name: 'Terrazzo', note: 'The wash island, the mirror shelves and the desk top: large chips on a dark ground', opts: [['dark', 'Dark large-chip terrazzo', ['#2b2422', '#6d1f25'], { tile: '#2b2422', tileA: [4, [997, 997, 0, 0], '#54453f'] }]] },
+      { id: 'paint', name: 'Walls', note: 'Chocolate lime plaster, fluted floor to ceiling in the wash bay and between the back doors; the ceiling, the raft and the casings warm ivory', opts: [['chocolate', 'Chocolate lime plaster', ['#4a2b22', '#c9b393'], { paint: '#4a2b22', trim: '#c9b393' }]] },
+      { id: 'terrazzo', name: 'Terrazzo', note: 'The wash island, the mirror shelves and the desk top: oxblood, black and brass chips on a cream ground', opts: [['cream', 'Cream terrazzo, oxblood and brass', ['#d6c8b1', '#6d1f25'], { tile: '#d6c8b1', tileA: [4, [997, 997, 0, 0], '#8e7c6b'] }]] },
       { id: 'oxblood', name: 'Oxblood', note: 'Chips, the colour bar lacquer, the pedicure velvet, the towels', opts: [['oxblood', 'Oxblood', '#5e1a20', { pot: '#6d1f25', feature: '#561a1f', featureGrain: 0, accent: '#5a1a20', drape: '#5e1a20' }]] },
-      { id: 'cream', name: 'Cream', note: 'Chips, the bouclé sofa, the towels', opts: [['cream', 'Cream', '#e7dcc8', { ceramic: '#e7dcc8', fabric: '#e4d9c6', linen: '#eee5d5' }]] },
-      { id: 'floor', name: 'Floor', note: 'Warm stone in large slabs', opts: [['stone', 'Warm limestone', ['#c9b49a', '#b39c80'], { floor: '#c9b49a', floorB: '#b39c80', floorKind: 3 }]] },
-      { id: 'seats', name: 'Leather', note: 'The styling chairs, the wash loungers, the stools: ivory leather on bronze', opts: [['ivory', 'Ivory leather', '#e6dccb', { sofa: '#e6dccb', sheen: .3, gloss: .4 }]] },
+      { id: 'cream', name: 'Cream', note: 'Chips and the towels; the sofa in oat bouclé', opts: [['cream', 'Cream and oat', '#e7dcc8', { ceramic: '#e7dcc8', fabric: '#b49d80', linen: '#eee5d5' }]] },
+      { id: 'floor', name: 'Floor', note: 'Honed travertine in large slabs with a soft vein', opts: [['travertine', 'Honed travertine', ['#cdb99d', '#a0866b'], { floor: '#cdb99d', floorB: '#a0866b', floorKind: 0 }]] },
+      { id: 'seats', name: 'Leather', note: 'The styling chairs and the stools: cognac leather on bronze (the wash loungers are oxblood velvet)', opts: [['cognac', 'Cognac leather', '#5a3320', { sofa: '#5a3320', sheen: .35, gloss: .55 }]] },
       { id: 'joinery', name: 'Joinery', note: 'The desk, the shelves, the niche and the pedicure plinths', opts: [['walnut', 'Walnut', '#5b3a27', { joinery: '#5b3a27', joineryGrain: 1 }]] },
-      { id: 'wood', name: 'Doors', note: 'The treatment room and staff doors: panelled, painted a shade deeper than the walls', opts: [['clay', 'Painted clay', '#a87062', { wood: '#a87062', woodGrain: 0 }]] },
+      { id: 'wood', name: 'Doors', note: 'The treatment room and staff doors: panelled, in a chocolate lacquer a shade deeper than the walls', opts: [['chocolate', 'Chocolate lacquer', '#35201a', { wood: '#35201a', woodGrain: 0 }]] },
       { id: 'stone', name: 'Counter tops', note: 'Cream marble with a bold vein', opts: [['marble', 'Cream marble', ['#ece3d4', '#9c8269'], { stone: '#ece3d4', vein: '#9c8269' }]] },
       { id: 'fittings', name: 'Metal', note: 'Bronze: mirror frames, taps, chair bases, pulls, frames', opts: [['bronze', 'Bronze', '#8c6a3f', { metal: [.42, .3, .16], rough: 1.6, brushed: '#8c6a3f' }]] },
       { id: 'light', name: 'Lamp light', note: 'Soft white by day; warm at night', opts: [['neutral', 'Soft white', '#fff1dc', { light: 'neutral' }]] }
     ],
     looks: [
-      { id: 'terrazzo', name: 'Terrazzo splash', line: 'A three-basin wash island cast in dark large-chip terrazzo with oxblood, cream and black chips, bronze-framed pill mirrors, ivory leather, clay-rose limewash and warm stone',
-        set: { paint: 'clay', terrazzo: 'dark', oxblood: 'oxblood', cream: 'cream', floor: 'stone', seats: 'ivory', joinery: 'walnut', wood: 'clay', stone: 'marble', fittings: 'bronze', light: 'neutral' },
-        extra: { sanitary: '#121010', cane: '#c4a27a', bark: '#3b2a20', black: '#161413', art: ['#c98b78', '#5e1a20', '#e7dcc8'], glaze: .8,
+      { id: 'terrazzo', name: 'Terrazzo splash', line: 'A cream terrazzo wash island with oxblood, black and brass chips under backlit onyx, fluted chocolate lime plaster, oxblood velvet, cognac leather and honed travertine',
+        set: { paint: 'chocolate', terrazzo: 'cream', oxblood: 'oxblood', cream: 'cream', floor: 'travertine', seats: 'cognac', joinery: 'walnut', wood: 'chocolate', stone: 'marble', fittings: 'bronze', light: 'neutral' },
+        extra: { sanitary: '#121010', cane: '#c4a27a', bark: '#3b2a20', black: '#161413', onyx: '#efd8ae', art: ['#b4825f', '#5e1a20', '#e7dcc8'], glaze: .8,
           mix: [1.2, .3, .45], accentLight: 'warm',
           night: { day: .01, lamps: .85, accent: 2.3, light: 'warm', accentLight: 'warm', exposure: 1 }, exposure: 1 } }
     ]
