@@ -28,7 +28,7 @@
     var east = function (x, z) { return facing([x, 0, z], [1, 0, 0]); }, west = function (x, z) { return facing([x, 0, z], [-1, 0, 0]); };
 
     /* ---- things every style has, in its own place ---- */
-    function tv(d) { rbox(87, 41, d, 153, 78.5, d + 1.1, .18, M.black, 6); plane([87.32, 41.32, d + 1.13], [65.36, 0, 0], [0, 36.86, 0], M.screen, 8); }
+    function tv(d) { rbox(87, 41, d, 153, 78.5, d + 1.5, .3, M.black, 6); plane([87.8, 41.8, d + 1.53], [64.4, 0, 0], [0, 35.9, 0], M.screen, 8); }
     function sconces(us, y, d) { us.forEach(function (u) { within(K.frameOf([0, 0, d || 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), function () { K.sconce(u, y); }); glow(W - u, y - 4, L - 5.2 - (d || 0), 6, .16, 'C'); }); }
     function westConsole(o) {                               // the console under the mirror, against the west wall
       o = o || {};
@@ -109,7 +109,6 @@
     /* ---- warm marble and brass: a book-matched marble wall with brass inlay, picture-frame mouldings,
             a curved sofa, a fluted marble drum, brass-legged tables ---- */
     ST['marble-brass'] = {
-      plant: function () { K.tree(220, 174, 9.5, 17, 80, 7); },
       skirt: { A: [[0, 40], [200, W]], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
       rug: [56, 72, 184, 176],
       A: function () {
@@ -145,7 +144,7 @@
         piece('side', 'round'); K.pinTable(190, 170, 9, 22, M.stone, M.metal, { shelf: 8 });
         K.tableLamp(190, 170, 22, .95); glow(190, 42, 170, 12, .14);
         piece('pouf', 'round'); pouf(200, 138, 9.2, 14.8, M.accent);
-        piece('lamp', 'round'); K.coneLamp(24, 88, 60, { m: M.metal }); glow(24, 54, 88, 12, .12);
+        piece('lamp', 'round'); K.floorLamp(24, 88, 60); glow(24, 64, 88, 12, .12);
         westConsole({ topM: M.stone });
         piece('light', 'none'); K.ringLight(120, 115, H, 26, 21, 13.5); glow(120, 92, 115, 30, .07);
       },
@@ -155,7 +154,6 @@
     /* ---- walnut modern: a fluted walnut wall with lit niches, a low track-arm sofa, a walnut slab
             table, leather slung chairs ---- */
     ST.walnut = {
-      plant: function () { K.bush(220, 176, 0, 7.5, 24, 46, 26, 5, M.pot); },
       skirt: { A: [], B: [[0, 30], [146, L]], C: [], D: [[0, 10], [46, L]] },
       rug: [58, 80, 182, 170],
       A: function () {
@@ -213,7 +211,6 @@
       });
     }
     ST['ivory-classic'] = {
-      plant: function () { K.tree(220, 174, 10, 15, 72, 11); },
       cornice: DEEP,
       skirt: { A: [[0, 66], [174, W]], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
       rug: [52, 72, 188, 176],
@@ -266,7 +263,6 @@
     /* ---- jaipur jewel: cusped niches and a great cusped arch round the screen, lattice screens,
             a carved timber sofa with bolsters, an eight-sided inlaid table ---- */
     ST.jaipur = {
-      plant: function () { K.bush(219, 175, 0, 10.5, 15, 40, 38, 9, M.metal); },
       skirt: { A: [], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
       rug: [56, 74, 184, 174],
       A: function () {
@@ -317,7 +313,7 @@
         piece('side', 'round'); K.polyTable(188, 172, 9.5, 22, 6, M.wood, { inlay: [7.4], legEvery: 2 });
         K.tableLamp(188, 172, 22.05, .95); glow(188, 42, 172, 12, .14);
         piece('pouf', 'round'); pouf(200, 140, 11, 9, M.accent); pouf(200, 140, 8.6, 15, M.sofa);
-        piece('lamp', 'round'); K.lantern(22, 50, 88, 8, { stand: 0, squash: 1.25, m: M.metal }); glow(22, 50, 88, 13, .13);
+        piece('lamp', 'round'); K.floorLamp(22, 88, 60); glow(22, 64, 88, 12, .12);
         westConsole({ kind: 'chest', legs: 'turned', inlay: true });
         piece('light', 'none'); K.hexLantern(120, 115, H, 22, 7.5, 13); glow(120, 91, 115, 30, .08);
       },
@@ -327,26 +323,15 @@
     /* ---- soft japandi: quiet plaster, a slatted oak screen, a low linen sofa on a timber base,
             a round oak table, paper lanterns ---- */
     ST.japandi = {
-      plant: function () { K.tree(221, 176, 8, 19, 90, 3); },
-      skirt: { A: [], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
+      skirt: { A: [[72, W]], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
       rug: [62, 80, 178, 168],
-      /* the media wall: pale oak slats wall to wall, the screen on them, a lit shelf let into them */
       A: function () {
-        var N0 = 168, N1 = 232, Y0 = 60, Y1 = 82;
-        plane([0, 0, .3], [W, 0, 0], [0, HC, 0], M.feature, 5);
-        K.slats(0, N0 - 1.4, 0, HC, .3, { w: 1.3, gap: 1.25, depth: 2.1, m: M.feature });
-        K.slats(N0 - 1.4, N1 + 1.4, 0, Y0 - 1, .3, { w: 1.3, gap: 1.25, depth: 2.1, m: M.feature });
-        K.slats(N0 - 1.4, N1 + 1.4, Y1 + 1.4, HC, .3, { w: 1.3, gap: 1.25, depth: 2.1, m: M.feature });
-        K.slats(N1 + 1.4, W, 0, HC, .3, { w: 1.3, gap: 1.25, depth: 2.1, m: M.feature });
-        rbox(N0 - 1.4, Y0 - 1.6, .3, N1 + 1.4, Y0, 7.5, .3, M.wood, 5);
-        box(N0 - 1.4, Y1, .3, N1 + 1.4, Y1 + 1.4, 2.6, M.wood, 6);
-        box(N0 - 1.4, Y0, .3, N0, Y1, 2.6, M.wood, 6, 'z'); box(N1, Y0, .3, N1 + 1.4, Y1, 2.6, M.wood, 6, 'z');
-        plane([N0 + .5, Y1 - .05, 1.9], [N1 - N0 - 1, 0, 0], [0, 0, -1.2], M.cove, 8);
-        within(K.frameOf([0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), function () {
-          K.reseed(15); K.vase(184, 4.4, Y0, 11, 3, M.ceramic, 0); K.stems(184, 4.4, Y0 + 11, 9, 3);
-          K.bookStack(200, Y0, 4.2, 2, 9, 6, .2); K.bowl(219, 4.4, Y0, 4.4, 2.4, M.ceramic);
-        });
-        tv(2.5);
+        plane([0, 0, .3], [72, 0, 0], [0, HC, 0], M.feature, 5);
+        K.slats(0, 71, 0, HC, .3, { w: 1.3, gap: 1.25, depth: 2.1, m: M.feature });
+        box(71.4, 0, 0, 72, HC, 2.6, M.wood, 8, 'zy');
+        rbox(176, 70, 0, 230, 71.8, 9, .3, M.wood, 5);
+        within(K.frameOf([0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]), function () { K.reseed(15); K.vase(188, 4.6, 71.8, 11, 3, M.ceramic, 0); K.stems(188, 4.6, 82.8, 16, 3); K.bowl(214, 4.6, 71.8, 4.4, 2.4, M.ceramic); });
+        tv(0);
       },
       C: function () {
         rbox(60, 43, 0, 180, 44.6, 5, .3, M.wood, 5);
@@ -381,7 +366,6 @@
     /* ---- monochrome luxe: dark fluted panels, a black marble slab, slim gold lines, a low modular
             sofa with a chaise, a marble block of a table ---- */
     ST.monochrome = {
-      plant: function () { K.bush(220, 176, 0, 7, 28, 42, 22, 13, M.black); },
       skirt: { A: [], B: [[0, 30], [146, L]], C: [], D: [[0, 10], [46, L]] },
       rug: [50, 74, 190, 176],
       A: function () {
@@ -422,7 +406,6 @@
     /* ---- terracotta and sand: plaster with soft arches and arched niches, a rounded sofa, a
             travertine drum, cane chairs ---- */
     ST.terracotta = {
-      plant: function () { K.tree(220, 174, 10.5, 16, 76, 23); },
       skirt: { A: [], B: [[0, 30], [146, L]], C: [], D: [[0, 10], [46, L]] },
       rug: [58, 76, 182, 172],
       A: function () {
@@ -462,7 +445,7 @@
         piece('side', 'round'); K.drum(186, 172, 8.5, 20, M.stone, { groove: 1.2 });
         K.tableLamp(186, 172, 20, .95); glow(186, 40, 172, 12, .14);
         piece('pouf', 'round'); pouf(198, 138, 9.2, 14.8, M.accent);
-        piece('lamp', 'round'); K.globeLamp(24, 90, 0, 58, 6.2, { m: M.metal }); glow(24, 52, 90, 12, .13);
+        piece('lamp', 'round'); K.floorLamp(24, 90, 60); glow(24, 64, 90, 12, .12);
         westConsole({ kind: 'shelf', topM: M.joinery });
         piece('light', 'none'); K.domeLight(120, 115, H, 30, 15, M.shade); glow(120, 90, 115, 30, .08);
       },
@@ -485,7 +468,7 @@
     K.rug(S.rug[0], S.rug[1], S.rug[2], S.rug[3]);
     S.furnish();
     piece('plant', 'round');
-    if (S.plant) S.plant(); else K.tree(220, 174, 9.5, 17, 80, 7);
+    K.tree(220, 174, 9.5, 17, 80, 7);
 
     /* ---------------- curtains: they go with the window wall when it folds ---------------- */
     group('tallB');
@@ -493,7 +476,6 @@
     within(K.wallFrame(WALLS.B), function () {
       K.pole(8, 168, 104.4, 6.4);
       K.drape(10, 44, .4, 103.6, 6.5, .4, 6.4); K.drape(132, 166, .4, 103.6, 6.5, 1.3, 6.4);
-      group('seeB'); piece('curtain', 'none');
       surf(range(150), range(20), function (s, t) {
         var y = .6 + 103 * t;
         return [lerp(34, 142, s), y, 3.4 + .45 * Math.sin(s * 2 * PI * 26) + .15 * Math.sin(s * 2 * PI * 61)];
@@ -520,19 +502,15 @@
 
   var spec = {
     id: 'living', name: 'Living room', WALLS: WALLS, size: [W, L], H: H, Hc: HC, make: make, styles: STYLES,
-    openings: [{ wall: 'B', u: [30, 146], kind: 'window', cols: 4, y: [6, 102] }, { wall: 'D', u: [10, 46], kind: 'door' }],
+    openings: [{ wall: 'B', u: [30, 146], kind: 'window' }, { wall: 'D', u: [10, 46], kind: 'door' }],
     skirt: { A: [[0, W]], B: [[0, 30], [146, L]], C: [[0, W]], D: [[0, 10], [46, L]] },
-    tall: { tallB: 'B', tallD: 'D', seeB: 'B' },
+    tall: { tallB: 'B', tallD: 'D' },
     /* the photographer's lights: they light, but nobody sees them */
     softboxes: [
       [[.2, .205, .215], [40, H - 3, 34], [160, 0, 0], [0, 0, 124], [0, -1, 0]],
       [[.1, .103, .108], [3, 24, 20], [0, 0, 150], [0, 70, 0], [1, 0, 0]]
     ],
     view: {
-      /* the kitchens' finish: shade from the room's corners and the view's depth, pools under the downlights,
-         daylight washing in from the window, softer plaster, emitters with a knee */
-      finish: { sun: .55, sunDir: [-1, -.85, .3], ao: .6, lamp: .42, soft: 260, vignette: .25, tray: [34, 30, 206, 162], contact: 9, boxes: [], casters: [], lines: [], blobs: [],
-        spots: DOWN.map(function (d) { return [d[0], HC - .3, d[1], 1500, .6, .88, 0]; }) },
       exposure: 1.45, balance: [1.0, .985, .965],
       start: { yaw: -36, pitch: 38 }, centre: [120, 30, 96],
       entry: [212, 142], look: [70, 46, 30],
