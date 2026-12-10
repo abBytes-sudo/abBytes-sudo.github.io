@@ -14,7 +14,7 @@
   var NIGHT = [16 / 255, 19 / 255, 17 / 255];
   /* the finishing pipeline (js/upgrade.js: a half-float picture, settling frames, bloom, a soft shoulder) and the
      generated surface pictures are used by a room whose view asks for them with hdr; ?hdr=0 or ?hdr=1 overrides that */
-  var UP_TONE = { exposure: 1, saturation: 1.1, vignette: .16, glow: .32, cut: 1.25, knee: .5, grade: .3 }, upGlow = .55;
+  var UP_TONE = { exposure: .82, saturation: 1.16, vignette: .16, glow: .32, cut: 1.25, knee: .5, grade: .5 }, upGlow = .55;
   (function () {                                            // ?uptone=exposure:1.1,knee:.5 tries other tone settings
     var q = /[?&]uptone=([^&#]+)/.exec(window.location.search || '');
     if (q) decodeURIComponent(q[1]).split(',').forEach(function (kv) { kv = kv.split(':'); if (kv[0] === 'lamps') upGlow = +kv[1]; else UP_TONE[kv[0]] = +kv[1]; });
@@ -759,7 +759,7 @@
           /* the stone picture: travertine (bands, pores, tone) or marble (cloud, vein, fleck), recoloured by the look */
           'vec3 stoneT(vec2 p,vec3 a,vec3 b){' + (UP_STONE === 'marble' ?
             'vec2 q=p/96.;q=vec2(q.x*.82+q.y*.57,-q.x*.57+q.y*.82);vec3 t=texture(uTexS,q).rgb;return mix(mix(a,mix(a,b,.45),t.r*.6)*(.97+.06*t.b),b,t.g*.85);}' :
-            'vec3 t=texture(uTexS,p/72.).rgb;vec3 c=mix(a,mix(a,b,.6),t.r*.75)*(.93+.14*t.b);return c*(1.-.32*t.g);}') : '') +
+            'vec2 q=vec2(p.x*.8+p.y*.6,-p.x*.6+p.y*.8)/54.;vec3 t=texture(uTexS,q).rgb,t2=texture(uTexS,q*.41+.37).rgb;float band=mix(t.r,t2.r,.5);vec3 c=mix(a,mix(a,b,.4),band*.3)*(.97+.06*t.b);return mix(c,mix(a,b,.3),.4*t.g);}') : '') +
         'float ' + (up ? 'grainP' : 'grain') + '(float a,float b){float d=fbm(vec2(a*.25,b*.04))*2.5;float w=fbm(vec2(a*1.4+d,b*.045));float f=noise(vec2(a*11.+d*6.,b*.22));float p=step(.83,noise(vec2(a*23.,b*.9)));return .8+.36*w+.07*f-.05*p;}' +
         /* the floor: 0 marble in big slabs, 1 planks, 2 stone tiles. returns albedo, gloss in .a */
         'vec4 floorK(float k,vec2 p,vec3 A,vec3 B){' +
@@ -929,7 +929,7 @@
         'c=f.rgb*G+rf*f.a*(.09+.62*fres);}' +
         'else if(vMat==' + m.rug + '){vec3 a=rugK(uKind.z,vUv),b=rugK(uKind.w,vUv);vec3 t=mix(a,b,uKmix);t*=(.9+.2*noise(vW.xz*2.4))*(.965+.035*sin(vW.x*7.)*sin(vW.z*7.));c=t*G*.9;}' +
         'else if(vMat==' + m.sofa + '){alb*=(.95+.07*noise(vW.xz*3.1+vW.y*2.3))*(.97+.05*noise(vW.xy*.3+vW.z*.2));' +
-        (up && UP_MAT.leather ? 'float pb=noise(vW.xz*4.3+vW.y*3.7)-.5;vec3 ln=normalize(n+vec3(pb,.6*pb,-pb)*.08);float lv=clamp(dot(ln,v),0.,1.);' +
+        (up && UP_MAT.leather ? 'float pb=noise(vW.xz*13.+vW.y*11.)-.5;vec3 ln=normalize(n+vec3(pb,.6*pb,-pb)*.035);float lv=clamp(dot(ln,v),0.,1.);' +
           'c=upLacquer(alb*(1.+uP.z*.6*pow(1.-lv,3.)),G,lv,env(reflect(-v,ln),2.2),' + num(UP_MAT.leather) + ')+mix(alb,vec3(.9,.8,.7),.4)*G*.22*pow(1.-lv,4.);}' :
         'c=alb*G*(1.+uP.z*pow(1.-nv,3.))+env(r,mix(5.,2.,uQ.x))*(.01+uQ.x*(.05+.5*fres));}') +
         'else if(vMat==' + m.accent + '){alb*=(.95+.07*noise(vW.xz*3.1+vW.y*2.3))*(.97+.05*noise(vW.xy*.3+vW.z*.2));c=alb*G*(1.+1.4*pow(1.-nv,3.))+env(r,5.)*(.01+.04*fres);}' +
