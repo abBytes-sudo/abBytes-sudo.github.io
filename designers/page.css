@@ -924,3 +924,28 @@ body:not(.lite) .foot::before{content:"";position:absolute;top:0;bottom:0;left:c
   body:not(.lite) .h{max-width:1100px}
   body:not(.lite) .cpanel,body:not(.lite) .capt{max-width:none}
 }
+/* comparison slider: each side's picture follows its visible area (10 Dec) */
+.vs{--n:50;--k:52}
+.vs-a{background:#141417}
+.vs-b{background:#0b0a12}
+.vs-st{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.vs.drag .vs-st{transition-duration:.12s}
+.vs-a .vs-st{background:radial-gradient(34% 70% at 50% 50%,#232328,transparent);transform:translateX(calc(var(--n) * .5% - 50%)) scale(clamp(.22,calc(var(--n) / var(--k)),1))}
+.vs-b .vs-st{background:radial-gradient(34% 80% at 50% 50%,rgba(143,115,255,.32),transparent 72%),radial-gradient(22% 40% at 66% 80%,rgba(244,181,86,.16),transparent 70%);transform:translateX(calc(var(--n) * .5%)) scale(clamp(.22,calc((100 - var(--n)) / var(--k)),1))}
+.vs-st .wa{left:50%}
+.vs-st .g9{left:50%}
+.vs-st .vs-room{left:45%;width:min(38%,440px)}
+.vs-st .vs-ph{left:66%;width:min(13%,140px)}
+.vs-l{z-index:4}
+@media (max-width:760px){
+  .vs{--k:96}
+  .vs-st .wa{left:50%;width:min(300px,80%)}
+  .vs-st .g9{left:50%;width:min(280px,76%)}
+  .vs-st .vs-room{left:44%;width:76%}
+  .vs-st .vs-ph{left:80%;width:28%}
+}
+.vs-l{transition:opacity .2s}
+.vs-a .vs-l{opacity:clamp(0,calc((var(--n) - 16) / 8),1)}
+.vs-b .vs-l{opacity:clamp(0,calc((84 - var(--n)) / 8),1)}
+@media (max-width:760px){.vs-a .vs-l{opacity:clamp(0,calc((var(--n) - 30) / 8),1)}.vs-b .vs-l{opacity:clamp(0,calc((70 - var(--n)) / 8),1)}}
+.vs .chip{color:#fff;border-color:rgba(255,255,255,.16)}

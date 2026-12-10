@@ -29,6 +29,7 @@
 .light .h.pl h2 span{color:var(--dim)}
 .light .shortv:hover{color:var(--ink)}
 .light .cpo b{color:var(--ink)}
+.light .vs .chip{color:var(--ink)}
 .light .lprice b{color:var(--ink)}
 .light .lite .room u::before{color:var(--ink)}
 .light .lfoot .full{color:var(--ink)}

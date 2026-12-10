@@ -831,7 +831,7 @@
     var vs = $('[data-vs]'); if (!vs) return;
     var h = $('.vs-h', vs), touched = false, x = 50;
     function set(v) {
-      x = Math.max(3, Math.min(97, v)); vs.style.setProperty('--x', x + '%');
+      x = Math.max(3, Math.min(97, v)); vs.style.setProperty('--x', x + '%'); vs.style.setProperty('--n', x);
       h.setAttribute('aria-valuenow', Math.round(x)); h.setAttribute('aria-valuetext', x > 62 ? 'Mostly what they usually get' : x < 38 ? 'Mostly what they get from you' : 'Half and half');
     }
     function at(e) { var r = vs.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
