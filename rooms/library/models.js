@@ -121,7 +121,7 @@ window.MODELS = [
     still: CL + 'img/still-icecream.webp', open: CL + '#room=icecream', status: 'ready' },
   { group: 'commercial', name: 'Dental clinic', line: 'One design: a 14 ft glowing aquarium in a petrol-teal wall, a fluted stone desk and an ivory curved sofa',
     still: CL + 'img/still-dental.webp', open: CL + '#room=dental', status: 'ready' },
-  { group: 'commercial', name: 'Co-working lounge', line: 'One design: oxblood velvet seating steps lit under every nosing, bronze rails, clay limewash and linen',
+  { group: 'commercial', name: 'Co-working lounge', line: 'One design: a long walnut table on smoked oak, oxblood velvet steps under fluted walnut, a bottle-green and cognac lounge corner',
     still: CL + 'img/still-coworking.webp', open: CL + '#room=coworking', status: 'ready' },
   { group: 'commercial', name: 'Pharmacy', line: 'One design: a bright modern pharmacy with lit coral aisle signs, stocked white aisles and a fluted oak prescription counter',
     still: CL + 'img/still-pharmacy.webp', open: CL + '#room=pharmacy', status: 'ready' },

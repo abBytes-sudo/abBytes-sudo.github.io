@@ -1,5 +1,5 @@
 /* Co-working lounge: 30 ft by 50 ft with a 12 ft ceiling, one finished design, "Colour steps". Across the west end,
-   21 ft wide, an amphitheatre of five deep velvet steps in one run of colour, oxblood at the foot to terracotta at the top,
+   21 ft wide, an amphitheatre of five deep velvet steps in one deep run of oxblood velvet, a shade deeper at the foot,
    strewn with cushions, a line of light under every nosing and power in every riser; under its high back, open at
    both ends, an alcove of eight walnut desks that glows from within. Facing it, the east wall is a row of tall
    arches in clay plaster lined in oxblood: the screen in the wide middle arch, lockers, shelves and the printer in the
@@ -41,7 +41,7 @@
     var spot = function (x, y, z, k, co, ci) { SP.push([x, y, z, k, co === undefined ? .6 : co, ci === undefined ? .88 : ci, 0]); };
     var line = function (a, b, k) { LN.push(a.concat(b, [k])); };
     var foot = function (x, z, r, k) { BL.push([x, z, r, k || .35]); };
-    var STEP = [M.sofa, M.feature, M.drape, M.fabric, M.linen];          // oxblood at the foot to terracotta at the top
+    var STEP = [M.sofa, M.feature, M.drape, M.fabric, M.linen];          // oxblood, a shade deeper at the foot
     var SEAT = [M.sofa, M.c3, M.sofa, M.c3];                            // the chairs' upholstery: oxblood velvet and cognac leather
 
     /* a chair for the table and the booths: an upholstered seat and curved back on four slim bronze legs, facing +z */
@@ -54,9 +54,9 @@
     }
     function stool(m, hgt) {
       var h = hgt || 29;
-      [0, 1, 2].forEach(function (i) { var a = i * 2 * PI / 3; tube(function (s) { return [8 * (1 - s) * Math.cos(a) + 2 * s * Math.cos(a), h * s, 8 * (1 - s) * Math.sin(a) + 2 * s * Math.sin(a)]; }, .5, 1, 4, M.wood); });
+      [0, 1, 2].forEach(function (i) { var a = i * 2 * PI / 3; tube(function (s) { return [8 * (1 - s) * Math.cos(a) + 2 * s * Math.cos(a), h * s, 8 * (1 - s) * Math.sin(a) + 2 * s * Math.sin(a)]; }, .5, 1, 4, M.brushed); });
       tube(function (s) { var a = s * 2 * PI; return [6.6 * Math.cos(a), h * .38, 6.6 * Math.sin(a)]; }, .4, 12, 4, M.metal);
-      lathe(0, 0, [[0, h], [7.4, h], [7.6, h + 1.4], [0, h + 1.6]], 14, M.wood, { step: 99 });
+      lathe(0, 0, [[0, h], [7.4, h], [7.6, h + 1.4], [0, h + 1.6]], 14, M.brushed, { step: 99 });
       lathe(0, 0, [[0, h + 1.4], [6.6, h + 1.4], [6.4, h + 2.4], [0, h + 2.6]], 14, m, { step: 99 });
     }
     function laptop(x, z, y, turn) {
@@ -90,6 +90,13 @@
         piece('curtains', 'none'); K.pole(2, W - 2, H - 6, 6);
         var CU = [[2, 20]].concat(WIN.slice(0, -1).map(function (w, i) { return [w[1] - 12, WIN[i + 1][0] + 12]; })).concat([[W - 20, W - 2]]);
         CU.forEach(function (q, i) { K.drape(q[0], q[1], .5, H - 7, 3.2, .3 + i * .7, 4.2, M.c2); }); }
+      if (k === 'D') {
+        /* above the amphitheatre: fluted walnut panelling up to the ceiling, a large artwork in a bronze frame */
+        piece('panelling', 'none');
+        box(L - SZ1 - 2, NS * RISE, 0, L - SZ0 + 2, NS * RISE + 2, 2.4, M.brushed, 30);
+        for (var pu = L - SZ1; pu < L - SZ0 - 1; pu += 3) rbox(pu, NS * RISE + 2, 0, pu + 2.4, H - 2, 1.8, .9, M.c1, 12);
+        piece('art', 'none'); K.picture(L - 252, 100, L - 120, 140, 2, M.brushed, 2);
+      }
       if (k === 'A') {
         box(DOOR[0] - 2.4, 0, 0, DOOR[0], 86.4, 2.6, M.joinery, 30); box(DOOR[1], 0, 0, DOOR[1] + 2.4, 86.4, 2.6, M.joinery, 30); box(DOOR[0] - 2.4, 84, 0, DOOR[1] + 2.4, 86.4, 2.6, M.joinery, 30);
         box(DOOR[0] + .2, 0, .4, DOOR[1] - .2, 84, 2, M.wood, 12); box(DOOR[1] - 5, 36, 2, DOOR[1] - 4, 48, 3.4, M.metal, 60);
@@ -126,11 +133,40 @@
     K.reseed(13);
     for (var ci = 0; ci < NS; ci++) {
       var cx = SX1 - ci * RUN - RUN / 2 - 2, cy = (ci + 1) * RISE;
-      for (var cz = SZ0 + 14 + K.rnd() * 20; cz < SZ1 - 14; cz += 34 + K.rnd() * 30) cushion(cx + (K.rnd() - .5) * 4, cz, cy, (K.rnd() - .5) * .5, K.rnd() < .25 ? M.accent : STEP[Math.min(NS - 1, ci + 1)]);
+      for (var cz = SZ0 + 14 + K.rnd() * 20; cz < SZ1 - 14; cz += 34 + K.rnd() * 30) cushion(cx + (K.rnd() - .5) * 4, cz, cy, (K.rnd() - .5) * .5, K.rnd() < .55 ? M.accent : M.c3);
     }
     laptop(SX1 - 2.5 * RUN, 128, 3 * RISE, PI / 2); laptop(SX1 - 1.5 * RUN, 236, 2 * RISE, PI / 2);
     cup(SX1 - 3.3 * RUN, 262, 4 * RISE); cup(SX1 - 1.3 * RUN, 200, 2 * RISE);
     K.bookStack(SX1 - .4 * RUN, RISE, 98, 3, 9, 7, .4);
+    /* a stepped walnut bookcase built along the south end of the steps */
+    piece('step-shelves', 'box');
+    for (var si = 0; si < NS; si++) {
+      var sx0 = SX1 - (si + 1) * RUN, sx1 = SX1 - si * RUN, sy = (si + 1) * RISE;
+      box(sx0, 0, SZ1 + 12.4, sx1, sy, SZ1 + 13.4, M.c1, 12);                                       // the back
+      box(sx1 - 1.2, 0, SZ1 + 1.8, sx1, sy, SZ1 + 12.4, M.c1, 12);                                        // the upright at the step
+      box(sx0, sy - 1.4, SZ1 + 1.8, sx1, sy, SZ1 + 12.4, M.c1, 12);                                       // the top
+      for (var sh = 14; sh < sy - 4; sh += 16) box(sx0, sh, SZ1 + 1.8, sx1 - 1.2, sh + 1, SZ1 + 12.4, M.c1, 12);
+    }
+    box(0, 0, SZ1 + 1.8, SX1, 1.4, SZ1 + 12.4, M.c1, 12);
+    piece('shelf-books', 'none');
+    K.reseed(21);
+    for (var bi2 = 0; bi2 < NS; bi2++) {
+      var bx0 = SX1 - (bi2 + 1) * RUN, byTop = (bi2 + 1) * RISE;
+      for (var bh = 1.4; bh < byTop - 12; bh += 16) {
+        if (K.rnd() < .7) K.bookStack(bx0 + 6 + K.rnd() * 10, bh + (bh > 2 ? 0 : 0), SZ1 + 7, 2 + Math.floor(K.rnd() * 3), 9, 7, (K.rnd() - .5) * .6);
+        else K.shapeVessel(bx0 + 14, SZ1 + 7, bh, Math.floor(K.rnd() * 5), 9, K.rnd() < .5 ? M.ceramic : M.brushed);
+      }
+    }
+    /* brass reading lamps on the treads */
+    piece('tread-lamps', 'none');
+    [[1, 90], [2, 270], [3, 150]].forEach(function (q) {
+      var lx = SX1 - q[0] * RUN - RUN / 2 + 8, ly = (q[0] + 1) * RISE, lz = q[1];
+      lathe(lx, lz, [[0, ly], [3.6, ly], [3.6, ly + .8], [.4, ly + 1.2]], 24, M.brushed, { step: 99 });
+      K.rodY(lx, lz, ly + 1, ly + 15, .3, M.brushed, 8);
+      lathe(lx, lz, [[.4, ly + 21], [5.4, ly + 14.4], [5.2, ly + 14.2], [.2, ly + 20.6]], 24, M.brushed, { step: 99 });
+      lathe(lx, lz, [[0, ly + 15], [4.8, ly + 14.6], [0, ly + 14.4]], 16, M.shade, { step: 99 });
+      glow(lx, ly + 8, lz, 26, .1); spot(lx, ly + 14, lz, 160, .4, .75);
+    });
     piece('plant', 'round'); K.bush(SX1 + 6, SZ0 - 22, 0, 9, 20, 46, 15, 43, M.pot); foot(SX1 + 6, SZ0 - 22, 10, .4);
     piece('plant', 'round'); K.bush(SX1 + 18, SZ1 + 14, 0, 9, 20, 40, 14, 44, M.pot); foot(SX1 + 18, SZ1 + 14, 10, .4);
 
@@ -283,7 +319,7 @@
     [BAR[0] + 34, BAR[0] + 40, BAR[0] + 46].forEach(function (x) { cup(x, BAR[3] - 8, 41.4); });
     [BAR[1] - 30, BAR[1] - 16].forEach(function (x) { lathe(x, BAR[3] - 8, [[0, 41.4], [4, 41.4], [4.4, 50], [3, 52], [0, 52]], 16, M.clear, { step: 99 }); });
     K.bowl(BAR[0] + 70, BAR[3] - 9, 41.4, 6, 3, M.ceramic);
-    for (var bs = 0; bs < 4; bs++) { piece('stool', 'round'); put(BAR[0] + 18 + bs * 28, BAR[2] - 14 - (bs % 2) * 2, (bs % 2 - .5) * .2, 1, function () { stool(SEAT[bs % 4]); }); foot(BAR[0] + 18 + bs * 28, BAR[2] - 14, 9, .3); }
+    for (var bs = 0; bs < 4; bs++) { piece('stool', 'round'); put(BAR[0] + 18 + bs * 28, BAR[2] - 14 - (bs % 2) * 2, (bs % 2 - .5) * .2, 1, function () { stool(M.c3); }); foot(BAR[0] + 18 + bs * 28, BAR[2] - 14, 9, .3); }
     piece('bar-lights', 'none');
     [0, 1, 2].forEach(function (i) {
       var x = BAR[0] + 24 + i * 36, z = BAR[2] + 4, y = 76;
@@ -294,7 +330,23 @@
       spot(x, y, z, 420, .45, .8);
     });
     piece('plant', 'round'); K.bush(571, 345, 0, 9, 20, 48, 15, 45, M.pot); foot(571, 345, 10, .4);
-    piece('plant', 'round'); K.bush(250, 338, 0, 8, 18, 36, 14, 46, M.pot); foot(250, 338, 9, .4);
+    piece('plant', 'round'); K.palm(232, 346, 11, 24, 86, 10, 46, M.c1); foot(232, 346, 12, .4);
+    /* a lounge corner by the windows: a bottle-green velvet sofa, two cognac leather armchairs, a marble drum table, a rug */
+    piece('sofa', 'box');
+    box(282, 2.4, 322, 382, 4, 348, M.brushed, 24);
+    rbox(282, 4, 322, 382, 17, 348, 2.4, M.accent, 30);
+    rbox(282, 17, 338, 382, 33, 348, 3, M.accent, 30);
+    [282, 376].forEach(function (x) { rbox(x, 4, 322, x + 6, 24, 348, 2.4, M.accent, 30); });
+    [[284, 324], [380, 324], [284, 346], [380, 346]].forEach(function (q) { K.rodY(q[0], q[1], 0, 2.4, .5, M.brushed, 8); });
+    rbox(296, 17, 336, 312, 30, 340, 3, M.c3, 30); rbox(352, 17, 336, 368, 30, 340, 3, M.linen, 30);
+    [[238, 272, 1, .3], [238, 320, 1, -.3]].forEach(function (q) { piece('armchair', 'round'); put(q[0], q[1], q[2], q[3], function () { K.cafeChair('uph', { m: M.c3, frameM: M.brushed, w: 26, d: 24, seat: 16, backH: 30, arms: true }); }); });
+    piece('drum-table', 'round');
+    lathe(312, 296, [[0, 0], [14, 0], [14, 15], [0, 15]], 40, M.c1, { step: 4 });
+    lathe(312, 296, [[0, 15], [16, 15], [16, 16.6], [0, 16.6]], 40, M.stone, { step: 99 });
+    piece('drum-things', 'none'); K.shapeVessel(306, 292, 16.6, 1, 12, M.ceramic); K.bookStack(318, 16.6, 300, 3, 9, 7, .4); K.bowl(310, 304, 16.6, 4, 2, M.brushed);
+    piece('rug', 'rug'); box(222, 0, 262, 396, .35, 352, M.rug, 8, 'y');
+    box(284, 0, 146, 496, .35, 232, M.rug, 8, 'y');
+    foot(330, 335, 50, .3); foot(312, 296, 18, .4);
 
     /* ---------------- the ceiling: white, a raft of birch fins over the table, linear lights ---------------- */
     piece('ceiling', 'none');
@@ -330,7 +382,7 @@
     view: {
       exposure: 1.4, balance: [1.0, .99, .975],
       start: { yaw: 214, pitch: 40, mode: 'in' }, centre: [W / 2, 40, L / 2],
-      entry: [298, 244], look: [60, 40, 180], eye: 52,
+      entry: [578, 236], look: [150, 40, 236], eye: 52,
       env: [W / 2, 60, L / 2], rug: [350, 180, 350, 180],
       glows: []
     }
@@ -338,21 +390,21 @@
 
   spec.ui = {
     tab: 'Co-working', title: 'Co-working lounge', single: true,
-    blurb: 'A 30 by 50 ft co-working lounge finished as one design: a 21 ft amphitheatre of five deep velvet steps running from oxblood to terracotta, strewn with cushions, with a glowing alcove of eight desks beneath; a row of tall arches opposite holding the screen, lockers and shelves; three glass meeting booths, a shared table for twelve, a café bar by the windows and the members’ pigeonholes.',
+    blurb: 'A 30 by 50 ft co-working lounge finished as one design: a 21 ft amphitheatre of five deep oxblood velvet steps, strewn with cushions, with a glowing alcove of eight desks beneath; a row of tall arches opposite holding the screen, lockers and shelves; three glass meeting booths, a shared table for twelve, a café bar by the windows and the members’ pigeonholes.',
     strip: [['steps', 1.4], ['paint', 1], ['wood', .8], ['accent', .6], ['floor', .8]],
     parts: [
       { id: 'paint', name: 'Walls', note: 'Warm clay plaster', opts: [['clay', 'Clay limewash', '#bf9a80', { paint: '#bf9a80' }]] },
-      { id: 'floor', name: 'Floor', note: 'Warm honed stone', opts: [['stone', 'Warm honed stone', ['#8c7a63', '#7f6e58'], { floor: '#8c7a63', floorB: '#7f6e58', floorKind: 2 }]] },
+      { id: 'floor', name: 'Floor', note: 'Warm honed stone', opts: [['oak', 'Smoked oak planks', ['#4a3a2e', '#403227'], { floor: '#4a3a2e', floorB: '#403227', floorKind: 1 }]] },
       { id: 'wood', name: 'Ply', note: 'Birch ply: the tables, the lockers, the fins, the bar', opts: [['birch', 'Birch ply', '#e3cfa8', { wood: '#e3cfa8', woodGrain: .5 }]] },
-      { id: 'steps', name: 'The steps', note: 'Five steps in velvet from oxblood to terracotta', opts: [['oxblood', 'Oxblood to terracotta', ['#561b19', '#65221d', '#742a21', '#843425', '#933f2a'],
-        { sofa: '#561b19', sheen: .9, gloss: 0, feature: '#65221d', featureGrain: 0, drape: '#742a21', fabric: '#843425', linen: '#933f2a' }]] },
+      { id: 'steps', name: 'The steps', note: 'Five steps in oxblood velvet', opts: [['oxblood', 'Oxblood', ['#3f1117', '#46131a', '#4d161d', '#541920', '#5b1c24'],
+        { sofa: '#3f1117', sheen: .9, gloss: 0, feature: '#46131a', featureGrain: 0, drape: '#4d161d', fabric: '#541920', linen: '#5b1c24' }]] },
       { id: 'accent', name: 'Accent', note: 'Bottle green velvet: cushions, chair pads, pulls', opts: [['green', 'Bottle green', '#24402f', { accent: '#24402f' }]] },
       { id: 'light', name: 'Lamp light', note: 'Warm white', opts: [['warm', 'Warm', '#f2d2a2', { light: 'warm' }]] }
     ],
     looks: [
-      { id: 'steps', name: 'Colour steps', line: 'An amphitheatre of five deep velvet steps from oxblood to terracotta, bottle-green cushions, bronze handrails and a line of light under every nosing, a glowing alcove of walnut desks beneath it, tall arches lined in oxblood, a walnut table with oxblood and cognac chairs, clay limewash and linen, warm honed stone',
-        set: { paint: 'clay', floor: 'stone', wood: 'birch', steps: 'oxblood', accent: 'green', light: 'warm' },
-        extra: { trim: '#dcc7b4', joinery: '#e9ddd2', ceramic: '#f1ebe3', pot: '#3a2a22', cane: '#e9ddd2', metal: [.04, .04, .04], rough: 3, c1: '#4a2f21', c2: '#b88d70', c3: '#6a3a22', brushed: '#8a6a45',
+      { id: 'steps', name: 'Colour steps', line: 'An amphitheatre of five deep oxblood velvet steps, bottle-green cushions, bronze handrails and a line of light under every nosing, a glowing alcove of walnut desks beneath it, tall arches lined in oxblood, a walnut table with oxblood and cognac chairs, clay limewash and linen, warm honed stone',
+        set: { paint: 'clay', floor: 'oak', wood: 'birch', steps: 'oxblood', accent: 'green', light: 'warm' },
+        extra: { trim: '#dcc7b4', joinery: '#e9ddd2', ceramic: '#f1ebe3', pot: '#3a2a22', cane: '#e9ddd2', metal: [.04, .04, .04], rough: 3, c1: '#4a2f21', c2: '#b88d70', c3: '#5e321c', brushed: '#8a6a45', stone: '#e4ded4', vein: '#a39a8e', rug: ['#5a2a22', '#3a1a16', '#c9a77a', 0],
           art: ['#bf9a80', '#561b19', '#24402f'], mix: [1.0, .55, .9], night: { day: .03, lamps: 2.4, accent: 2.2 }, dayExposure: .8, exposure: 1.02 } }
     ]
   };
