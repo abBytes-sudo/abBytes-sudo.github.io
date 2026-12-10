@@ -168,3 +168,4 @@
 .rv-add.on{animation:rvm .42s}
 @media (prefers-reduced-motion:reduce){.rv-mode.chg button[aria-pressed=true],.rv-sw button.no,.rv-add.on{animation:none}}
 @media (max-width:760px){.rv-mode{grid-template-columns:1fr}}
+.light .rv-stick .pill.w{background:#f4f1ea;color:#0b0912}
