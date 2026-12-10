@@ -409,6 +409,7 @@
       plane([x0, top + .02, 0], [0, 0, d], [x1 - x0, 0, 0], m, 6);
       (o.ends || []).forEach(function (e, i) { if (e) { var x = i ? x1 : x0 - .8; rbox(x, 0, 0, x + .8, top + .1, d + .15, .15, m, 6); } });
       occ([x0, 0, 0], [x1, top, d]);
+      for (var wx = x0 + 12; wx < x1 - 6; wx += 24) spot([wx, HC - .5, d + 9], 520, .3, .85, false);
       cells.forEach(function (c) {
         var a = c[0], b = c[1], k = c[2];
         if (k === 'crock') { box(a, PL, 0, b, 32, d - .75, M.black, 8, 'yYz'); box(a, WY1 + 2, 0, b, top, d - .75, M.black, 8, 'yYz'); }
@@ -580,14 +581,14 @@
         P[P.length - 1] = [2.1, y + t2 - .2];
         lathe(x, z, P, 36, M.glass, { step: 1 });
         lathe(x, z, [[0, y + R - 1], [.9, y + R - .6], [1.2, y + R + .4], [1, y + R + 1.5], [0, y + R + 1.9]], 14, M.bulb);
-        spot([x, y + 3, z], 300, -.4, .3, false);
+        spot([x, y + 3, z], 520, -.4, .3, false);
         glow([x, y + R, z], R * 1.7, .08, null);
       } else if (kind === 'cylinder') {
         tube(function (s) { return [x, lerp(H - 1, y + 13, s), z]; }, .14, 8, 6, M.black);
         lathe(x, z, [[2.5, y], [2.5, y + 13], [.4, y + 13.2], [0, y + 13.2]], 28, M.pendant, { step: 1.4 });
         lathe(x, z, [[2.25, y + 12], [2.25, y + .1]], 28, M.black, { step: 3 });
         disk(x, z, 0, 2.2, y + 2.2, M.bulb, false);
-        spot([x, y + .5, z], 380, .35, .8, false);
+        spot([x, y + .5, z], 900, .05, .6, false);
         glow([x, y - .6, z], 5, .1, null);
       } else if (kind === 'rattan') {
         tube(function (s) { return [x, lerp(H - 1, y + 10.2, s), z]; }, .18, 8, 6, M.black);
@@ -595,21 +596,21 @@
         lathe(x, z, [[8.2, y], [8, y + 2.6], [6.8, y + 6], [4.2, y + 8.8], [1.3, y + 10.2], [0, y + 10.4]], 64, M.wood, wv);
         lathe(x, z, [[1.2, y + 9.6], [4, y + 8.2], [6.4, y + 5.6], [7.6, y + 2.4], [7.8, y + .3]], 48, M.shade, { step: 1 });
         lathe(x, z, [[0, y + 3], [.9, y + 3.4], [1.2, y + 4.4], [1, y + 5.4], [0, y + 5.8]], 14, M.bulb);
-        spot([x, y + 1.5, z], 380, .05, .55, false);
+        spot([x, y + 1.5, z], 700, -.1, .5, false);
         glow([x, y + 3, z], 14, .12, null);
       } else if (kind === 'cone') {
         tube(function (s) { return [x, lerp(H - 1, y + 10, s), z]; }, .16, 8, 6, M.pendant);
         lathe(x, z, [[4.2, y], [4.1, y + .5], [1.4, y + 9.4], [.5, y + 10], [0, y + 10.1]], 36, M.pendant, { step: .9 });
         lathe(x, z, [[.5, y + 9.4], [1.3, y + 8.8], [3.9, y + .4]], 36, M.shade, { step: 1 });
         lathe(x, z, [[0, y + 1.6], [.8, y + 2], [1, y + 3], [.8, y + 4], [0, y + 4.3]], 14, M.bulb);
-        spot([x, y + 1, z], 360, .1, .6, false);
+        spot([x, y + 1, z], 620, -.05, .55, false);
         glow([x, y - 1.5, z], 6, .08, null);
       } else {
         tube(function (s) { return [x, lerp(H - 1, y + 8.6, s), z]; }, .18, 8, 6, M.pendant);
         lathe(x, z, [[6.6, y], [6.55, y + .6], [6.15, y + 2.8], [5, y + 5.4], [3.2, y + 7.4], [1.3, y + 8.4], [.6, y + 8.7], [0, y + 8.8]], 44, M.pendant, { step: .9 });
         lathe(x, z, [[.6, y + 8.1], [3, y + 6.9], [4.8, y + 4.9], [6, y + 2.3], [6.45, y + .3]], 44, M.shade, { step: 1 });
         lathe(x, z, [[0, y + 2.2], [.9, y + 2.6], [1.2, y + 3.6], [1, y + 4.7], [0, y + 5.1]], 14, M.bulb);
-        spot([x, y + 1.5, z], 420, .05, .55, false);
+        spot([x, y + 1.5, z], 680, -.1, .5, false);
         glow([x, y + 3, z], 15, .15, null);
       }
     }

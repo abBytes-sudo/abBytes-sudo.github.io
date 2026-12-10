@@ -39,7 +39,7 @@
       ['charcoal', 'Charcoal', '#3b3a37', { paint: '#3b3a37' }]
     ] },
     { id: 'feature', name: 'Feature wall', note: { living: 'Slatted panels round the stone slab', bedroom: 'Panelling behind the bed and slats on the screen wall' }, opts: [
-      ['walnut', 'Walnut', '#633f29', { feature: '#633f29', featureGrain: 1 }],
+      ['walnut', 'Walnut', '#56422f', { feature: '#56422f', featureGrain: 1 }],
       ['oak', 'Light oak', '#b38c62', { feature: '#b38c62', featureGrain: 1 }],
       ['ivory', 'Painted ivory', '#e2dbcc', { feature: '#e2dbcc', featureGrain: 0 }],
       ['greige', 'Painted greige', '#bbb1a1', { feature: '#bbb1a1', featureGrain: 0 }],
@@ -70,7 +70,7 @@
       ['charcoal', 'Charcoal', '#3b3936', { accent: '#3b3936' }]
     ] },
     { id: 'wood', name: 'Woodwork', note: { living: 'Media console, consoles, door and plinths', bedroom: 'Bed frame, side tables, console, door and wardrobe' }, opts: [
-      ['walnut', 'Walnut', '#5c3d29', { wood: '#5c3d29', woodGrain: 1 }],
+      ['walnut', 'Walnut', '#52402f', { wood: '#52402f', woodGrain: 1 }],
       ['oak', 'Oak', '#b48d5f', { wood: '#b48d5f', woodGrain: 1 }],
       ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
       ['ash', 'Pale ash', '#cdbb9b', { wood: '#cdbb9b', woodGrain: .8 }],
@@ -78,7 +78,7 @@
       ['ebony', 'Ebony', '#2a2421', { wood: '#2a2421', woodGrain: .5 }]
     ] },
     { id: 'metal', name: 'Metal finish', note: { living: 'Brass lines, frames, lights and legs', bedroom: 'Handles, frames, lamps and legs' }, opts: [
-      ['brass', 'Brushed brass', '#c39a52', { metal: [.56, .40, .17], rough: 1.5 }],
+      ['brass', 'Brushed brass', '#c4a25e', { metal: [.54, .43, .21], rough: 1.5 }],
       ['gold', 'Antique gold', '#b08844', { metal: [.47, .30, .12], rough: 1.1 }],
       ['bronze', 'Dark bronze', '#6e5238', { metal: [.22, .15, .09], rough: 1.8 }],
       ['copper', 'Copper', '#b47456', { metal: [.55, .27, .16], rough: 1.4 }],
@@ -96,7 +96,7 @@
     { id: 'floor', name: 'Floor', note: { living: 'Stone slabs, planks or tiles', bedroom: 'Stone slabs, planks or tiles' }, opts: [
       ['marble', 'White marble', ['#e4e0d8', '#9a958c'], { floor: '#e4e0d8', floorB: '#9a958c', floorKind: 0 }],
       ['beige', 'Beige marble', ['#d8cab1', '#a68f6c'], { floor: '#d8cab1', floorB: '#a68f6c', floorKind: 0 }],
-      ['oak', 'Oak planks', ['#b38a5b', '#7d5735'], { floor: '#b38a5b', floorB: '#7d5735', floorKind: 1 }],
+      ['oak', 'Oak planks', ['#b2946e', '#7f6346'], { floor: '#b2946e', floorB: '#7f6346', floorKind: 1 }],
       ['walnut', 'Walnut planks', ['#6b4b33', '#3f2b1d'], { floor: '#6b4b33', floorB: '#3f2b1d', floorKind: 1 }],
       ['limestone', 'Limestone tiles', ['#cec5b5', '#a79c8a'], { floor: '#cec5b5', floorB: '#a79c8a', floorKind: 2 }],
       ['terrazzo', 'Grey terrazzo', ['#aaa79f', '#6b6862'], { floor: '#aaa79f', floorB: '#6b6862', floorKind: 2 }],
@@ -159,7 +159,7 @@
      Cabinet finishes are shared by the three cabinet rows. A look's base is its joinery, one or two
      supporting tones round it, and a single accent, which is never a joinery colour. */
   var FINISH = [
-    ['walnut', 'Walnut', '#5c3d29', { cab: '#5c3d29', grain: 1, gloss: .14 }],
+    ['walnut', 'Walnut', '#4f3d2f', { cab: '#4f3d2f', grain: 1, gloss: .24 }],
     ['oak', 'Natural oak', '#bca482', { cab: '#bca482', grain: 1, gloss: .1 }],
     ['smoked', 'Smoked oak', '#4b3a2c', { cab: '#4b3a2c', grain: .9, gloss: .12 }],
     ['ivory', 'Ivory lacquer', '#e6dfd2', { cab: '#e6dfd2', grain: 0, gloss: .5 }],
@@ -190,13 +190,14 @@
       ['charcoal', 'Charcoal tile', '#3a3936', { splash: '#3a3936', splashKind: 1 }]
     ] },
     { id: 'hardware', name: 'Hardware', note: { kitchen: 'Pulls, the tap, stool frames and trims', _: 'Pulls, taps and trims' }, opts: [
-      ['brass', 'Brushed brass', '#c39a52', { metal: [.56, .40, .17], rough: 1.5 }],
+      ['brass', 'Brushed brass', '#c4a25e', { metal: [.54, .43, .21], rough: 1.5 }],
       ['gold', 'Antique brass', '#b08844', { metal: [.47, .30, .12], rough: 1.1 }],
       ['bronze', 'Dark bronze', '#6e5238', { metal: [.22, .15, .09], rough: 1.8 }],
       ['nickel', 'Brushed nickel', '#b8b6b0', { metal: [.50, .50, .48], rough: 2.2 }],
       ['black', 'Matt black', '#262626', { metal: [.035, .035, .035], rough: 3.6 }]
     ] },
     { id: 'floor', name: 'Floor', note: 'Planks, stone or tiles', opts: [
+      ['ash', 'Pale ash', ['#d3c7b2', '#a99b84'], { floor: '#d3c7b2', floorB: '#a99b84', floorKind: 1 }],
       ['pale', 'Pale oak', ['#cdb08a', '#9c7c57'], { floor: '#cdb08a', floorB: '#9c7c57', floorKind: 1 }],
       ['oak', 'Oak', ['#b38a5b', '#7d5735'], { floor: '#b38a5b', floorB: '#7d5735', floorKind: 1 }],
       ['smoked', 'Smoked oak', ['#5e4634', '#3a2a1f'], { floor: '#5e4634', floorB: '#3a2a1f', floorKind: 1 }],
@@ -216,7 +217,7 @@
       ['charcoal', 'Charcoal', '#41403d', { sofa: '#41403d', sheen: .6, gloss: 0 }]
     ] },
     { id: 'pendants', name: 'Pendants', only: ['kitchen', 'kitchen-l', 'kitchen-island'], note: { kitchen: 'The three over the island', 'kitchen-l': 'The three over the breakfast counter', 'kitchen-island': 'The three over the island' }, opts: [
-      ['brass', 'Brushed brass', '#c39a52', { pendant: [.56, .40, .17], pmetal: 1, prough: 1.6 }],
+      ['brass', 'Brushed brass', '#c4a25e', { pendant: [.54, .43, .21], pmetal: 1, prough: 1.6 }],
       ['bronze', 'Dark bronze', '#6e5238', { pendant: [.22, .15, .09], pmetal: 1, prough: 1.9 }],
       ['nickel', 'Polished nickel', '#c9c7c1', { pendant: [.58, .57, .54], pmetal: 1, prough: .9 }],
       ['black', 'Matt black', '#262626', { pendant: '#262626', pmetal: 0 }],
@@ -225,8 +226,8 @@
   ];
   var KLOOKS = [
     { id: 'warm-wood', name: 'Warm wood & brass', line: 'Fluted walnut, long brass pulls, a clad hood, brass domes, a lit tray ceiling',
-      set: { base: 'walnut', wall: 'ivory', tall: 'walnut', top: 'quartzite', splash: 'match', hardware: 'brass', floor: 'pale', stools: 'boucle', pendants: 'brass' },
-      extra: { paint: '#e9e2d5', trim: '#efeae1', wood: '#a5794f', linen: '#efe9df', pot: '#b89a76', ceramic: '#efe8dc', accent: '#d8b03a', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: 1.0 } },
+      set: { base: 'walnut', wall: 'ivory', tall: 'walnut', top: 'quartzite', splash: 'match', hardware: 'brass', floor: 'ash', stools: 'boucle', pendants: 'brass' },
+      extra: { paint: '#e9e2d5', trim: '#efeae1', wood: '#8c7259', linen: '#efe9df', pot: '#b89a76', ceramic: '#efe8dc', accent: '#d8b03a', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: 1.0 } },
     { id: 'black-stone', name: 'Charcoal & stone', line: 'Handleless charcoal oak, smoked oak tall units, limestone, leather sling stools',
       set: { base: 'charcoal', wall: 'charcoal', tall: 'smoked', top: 'limestone', splash: 'match', hardware: 'bronze', floor: 'limestone', stools: 'cognac', pendants: 'black' },
       extra: { paint: '#d6cfc2', trim: '#e2dcd1', wood: '#5e4634', linen: '#ebe6dc', pot: '#3a3632', ceramic: '#e3ded4', accent: '#d2ab3c', art: ['#d6d0c5', '#8c5130', '#2a2927'], exposure: 1.12, dayExp: 1.2 } },

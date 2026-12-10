@@ -74,11 +74,14 @@ window.MODELS = [
     still: RL + 'img/still-kids.webp', open: RL + '#room=kids', status: 'working',
     looks: [['Meadow house', 'room=kids&look=meadow'], ['Navy bunk', 'room=kids&look=ocean'],
             ['Blush & cane', 'room=kids&look=blush'], ['Sunny play', 'room=kids&look=sunny']] },
-  { group: 'more', name: 'Pooja room', line: '', status: 'next' },
+  { group: 'more', name: 'Pooja room', line: 'Four looks: a mandir with lit screen, niches with diyas, a brass bell, doors with a jaali',
+    still: RL + 'img/still-pooja.webp', open: RL + '#room=pooja', status: 'working',
+    looks: [['White marble & gold', 'room=pooja&look=marble'], ['Carved teak', 'room=pooja&look=teak'],
+            ['Sandstone jaali', 'room=pooja&look=sandstone'], ['Fluted oak & brass', 'room=pooja&look=oak']] },
   { group: 'more', name: 'Walk-in wardrobe', line: '', status: 'next' },
   { group: 'more', name: 'Balcony sit-out', line: '', status: 'next' }
 ];
 
 /* Public snapshot: finished rooms only */
-window.MODELS = window.MODELS.filter(function (m) { return m.status === 'ready' || m.open === '../model-library/#living'; });
+window.MODELS = window.MODELS.filter(function (m) { return m.status === 'ready' || m.open === '../model-library/#living' || /room=kids$/.test(m.open); });
 window.MODELS.forEach(function (m) { m.status = 'ready'; });

@@ -740,7 +740,9 @@
         'if(uBack>.5&&n.y>.9&&vY>' + num(HIGH - 1.2) + ')G=max(G,vec3(.5,.48,.44));' +
         'G*=uTint;' +
         /* a room with a finish brings its own shade and lamps; the others use the room-box shade and scallops */
-        (F ? 'G=G*aoK(vW,n)*blob(vW,n)+lampK(vW,n)+washK(vW,n);' +
+        (F ? 'float aoF=aoK(vW,n);G=G*aoF*blob(vW,n)+lampK(vW,n)+washK(vW,n);' +
+          /* a warm night fill, held back in corners, so dark joinery keeps its shape when only the lamps are on */
+          'G+=vec3(1.,.86,.7)*' + num(F.nightFill === undefined ? .05 : F.nightFill) + '*smoothstep(.3,.1,uMixL.x)*aoF*(.75+.25*max(n.y,0.));' +
           'vec3 lo=max(vW,0.),hi=max(uBox-vW,0.);vec3 e3=exp(-vec3(min(lo.x,hi.x),lo.y,min(lo.z,hi.z))/vec3(13.,7.,13.)),wn=1.-abs(n);G*=(1.-.24*wn.x*e3.x)*(1.-.2*wn.y*e3.y)*(1.-.24*wn.z*e3.z);' +
           'if(uAO.z>0.&&uPass<.5)G*=shade(n);' : '' +
         /* corners and edges of the room gather shade */
