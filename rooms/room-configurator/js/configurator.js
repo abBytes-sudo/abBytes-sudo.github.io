@@ -41,11 +41,12 @@
     { id: 'feature', name: 'Feature wall', note: { living: 'Slatted panels round the stone slab', bedroom: 'Panelling behind the bed and slats on the screen wall' }, opts: [
       ['walnut', 'Walnut', '#56422f', { feature: '#56422f', featureGrain: 1 }],
       ['oak', 'Light oak', '#b38c62', { feature: '#b38c62', featureGrain: 1 }],
+      ['ash', 'Pale oak', '#c9b494', { feature: '#c9b494', featureGrain: 1 }],
       ['ivory', 'Painted ivory', '#e2dbcc', { feature: '#e2dbcc', featureGrain: 0 }],
       ['greige', 'Painted greige', '#bbb1a1', { feature: '#bbb1a1', featureGrain: 0 }],
-      ['terracotta', 'Terracotta', '#a35a3c', { feature: '#a35a3c', featureGrain: 0 }],
+      ['terracotta', 'Terracotta', '#a6644b', { feature: '#a6644b', featureGrain: 0 }],
       ['peacock', 'Peacock', '#2c5557', { feature: '#2c5557', featureGrain: 0 }],
-      ['black', 'Black-stained oak', '#2b2623', { feature: '#2b2623', featureGrain: .7 }]
+      ['black', 'Black-stained oak', '#332d29', { feature: '#332d29', featureGrain: .8 }]
     ] },
     { id: 'upholstery', name: 'Upholstery', note: { living: 'The sofa and both chairs', bedroom: 'Headboard, bed sides and bench' }, opts: [
       ['oatmeal', 'Oatmeal weave', '#cbbea7', { sofa: '#cbbea7', sheen: .35, gloss: 0 }],
@@ -75,7 +76,7 @@
       ['teak', 'Teak', '#86643f', { wood: '#86643f', woodGrain: 1 }],
       ['ash', 'Pale ash', '#cdbb9b', { wood: '#cdbb9b', woodGrain: .8 }],
       ['white', 'White lacquer', '#e7e2d7', { wood: '#e7e2d7', woodGrain: 0 }],
-      ['ebony', 'Ebony', '#2a2421', { wood: '#2a2421', woodGrain: .5 }]
+      ['ebony', 'Ebony', '#342d29', { wood: '#342d29', woodGrain: .6 }]
     ] },
     { id: 'metal', name: 'Metal finish', note: { living: 'Brass lines, frames, lights and legs', bedroom: 'Handles, frames, lamps and legs' }, opts: [
       ['brass', 'Brushed brass', '#c4a25e', { metal: [.54, .43, .21], rough: 1.5 }],
@@ -97,6 +98,7 @@
       ['marble', 'White marble', ['#e4e0d8', '#9a958c'], { floor: '#e4e0d8', floorB: '#9a958c', floorKind: 0 }],
       ['beige', 'Beige marble', ['#d8cab1', '#a68f6c'], { floor: '#d8cab1', floorB: '#a68f6c', floorKind: 0 }],
       ['oak', 'Oak planks', ['#b2946e', '#7f6346'], { floor: '#b2946e', floorB: '#7f6346', floorKind: 1 }],
+      ['pale', 'Pale oak planks', ['#d3c09f', '#a8916f'], { floor: '#d3c09f', floorB: '#a8916f', floorKind: 1 }],
       ['walnut', 'Walnut planks', ['#6b4b33', '#3f2b1d'], { floor: '#6b4b33', floorB: '#3f2b1d', floorKind: 1 }],
       ['limestone', 'Limestone tiles', ['#cec5b5', '#a79c8a'], { floor: '#cec5b5', floorB: '#a79c8a', floorKind: 2 }],
       ['terrazzo', 'Grey terrazzo', ['#aaa79f', '#6b6862'], { floor: '#aaa79f', floorB: '#6b6862', floorKind: 2 }],
@@ -134,10 +136,10 @@
   var LOOKS = [
     { id: 'marble-brass', name: 'Warm marble & brass', line: 'Ivory, white marble, camel and brushed brass',
       set: { walls: 'ivory', feature: 'ivory', upholstery: 'camel', accent: 'camel', wood: 'oak', metal: 'brass', stone: 'statuario', floor: 'marble', rug: 'ivory', curtains: 'ivory', light: 'warm' },
-      extra: { trim: '#efebe3', linen: '#f1ece2', pot: '#e7e1d5', ceramic: '#efe9dd', joinery: '#e6dfd2', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: .98, plaster: 0.2, mix: [1, 1] } },
+      extra: { trim: '#efebe3', linen: '#f1ece2', pot: '#e7e1d5', ceramic: '#efe9dd', joinery: '#cfc6b6', art: ['#e9dcc4', '#b98f52', '#3a332b'], exposure: .98, plaster: 0.2, mix: [1, 1] } },
     { id: 'walnut', name: 'Walnut modern', line: 'Walnut slats, greige, oatmeal and a rust accent',
       set: { walls: 'greige', feature: 'walnut', upholstery: 'oatmeal', accent: 'rust', wood: 'walnut', metal: 'bronze', stone: 'statuario', floor: 'oak', rug: 'abstract', curtains: 'linen', light: 'warm' },
-      extra: { trim: '#e6e1d8', linen: '#ece6db', pot: '#3a3632', ceramic: '#d9d0c1', joinery: '#c9c0b2', art: ['#d9c8ae', '#8a5634', '#2f2a26'], exposure: 1.02, dayExp: 1.2, plaster: 0.25, mix: [.9, 1.12] } },
+      extra: { trim: '#e6e1d8', linen: '#ece6db', pot: '#3a3632', ceramic: '#d9d0c1', art: ['#d9c8ae', '#8a5634', '#2f2a26'], exposure: 1.02, dayExp: 1.2, plaster: 0.25, mix: [.9, 1.12] } },
     { id: 'ivory-classic', name: 'Ivory classic', line: 'Ivory walls and joinery, oxblood velvet, walnut, antique gold',
       set: { walls: 'white', feature: 'ivory', upholstery: 'oxblood', accent: 'ivory', wood: 'walnut', metal: 'gold', stone: 'statuario', floor: 'beige', rug: 'classic', curtains: 'ivory', light: 'warm' },
       extra: { trim: '#f1ede5', linen: '#f0ebe1', pot: '#e9e2d4', ceramic: '#ece5d6', joinery: '#e9e3d6', art: ['#e4d8bf', '#6a2a26', '#8a6a3c'], exposure: .98, plaster: 0.15, mix: [1.05, 1] } },
@@ -145,14 +147,14 @@
       set: { walls: 'ivory', feature: 'peacock', upholstery: 'peacock', accent: 'rani', wood: 'walnut', metal: 'gold', stone: 'statuario', floor: 'beige', rug: 'peacock', curtains: 'ivory', light: 'warm' },
       extra: { trim: '#efe8da', linen: '#f1ebdf', pot: '#e7dfd0', ceramic: '#efe6d4', joinery: '#e6dfd2', art: ['#ece2cc', '#2c5557', '#b0476b'], exposure: 1.0, plaster: 0.45, mix: [.85, 1.2] } },
     { id: 'japandi', name: 'Soft Japandi', line: 'Pale ash, oatmeal, olive, jute and matt black',
-      set: { walls: 'white', feature: 'oak', upholstery: 'oatmeal', accent: 'olive', wood: 'ash', metal: 'black', stone: 'travertine', floor: 'oak', rug: 'jute', curtains: 'linen', light: 'neutral' },
+      set: { walls: 'white', feature: 'ash', upholstery: 'oatmeal', accent: 'olive', wood: 'ash', metal: 'black', stone: 'travertine', floor: 'pale', rug: 'jute', curtains: 'linen', light: 'neutral' },
       extra: { trim: '#f0ede6', linen: '#ede8de', pot: '#d8cfc0', ceramic: '#cfc4b2', art: ['#e7e1d4', '#a5a089', '#2d2b28'], exposure: 1.0, plaster: 0.7, mix: [1.3, .75] } },
     { id: 'monochrome', name: 'Monochrome luxe', line: 'Charcoal walls, ivory, black marble and one line of gold',
       set: { walls: 'charcoal', feature: 'black', upholstery: 'ivory', accent: 'charcoal', wood: 'ebony', metal: 'gold', stone: 'nero', floor: 'marble', rug: 'stripe', curtains: 'ivory', light: 'neutral' },
       extra: { trim: '#d9d5cd', linen: '#ece8e0', pot: '#2a2927', ceramic: '#e4dfd5', joinery: '#dcd8d0', art: ['#d6d0c5', '#8f8a82', '#2a2927'], exposure: 1.1, dayExp: 1.18, plaster: 0.2, mix: [.9, 1.25] } },
     { id: 'terracotta', name: 'Terracotta & sand', line: 'Sand walls, terracotta panels, oatmeal, oak and copper',
       set: { walls: 'sand', feature: 'terracotta', upholstery: 'oatmeal', accent: 'rust', wood: 'oak', metal: 'copper', stone: 'travertine', floor: 'limestone', rug: 'ivory', curtains: 'linen', light: 'warm' },
-      extra: { trim: '#efe7da', linen: '#efe7da', pot: '#a05d3e', ceramic: '#e2d4bd', joinery: '#dccbb0', art: ['#e8cfa8', '#a5502d', '#4a3a2c'], exposure: 1.03, plaster: 1, mix: [1.18, 1.05] } }
+      extra: { trim: '#efe7da', linen: '#efe7da', pot: '#a05d3e', ceramic: '#e2d4bd', art: ['#e8cfa8', '#a5502d', '#4a3a2c'], exposure: 1.03, plaster: 1, mix: [1.18, 1.05] } }
   ];
 
   /* ---------- the kitchen: its own parts and four looks ----------
@@ -240,6 +242,8 @@
   ];
   /* the kitchen's light: how much of each baked layer by day, how far the lamps come up at night, the window */
   /* kitchens: by day a cool, bright window fill with the lamps well down; by night the lamps carry the room */
+  /* the living room and bedroom: the same cool day and lamp-lit night (the lamps by night as bright as before) */
+  var HLIGHT = { day: [1.15, .2], nightLamps: 7.5, nightExposure: 1.06, dayC: [.95, 1, 1.06], dayEmit: .4, dayGlow: .4 };
   var KLIGHT = { mix: [1.18, .16], nightLamps: 7.5, nightExposure: 1.12, daylight: [3.4, 3.45, 3.5], sheer: [.42, .42, .40], dayC: [.95, 1, 1.07], dayEmit: .4, dayGlow: .4 };
 
   var stage = document.querySelector('[data-cf-stage]');
@@ -280,7 +284,10 @@
   function homeView(X) {
     var choice = X.choice, optOf = X.optOf, base = X.base, lookOf = X.lookOf;
     var matched = matching(X), x = (matched || lookOf[base]).extra;
-    var out = { albedo: { trim: lin(x.trim), linen: lin(x.linen), pot: lin(x.pot), ceramic: lin(x.ceramic) }, emit: {}, rug: {}, grain: {}, sofa: {}, art: x.art.map(lin), exposure: x.exposure * (night ? 1 : x.dayExp || 1), mix: x.mix, night: night ? 1 : 0, artKind: LOOKS.indexOf(matched || lookOf[base]), style: (matched || lookOf[base]).id };
+    var T = HLIGHT, mx = x.mix || [1, 1];
+    var out = { albedo: { trim: lin(x.trim), linen: lin(x.linen), pot: lin(x.pot), ceramic: lin(x.ceramic) }, emit: {}, rug: {}, grain: {}, sofa: {}, art: x.art.map(lin),
+      exposure: x.exposure * (night ? T.nightExposure : x.dayExp || 1), mix: [mx[0] * T.day[0], mx[1] * T.day[1]], nightLamps: T.nightLamps, night: night ? 1 : 0, artKind: LOOKS.indexOf(matched || lookOf[base]), style: (matched || lookOf[base]).id };
+    if (!night) { out.dayC = T.dayC; out.dayGlow = T.dayGlow; }
     out.grain.plaster = x.plaster || 0;
     PARTS.forEach(function (p) {
       var v = optOf[p.id][choice[p.id]][3];
@@ -296,7 +303,7 @@
         else if (k === 'floorB') out.floorB = lin(c);
         else if (k === 'floorKind') out.floorKind = c;
         else if (k === 'rug') out.rug = { a: lin(c[0]), b: lin(c[1]), c: lin(c[2]), kind: c[3] };
-        else if (k === 'light') { var L = LIGHTS[c]; ['shade', 'bulb', 'glass', 'cove', 'downlight'].forEach(function (m) { out.emit[m] = L[m]; }); out.tint = L.tint; }
+        else if (k === 'light') { var L = LIGHTS[c]; ['shade', 'bulb', 'glass', 'cove', 'downlight'].forEach(function (m) { out.emit[m] = night ? L[m] : L[m].map(function (v) { return v * T.dayEmit; }); }); out.tint = night ? L.tint : [1, 1, 1]; }
         else out.albedo[k] = lin(c);
       }
     });

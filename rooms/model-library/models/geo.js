@@ -99,6 +99,8 @@
   mat('clearglass', [.20, .22, .21], 0, 'glassy');    // a glass table top, cabinet glazing
   mat('mirror', [.50, .50, .49], 0, 'metal', [.78, .79, .78]);
   mat('accent', [.36, .12, .055], 0, 'velvet');       // the theme's accent cloth
+  /* added for the bedroom's themes */
+  mat('ribglow', [.66, .64, .58], [.85, .72, .50], 'shade');   // fluted glass lit from behind: a lit wardrobe bay
 
   /* `spec` is a room: spec.WALLS, spec.H, spec.make(K); optional spec.albedo / spec.emit change colours for that room only */
   function build(wantJitter, spec) {

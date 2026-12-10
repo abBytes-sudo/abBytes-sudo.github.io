@@ -27,7 +27,10 @@
     rugCD: [1472, 1280, 384, 288], // classic: the plainer bordered dining rug
     botD: [1856, 1280, 192, 192],  // classic: the fourth print of the gallery
     rugR: [0, 1664, 384, 384],     // deco: round, in concentric bands (drawn square)
-    fan: [384, 1664, 256, 384]     // deco: a fan of rays
+    fan: [384, 1664, 256, 384],    // deco: a fan of rays
+    /* the bedroom's other themes (japandi reuses rugJ and enso, deco rugR and fan) */
+    abstractW: [640, 1664, 256, 384],  // walnut: a large abstract in rust, oatmeal and umber
+    rugW: [1472, 1568, 576, 480]       // walnut: a quiet wool rug with a wide tonal border
   };
   /* (s, t) over a surface, s left to right and t bottom to top, to atlas uv; a little in from the edges */
   function uv(name) {

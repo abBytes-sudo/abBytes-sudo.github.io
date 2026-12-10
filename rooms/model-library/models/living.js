@@ -1575,6 +1575,8 @@
     emit: { downlight: [24, 21, 16], track: [20, 17, 12], cove: [6.2, 4.9, 3.0], strip: [9.5, 6.8, 3.4] },
     /* soft fill nobody sees, as a photographer would light it */
     softboxes: [[[.30, .27, .23], [40, DROP - 2, 30], [260, 0, 0], [0, 0, 116], [0, -1, 0]]],
+    /* by day only: a soft fill over the dining end, which the window does not reach */
+    softboxesDay: [[[.24, .25, .28], [196, DROP - 2, 22], [132, 0, 0], [0, 0, 132], [0, -1, 0]]],
     view: {
       exposure: 1.9, balance: [.98, .98, 1.0], fill: 1.22,
       start: { yaw: 34 * PI / 180, pitch: 40 * PI / 180 },

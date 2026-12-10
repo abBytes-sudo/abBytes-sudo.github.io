@@ -106,8 +106,8 @@
     ]
   };
 
-  /* Themes being built (models/living.js has their builders). They stay out of `rooms` until they are finished and
-     baked, so the page and the tools do not offer them. To try one, move it into THEMES. */
+  /* The other themes (each room's file has their builders). A theme still being built can be kept out of the page and the
+     tools by leaving it out of the concat below. */
   var PLANNED = {
     living: [
       { id: 'japandi', label: 'Japandi calm', chips: ['#d9cdb8', '#b8925f', '#6f6a4a'],
@@ -130,7 +130,7 @@
               sofa: [.84, .82, .76], cushBeige: [.74, .72, .66], accent: [.42, .13, .045], linen: [.86, .84, .80], throw: [.30, .29, .27], curtain: [.70, .68, .63],
               ceramic: [.84, .83, .80], pot: [.16, .15, .14], terracotta: [.62, .58, .52] },
             p: { boardA: [.62, .55, .44], boardB: [.58, .51, .40], boardC: [.66, .58, .46] },
-            kind: { accent: 'velvet' }, view: { exposure: 2.3 } }
+            kind: { accent: 'velvet' }, view: { exposure: 2.3 }, dayExposure: 1.18, lift: 1.3 }
         ] },
       { id: 'classic', label: 'Panelled classic', chips: ['#e6dccb', '#6a4428', '#5d6f86'],
         lead: 'A formal, symmetrical room: panelled walls under a coffered ceiling, two roll-arm sofas facing across a brass and glass table before a marble fireplace, a portal to an oval table under a brass chandelier.',
@@ -158,10 +158,11 @@
         line: 'Deep green plaster, walnut and brass, with a blush velvet sofa',
         walls: 'Deep green plaster: three lit arched niches between ribbed pilasters, a ribbed arch with a round mirror behind the sofa',
         lighting: 'Round trays with lit coves, a brass cluster of opal globes, a ring of small globes over the table, globe sconces, mushroom lamps',
-        albedo: { paint: [.028, .075, .052], ceilp: [.74, .73, .68], marble: [.05, .055, .05], walnut: [.11, .055, .03], whitestone: [.78, .76, .72],
+        dayExposure: 1.2, lift: 1.35,
+        albedo: { paint: [.045, .105, .075], ceilp: [.78, .77, .72], marble: [.20, .21, .19], walnut: [.11, .055, .03], whitestone: [.78, .76, .72],
           sofa: [.62, .36, .32], accent: [.80, .76, .68], cushBeige: [.74, .66, .52], chairGrey: [.66, .40, .36], curtain: [.64, .56, .44],
           ceramic: [.82, .80, .76], potdark: [.03, .028, .026], ribglass: [.54, .60, .56], bookInk: [.03, .07, .05] },
-        p: { marble: [.20, .205, .19], whitestone: [.56, .54, .50] },
+        p: { marble: [.40, .41, .38], whitestone: [.56, .54, .50] },
         kind: { sofa: 'velvet', accent: 'fabric', chairGrey: 'velvet', curtain: 'velvet' },
         flags: {}, view: { exposure: 2.35 },
         colours: [
@@ -169,18 +170,85 @@
           { id: 'plum-ivory', label: 'Plum & ivory', chips: ['#5a2a3c', '#e6ddcc', '#1f6a6c'],
             line: 'Plum plaster, ivory boucle and brass, with teal velvet chairs',
             walls: 'Plum plaster: three lit arched niches between ribbed pilasters, a ribbed arch with a round mirror behind the sofa',
-            albedo: { paint: [.10, .032, .055], ceilp: [.76, .73, .70], marble: [.065, .055, .055], sofa: [.82, .78, .70], accent: [.02, .15, .16], cushBeige: [.70, .62, .52],
+            albedo: { paint: [.13, .045, .075], ceilp: [.78, .75, .72], marble: [.22, .19, .19], sofa: [.82, .78, .70], accent: [.02, .15, .16], cushBeige: [.70, .62, .52],
               chairGrey: [.80, .76, .68], curtain: [.74, .68, .58], bookInk: [.10, .04, .06] },
             kind: { sofa: 'fabric', accent: 'velvet', chairGrey: 'fabric', curtain: 'fabric' }, view: { exposure: 2.3 } }
+        ] }
+    ],
+    /* the bedroom's other themes (builders in bedroom.js): parked, not in THEMES, until they are baked */
+    bedroom: [
+      { id: 'japandi', label: 'Japandi calm', chips: ['#d9cdb8', '#b8925f', '#6f6a4a'],
+        lead: 'A low, quiet bedroom in limewash and pale oak: a platform bed under a wall of oak slats with a long lit niche, shoji screens to the wardrobes, paper lanterns under three oak beams.',
+        line: 'Warm limewash, pale oak and oat linen, with black metal',
+        walls: 'Limewash plaster; full-height oak slats with a lit niche behind the bed; a square oak-lined way to the wardrobes',
+        lighting: 'Paper lanterns each side of the bed, a paper floor lamp, the lit niche and a few small downlights',
+        albedo: { paint: [.78, .73, .64], ceilp: [.84, .81, .75], oak: [.64, .48, .31], walnut: [.11, .075, .05], boardA: [.66, .51, .34], boardB: [.58, .44, .29], boardC: [.71, .57, .39],
+          bedding: [.84, .80, .72], linen: [.74, .68, .57], sofa: [.74, .68, .57], cushBeige: [.60, .54, .43], accent: [.30, .29, .18], throw: [.56, .50, .40], curtain: [.76, .70, .60],
+          pale: [.86, .82, .74], ceramic: [.76, .73, .66], potdark: [.07, .06, .05], pot: [.56, .40, .28], terracotta: [.50, .30, .19], shade: [.90, .86, .76], trunk: [.12, .09, .06] },
+        p: { boardA: [.58, .45, .30], boardB: [.54, .41, .27], boardC: [.62, .48, .32] },
+        kind: { accent: 'fabric', boardA: 'wood', boardB: 'wood', boardC: 'wood' },
+        flags: {}, view: { exposure: 1.85 },
+        colours: [
+          { id: 'oat-oak', label: 'Oat & oak', chips: ['#d9cdb8', '#b8925f', '#6f6a4a'], line: 'Warm limewash, pale oak and oat linen, with an olive bolster' },
+          { id: 'ash-charcoal', label: 'Ash & charcoal', chips: ['#4a4744', '#cdbfa6', '#9c4a24'],
+            line: 'Charcoal plaster, pale ash and ivory linen, with a rust bolster',
+            walls: 'Charcoal plaster; full-height ash slats with a lit niche behind the bed; a square ash-lined way to the wardrobes',
+            albedo: { paint: [.075, .07, .066], ceilp: [.66, .64, .60], oak: [.72, .63, .50], walnut: [.035, .032, .03], boardA: [.70, .62, .50], boardB: [.66, .58, .46], boardC: [.74, .66, .53],
+              bedding: [.86, .84, .80], linen: [.84, .82, .76], sofa: [.84, .82, .76], cushBeige: [.74, .72, .66], accent: [.42, .13, .045], throw: [.30, .29, .27], curtain: [.70, .68, .63],
+              pale: [.84, .82, .78], ceramic: [.84, .83, .80], pot: [.16, .15, .14], terracotta: [.62, .58, .52] },
+            p: { boardA: [.62, .55, .44], boardB: [.58, .51, .40], boardC: [.66, .58, .46] },
+            kind: { accent: 'velvet' }, view: { exposure: 2.3 }, dayExposure: 1.18, lift: 1.3 }
+        ] },
+      { id: 'walnut', label: 'Walnut modern', chips: ['#b9ad9c', '#6b4a33', '#a8532a'],
+        lead: 'A calm suite in greige and walnut: a floating bed against a wall of tall upholstered panels with a walnut ledge each side, a tray ceiling with a lit cove, flat walnut wardrobes with one lit bay of fluted glass.',
+        line: 'Greige plaster, rich walnut and oatmeal, with a rust velvet chair',
+        walls: 'Greige plaster; a full-width wall of oatmeal panels with walnut reveals; walnut slats with a lit shelf by the window',
+        lighting: 'A lit cove in a tray ceiling, slim linear lights, two cylinder pendants by the bed, reading lights, a picture light',
+        albedo: { paint: [.49, .42, .33], ceilp: [.80, .77, .71], trim: [.49, .42, .33], walnut: [.147, .069, .033], boardA: [.56, .45, .33], boardB: [.51, .41, .30], boardC: [.60, .49, .36],
+          sofa: [.69, .61, .49], bedding: [.86, .84, .79], linen: [.80, .77, .70], cushBeige: [.62, .55, .44], accent: [.39, .086, .023], throw: [.62, .55, .44], curtain: [.66, .60, .50],
+          brass: [.20, .12, .06], whitestone: [.70, .67, .62], ceramic: [.78, .75, .69], potdark: [.035, .03, .028], blackdoor: [.147, .069, .033] },
+        p: { boardA: [.50, .40, .29], boardB: [.46, .37, .27], boardC: [.54, .43, .31], brass: [.46, .30, .16], whitestone: [.56, .54, .50] },
+        kind: { accent: 'velvet', boardA: 'wood', boardB: 'wood', boardC: 'wood', blackdoor: 'wood' },
+        flags: {}, view: { exposure: 2.0 }, dayExposure: 1.06,
+        colours: [
+          { id: 'greige-rust', label: 'Greige & rust', chips: ['#b9ad9c', '#6b4a33', '#a8532a'], line: 'Greige plaster, rich walnut and oatmeal, with a rust velvet chair' },
+          { id: 'stone-bronze', label: 'Stone & bronze', chips: ['#cfcdc6', '#6b4a33', '#1f5a5c'],
+            line: 'Pale stone-grey plaster, walnut and ivory, bronze, with a deep teal velvet chair',
+            walls: 'Stone-grey plaster; a full-width wall of ivory panels with walnut reveals; walnut slats with a lit shelf by the window',
+            albedo: { paint: [.60, .59, .56], trim: [.60, .59, .56], ceilp: [.84, .83, .80], sofa: [.80, .77, .70], linen: [.84, .82, .77], cushBeige: [.66, .64, .58], accent: [.02, .13, .14],
+              throw: [.70, .68, .63], curtain: [.74, .72, .67] },
+            view: { exposure: 1.9 } }
+        ] },
+      { id: 'deco', label: 'Deco suite', chips: ['#1f4a3a', '#c8a064', '#d8a49a'],
+        lead: 'A suite of curves in deep plaster: a scalloped velvet headboard under a brass-lined arch, a round stepped tray with a lit cove, opal globes on brass rods, arched mirrors on the wardrobes and a pale herringbone floor.',
+        line: 'Deep green plaster, walnut and brass, with blush velvet',
+        walls: 'Deep green plaster: a wide brass-lined arch behind the bed, ribbed half-round pilasters, the arch to the wardrobes trimmed in brass',
+        lighting: 'A round tray with a lit cove, opal globe pendants on brass rods, a small globe cluster, globe sconces by the arch, a mushroom lamp',
+        dayExposure: 1.2, lift: 1.35,
+        albedo: { paint: [.045, .105, .075], ceilp: [.78, .77, .72], walnut: [.11, .055, .03], whitestone: [.78, .76, .72], boardA: [.70, .58, .42], boardB: [.64, .52, .37], boardC: [.74, .63, .47],
+          sofa: [.62, .36, .32], accent: [.80, .76, .68], cushBeige: [.74, .66, .52], bedding: [.86, .84, .79], curtain: [.64, .56, .44], ceramic: [.82, .80, .76], potdark: [.03, .028, .026], blackdoor: [.11, .055, .03] },
+        p: { boardA: [.62, .50, .36], boardB: [.58, .46, .33], boardC: [.66, .55, .40], whitestone: [.56, .54, .50] },
+        kind: { sofa: 'velvet', accent: 'fabric', curtain: 'velvet', boardA: 'satin', boardB: 'satin', boardC: 'satin', blackdoor: 'wood' },
+        flags: {}, view: { exposure: 2.35 },
+        colours: [
+          { id: 'emerald-brass', label: 'Emerald & brass', chips: ['#1f4a3a', '#c8a064', '#d8a49a'], line: 'Deep green plaster, walnut and brass, with blush velvet' },
+          { id: 'plum-ivory', label: 'Plum & ivory', chips: ['#5a2a3c', '#e6ddcc', '#1f6a6c'],
+            line: 'Plum plaster, ivory boucle and brass, with teal velvet cushions',
+            walls: 'Plum plaster: a wide brass-lined arch behind the bed, ribbed half-round pilasters, the arch to the wardrobes trimmed in brass',
+            albedo: { paint: [.13, .045, .075], ceilp: [.78, .75, .72], sofa: [.82, .78, .70], accent: [.02, .15, .16], cushBeige: [.70, .62, .52], curtain: [.74, .68, .58] },
+            kind: { sofa: 'fabric', accent: 'velvet', curtain: 'fabric' }, view: { exposure: 2.3 } }
         ] }
     ]
   };
 
+  THEMES.living = THEMES.living.concat(PLANNED.living);
+
   function merge(a, b) { var o = {}, k; for (k in (a || {})) o[k] = a[k]; for (k in (b || {})) o[k] = b[k]; return o; }
   function by(list, id) { for (var i = 0; i < (list || []).length; i++) if (list[i].id === id) return list[i]; return null; }
-  /* which theme and colour an address means: look is a theme id (or, as before themes, a colour of the first theme) */
+  /* which theme and colour an address means: look is a theme id (or, as before themes, a colour of the first theme).
+     A parked theme (PLANNED) is found too, so that look=<its id> can be previewed; list() and rooms still offer only THEMES. */
   function resolve(room, look, colour) {
-    var T = THEMES[room] || [], t = by(T, look), c = null;
+    var T = THEMES[room] || [], t = by(T, look) || by(PLANNED[room], look), c = null;
     if (!t) { t = T[0]; c = t ? by(t.colours, look) : null; }
     if (!t) return null;
     c = by(t.colours, colour) || c || t.colours[0];
@@ -235,12 +303,12 @@
     v.view = merge(merge(merge(room.view, room.viewFor ? room.viewFor(flags) : null), t.view), c.view);
     var bal = v.view.balance || [1, 1, 1];
     v.view = merge(v.view, { lift: night ? 0 : DAY.lift * (c.lift || t.lift || 1), exposure: v.view.exposure * T.exposure * (night ? 1 : (c.dayExposure || t.dayExposure || 1)), balance: [bal[0] * T.balance[0], bal[1] * T.balance[1], bal[2] * T.balance[2]] });
-    v.softboxes = (room.softboxes || []).map(function (x) { return [[x[0][0] * T.fill[0], x[0][1] * T.fill[1], x[0][2] * T.fill[2]]].concat(x.slice(1)); });
+    v.softboxes = (room.softboxes || []).concat(night ? [] : (room.softboxesDay || [])).map(function (x) { return [[x[0][0] * T.fill[0], x[0][1] * T.fill[1], x[0][2] * T.fill[2]]].concat(x.slice(1)); });
     v.make = function (K) { return room.make(K, flags); };
     v.look = t.id || ''; v.colour = c.id || ''; v.key = r.key; v.night = !!night;
     return v;
   }
 
-  var api = { rooms: THEMES, resolve: resolve, key: key, first: first, list: list, lightName: lightName, stillName: stillName, variant: variant };
+  var api = { rooms: THEMES, planned: PLANNED, resolve: resolve, key: key, first: first, list: list, lightName: lightName, stillName: stillName, variant: variant };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else host.LibLooks = api;
 })(this);

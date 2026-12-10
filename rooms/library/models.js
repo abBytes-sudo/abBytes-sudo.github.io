@@ -71,7 +71,7 @@ window.MODELS = [
     looks: [['Walnut library', 'room=office&look=library'], ['Oak & white', 'room=office&look=scandi'],
             ['Navy & brass', 'room=office&look=navy'], ['Graphite studio', 'room=office&look=studio']] },
   { group: 'more', name: 'Kids’ room', line: 'Four looks: a bed for each age, cubbies, a desk under the window, a play corner',
-    still: RL + 'img/still-kids.webp', open: RL + '#room=kids', status: 'working',
+    still: RL + 'img/still-kids.webp', open: RL + '#room=kids', status: 'ready',
     looks: [['Meadow house', 'room=kids&look=meadow'], ['Navy bunk', 'room=kids&look=ocean'],
             ['Blush & cane', 'room=kids&look=blush'], ['Sunny play', 'room=kids&look=sunny']] },
   { group: 'more', name: 'Pooja room', line: 'Four looks: a mandir with lit screen, niches with diyas, a brass bell, doors with a jaali',
