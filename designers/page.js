@@ -30,7 +30,7 @@
   ];
   /* Larger pictures kept with this page for the rooms it knows; any new room uses the library's own picture. */
   var LOCAL = { 'Living room, seven looks': 'img/r-living.webp', 'Living & dining with bar': 'img/r-living-dining.webp', 'Bedroom, seven looks': 'img/r-bedroom.webp', 'Bedroom with panelled walls': 'img/r-bedroom-panelled.webp', 'Island kitchen with breakfast table': 'img/r-kitchen.webp', 'Study': 'img/r-study.webp' };
-  var SHORT = { 'Living room, seven looks': 'Living room', 'Living & dining with bar': 'Living & dining', 'Bedroom, seven looks': 'Bedroom', 'Bedroom with panelled walls': 'Panelled bedroom', 'Island kitchen with breakfast table': 'Island kitchen', 'Study': 'Study', 'Parallel kitchen with utility': 'Parallel kitchen', 'L-shaped kitchen with breakfast counter': 'L-shaped kitchen', 'Large island kitchen, wet and dry': 'Large island kitchen', 'Dining room for six': 'Dining room' };
+  var SHORT = { 'Living room, seven looks': 'Living room', 'Living & dining with bar': 'Living & dining', 'Bedroom, seven looks': 'Bedroom', 'Bedroom with panelled walls': 'Panelled bedroom', 'Island kitchen with breakfast table': 'Island kitchen', 'Study': 'Study', 'Parallel kitchen with utility': 'Parallel kitchen', 'L-shaped kitchen with breakfast counter': 'L-shaped kitchen', 'Large island kitchen, wet and dry': 'Large island kitchen', 'Dining room for six': 'Dining room', 'Master bathroom': 'Master bathroom', 'Home office': 'Home office', 'Kids’ room': 'Kids’ room', 'Pooja room': 'Pooja room', 'Walk-in wardrobe': 'Walk-in wardrobe', 'Balcony sit-out': 'Balcony sit-out' };
   var GROUPS_FALLBACK = [{ id: 'living', name: 'Living rooms' }, { id: 'bedroom', name: 'Bedrooms' }, { id: 'kitchen', name: 'Kitchens' }, { id: 'more', name: 'Other rooms' }];
   var SWATCH = { 'marble-brass': ['#e6dccb', '#b9893d'], 'walnut': ['#6a4a35', '#c9bfae'], 'ivory-classic': ['#efe6d6', '#7a2e2e'], 'jaipur': ['#0f5c66', '#d2a544'], 'japandi': ['#e4dccb', '#a9a58b'], 'monochrome': ['#26262a', '#efeee9'], 'terracotta': ['#bd6a48', '#decbab'] };
 
@@ -67,7 +67,7 @@
   function lookId(l) { return (/look=([\w-]+)/.exec(l[1]) || [])[1] || ''; }
   function dotStyle(l) { var c = SWATCH[lookId(l)] || tint(l[0]); return '--a:' + c[0] + ';--b:' + c[1]; }
   function lookStill(r, k) {
-    var l = r.lookList[k]; if (!l || !r.still || (!k && LOCAL[r.name])) return r.pic;
+    var l = r.lookList[k]; if (!l || !r.still) return r.pic;
     return r.still.replace(/(-700|-1400)?\.webp$/, '-' + lookId(l) + '.webp');
   }
   function swapImg(img, src, fallback) {
@@ -92,17 +92,30 @@
   }
   var ALL = [], last = { lines: [], total: 0, from: false, rooms: [] };
 
+  /* The room list. The library's models.js says which rooms exist and how finished each one is.
+     The public copy of this page also carries the full list (window.MODELS_ALL, made by site-src/build-designers.sh):
+     its statuses win, and a room the public library does not serve yet is listed as being finished instead of shown. */
   function rooms() {
     var src = w.MODELS && w.MODELS.length ? w.MODELS : FALLBACK;
     state.lib = !!(w.MODELS && w.MODELS.length);
+    state.away = [];
+    if (state.lib && w.MODELS_ALL && w.MODELS_ALL.length) {
+      var here = {}; src.forEach(function (m) { here[m.name] = m; });
+      src = w.MODELS_ALL.map(function (a) {
+        var m = here[a.name];
+        if (m) { var c = {}; Object.keys(m).forEach(function (k) { c[k] = m[k]; }); c.status = a.status; return c; }
+        if (a.status === 'ready' || a.status === 'working') state.away.push(a.name);
+        return { group: a.group, name: a.name, line: a.line, status: a.status === 'next' ? 'next' : 'away' };
+      });
+    }
     return src.map(function (m) {
       var ok = m.status === 'ready' || m.status === 'working', still = '', open = '';
       try { if (m.still && LIB) still = new URL(m.still, LIB + 'library/').href; } catch (e) { still = ''; }
       try { if (m.open && LIB && state.lib) open = new URL(m.open, LIB + 'library/').href; } catch (e) { open = ''; }
-      var pic = LOCAL[m.name] || still;
+      var pic = state.lib ? still : LOCAL[m.name] || still;   /* the library's current picture; the copies here are only for when it can't be reached */
       /* A room the library still marks 'working' sells in one look until its other looks are finished (window.PRICING note in models.js). */
       var one = m.status === 'working' && state.lib, list = !one && m.looks && m.looks.length ? m.looks : [];
-      return { name: m.name, group: m.group || '', short: SHORT[m.name] || m.name, line: m.line || '', live: ok && !!pic, pic: pic, still: still, open: ok ? open : '', lookList: list,
+      return { name: m.name, group: m.group || '', short: SHORT[m.name] || m.name, line: m.line || '', live: ok && !!pic, pic: pic, big: pic.replace(/-700\.webp$/, '-1400.webp'), still: still, open: ok ? open : '', lookList: list,
         looks: one ? 0 : m.looks ? (m.looks.length || m.looks) : 0, one: one, status: m.status };
     });
   }
@@ -255,7 +268,7 @@
     var r = byName(name); if (!r) return;
     state.stage = name;
     var k = state.lk[name] || 0;
-    $$('[data-stage-img]').forEach(function (i) { i.src = lookStill(r, k); i.setAttribute('data-fb', r.pic); i.alt = r.name + ', shown from above'; });
+    $$('[data-stage-img]').forEach(function (i) { i.src = r.lookList.length ? lookStill(r, k) : r.big; i.setAttribute('data-fb', r.pic); i.alt = r.name + ', shown from above'; });
     $$('[data-stage-name]').forEach(function (e) { e.textContent = r.short; });
     $$('[data-stage-line]').forEach(function (e) { e.textContent = r.one ? 'One look now · more looks coming' : r.looks ? r.looks + ' looks, day and night' : r.line; });
     $$('[data-stage]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-stage') === name ? 'true' : 'false'); });
@@ -356,7 +369,7 @@
     $$('[data-rung]').forEach(function (e) { e.classList.toggle('on', +e.getAttribute('data-rung') === Math.min(m, 4)); });
     $$('[data-room]').forEach(function (b) {
       var on = !!state.picked[b.getAttribute('data-room')], c = b.closest('.room');
-      b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (c) c.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? 'Added to your scope' : 'Add to your scope'; if (c) c.classList.toggle('on', on);
     });
     $$('[data-mini-img]').forEach(function (i) { var src = 'img/t-' + state.theme + '.webp?v=' + IMGV; if (i.getAttribute('src') !== src) i.src = src; });
     $$('[data-mini-name]').forEach(function (e) { e.textContent = th.name; });
@@ -379,7 +392,7 @@
   function cartHTML(where) {
     var th = THEMES[state.theme], picked = pickedRooms(), m = picked.length, h = '';
     var shownTotal = tw.total ? tw.total.v : last.total;
-    h += '<div class="c-h"><h4 tabindex="-1" data-ck="head">Your site</h4><span class="c-n">' + esc(countWords()) + '</span>' +
+    h += '<div class="c-h"><h4 tabindex="-1" data-ck="head">Your scope</h4><span class="c-n">' + esc(countWords()) + '</span>' +
       '<button type="button" class="c-e" data-c-empty data-ck="empty">Start over</button></div>';
     if (undoSnap) h += '<div class="c-undo" role="status"><span>Cart emptied.</span><button type="button" data-c-undo data-ck="undo">Undo</button></div>';
     h += '<div class="c-site"><div class="c-r"><span><b>' + (th.custom ? 'Your site' : esc(th.name) + ' theme') + '</b><small>' + (m ? 'With ' + roomWords(m) + '. The first room includes setting up 3D on your site.' : 'Every page, the form, hosting set-up') + '</small></span><b class="c-p">' + money(sitePrice(m)) + '</b></div>' +
@@ -457,7 +470,7 @@
       }).join('') + '</div><div class="lkline"><span data-lkline>' + lookLine(r) + '</span><button type="button" data-all>' + (a.length === n ? 'Just one' : 'All ' + n) + '</button></div></div>' :
         r.one ? '<div class="mode one"><span class="lkone"><b>One look</b><i>in the price</i></span><span class="lksoon">More looks coming</span></div>' : '';
       var v3d = r.open ? '<button class="v3d" type="button" data-v3d="' + esc(r.name) + '" aria-label="View the ' + esc(r.short.toLowerCase()) + ' in 3D, full screen"><i aria-hidden="true">⤢</i>3D</button>' : '';
-      return '<div class="room' + (on ? ' on' : '') + '" data-card="' + esc(r.name) + '"><button class="rb" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '"><img src="' + esc(lookStill(r, k)) + '" data-fb="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525"><span class="tx"><b>' + esc(r.short) + '</b><small>' + esc(sub) + '</small></span><u></u></button>' + v3d + mode + '</div>';
+      return '<div class="room' + (on ? ' on' : '') + '" data-card="' + esc(r.name) + '"><button class="rb" type="button" data-room="' + esc(r.name) + '" aria-pressed="' + on + '" title="' + (on ? 'Added to your scope' : 'Add to your scope') + '"><img src="' + esc(lookStill(r, k)) + '" data-fb="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525"><span class="tx"><b>' + esc(r.short) + '</b><small>' + esc(sub) + '</small></span><u></u></button>' + v3d + mode + '</div>';
     }
     $$('[data-rooms]').forEach(function (el) {
       var gs = (w.GROUPS && w.GROUPS.length ? w.GROUPS : GROUPS_FALLBACK).filter(function (g) { return live.some(function (r) { return r.group === g.id; }); });
@@ -469,9 +482,12 @@
       el.innerHTML = chips + '<div class="rooms">' + shown.map(tile).join('') + '</div>';
     });
     $$('[data-soon]').forEach(function (el) {
-      el.innerHTML = soon.length ? '<b>Coming next:</b> ' + esc(soon.slice(0, 8).map(function (r) { return lc(r.name); }).join(', ')) + '. New rooms join the library as they are finished, and any of them can go on your site.' : '';
+      var away = soon.filter(function (r) { return r.status === 'away'; }), next = soon.filter(function (r) { return r.status !== 'away'; });
+      var nm = function (a) { return esc(and(a.slice(0, 8).map(function (r) { return lc(r.short); }))); };
+      el.innerHTML = (away.length ? '<b>Being finished:</b> ' + nm(away) + '. ' : '') + (next.length ? '<b>Coming next:</b> ' + nm(next) + '. ' : '') +
+        (soon.length ? 'New rooms join the library as they are finished, and any of them can go on your site.' : '');
     });
-    var railRooms = live.filter(function (r) { return LOCAL[r.name]; }); if (railRooms.length < 3) railRooms = live.slice(0, 6);
+    var railRooms = live;                          /* the rail under the hero room lists the same rooms as the picker */
     $$('[data-rail]').forEach(function (el) {
       el.innerHTML = railRooms.map(function (r) {
         return '<button type="button" data-stage="' + esc(r.name) + '" aria-label="Show the ' + esc(r.short.toLowerCase()) + '"><img src="' + esc(r.pic) + '" alt="" loading="lazy" width="700" height="525"><span>' + esc(r.short) + '</span></button>';
@@ -566,10 +582,13 @@
   function vwAdd() {
     var r = byName(VW.name), b = $('[data-vw-add]', VW.el), p = $('[data-vw-price]', VW.el); if (!r || !b) return;
     var on = !!state.picked[r.name], m = pickedRooms().length;
-    b.innerHTML = on ? 'On your site <i aria-hidden="true">✓</i> · Remove' : 'Add to my site';
+    /* what adding this room would add: its place on the ladder, plus any extra looks already chosen for it */
+    var add = sitePrice(m + 1) - sitePrice(m) + (selOf(r).length > 1 ? (selOf(r).length - 1) * perLook() : 0);
+    b.innerHTML = on ? '<svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.6l3.1 3.1L13 4.8"/></svg>Added to your scope' : '+ Add to your scope · ₹' + inr(add);
     b.classList.toggle('w', !on); b.classList.toggle('g', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    p.innerHTML = on ? 'Your total: ' + (last.from ? 'from ' : '') + money(last.total) : '+' + money(sitePrice(m + 1) - sitePrice(m)) + ' to your site';
+    var rm = $('[data-vw-rm]', VW.el); if (rm) rm.hidden = !on;
+    p.innerHTML = 'Your total: ' + (last.from ? 'from ' : '') + money(last.total);
   }
   function vwClose(fromHistory) {
     if (!VW.open) return;
@@ -629,7 +648,14 @@
       if (tg.closest('[data-vw-close]')) { vwClose(); return; }
       var vs = tg.closest('[data-vw-step]'); if (vs) { vwShow('', +vs.getAttribute('data-vw-step')); return; }
       var vl = tg.closest('[data-vlook]'); if (vl) { setLook(VW.name, +vl.getAttribute('data-vlook')); return; }
-      if (tg.closest('[data-vw-add]')) { setPicked(VW.name, !state.picked[VW.name]); return; }
+      if (tg.closest('[data-vw-add]')) {
+        if (!state.picked[VW.name]) {
+          setPicked(VW.name, true);
+          if (!CALM) [$('[data-vw-add]', VW.el), $('[data-vw-price]', VW.el)].forEach(function (e) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); setTimeout(function () { e.classList.remove('pop'); }, 900); });
+        }
+        return;
+      }
+      if (tg.closest('[data-vw-rm]')) { setPicked(VW.name, false); var ab = $('[data-vw-add]', VW.el); if (ab) ab.focus(); return; }
       if (tg.closest('[data-vw-fs]')) {
         var el = VW.el;
         if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);

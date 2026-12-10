@@ -806,3 +806,17 @@ html.sh-on,html.vw-on{overflow:hidden}
 }
 .sh-in .c-h{padding-right:46px}
 .sh-x{top:8px}
+/* viewer: add to your scope, a separate Remove, the tick draws and the total pulses once */
+.vw-add .pill .tk{width:16px;height:16px;margin-right:7px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vw-add .pill .tk path{stroke-dasharray:16;stroke-dashoffset:0}
+.vw-add .pill.pop .tk path{animation:vwtk .45s .05s ease-out both}
+.vw-add .pill.pop{animation:vwpop .5s ease-out}
+.vw-add>span.pop{animation:vwpulse .8s ease-out;color:#fff}
+@keyframes vwtk{from{stroke-dashoffset:16}}
+@keyframes vwpop{40%{transform:scale(1.04)}}
+@keyframes vwpulse{30%{transform:scale(1.12);text-shadow:0 0 18px rgba(233,196,106,.7)}}
+.vw-add>span{display:inline-block;transform-origin:right center}
+.vw-rm{background:none;border:0;padding:6px 2px;color:var(--dim);font:500 13.5px/1 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vw-rm:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){.vw-add .pill.pop,.vw-add span.pop,.vw-add .pill.pop .tk path{animation:none}}
+@media (max-width:760px){.vw-add{gap:10px}.vw-add .pill{padding:0 16px;font-size:14px}.vw-add span{font-size:12.5px}}
