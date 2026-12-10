@@ -67,7 +67,7 @@
     /* the goods on a velvet bed (in whatever frame it is called in), across x0..x1 and z0..z1 */
     function goods(x0, x1, z0, z1, y, seed) {
       K.reseed(seed);
-      var n = Math.max(2, Math.round((x1 - x0) / 15)), dx = (x1 - x0) / n;
+      var n = Math.max(3, Math.round((x1 - x0) / 10)), dx = (x1 - x0) / n;            // full cases: a piece every 10 in
       for (var i = 0; i < n; i++) {
         var cx = x0 + (i + .5) * dx, cz = (z0 + z1) / 2, q = (i + seed) % 4;
         if (q === 0) ringTray(cx, cz, y, 9, 5);
@@ -285,7 +285,7 @@
         box(-.2, 36.5, 24.1, len + .2, 37, 24.5, M.metal, 30, 'z');
         piece('desk-things', 'none');
         rbox(len - 26, 38, 5, len - 12, 38.5, 13, .2, M.black, 30); rbox(len - 19.8, 38.5, 7.4, len - 18.2, 43, 8.6, .3, M.black, 30);
-        rbox(len - 27, 42.2, 7, len - 11, 52, 7.8, .25, M.black, 30); plane([len - 11.5, 42.7, 7.82], [-15, 0, 0], [0, 8.8, 0], M.screen, 30);
+        rbox(len - 27, 42.2, 7, len - 11, 52, 7.8, .25, M.black, 30); plane([len - 11.5, 42.7, 7.82], [-15, 0, 0], [0, 8.8, 0], M.mirror, 30);   // the till asleep: a dark glass face
         rbox(16, 38, 12, 20, 38.9, 18, .3, M.black, 30);
         K.vase(9, 13, 38, 8, 2.4, M.ceramic, 0); K.stems(9, 13, 46, 12, 4);
       });
@@ -353,6 +353,14 @@
     piece('wall-cases'); K.within(K.wallFrame(WALLS.D), wallCases);
     RUNS.forEach(function (r, i) { counterAt(CW, r[0], r[1], 1, 3 + i); counterAt(CE, r[0], r[1], -1, 7 + i); });
     island();
+    /* behind the island, one large arrangement: a green stone urn on an aubergine lacquer column, a spray of branches */
+    piece('urn', 'round');
+    (function (x, z) {
+      lathe(x, z, [[0, 0], [8, 0], [8, 1.2], [6.4, 2], [6, 30], [7.6, 31], [7.6, 32.4], [0, 32.4]], 32, M.feature, { step: 99 });
+      tube(function (s) { var a = 2 * PI * s; return [x + 7.7, 31.7, z].map(function (v, i) { return i === 0 ? x + 7.7 * Math.cos(a) : i === 2 ? z + 7.7 * Math.sin(a) : v; }); }, .22, 40, 4, M.metal);
+      lathe(x, z, [[0, 32.4], [3.4, 32.4], [3.8, 33.4], [2.6, 34.6], [5.4, 38], [8.6, 44], [9, 47.6], [8.2, 48.4], [7.4, 47.8], [0, 46.4]], 36, M.stone, { step: 99 });
+      K.reseed(17); K.stems(x, z, 46.6, 34, 13);
+    })(ISLE[0], ISLE[1] - ISLE[2] - 16);
     viewingRoom();
     cashDesk();
     rods();

@@ -28,11 +28,20 @@
   var UP_TEX = [['stone', 6], ['timber', 7], ['velvet', 8], ['carpet', 9], ['boucle', 10]];
   /* rooms whose own file has no view.hdr yet can take their settings from here (other builders own those files);
      off: true keeps a room as it was unless the address has ?hdr=1 */
+  /* light maps on the flat surfaces (hdr.flat): the charts in light/<id>-<look>-flat.webp, laid out as tools/bake.js
+     lays them out: floor, ceiling, then the walls in WALLS order, stacked, texel T inches */
+  function flatCharts(R, T) {
+    var W = R.size[0], L = R.size[1], H = R.Hc || R.H, list = [], y = 0, AW = 0;
+    var add = function (kind, a, b, f) { var w = Math.ceil(a / T), h = Math.ceil(b / T); list.push({ kind: kind, x: 0, y: y, w: w, h: h, f: f }); y += h + 2; AW = Math.max(AW, w); };
+    add('floor', W, L); add('ceil', W, L);
+    Object.keys(R.WALLS).forEach(function (k) { add('wall', R.WALLS[k].len, H, R.WALLS[k]); });
+    return { list: list, w: AW, h: y, T: T };
+  }
   var HDR_ROOMS = {
-    restaurant: { off: true, stone: 'marble', drawnTops: true, materials: { stone: .4, wood: .5, sofa: 'auto', metal: 1, carpet: 1 } },
-    jewellery: { off: true, stone: 'marble', materials: { stone: .6, sofa: 'auto', fabric: .6, feature: .75, metal: 1, carpet: 1 } },
-    clinic: { off: true, stone: 'marble', materials: { stone: .5, sofa: 'auto', fabric: 'boucle', metal: 1 } },
-    lobby: { off: true, stone: 'travertine', materials: { stone: .25, wood: .5, sofa: 'auto', fabric: 'boucle', metal: 1 } }
+    restaurant: { stone: 'marble', drawnTops: true, materials: { stone: .4, wood: .5, sofa: 'auto', metal: 1, carpet: 1 }, tone: { exposure: 1.2 } },
+    jewellery: { stone: 'marble', materials: { stone: .6, sofa: 'auto', fabric: .6, feature: .75, metal: 1, carpet: 1 }, tone: { exposure: 1.2 } },
+    clinic: { stone: 'marble', materials: { stone: .5, sofa: 'auto', fabric: 'boucle', metal: 1 } },
+    lobby: { stone: 'travertine', materials: { stone: .25, wood: .5, sofa: 'auto', fabric: 'boucle', metal: 1 }, tone: { exposure: 1.2 } }
   };
 
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -105,7 +114,16 @@
       for (k in R.view) view[k] = R.view[k];
       for (k in geo.view) view[k] = geo.view[k];
       if (!view.hdr && HDR_ROOMS[id]) view.hdr = HDR_ROOMS[id];
-      return { G: G, R: R, geo: geo, light: light, style: style || '', view: view, walk: walkMap(geo, R), shell: shells[id] || (shells[id] = shellData(R, G)) };
+      var got = { G: G, R: R, geo: geo, light: light, style: style || '', view: view, walk: walkMap(geo, R), shell: shells[id] || (shells[id] = shellData(R, G)), flat: null };
+      var H = view.hdr && typeof view.hdr === 'object' ? view.hdr : null;
+      var forceFlat = /[?&]flat=1/.test(window.location.search || '');      // ?flat=1 tries the light maps on a room not yet switched to them
+      if (!H || !(H.flat || forceFlat) || !R.WALLS) return got;
+      var ch = flatCharts(R, H.texel || 2), layers = light.naturalHeight / rows;
+      return image(url.replace(/(\.\w+)$/, '-flat$1')).then(function (f) {
+        if (f.naturalWidth === ch.w && f.naturalHeight === ch.h * layers) { got.flat = f; got.charts = ch; }
+        else if (window.console) console.warn('room view: the light maps do not match the room: run FLAT=1 tools/bake.js ' + id);
+        return got;
+      }, function () { return got; });
     }).catch(function (e) { cache[key] = null; throw e; });
     kept = kept.filter(function (k) { return k !== key; }); kept.push(key);
     while (kept.length > 5) cache[kept.shift()] = null;
@@ -298,7 +316,7 @@
 
     var box = root.querySelector('.bv-box');
     var canvas = null, gl = null, S = null, up = null, accum = false, upMore = false, surfacesIn = 0;
-    var main, shellProg, glowProg, vao, shellVao, quadVao, made = [], lightTex = null, swapping = null, ghost = null, ghosting = 0, env, refl = {}, sized = '', depthT = null, pace = 0, hurry = false;
+    var main, shellProg, glowProg, vao, shellVao, quadVao, made = [], lightTex = null, flatTex = null, swapping = null, ghost = null, ghosting = 0, env, refl = {}, sized = '', depthT = null, pace = 0, hurry = false;
     var Wd = 1, Ht = 1, raf = 0, last = 0, seen = false, near = false, busy = false, broken = false, retries = 0;
     var full = false, ready = false;
 
@@ -677,7 +695,7 @@
       /* view.hdr as an object picks the surface pictures and material functions: materials {stone, wood, leather: clear-coat
          gloss 0..1; fabric: velvet sheen; metal, carpet: on}, stone 'travertine' or 'marble', drawnTops (the drawn veins on
          free-standing stone, the picture on floors and walls), tone {...} */
-      var UH = up && V.hdr && typeof V.hdr === 'object' ? V.hdr : {}, UP_MAT = UH.materials || {}, UP_STONE = UH.stone || 'travertine';
+      var UH = up && V.hdr && typeof V.hdr === 'object' ? V.hdr : {}, UP_MAT = UH.materials || {}, UP_STONE = UH.stone || 'travertine', UPF = !!(up && (UH.flat || /[?&]flat=1/.test(window.location.search || '')) && S.R.WALLS);
       var num = function (v) { return (+v).toFixed(6); };
       /* ported from room-configurator/js/view.js (the home rooms' finish), unchanged but for the day colour */
       /* finish (a room's view.finish turns it on): ambient occlusion from a few boxes, pools of light from
@@ -757,6 +775,11 @@
         'return 1.-min(.55,acc/14.*1.35)*(1.-smoothstep(260.,620.,length(p-uEye)));}' +
         'vec3 env(vec3 r,float lod){vec3 c=textureLod(uEnv,r,lod).rgb;return c*c*4.;}' + FIN +
         (up ? 'uniform sampler2D uTexS,uTexT,uTexV,uTexC,uTexB;' + window.Upgrade.GLSL : '') +
+        (UPF ? 'uniform sampler2D uFlat;uniform vec4 uFlA,uFc[10],uWo[8],uWU[8],uWN[8];uniform int uWn,uLayers;uniform vec3 uAcc;uniform float uFlOn;' +
+          /* the light maps mixed as the vertex light is: day, lamps (softened when weak), the accent lines; alpha says the texel saw the room */
+          'vec4 flatAt(vec2 t,vec4 rc){t=clamp(t,vec2(.5),rc.zw-.5);vec2 p=(t+rc.xy)/uFlA.xy;float ly=uFlA.z/uFlA.y;vec4 a=texture(uFlat,p);vec3 L=a.rgb,L2=texture(uFlat,p+vec2(0.,ly)).rgb;' +
+          'vec3 lp=L2*L2*uMixL.y*6.;float ll=dot(lp,vec3(.3,.5,.2));lp=mix(lp,vec3(ll)*vec3(1.,.96,.9),.5-.42*smoothstep(.06,.7,ll));vec3 g=L*L*uMixL.x*vec3(.93,.98,1.07)*6.+lp;' +
+          'if(uLayers>2){vec3 L3=texture(uFlat,p+vec2(0.,2.*ly)).rgb;g+=L3*L3*6.*uAcc;}return vec4(g,a.a);}' : '') +
         (up ? 'vec3 tone(vec3 x){return x*uExp*uP.w*vec3(' + V.balance.map(num).join(',') + ');}' : '') +
         (up ? 'vec3 toneOld' : 'vec3 tone') + '(vec3 x){x*=uExp*uP.w*vec3(' + V.balance.map(num).join(',') + ');x=(x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);x=pow(clamp(x,0.,1.),vec3(1./2.2));float l=dot(x,vec3(.2126,.7152,.0722));return clamp(mix(vec3(l),x,1.08),0.,1.);}' +
         /* stone: veins over a warm ground */
@@ -895,6 +918,11 @@
         'if(vY>uCut||dot(vW,uClip.xyz)<uClip.w)discard;if(uPass>2.5){o=vec4(0.);return;}' +
         'vec3 n=normalize(vN),v=normalize(uEye-vW);if(dot(n,v)<0.)n=-n;float nv=clamp(dot(n,v),0.,1.);vec3 r=reflect(-v,n);' +
         'float fres=pow(1.-nv,5.);vec3 G=vG,alb=uAlb[vMat],c;' +
+        (UPF ? 'float fa=0.;vec3 FG=vec3(0.);if(uFlOn>.5&&(' + ['paint', 'trim', 'floor', 'feature', 'stone', 'tile', 'tile2', 'rug', 'wood', 'joinery'].filter(function (k) { return m[k] !== undefined; }).map(function (k) { return 'vMat==' + m[k]; }).join('||') + ')){vec4 q=vec4(0.);float T=uFlA.w;' +
+          'if(vW.y<1.2&&n.y>.7&&vW.x>0.&&vW.z>0.&&vW.x<ROOM.x&&vW.z<ROOM.y)q=flatAt(vW.xz/T,uFc[0]);' +
+          'else if(vW.y>HC-.6&&n.y<-.7&&vW.x>0.&&vW.z>0.&&vW.x<ROOM.x&&vW.z<ROOM.y)q=flatAt(vW.xz/T,uFc[1]);' +
+          'else if(abs(n.y)<.3&&vW.y>0.&&vW.y<HC)for(int k=0;k<8;k++){if(k>=uWn)break;vec3 d=vW-uWo[k].xyz;float dd=dot(d,uWN[k].xyz),u=dot(d,uWU[k].xyz);' +
+          'if(dd>-.3&&dd<.7&&dot(n,uWN[k].xyz)>.7&&u>0.&&u<uWo[k].w){q=flatAt(vec2(u,vW.y)/T,uFc[2+k]);break;}}FG=q.rgb;fa=q.a;}' : '') +
         /* something near a wall, seen from the wall's side: it was baked in that wall's shadow */
         'float back=max(max(step(vW.z,18.)*-n.z,step(ROOM.y-18.,vW.z)*n.z),max(step(vW.x,18.)*-n.x,step(ROOM.x-18.,vW.x)*n.x));' +
         'if(uBack>.5)G=mix(G,max(G,vec3(.46,.44,.40)*(.8+.2*clamp(vW.y/60.,0.,1.))),smoothstep(.15,.6,back));' +
@@ -913,6 +941,7 @@
         'if(uLampN>0&&abs(n.y)<.5&&uPass<.5){vec3 acc=vec3(0.);for(int i=0;i<16;i++){if(i>=uLampN)break;vec3 d=vW-uLamp[i].xyz;float d2=dot(d,d),inv=inversesqrt(d2),ca=dot(d,uAim[i].xyz)*inv;' +
         'acc+=smoothstep(uAim[i].w,uAim[i].w+.26,ca)*max(dot(n,-d)*inv,0.)*uLamp[i].w/(d2+90.);}G+=vec3(1.,.86,.66)*min(acc*uMixL.y,vec3(1.4));}' +
         'if(uAO.z>0.&&uPass<.5){float sh=shade(n,vW);G*=mix(sh,1.,.45*smoothstep(.35,.8,dot(uAlb[vMat],vec3(.3,.5,.2))));}' +
+        (UPF ? 'G=mix(G,FG*uTint,fa);' : '') +             /* where a light map is, it replaces the vertex light and the painted pools */
         'vec2 tp=abs(n.y)>.6?vW.xz:vec2(vW.x+vW.z,vW.y);gFW=length(fwidth(vW));' +
         'float al=uAlpha;' +
         'if(vMat==' + m.paint + '){alb*=plaster(tp,.17)*(.994+.012*noise(tp*5.));c=alb*G+env(r,5.)*(.012+.09*fres);' +
@@ -977,7 +1006,7 @@
         'col+=(hash(gl_FragCoord.xy)-.5)/255.;o=vec4(col*al,al);}';
       main = program(VS, FS, ['uVP', 'uModel', 'uMirror', 'uAlb', 'uEm', 'uEye', 'uRefl', 'uEnv', 'uRes', 'uCut', 'uAlpha', 'uPass', 'uExp', 'uLight', 'uClip', 'uBack',
         'uMetal', 'uVein', 'uFloorB', 'uRugA', 'uRugB', 'uRugC', 'uArtA', 'uArtB', 'uArtC', 'uTint', 'uP', 'uQ', 'uKind', 'uKmix', 'uMixL', 'uRows', 'uLayers', 'uAcc', 'uRugS',
-        'uTileA', 'uTileB', 'uTileAv', 'uTileBv', 'uKind2', 'uDepth', 'uIVP', 'uAO', 'uLamp', 'uAim', 'uLampN', 'uBlend', 'uTexS', 'uTexT', 'uTexV', 'uTexC', 'uTexB']);
+        'uTileA', 'uTileB', 'uTileAv', 'uTileBv', 'uKind2', 'uDepth', 'uIVP', 'uAO', 'uLamp', 'uAim', 'uLampN', 'uBlend', 'uTexS', 'uTexT', 'uTexV', 'uTexC', 'uTexB', 'uFlat', 'uFlA', 'uFc', 'uWo', 'uWU', 'uWN', 'uWn', 'uFlOn']);
 
       var pc = [num(W / 2), num(L / 2)], pr = num(Math.max(W, L) * 1.25);
       shellProg = program('#version 300 es\n' +
@@ -1082,6 +1111,29 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, S.light);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      flatTextures();
+    }
+    /* the light maps of the look (when the shader has them): unit 11, filtered, and where each chart lies */
+    function flatTextures() {
+      if (!main || !main.u.uFlOn) return;
+      gl.useProgram(main.p);
+      gl.activeTexture(gl.TEXTURE11);
+      if (flatTex) { gl.deleteTexture(flatTex); flatTex = null; }
+      if (!S.flat) { gl.uniform1f(main.u.uFlOn, 0); return; }
+      var t = flatTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, S.flat);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.BROWSER_DEFAULT_WEBGL);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      var ch = S.charts, fc = new Float32Array(40), wo = new Float32Array(32), wu = new Float32Array(32), wn = new Float32Array(32), k = 0;
+      ch.list.forEach(function (c, i) {
+        if (i < 10) fc.set([c.x, c.y, c.w, c.h], i * 4);
+        if (c.kind === 'wall' && k < 8) { wo.set([c.f.o[0], c.f.o[1], c.f.o[2], c.f.len], k * 4); wu.set([c.f.U[0], c.f.U[1], c.f.U[2], 0], k * 4); wn.set([c.f.N[0], c.f.N[1], c.f.N[2], 0], k * 4); k++; }
+      });
+      gl.uniform1i(main.u.uFlat, 11); gl.uniform4f(main.u.uFlA, ch.w, S.flat.naturalHeight, ch.h, ch.T);
+      gl.uniform4fv(main.u.uFc, fc); gl.uniform4fv(main.u.uWo, wo); gl.uniform4fv(main.u.uWU, wu); gl.uniform4fv(main.u.uWN, wn);
+      gl.uniform1i(main.u.uWn, k); gl.uniform1f(main.u.uFlOn, 1);
     }
     function target(w, h) {
       var t = gl.createTexture(), d = gl.createRenderbuffer(), f = gl.createFramebuffer();
@@ -1595,7 +1647,7 @@
       if (up) { try { up.destroy(); } catch (x) { /* the context is going anyway */ } up = null; }
       var focused = box.contains(document.activeElement);
       if (ghost) ghost.remove();
-      clearTimeout(ghosting); ghosting = 0; ghost = null; vao = null; made = []; lightTex = null; swapping = null;
+      clearTimeout(ghosting); ghosting = 0; ghost = null; vao = null; made = []; lightTex = null; flatTex = null; swapping = null;
       canvas = null; gl = null; refl = {}; sized = ''; depthT = null; env = null; fade = null; shown = null; envStale = false;
       if (had) had.remove();
       if (g && !g.isContextLost()) { var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
