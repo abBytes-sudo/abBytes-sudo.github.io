@@ -4,7 +4,7 @@
 
 /* 1. Where the 3D room library is served. Nothing is fetched from it until a
       visitor presses "Turn it in 3D"; then ONE frame is loaded from here. */
-var LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
+var LIBRARY_BASE = '/rooms/';
 
 /* 2. The enquiry form's Web3Forms access key.
       EMPTY (this demo) = the form makes NO network call and shows the sent

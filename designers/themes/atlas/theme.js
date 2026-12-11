@@ -12,7 +12,7 @@
 
 /* Where the 3D room library lives. The room and its look are set in the page,
    on the element with data-room (see the 3D ROOM SLOT in index.html). */
-var LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
+var LIBRARY_BASE = '/rooms/';
 
 (function () {
   'use strict';

@@ -5,7 +5,7 @@
    Reduced motion, or ?still=1 on the address: nothing advances or moves on its own. */
 
 /* Where the 3D room library lives. Change this one line when it moves. */
-var LIBRARY_BASE = 'https://abbytes-sudo.github.io/rooms/';
+var LIBRARY_BASE = '/rooms/';
 
 (function () {
   'use strict';
