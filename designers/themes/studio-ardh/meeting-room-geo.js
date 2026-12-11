@@ -1,9 +1,6 @@
-/* Meeting room 2 as geometry. Used twice: by meeting-room.js in the browser and by
-   meeting-room-tools/bake.js, which works out the light. Both must build the same list, so after
-   any change here run:  node meeting-room-tools/bake.js
-   Units are inches. x: 0 at the panelled wall, to the windows. y: up. z: 0 at the shelf wall.
-   Sizes are estimates solved from three views of the room (meeting-room-tools/solve.js).
-   The small modelling kit started as a copy of room-geo.js. */
+/* The meeting room as geometry, built in the browser. The baked light in meeting-room-img/ was
+   made from exactly this list of surfaces, so changing a shape here means baking the light again.
+   Units are inches. x: 0 at the panelled wall, to the windows. y: up. z: 0 at the shelf wall. */
 (function (host) {
   'use strict';
 

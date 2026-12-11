@@ -1,4 +1,4 @@
-/* Meeting room 2, Navi Mumbai Office, as a room you can look around.
+/* A meeting room you can look around.
    Loaded and started by meeting-room.js. Geometry is meeting-room-geo.js, light is baked into
    pictures (meeting-room-tools/) and mixed here: three positions of the blinds by day, and the
    lamps. No libraries. If anything fails, the still picture stays on the page. */
@@ -30,20 +30,20 @@ window.MeetingView = function (root, base, query) {
 
   /* ============ what can be chosen ============ */
   var CEILINGS = [
-    { dark: [.028, .011, .0055], mid: [.078, .032, .0155], light: [.150, .069, .031], edge: [.29, .17, .085] },   // dark walnut, as designed
+    { dark: [.028, .011, .0055], mid: [.078, .032, .0155], light: [.150, .069, .031], edge: [.29, .17, .085] },   // dark walnut
     { dark: [.055, .026, .009], mid: [.165, .088, .031], light: [.31, .185, .072], edge: [.40, .26, .11] },      // teak
     { dark: [.15, .105, .058], mid: [.30, .225, .135], light: [.46, .37, .24], edge: [.48, .38, .24] }           // pale oak
   ];
   /* ends: base, cloud, vein. middle: base, cloud, vein */
   var TABLES = [
-    { e: [[.56, .46, .31], [.70, .61, .45], [.40, .29, .17]], c: [[.016, .012, .009], [.060, .043, .028], [.42, .34, .23]] },  // cream and black, as designed
+    { e: [[.56, .46, .31], [.70, .61, .45], [.40, .29, .17]], c: [[.016, .012, .009], [.060, .043, .028], [.42, .34, .23]] },  // cream and black
     { e: [[.72, .71, .68], [.82, .81, .78], [.24, .24, .25]], c: [[.085, .087, .092], [.17, .17, .18], [.62, .61, .60]] },     // white and grey
     { e: [[.56, .46, .31], [.70, .61, .45], [.40, .29, .17]], c: [[.006, .028, .019], [.022, .085, .055], [.40, .52, .38]] }   // cream and green
   ];
 
   /* chair backs: the quilting only, the seats stay pale */
   var CHAIRS = [
-    { quilt: [.058, .092, .148] },                             // blue, as designed
+    { quilt: [.058, .092, .148] },                             // blue
     { quilt: [.205, .062, .028] },                             // rust
     { quilt: [.092, .128, .082] }                              // sage
   ];
@@ -51,18 +51,19 @@ window.MeetingView = function (root, base, query) {
   var EYE = 62, ENTRY = [92, 225];
   /* viewpoints: eye, yaw (0 looks at the shelf wall, positive turns right), pitch (up) */
   var VIEWS = {
-    end:   { eye: [92.84, 48.63, 303.81], yaw: 0, pitch: 0 },                  // the designer's own view
+    end:   { eye: [92.84, 48.63, 303.81], yaw: 0, pitch: 0 },                  // the first view, outside the room
     window:{ eye: [139, EYE, 224], yaw: -.62, pitch: -.10 },
     side:  { eye: [36, EYE, 18], yaw: 2.46, pitch: -.10 },
     table: { eye: [68, EYE, 207], yaw: .46, pitch: -.26 }
   };
-  /* the day's white balance, matched against slide 76 patch by patch */
+  /* the day's white balance */
   var DAY = { exposure: 2.07, balance: [1.0, 1.0, 1.0], light: [.978, 1.0, 1.072], saturation: .975 };
   var FIT = { w: 949 / 1156, h: 711 / 1156 };                // half width and height of the matched view, at 1 inch
 
-  var state = { view: 'end', time: 'day', ceiling: 0, table: 0, chair: 0, blind: ROOM.blind.mid, lights: { chandelier: true, table: true, ceiling: true, shelf: true } };
+  var picked = function (kind) { var i = root.querySelector('input[name=mr-' + kind + ']:checked'); return i ? +i.value : 0; };
+  var state = { view: 'end', time: 'day', ceiling: picked('ceiling'), table: picked('table'), chair: picked('chair'), blind: ROOM.blind.mid, lights: { chandelier: true, table: true, ceiling: true, shelf: true } };
   var cam = { eye: VIEWS.end.eye.slice(), yaw: 0, pitch: 0, shift: 0 };
-  var evening = 0, ceil = CEILINGS[0], table = TABLES[0], chair = CHAIRS[0], tweens = {};
+  var evening = 0, ceil = CEILINGS[state.ceiling], table = TABLES[state.table], chair = CHAIRS[state.chair], tweens = {};
   var sw = [1, 1, 1, 1];                                       // chandelier, table lamps, ceiling light, shelf light
   var hot = 0, mark = { x: 0, z: 0, a: 0 }, grid = null, quality = 0;
 
@@ -682,7 +683,7 @@ window.MeetingView = function (root, base, query) {
     state.view = end.view || null;
     pressed(state.view);
   }
-  /* the first move leaves the designer's own spot and comes into the room */
+  /* the first move leaves the first view and comes into the room */
   function stepInside() {
     if (!outside() || tweens.walk) return;
     walkTo(ENTRY[0], ENTRY[1], { keepLook: true });

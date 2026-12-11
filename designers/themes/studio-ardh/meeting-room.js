@@ -8,7 +8,7 @@
   root.classList.add('mr-js');
   var base = root.getAttribute('data-base');
   if (base === null) base = me.src.replace(/[^\/]*$/, '');
-  /* this script's own ?v= (the build makes it from every file of the room) goes on each of them, so none is stale */
+  /* this script's own ?v= goes on each of them, so none is stale */
   var query = (me.src.match(/\?.*$/) || [''])[0];
   var started = false;
   function fail(why) {

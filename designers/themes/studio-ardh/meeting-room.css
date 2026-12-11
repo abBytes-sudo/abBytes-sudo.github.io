@@ -1,7 +1,6 @@
-/* The interactive meeting room, as a block. Everything is under #meeting-room or an mr- class so
-   that it can sit in any page that has site.css. Colours and type follow DESIGN.md: lit and soft text,
-   the lamp colour as the only accent, Fraunces headings (from site.css), Hanken elsewhere, no boxes.
-   How the section sits on the page (space above it, its ground) is left to site.css. */
+/* The interactive meeting room, as a block. Everything is under #meeting-room or an mr- class.
+   Lit and soft text on a dark stage, the lamp colour as the only accent, no boxes.
+   The page around it (page.css) sets the fonts and the space above it. */
 .mr .mr-head h2{margin-bottom:12px}
 .mr .mr-head p{max-width:60ch;margin-bottom:24px;color:var(--soft,#b4a995)}
 .mr-stage{position:relative;background:var(--sheet,#0a0d12);color:var(--lit,#f2ead9)}
@@ -75,7 +74,7 @@ html.mr-noscroll,html.mr-noscroll body{overflow:hidden}
 .mr.mr-full .mr-tag{bottom:env(safe-area-inset-bottom)}
 
 /* wide screens: the picture takes the whole width and the choices lie over its foot, on the shade
-   that site pictures carry under their titles. Narrower than this they would cover too much of the room,
+   that pictures carry under their titles. Narrower than this they would cover too much of the room,
    so they go below. */
 @media (min-width:1100px){
   .mr-panel{position:absolute;z-index:2;left:0;right:0;bottom:0;flex-wrap:nowrap;justify-content:center;gap:0 clamp(26px,3vw,48px);padding:56px 104px 10px;background:linear-gradient(rgba(14,12,10,0),rgba(14,12,10,.66) 38%,rgba(14,12,10,.9));pointer-events:none}
