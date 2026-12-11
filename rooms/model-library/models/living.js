@@ -1637,7 +1637,7 @@
     view: {
       exposure: 1.9, balance: [.98, .98, 1.0], fill: 1.22,
       hdr: {
-        layers: ['stone-walnut', 'japandi', 'classic', 'deco', 'ink-oak', 'sage-linen', 'charcoal-cognac', 'japandi-ash-charcoal', 'classic-sage-brass'],          // looks with layered light baked (tools/bake.js living 700 <look> layers)
+        layers: ['stone-walnut', 'japandi', 'classic', 'deco', 'ink-oak', 'sage-linen', 'charcoal-cognac', 'japandi-ash-charcoal', 'classic-sage-brass', 'deco-plum-ivory'],          // looks with layered light baked (tools/bake.js living 700 <look> layers)
         tone: { exposure: 1.8, balance: [.95, .99, 1.06], saturation: 1.1 },
         night: { tone: { exposure: 2, knee: .36, grade: .9, vignette: .3, balance: [1, .97, .96] }, pool: 2.2, layers: [.004, .004, .006, 1, 1.7],
           looks: { classic: { exposure: 2.4, layp: 1.35 }, deco: { exposure: 2.4, layp: 1.35 } } },          // the dark panelled and green rooms keep more bounce          // after dark: the window out, warm pools on dark walls
