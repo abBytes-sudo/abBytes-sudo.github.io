@@ -108,7 +108,7 @@ window.MODELS = [
     still: CL + 'img/still-clinic.webp', open: CL + '#room=clinic', status: 'ready' },
   { group: 'commercial', name: 'Bakery', line: 'One design: a Parisian pâtisserie with a brass vitrine on black marble, a black lacquer bread wall, opal globes and a cabochon floor',
     still: CL + 'img/still-bakery.webp', open: CL + '#room=bakery', status: 'ready' },
-  { group: 'commercial', name: 'Office reception', line: 'Three looks: a green stone desk on a line of light, a slatted timber ribbon, a backlit glass-block wall',
+  { group: 'commercial', name: 'Office reception', line: 'Three looks: a green marble desk before a lit fluted oak wall, a slatted timber ribbon, a backlit glass-block wall',
     still: CL + 'img/still-reception.webp', open: CL + '#room=reception', status: 'ready',
     looks: [['Green stone', 'room=reception&look=stone'], ['Timber ribbon', 'room=reception&look=ribbon'], ['Glass block', 'room=reception&look=glassblock']] },
   { group: 'commercial', name: 'Open-plan workspace', line: 'Three looks: a newsroom round a fluted walnut hub, arched velvet alcoves in birch, a north-light drafting studio',
