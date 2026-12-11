@@ -552,7 +552,7 @@
     looks: [
       { id: 'gallery', name: 'Walnut atelier', line: 'Walnut-lined bays on warm taupe limewash, travertine plinths at three heights, one camel coat before a curved fluted oxblood screen, smoked oak, brass sconces and pendants, oxblood velvet curtains',
         set: { paint: 'taupe', feature: 'walnut', floor: 'smoked', wood: 'rosewood', joinery: 'walnut', seats: 'velvet', accent: 'camel', stone: 'travertine', print: 'madder', fittings: 'brass', light: 'warm' },
-        extra: { trim: '#b3a28c', linen: '#e8e0d0', fabric: '#5e4b3c', drape: '#4a1c18', pot: '#3b3936', ceramic: '#f1efea', sanitary: '#c9cccc', cane: '#c9b08a', c1: '#2c150f', art: ['#e6d6b8', '#4a1a14', '#b8894a'], mix: [1.12, .5, .5], glaze: .5, night: { day: .004, lamps: 2.5, accent: 2.4, exposure: .95 }, exposure: 1 } }
+        extra: { trim: '#a38e74', linen: '#e8e0d0', fabric: '#5e4b3c', drape: '#4a1c18', pot: '#3b3936', ceramic: '#f1efea', sanitary: '#c9cccc', cane: '#c9b08a', c1: '#2c150f', art: ['#e6d6b8', '#4a1a14', '#b8894a'], mix: [1.12, .5, .5], glaze: .5, night: { day: .004, lamps: 2.5, accent: 2.4, exposure: .95 }, exposure: 1 } }
     ]
   };
 

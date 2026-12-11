@@ -348,7 +348,7 @@
     box(284, 0, 146, 496, .35, 232, M.rug, 8, 'y');
     foot(330, 335, 50, .3); foot(312, 296, 18, .4);
 
-    /* ---------------- the ceiling: white, a raft of birch fins over the table, linear lights ---------------- */
+    /* ---------------- the ceiling: warm ivory, a raft of birch fins over the table, linear lights ---------------- */
     piece('ceiling', 'none');
     K.plainCeiling(W, L, H, M.trim);
     group('furn');
@@ -404,7 +404,7 @@
     looks: [
       { id: 'steps', name: 'Colour steps', line: 'An amphitheatre of five deep oxblood velvet steps, bottle-green cushions, bronze handrails and a line of light under every nosing, a glowing alcove of walnut desks beneath it, tall arches lined in oxblood, a walnut table with oxblood and cognac chairs, clay limewash and linen, warm honed stone',
         set: { paint: 'clay', floor: 'oak', wood: 'birch', steps: 'oxblood', accent: 'green', light: 'warm' },
-        extra: { trim: '#dcc7b4', joinery: '#e9ddd2', ceramic: '#f1ebe3', pot: '#3a2a22', cane: '#e9ddd2', metal: [.04, .04, .04], rough: 3, c1: '#4a2f21', c2: '#b88d70', c3: '#5e321c', brushed: '#8a6a45', stone: '#e4ded4', vein: '#a39a8e', rug: ['#5a2a22', '#3a1a16', '#c9a77a', 0],
+        extra: { trim: '#c4aa86', joinery: '#e9ddd2', ceramic: '#f1ebe3', pot: '#3a2a22', cane: '#e9ddd2', metal: [.04, .04, .04], rough: 3, c1: '#4a2f21', c2: '#b88d70', c3: '#5e321c', brushed: '#8a6a45', stone: '#e4ded4', vein: '#a39a8e', rug: ['#5a2a22', '#3a1a16', '#c9a77a', 0],
           art: ['#bf9a80', '#561b19', '#24402f'], mix: [1.0, .55, .9], night: { day: .03, lamps: 2.4, accent: 2.2 }, dayExposure: .8, exposure: 1.02 } }
     ]
   };

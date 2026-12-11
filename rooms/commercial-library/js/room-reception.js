@@ -4,7 +4,8 @@
    its card reader and a water and coffee point down the east wall; two lifts across the lobby.
    Three themes, each with its own desk, seating, lights, logo wall and ceiling:
      Stone monolith  a 13 ft desk cut as one block of dark green stone, riven and honed, floating on a line of
-                     light in a charcoal plaster room, a shaft of daylight from a slot window;
+                     light before a lit wall of fluted fumed oak, warm umber plaster, brass lamps at people height,
+                     a shaft of daylight from a slot window;
      Timber ribbon   ribbed oak up the logo wall and over a vault of oak fins from the door to the desk, a curved
                      desk faced in the same ribs, a curved bouclé sofa;
      Glass block     a floor-to-ceiling curved wall of glowing glass blocks wrapping the desk, a solid desk
@@ -81,10 +82,12 @@
     function staffThings(y, o) {
       piece('desk-things', 'none');
       [DXC - 24, DXC + 24].forEach(function (x) {
-        rbox(x - 11, y + 6, DZ0 + 6, x + 11, y + 19, DZ0 + 7, .3, M.black, 12);
-        plane([x - 10.4, y + 6.6, DZ0 + 7.02], [20.8, 0, 0], [0, 11.8, 0], M.screen, 8);
-        K.rodY(x, DZ0 + 5.4, y, y + 8, .6, def(o.metal, M.metal));
-        rbox(x - 4, y, DZ0 + 3, x + 4, y + .5, DZ0 + 8, .2, def(o.metal, M.metal), 12);
+        if (o.screens !== false) {
+          rbox(x - 11, y + 6, DZ0 + 6, x + 11, y + 19, DZ0 + 7, .3, M.black, 12);
+          plane([x - 10.4, y + 6.6, DZ0 + 7.02], [20.8, 0, 0], [0, 11.8, 0], M.screen, 8);
+          K.rodY(x, DZ0 + 5.4, y, y + 8, .6, def(o.metal, M.metal));
+          rbox(x - 4, y, DZ0 + 3, x + 4, y + .5, DZ0 + 8, .2, def(o.metal, M.metal), 12);
+        }
         rbox(x - 8, y, DZ0 + 13, x + 8, y + .7, DZ0 + 18, .25, M.trim, 12);
       });
       rbox(DXC + 44, y, DZ0 + 6, DXC + 52, y + 2.2, DZ0 + 13, .5, M.black, 12);
@@ -191,11 +194,14 @@
     ST.stone = {
       bands: function (k) { return k === 'B' ? [[0, H, M.feature]] : [[0, H, M.paint]]; },
       A: function () {
-        /* the plaster in panels 3 ft wide, a shadow gap between them, and a bronze line at the desk's height */
-        piece('panel-joints', 'none');
-        for (var u = 36; u < W; u += 36) box(u - .35, 0, 0, u + .35, H, .3, M.black, 24, 'z');
-        box(0, 42, 0, W, 42.8, .5, M.metal, 24, 'z');
-        emblem(DXC, 86, .4, M.metal, false);
+        /* the logo wall fluted in fumed oak from floor to a cove, a brass line at the desk's height, light washing
+           down the flutes from the cove */
+        piece('flutes', 'none');
+        for (var u = 1.5; u < W - 2; u += 3) rbox(u, 0, 0, u + 2.5, H - 7, 2, 1, M.feature, 12);
+        box(0, 42, 0, W, 42.8, 2.6, M.metal, 24, 'z');
+        box(0, H - 7, 0, W, H - 5, 7, M.paint, 12, 'z');
+        plane([1, H - 7.05, 2.2], [W - 2, 0, 0], [0, 0, 4], M.led, 20);
+        emblem(DXC, 86, 2.4, M.metal, false);
       },
       east: function () {
         /* fumed oak panels down the whole wall, joints every 2 ft, round the door and the coffee point */
@@ -243,7 +249,7 @@
         line([DX0 + 4, 1.5, DZ1 + 1.5], [DX1 - 4, 1.5, DZ1 + 1.5], 26);
         line([DX0 - 1.5, 1.5, DZ0 + 6], [DX0 - 1.5, 1.5, DZ1], 18); line([DX1 + 1.5, 1.5, DZ0 + 6], [DX1 + 1.5, 1.5, DZ1], 18);
         BX.push([[DX0, 0, DZ0], [DX1, TOP, DZ1 + 1]]);
-        staffThings(30, { back: 'high', m: M.sofa, frameM: M.black, metal: M.metal });
+        staffThings(30, { back: 'high', m: M.sofa, frameM: M.black, metal: M.metal, screens: false });
         /* on the top: a bronze vase with branches, a stone bowl and two books at one end, a bronze sphere on a
            block at the other */
         piece('desk-top-things', 'none');
@@ -251,8 +257,9 @@
         [[-.5, .3], [.2, -.4], [.6, .5]].forEach(function (q) { tube(function (s) { return [DX1 - 20 + q[0] * 9 * s, TOP + 13 + 26 * s, 74 + q[1] * 7 * s * s]; }, .16, 4, 4, M.bark); });
         K.bowl(DX1 - 36, 77, TOP, 5, 2.4, M.ceramic);
         K.bookStack(DX1 - 52, TOP, 74, 2, 9, 7, .3);
-        rbox(DX0 + 12, TOP, 70, DX0 + 20, TOP + 5, 78, .3, M.ceramic, 6);
-        K.orb(DX0 + 16, TOP + 9, 74, 4, M.metal, 24);
+        piece('desk-lamp', 'none');
+        K.tableLamp(DX0 + 16, 72, TOP, .9); glow(DX0 + 16, TOP + 19, 72, 26, .14); spot(DX0 + 16, TOP + 18, 72, 420, .5, .8);
+        piece('desk-top-things', 'none');
         rbox(DXC - 6, TOP, 72, DXC + 6, TOP + .6, 79, .2, M.metal, 12);
       },
       lounge: function () {
@@ -265,10 +272,12 @@
         piece('table-things', 'none');
         K.bookStack(56, 15.8, LZ - 4, 3, 9, 7, .3); K.bowl(66, LZ + 6, 15.8, 4.5, 2.4, M.ceramic);
         K.orb(52, 17.8, LZ + 8, 2, M.stone, 16);
-        K.vase(12, LZ + 58, 20, 12, 2.8, M.pot, 2);
+        piece('lamps', 'none');
+        K.tableLamp(12, LZ + 58, 20, .9); glow(12, 38, LZ + 58, 26, .14); spot(12, 37, LZ + 58, 420, .5, .8);
+        K.floorLamp(16, LZ - 58, 58); glow(16, 62, LZ - 58, 30, .14); spot(16, 60, LZ - 58, 480, .5, .8);
         piece('rug', 'rug'); box(30, 0, LZ - 52, 116, .3, LZ + 52, M.rug, 8, 'y');
         piece('plant', 'round'); K.bush(24, 279, 0, 8, 20, 40, 15, 41, M.pot);
-        foot(18, LZ, 34, .4); foot(98, LZ - 30, 17); foot(98, LZ + 30, 17); foot(60, LZ, 16, .45); foot(12, LZ + 58, 9); foot(24, 279, 9, .4);
+        foot(18, LZ, 34, .4); foot(98, LZ - 30, 17); foot(98, LZ + 30, 17); foot(60, LZ, 16, .45); foot(12, LZ + 58, 9); foot(16, LZ - 58, 9, .4); foot(24, 279, 9, .4);
         BX.push([[1, 0, LZ - 44], [35, 31, LZ + 44]]);
       },
       ceiling: function () {
@@ -498,7 +507,7 @@
       plane([DX0 + 3, TOP - 1.7, LZ0 - 3.6], [DX1 - DX0 - 6, 0, 0], [0, 0, 2.4], M.led, 8);
       line([DX0 + 2, 1, DZ1 + 2], [DX1 - 2, 1, DZ1 + 2], 8);
       BX.push([[DX0, 0, DZ0], [DX1, TOP, DZ1 + 2]]);
-      staffThings(30.6, { back: 'ring', m: M.accent, frameM: M.metal, metal: M.metal });
+      staffThings(30.6, { back: 'ring', m: M.accent, frameM: M.metal, metal: M.metal, screens: false });
       piece('desk-top-things', 'none');
       K.shapeVessel(DX1 - 12, 78, TOP, 1, 13, M.ceramic);
       K.bookStack(DX1 - 28, TOP, 79, 2, 8, 6, -.2); K.bowl(DX1 - 40, 80, TOP, 4, 2, M.brushed);
@@ -625,7 +634,7 @@
     S.ceiling();
     S.downs.forEach(function (p) { glows.push([p[0], H - .5, p[1], 5, .3, 'ceil']); spot(p[0], H - 1, p[1], 1100); });
     S.slots.forEach(function (q) { glows.push([(q[0] + q[2]) / 2, H - 1, (q[1] + q[3]) / 2, 30, .12, 'ceil']); line([q[0] + 3, H - 5, (q[1] + q[3]) / 2], [q[2] - 3, H - 5, (q[1] + q[3]) / 2], 14); });
-    var CAM = { stone: [[DXC + 34, 196], [DXC - 6, 34, 40]], ribbon: [[DXC + 14, 262], [DXC, 64, 0]], glassblock: [[DXC + 24, 196], [DXC, 52, 10]] }[current];
+    var CAM = { stone: [[DXC + 34, 196], [DXC - 6, 34, 40]], ribbon: [[DXC + 6, 226], [DXC, 60, 0]], glassblock: [[DXC + 24, 196], [DXC, 52, 10]] }[current];
     return { rug: [70, LZ, 70, LZ], glows: glows, entry: CAM[0], look: CAM[1], eye: 52,
       finish: { sun: current === 'glassblock' ? .45 : .7, sunDir: [.68, -.5, .54], ao: .6, lamp: .45, soft: 220, boxes: BX, casters: [], lines: LN, blobs: BL, spots: SP } };
   }
@@ -672,7 +681,8 @@
         ['charcoal', 'Charcoal plaster', '#2c2a28', { paint: '#2c2a28' }],
         ['ink', 'Ink', '#262b33', { paint: '#262b33' }],
         ['clay', 'Soft clay', '#d9c8b4', { paint: '#d9c8b4' }],
-        ['limewash', 'Ivory limewash', '#e6dac6', { paint: '#e6dac6' }]
+        ['limewash', 'Ivory limewash', '#e6dac6', { paint: '#e6dac6' }],
+        ['umber', 'Warm umber plaster', '#3b312a', { paint: '#3b312a' }]
       ] },
       { id: 'feature', name: 'Feature timber', note: 'The logo wall panels, the ribbed band and the joinery', opts: [
         ['fumed', 'Fumed oak', '#3a2e26', { feature: '#3a2e26', featureGrain: 1 }],
@@ -694,18 +704,22 @@
         ['micro', 'Pale microcement', ['#efe9df', '#e4ddd1'], { floor: '#efe9df', floorB: '#e4ddd1', floorKind: 9 }],
         ['terrazzo', 'Pale terrazzo', ['#eceadf', '#b8aea0'], { floor: '#eceadf', floorB: '#b8aea0', floorKind: 4 }],
         ['darkterrazzo', 'Dark terrazzo', ['#3a393b', '#9a948b'], { floor: '#3a393b', floorB: '#9a948b', floorKind: 4 }],
-        ['oak', 'Oak planks', ['#a7845c', '#8c6a45'], { floor: '#a7845c', floorB: '#8c6a45', floorKind: 1 }]
+        ['oak', 'Oak planks', ['#a7845c', '#8c6a45'], { floor: '#a7845c', floorB: '#8c6a45', floorKind: 1 }],
+        ['warmdark', 'Warm dark limestone slabs', ['#4a4139', '#3f3730'], { floor: '#4a4139', floorB: '#3f3730', floorKind: 3 }],
+        ['smoked', 'Smoked oak', ['#5a4330', '#4c3828'], { floor: '#5a4330', floorB: '#4c3828', floorKind: 1 }]
       ] },
       { id: 'sofa', name: 'Lounge upholstery', note: 'The sofa and the chairs in the lounge', opts: [
         ['cognac', 'Cognac leather', '#5e331d', { sofa: '#5e331d', sheen: .5, gloss: .5 }],
         ['boucle', 'Cream bouclé', '#e9e2d4', { sofa: '#e9e2d4', sheen: .3, gloss: 0 }],
         ['white', 'White leather', '#efece6', { sofa: '#efece6', sheen: .4, gloss: .35 }],
         ['charcoal', 'Charcoal wool', '#3d3f43', { sofa: '#3d3f43', sheen: .4, gloss: 0 }],
-        ['sage', 'Sage wool', '#7c8b6f', { sofa: '#7c8b6f', sheen: .5, gloss: 0 }]
+        ['sage', 'Sage wool', '#7c8b6f', { sofa: '#7c8b6f', sheen: .5, gloss: 0 }],
+        ['deepcognac', 'Deep cognac leather', '#3a2216', { sofa: '#3a2216', sheen: .25, gloss: .4 }]
       ] },
       { id: 'accent', name: 'Accent', note: 'The ottomans, the cantilever chairs and the staff chairs', opts: [
         ['green', 'Deep green', '#2f4b3c', { accent: '#2f4b3c' }],
         ['cognac', 'Tobacco leather', '#3b2418', { accent: '#3b2418' }],
+        ['deepcognac', 'Deep cognac leather', '#2c1a10', { accent: '#2c1a10' }],
         ['bronze', 'Bronze', '#9a7b4f', { accent: '#9a7b4f' }],
         ['ink', 'Ink blue', '#1f3550', { accent: '#1f3550' }],
         ['ochre', 'Ochre', '#c98a2e', { accent: '#c98a2e' }]
@@ -724,16 +738,16 @@
       ] }
     ],
     looks: [
-      { id: 'stone', name: 'Stone monolith', line: 'A 13 ft block of dark green veined stone, riven on its faces and honed on top, floating on a line of light in a charcoal plaster room, one shaft of daylight, fumed oak, bronze, cognac leather',
-        set: { paint: 'charcoal', feature: 'fumed', stone: 'green', floor: 'dark', sofa: 'cognac', accent: 'bronze', fittings: 'bronze', light: 'warm' },
+      { id: 'stone', name: 'Stone monolith', line: 'A 13 ft block of dark green veined stone, riven on its faces and honed on top, floating on a line of light before a lit wall of fluted fumed oak, warm umber plaster, dark limestone slabs, brass, deep cognac leather, brass lamps',
+        set: { paint: 'umber', feature: 'fumed', stone: 'green', floor: 'warmdark', sofa: 'deepcognac', accent: 'bronze', fittings: 'brass', light: 'warm' },
         extra: { brushed: '#8a6a45', trim: '#2c2a28', linen: '#ece8e1', ceramic: '#e6e2dc', pot: '#6a5a48', rug: ['#5c4a3a', '#3a2e24', '#b0884f', 0], mirror: '#8a6e4c', tile: '#8c8a86', art: ['#3a3835', '#b0884f', '#d8cfc0'],
           mix: [1.75, .5, 1.3], night: { day: .02, lamps: 2.6, accent: 2.4 }, dayExposure: 1.3, exposure: 1.05 } },
       { id: 'ribbon', name: 'Timber ribbon', line: 'Ribbed pale oak up the logo wall and over a vault of oak fins on black felt from the door to the desk, lit from coves along both walls, ivory limewash on warm honed limestone, a curved ribbed desk, cream bouclé and deep green',
-        set: { paint: 'limewash', feature: 'pale', stone: 'white', floor: 'honed', sofa: 'boucle', accent: 'green', fittings: 'black', light: 'warm' },
+        set: { paint: 'limewash', feature: 'pale', stone: 'white', floor: 'smoked', sofa: 'boucle', accent: 'green', fittings: 'black', light: 'warm' },
         extra: { brushed: '#8a6a45', trim: '#efe6d6', linen: '#efe9df', ceramic: '#ede8df', pot: '#e9e3d6', rug: ['#d9cfbf', '#c4b7a3', '#efe6d6', 0], tile: '#c8a476', art: ['#f6f3ee', '#2f4b3c', '#c8a476'],
           mix: [1.2, .5, .9], night: { day: .02, lamps: 3.2, accent: 2.6 }, dayExposure: 1.5, exposure: 1.0 } },
       { id: 'glassblock', name: 'Glass block', line: 'A curved wall of glowing glass blocks from floor to ceiling wrapping the desk, in an ink room on dark terrazzo, a solid desk of fluted walnut under white marble, tobacco leather cantilever chairs, bronze and fluted glass',
-        set: { paint: 'ink', feature: 'ash', stone: 'white', floor: 'darkterrazzo', sofa: 'white', accent: 'cognac', fittings: 'bronze', light: 'neutral' },
+        set: { paint: 'ink', feature: 'ash', stone: 'white', floor: 'darkterrazzo', sofa: 'white', accent: 'deepcognac', fittings: 'bronze', light: 'warm' },
         extra: { c1: '#4a3022', brushed: '#8a6a45', trim: '#262b33', linen: '#f4f1ea', ceramic: '#efede8', pot: '#6b5642', rug: ['#3a3f48', '#262b33', '#8a6a45', 0], tile: '#8a6e4c', mirror: '#8a6e4c', sheen: .5, gloss: .45, art: ['#262b33', '#8a4a2c', '#e8d2a6'],
           mix: [1.1, .9, 1.1], night: { day: .02, lamps: 2.6, accent: 2.4 }, exposure: 1.02 } }
     ]

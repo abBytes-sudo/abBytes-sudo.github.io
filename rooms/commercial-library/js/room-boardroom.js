@@ -730,7 +730,7 @@
         ['rust', 'Rust wool', '#b5462f', { sofa: '#b5462f', sheen: .5, gloss: 0 }],
         ['oatmeal', 'Oatmeal wool', '#cdbfa6', { sofa: '#cdbfa6', sheen: .4, gloss: 0 }],
         ['cobalt', 'Cobalt saddle leather', '#1f3d93', { sofa: '#1f3d93', sheen: .5, gloss: .45 }],
-        ['cognac', 'Cognac leather', '#5e3520', { sofa: '#5e3520', sheen: .45, gloss: .55 }],
+        ['cognac', 'Cognac leather', '#4a2816', { sofa: '#4a2816', sheen: .45, gloss: .55 }],
         ['linen', 'Undyed linen', '#d6cdba', { sofa: '#d6cdba', sheen: .3, gloss: 0 }],
         ['sagelinen', 'Sage linen', '#7d886c', { sofa: '#7d886c', sheen: .3, gloss: 0 }],
         ['blackleather', 'Black leather', '#1c1d1f', { sofa: '#1c1d1f', sheen: .5, gloss: .5 }]
@@ -756,13 +756,13 @@
         extra: { trim: '#e8dcc6', linen: '#ece6da', ceramic: '#e8dcc6', pot: '#a5532f', drape: '#6b4a2e', accent: '#a5532f', cane: '#c4a679', fabric: '#1e2a44', c1: '#111829', shade: '#f0dcb4', art: ['#1e2a44', '#b8935a', '#a5612f'], rug: ['#151b2b', '#1c2336', '#5a321e', 0], mix: [1.8, .55], night: { day: .03, lamps: 10, exposure: 1.3 }, dayExposure: 1.2, exposure: 1.1 } },
       { id: 'stone', name: 'Stone & skylight', line: 'Honed travertine, pale lime plaster with rounded corners, an oval table under an oval of light in a stepped plaster well, shell armchairs in oatmeal wool with tan leather caps',
         set: { paint: 'stonewash', feature: 'niche', floor: 'taupe', wood: 'ash', joinery: 'ivory', stone: 'honed', chairs: 'oatmeal', fittings: 'steel', light: 'white' },
-        extra: { trim: '#f5f1e8', linen: '#efe9df', ceramic: '#ece5d8', pot: '#b9a98c', drape: '#efe8dc', accent: '#b9a98c', cane: '#c4a679', fabric: '#d9d2c4', c2: '#6e4226', art: ['#e9e1d2', '#c9b89a', '#2b2b2b'], mix: [1.15, .14], night: { day: .03, lamps: 2.1, exposure: .95, light: 'sun' }, dayExposure: .88, exposure: 1 } },
+        extra: { trim: '#e9dfca', linen: '#efe9df', ceramic: '#ece5d8', pot: '#b9a98c', drape: '#efe8dc', accent: '#b9a98c', cane: '#c4a679', fabric: '#d9d2c4', c2: '#6e4226', art: ['#e9e1d2', '#c9b89a', '#2b2b2b'], mix: [1.15, .14], night: { day: .03, lamps: 2.1, exposure: .95, light: 'sun' }, dayExposure: .88, exposure: 1 } },
       { id: 'graphite', name: 'Glass & graphite', line: 'A charcoal felt wall, a wave of felt fins under a 14 ft black blade, black oak, black leather chairs, a steel grid of open shelves, a grey inset rug',
         set: { paint: 'cool', feature: 'charcoal', floor: 'carpet', wood: 'black', joinery: 'aluminium', stone: 'nero', chairs: 'blackleather', fittings: 'aluminium', light: 'white' },
         extra: { trim: '#e3e5e6', linen: '#e9eaea', ceramic: '#dfe1e2', pot: '#2b2e33', drape: '#d9dcdf', accent: '#19b8a6', cane: '#c4a679', fabric: '#6f747b', art: ['#c9cdd2', '#6f747b', '#1c1e21'], rug: ['#6a6d72', '#4a4d52', '#3a3d42', 0], mix: [1.9, .7], night: { day: .03, lamps: 2.9, exposure: 1.15 }, dayExposure: 1.15, exposure: 1.06 } },
       { id: 'limewash', name: 'Limewash & oak', line: 'Hand-trowelled lime plaster, oak beams across a plaster raft, plaster dishes at stepped heights, ladder-back oak armchairs, an 18 ft lit niche with seven vessels on linen',
         set: { paint: 'warmlime', feature: 'niche', floor: 'wool', wood: 'oak', joinery: 'oak', stone: 'travertine', chairs: 'sagelinen', fittings: 'bronze', light: 'warm' },
-        extra: { trim: '#f5f1ea', linen: '#efe8dc', ceramic: '#ece6da', pot: '#b9a990', drape: '#ece6da', accent: '#7c8b6f', cane: '#c4a679', fabric: '#d9d2c4', art: ['#e9e3d8', '#7c8b6f', '#c9a77c'], rug: ['#e4dac8', '#7d886c', '#7d886c', 0], shade: '#efe6d4', mix: [1.2, .62], night: { day: .05, lamps: 3.6, exposure: 1.15, light: 'paper' }, exposure: 1.02 } }
+        extra: { trim: '#e9dfcb', linen: '#efe8dc', ceramic: '#ece6da', pot: '#b9a990', drape: '#ece6da', accent: '#7c8b6f', cane: '#c4a679', fabric: '#d9d2c4', art: ['#e9e3d8', '#7c8b6f', '#c9a77c'], rug: ['#e4dac8', '#7d886c', '#7d886c', 0], shade: '#efe6d4', mix: [1.2, .62], night: { day: .05, lamps: 3.6, exposure: 1.15, light: 'paper' }, exposure: 1.02 } }
     ]
   };
 

@@ -636,7 +636,7 @@
       { id: 'feature', name: 'Surgery walls', note: 'A warm pale plaster behind the partition', opts: [['pale', 'Warm plaster', '#ebe5da', { feature: '#ebe5da', featureGrain: 0 }]] },
       { id: 'water', name: 'Water', note: 'The aquarium: deep blue-green, lit from above', opts: [['lagoon', 'Deep lagoon', '#03302e', { tile2: '#03302e' }]] },
       { id: 'floor', name: 'Floor', note: 'Smoked oak planks', opts: [['oak', 'Smoked oak', ['#5e4332', '#4f3728'], { floor: '#5e4332', floorB: '#4f3728', floorKind: 1 }]] },
-      { id: 'solid', name: 'Solid surface', note: 'The dental chair, the worktops, the ceiling', opts: [['white', 'Warm white', '#fbf8f3', { sanitary: '#fbf8f3', trim: '#e6d9c2' }]] },
+      { id: 'solid', name: 'Solid surface', note: 'The dental chair, the worktops, the ceiling', opts: [['white', 'Warm white', '#fbf8f3', { sanitary: '#fbf8f3', trim: '#ccb691' }]] },
       { id: 'joinery', name: 'Cabinets', note: 'Flush warm-white cabinets in the surgery', opts: [['white', 'Warm white', '#e8e1d6', { joinery: '#e8e1d6', joineryGrain: 0 }]] },
       { id: 'seats', name: 'Sofa', note: 'Taupe boucle', opts: [['oat', 'Taupe boucle', '#7a6650', { fabric: '#7a6650' }]] },
       { id: 'chair', name: 'Velvet', note: 'The tub chairs, a cushion, the dental chair', opts: [['cognac', 'Cognac velvet', '#4a2414', { sofa: '#4a2414', sheen: 1.1, gloss: .15 }]] },
