@@ -419,7 +419,7 @@
     looks: [
       { id: 'velvet', name: 'Velvet vitrines', line: 'Glass vitrines lined in bottle-green velvet under pin spots, a wall of arched niches, a diamond island and a curtained bridal room, in aubergine lacquer and satin gold',
         set: { paint: 'champagne', feature: 'aubergine', seats: 'green', floor: 'champagne', fittings: 'gold', stone: 'green', curtain: 'silk', sofa: 'ivory', light: 'warm' },
-        extra: { trim: '#efe5d2', linen: '#ece0c8', screen: '#141012', ceramic: '#f1ece2', accent: '#8e1f2c', sanitary: '#3a2e26', mirror: '#7a7068', black: '#120d10', art: ['#2b1826', '#1f3a2e', '#c9a45c'], mix: [1.5, 1], night: { day: .01, lamps: 3.1, exposure: 1.2 }, exposure: 1 } }
+        extra: { trim: '#efe5d2', frost: '#efe2c8', linen: '#ece0c8', screen: '#141012', ceramic: '#f1ece2', accent: '#8e1f2c', sanitary: '#3a2e26', mirror: '#7a7068', black: '#120d10', art: ['#2b1826', '#1f3a2e', '#c9a45c'], mix: [1.5, 1], night: { day: .01, lamps: 3.1, exposure: 1.2 }, exposure: 1 } }
     ]
   };
 

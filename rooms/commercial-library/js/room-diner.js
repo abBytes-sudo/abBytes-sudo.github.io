@@ -1,10 +1,11 @@
 /* The diner (18 ft by 30 ft, 10 ft 6 in ceiling, 24 covers): one finished design, "Oxblood line", a roadside diner
    built at luxury level: cream plaster, oxblood leather, walnut, cream marble and brass, the diner's band of stripes
-   as a brass inlay with two enamel lines. It stands in the bistro's room.
-   The shopfront and its door on the south wall; four channel-tufted oxblood leather booths of four under the windows on the east
-   wall, an alabaster saucer lamp low over each table; a 16 ft counter with eight fixed stools down the west
-   wall, a stainless back bar behind it and, above that, the kitchen pass: a lit recess with a steel shelf, two
-   heat lamps, an order wheel and a bell, a long painted abstract over it in a slim black frame. A band of brass
+   as a brass inlay with two enamel lines.
+   The shopfront and its door on the south wall; four channel-tufted oxblood leather booths of four in walnut under
+   the windows on the east wall, an alabaster saucer lamp low over each table; a 16 ft brass-edged marble counter with
+   eight fixed bronze stools down the west wall, a stainless back bar behind it and, above that, the kitchen pass
+   framed in bronze: a lit recess with a steel shelf, two heat lamps, an order wheel and a bell, a long painted
+   abstract over it in a slim black frame. A band of brass
    inlay with two enamel lines runs round the room and ends on the booth wall in a blank lit arrow pointing down the room.
    A dropped soffit over the counter, its underside one lit panel. At the north end the swing door to the
    kitchen with a round window, a coat rail and a large mirror of smoky bronze glass in a slim brass frame. Cream marble with a walnut line along the counter.

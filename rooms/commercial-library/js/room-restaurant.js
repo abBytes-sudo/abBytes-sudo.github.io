@@ -4,13 +4,13 @@
    the north end, the pass to the kitchen and the door to the washrooms beside it; a round table for six by the
    shopfront. In every look the picture is what you see straight ahead from the door.
      columns   Flared columns: four chalk plaster columns down the middle flaring into 8 ft discs on the ceiling,
-               green terrazzo, caramel leather, round white stone tables. No pendants: a ring of light at each
-               column's neck lights its flare.
+               green terrazzo, caramel leather on bronze frames, round veined marble tables. No pendants: a ring
+               of light at each column's neck lights its flare.
      lantern   Lantern hall: three giant pleated paper drums down the middle under a dark ceiling, a stained
                timber dado, black lacquer chairs with spindle backs, indigo cotton, lattice screens between the booths.
-     mural     Mural hall: an ink-blue hall drenched walls and ceiling, one 30 ft abstract mural in ochre, rust and cream
-               along the banquette wall under five brass picture lights, a cognac leather banquette channelled in
-               brass-piped panels, marble tables on walnut, a walnut counter topped in marble.
+     mural     Mural hall: an ink-blue hall, walls and coffered ceiling, one 30 ft abstract mural in ochre, rust and
+               cream along the banquette wall under five brass picture lights, a cognac leather banquette channelled
+               in brass-piped panels, marble tables on walnut, a walnut counter topped in marble.
    (The four earlier looks are parked in parked/room-restaurant-four-looks.js; the swing counter, set aside as too
    playful, in parked/room-restaurant-swing-counter.js.)
    All the furniture is this room's own; only the shell and small helpers come from the kit.

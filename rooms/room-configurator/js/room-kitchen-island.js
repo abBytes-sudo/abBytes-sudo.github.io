@@ -172,7 +172,8 @@
       [[.14, .145, .152], [8, H - 3, 6], [206, 0, 0], [0, 0, 60], [0, -1, 0]],
       [[.1, .103, .108], [62, 46, 3], [32, 0, 0], [0, 40, 0], [0, 0, 1]],
       [[.1, .103, .108], [W - 96, 30, L - 3], [-72, 0, 0], [0, 58, 0], [0, 0, -1]]],
-    view: { hdr: true, nightLift: 1.16, exposure: 1.45, balance: [1, .985, .965], start: { yaw: -36, pitch: 40 }, centre: [132, 30, 114], entry: [46, 206], look: [210, 46, 110],
+    view: { hdr: true, chart: [[0, 0, 222, 25.5, 36], [-.2, 96, 25.5, 144, 36], [72.3, 118.3, 191.6, 159.6, 36]],   /* the worktops, lit per texel (tools/bake.js) */
+      nightLift: 1.16, exposure: 1.45, balance: [1, .985, .965], start: { yaw: -36, pitch: 40 }, centre: [132, 30, 114], entry: [46, 206], look: [210, 46, 110],
       env: [132, 56, 140], rug: null, slab: HOBX, glows: [] }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = spec;

@@ -2,8 +2,9 @@
    The shopfront and its door on the south wall. On the west wall a wall of 48 lit ivory lacquer boxes, one shoe in
    each; on the east wall one rig of brushed bronze tube and clamps carrying hanging rails and oak shelves; a
    leather try-on bench island with low foot mirrors in the middle; a fluted stone cash desk by the door; at the back a
-   stock cage of black mesh with a ladder rack of shoe boxes behind it, beside the stock door. The light: bare
-   battens on chains under the dark soffit, a spiral duct; at night the cubby wall is the light.
+   stock cage of black mesh with a ladder rack of shoe boxes behind it, beside the stock door. Dark terrazzo
+   underfoot. The light: slim bare battens on chains under the dark soffit, a spiral duct, two alabaster drums on
+   bronze low over the try-on bench; at night the cubby wall is the light.
    Every piece here is this room's own: built in this file, not in the kit.
    After any change here run:  node tools/bake.js sneaker 600 rig
    World: x west to east, z from the back wall (0) to the shopfront (L). */
