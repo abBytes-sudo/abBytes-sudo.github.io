@@ -391,8 +391,8 @@
     ],
     view: {
       exposure: 1.55, balance: [1.0, .985, .965],
-      start: { yaw: 214, pitch: 40 }, centre: [W / 2, 30, L / 2],
-      entry: [158, LOB - 16], look: [78, 44, 150],
+      start: { yaw: 214, pitch: 40, mode: 'in' }, centre: [W / 2, 30, L / 2],
+      entry: [178, LOB - 18], look: [96, 46, 118],
       env: [W / 2, 60, L / 2], rug: [W / 2, L / 2, W / 2, L / 2],
       mirror: MIRROR, pool: 1.5,
       glows: []
