@@ -89,8 +89,8 @@ window.MODELS = [
     looks: [['Teak swing', 'room=balcony&look=swing'], ['Garden', 'room=balcony&look=garden'],
             ['Lounge', 'room=balcony&look=lounge'], ['Baithak', 'room=balcony&look=baithak']] },
 
-  { group: 'commercial', name: 'Boardroom', line: 'Four looks: indigo studio, stone and skylight, glass and graphite, limewash and oak', still: CL + 'img/still-boardroom.webp', open: CL + '#room=boardroom', status: 'ready',
-    looks: [['Indigo studio','room=boardroom&look=indigo'],['Stone & skylight','room=boardroom&look=stone'],['Glass & graphite','room=boardroom&look=graphite'],['Limewash & oak','room=boardroom&look=limewash']] },
+  { group: 'commercial', name: 'Boardroom', line: 'Four looks: stone and skylight, indigo studio, glass and graphite, limewash and oak', still: CL + 'img/still-boardroom.webp', open: CL + '#room=boardroom', status: 'ready',
+    looks: [['Stone & skylight','room=boardroom&look=stone'],['Indigo studio','room=boardroom&look=indigo'],['Glass & graphite','room=boardroom&look=graphite'],['Limewash & oak','room=boardroom&look=limewash']] },
   { group: 'commercial', name: 'Restaurant dining hall', line: 'Three looks: flared plaster columns over green terrazzo, a hall of lanterns, a painted mural hall',
     still: CL + 'img/still-restaurant.webp', open: CL + '#room=restaurant', status: 'ready',
     looks: [['Flared columns', 'room=restaurant&look=columns'], ['Lantern hall', 'room=restaurant&look=lantern'], ['Mural hall', 'room=restaurant&look=mural']] },
