@@ -17,7 +17,7 @@
     C: { len: W, o: [W, 0, L], U: [-1, 0, 0], N: [0, 0, -1] },        // the far side of the corridor
     D: { len: L, o: [0, 0, L], U: [0, 0, -1], N: [1, 0, 0] }          // the feature wall (u = 360 - z)
   };
-  var STYLES = ['indigo', 'stone', 'graphite', 'limewash'];
+  var STYLES = ['stone', 'indigo', 'graphite', 'limewash'];
   var CX = 96, CZ = 156;                                              // the middle of the table
   var WIN = [[30, 90], [126, 186], [222, 282]];                       // the windows, along z
   var NICHE = [150, 258];                                             // the 9 ft niche on wall D, in u
@@ -751,12 +751,12 @@
       ] }
     ],
     looks: [
-      { id: 'indigo', name: 'Indigo studio', line: 'Walnut to dado height with a brass line and ink-indigo fabric above, an all-walnut screen wall, a walnut racetrack table with a cobalt inlay, cognac leather armchairs, seven brass drums under a walnut raft, tobacco wool curtains',
-        set: { paint: 'cream', feature: 'ink', floor: 'ink', wood: 'walnut', joinery: 'walnut', stone: 'statuario', chairs: 'cognac', fittings: 'brass', light: 'warm' },
-        extra: { trim: '#e8dcc6', linen: '#ece6da', ceramic: '#e8dcc6', pot: '#a5532f', drape: '#6b4a2e', accent: '#a5532f', cane: '#c4a679', fabric: '#1e2a44', c1: '#111829', shade: '#f0dcb4', art: ['#1e2a44', '#b8935a', '#a5612f'], rug: ['#151b2b', '#1c2336', '#5a321e', 0], mix: [1.8, .55], night: { day: .03, lamps: 10, exposure: 1.3 }, dayExposure: 1.2, exposure: 1.1 } },
       { id: 'stone', name: 'Stone & skylight', line: 'Honed travertine, pale lime plaster with rounded corners, an oval table under an oval of light in a stepped plaster well, shell armchairs in oatmeal wool with tan leather caps',
         set: { paint: 'stonewash', feature: 'niche', floor: 'taupe', wood: 'ash', joinery: 'ivory', stone: 'honed', chairs: 'oatmeal', fittings: 'steel', light: 'white' },
         extra: { trim: '#e9dfca', linen: '#efe9df', ceramic: '#ece5d8', pot: '#b9a98c', drape: '#efe8dc', accent: '#b9a98c', cane: '#c4a679', fabric: '#d9d2c4', c2: '#6e4226', art: ['#e9e1d2', '#c9b89a', '#2b2b2b'], mix: [1.15, .14], night: { day: .03, lamps: 2.1, exposure: .95, light: 'sun' }, dayExposure: .88, exposure: 1 } },
+      { id: 'indigo', name: 'Indigo studio', line: 'Walnut to dado height with a brass line and ink-indigo fabric above, an all-walnut screen wall, a walnut racetrack table with a cobalt inlay, cognac leather armchairs, seven brass drums under a walnut raft, tobacco wool curtains',
+        set: { paint: 'cream', feature: 'ink', floor: 'ink', wood: 'walnut', joinery: 'walnut', stone: 'statuario', chairs: 'cognac', fittings: 'brass', light: 'warm' },
+        extra: { trim: '#e8dcc6', linen: '#ece6da', ceramic: '#e8dcc6', pot: '#a5532f', drape: '#6b4a2e', accent: '#a5532f', cane: '#c4a679', fabric: '#1e2a44', c1: '#111829', shade: '#f0dcb4', art: ['#1e2a44', '#b8935a', '#a5612f'], rug: ['#151b2b', '#1c2336', '#5a321e', 0], mix: [1.8, .55], night: { day: .03, lamps: 10, exposure: 1.3 }, dayExposure: 1.2, exposure: 1.1 } },
       { id: 'graphite', name: 'Glass & graphite', line: 'A charcoal felt wall, a wave of felt fins under a 14 ft black blade, black oak, black leather chairs, a steel grid of open shelves, a grey inset rug',
         set: { paint: 'cool', feature: 'charcoal', floor: 'carpet', wood: 'black', joinery: 'aluminium', stone: 'nero', chairs: 'blackleather', fittings: 'aluminium', light: 'white' },
         extra: { trim: '#e3e5e6', linen: '#e9eaea', ceramic: '#dfe1e2', pot: '#2b2e33', drape: '#d9dcdf', accent: '#19b8a6', cane: '#c4a679', fabric: '#6f747b', art: ['#c9cdd2', '#6f747b', '#1c1e21'], rug: ['#6a6d72', '#4a4d52', '#3a3d42', 0], mix: [1.9, .7], night: { day: .03, lamps: 2.9, exposure: 1.15 }, dayExposure: 1.15, exposure: 1.06 } },
