@@ -3,7 +3,7 @@
    owns the choices, the summary, and saving or sharing a setup. Plain DOM, styles through CSSOM only. */
 (function () {
   'use strict';
-  var d = document, root = d.documentElement, W = window.WORK, Z = window.Biz, $ = function (s) { return d.querySelector(s); };
+  var d = document, root = d.documentElement, W = window.WORK || [], Z = window.Biz, $ = function (s) { return d.querySelector(s); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 640px)');
   function E(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
   function B(txt, cls, fn) { var b = E('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
@@ -52,7 +52,7 @@
   var sum2 = E('div', 'spec'); cfg.appendChild(sum2);
   /* above the app: which view, what day it is in the sample week, which device */
   group($('#vView'), 'view', [['app', 'App'], ['arch', 'System map']], function (v) { C.view = v; }, 'sp-seg'); group($('#vDev'), 'dev', [['desk', 'Desktop'], ['phone', 'Phone']], function (v) { C.dev = v; keep = ''; }, 'sp-seg');
-  var ck2 = E('div', 'sp-clk'), ckT = E('b'), ckB = B('Next day', '', function () { App.tick(); }); ckB.setAttribute('aria-label', 'Move the sample week on by a day'); A(ck2, ckT, ckB); $('#vDev').parentNode.insertBefore(ck2, $('#vDev'));
+  var ck2 = E('div', 'sp-clk'), ckT = E('b'), ckB = B('Next day', '', function () { App.tick(); }); ckB.setAttribute('aria-label', 'Next day: move the sample week on by a day'); A(ck2, ckT, ckB); $('#vDev').parentNode.insertBefore(ck2, $('#vDev'));
   var tip = $('.st-pv .tip'), hintP = E('p', 'sp-hint'); hintP.setAttribute('aria-live', 'polite');
   if (tip) { tip.parentNode.insertBefore(hintP, tip); tip.appendChild(d.createTextNode(' ')); tip.appendChild(B('Start the week again', 'rst', function () { M.reset(); App.fresh(true); App.note('The week is back to Monday morning'); App.paint(); })); }
 
@@ -82,8 +82,8 @@
   function summary() {
     var s = spec(), n = C.name || 'my business', mess = window.MESS && window.MESS.length ? window.MESS.join(', ') : '';
     var body = 'Business: ' + n + '\nTrade: ' + P().n + '\nFirst screen: ' + P().home + '\nModules: ' + s.m.map(function (x) { return x[1]; }).join(', ') + '\nScreens: ' + s.n + '\nLook: ' + s.th + (C.color ? ', brand colour ' + C.color : '') + '\nRoles: ' + s.r + '\nAutomations: ' + (s.a.length ? s.a.map(function (x) { return x[1] + ' → ' + x[2].join(' → '); }).join('; ') : 'none yet') + '\nTypical timeline: ' + s.lo + ' to ' + s.hi + ' weeks' + (mess ? '\nOur mess: ' + mess : '') + '\nLink to this configuration: ' + location.href.split('#')[0] + '#b=' + pack() + '\n\nHow we work today:\n';
-    var href = 'mailto:contact.abbytes@gmail.com?subject=' + encodeURIComponent('A system for ' + n) + '&body=' + encodeURIComponent(body);
-    sum2.textContent = ''; A(sum2, E('h4', '', (C.name || 'Your') + (C.name ? '’s' : '') + ' system'));
+    var href = 'mailto:hello@infinitesystems.in?subject=' + encodeURIComponent('A system for ' + n) + '&body=' + encodeURIComponent(body);
+    sum2.textContent = ''; A(sum2, E('h3', '', (C.name || 'Your') + (C.name ? '’s' : '') + ' system'));
     var dl = E('dl'); [['Modules', s.m.length ? s.m.length + ', with ' + s.n + ' screens' : 'None yet'], ['Roles', ROLES.length + ', one view each'], ['Automations', s.a.length + ' on'], ['Typical timeline', s.lo + ' to ' + s.hi + ' weeks']].forEach(function (x) { A(dl, E('dt', '', x[0]), E('dd', '', x[1])); }); sum2.appendChild(dl);
     sum2.appendChild(E('small', '', 'Two weeks to listen and map, the rest to build, test and launch. A first estimate, not a quote.'));
     var go2 = E('a', 'sp-go', C.name ? 'Build ' + C.name + ' for real →' : 'Build this for real →'); go2.href = '#contact'; go2.addEventListener('click', function () { touched = true; save(); setTimeout(function () { try { window.dispatchEvent(new CustomEvent('build-real')); } catch (e) { /* old browser: the form still opens, unfilled */ } }, 90); }); var sh = B('Copy a link to this setup', 'sp-lk', function () { var u = location.href.split('#')[0] + '#b=' + pack(), ok = function () { sh.textContent = 'Link copied'; setTimeout(function () { sh.textContent = 'Copy a link to this setup'; }, 1800); }; try { history.replaceState(null, '', '#b=' + pack()); } catch (e) { /* file: or sandboxed */ } if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, ok); else ok(); });
@@ -146,7 +146,25 @@
       f.el.style.transform = 'translate3d(' + ((cx - f.x) * (1 - e)).toFixed(1) + 'px,' + ((cy - top - f.y) * (1 - e)).toFixed(1) + 'px,0) scale(' + (.14 + .86 * e).toFixed(3) + ')'; f.el.style.opacity = Math.min(1, t * 2.4).toFixed(3);
     });
   }
+  // The project list (window.WORK) comes from data-root.js. If that file failed to load, the shelf says so, retries it
+  // twice, and draws itself when the list arrives, instead of throwing.
+  var wTry = 0;
+  function noWork() {
+    var last = wTry >= 2, sec = E('section', 'shelf seen'), h = E('header', 'sh-h');
+    ix.textContent = ''; ix.classList.remove('rvl');
+    A(h, E('span', 'sh-n', '01'), E('h3', '', 'Projects'), E('p', 'sh-d', last ? 'The project list didn’t load. Reload the page to see it.' : 'The project list didn’t load. Trying again…'));
+    A(sec, h); ix.appendChild(sec); if ($('#labN')) $('#labN').textContent = '02';
+    if (last) return;
+    wTry++;
+    var src = (d.querySelector('script[src*="data-root.js"]') || {}).src; if (!src) return;
+    var s = d.createElement('script'); s.src = src + (src.indexOf('?') < 0 ? '?' : '&') + 'retry=' + wTry;
+    s.onload = function () { if (window.WORK && window.WORK.length) { index(); window.dispatchEvent(new Event('work-ready')); } else noWork(); };
+    s.onerror = function () { setTimeout(noWork, 1200 * wTry); };
+    d.head.appendChild(s);
+  }
   function index(sorted) {
+    W = window.WORK || W;
+    if (!W.length) { noWork(); return; }
     var like = ixT ? PACK[ixT].like : [], groups = [], r0 = {}, moved = [], flip = sorted && !reduce;
     if (flip) Object.keys(tiles).forEach(function (id) { tiles[id].style.transform = ''; r0[id] = tiles[id].getBoundingClientRect(); });
     if (like.length) groups.push(['for', 'For ' + FOR[ixT] + ' businesses', 'The ' + like.length + ' closest to that trade. The rest follow, by type.', like.map(function (id) { return W.filter(function (w) { return w.id === id; })[0]; })]);

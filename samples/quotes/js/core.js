@@ -1,4 +1,4 @@
-/* Marlow & Reed Studio OS: core runtime. A design sample by Abhishek. Fictional studio, demo data. */
+/* Marlow & Reed Studio OS: core runtime. A design sample by abBytes · Infinite Systems. Fictional studio, demo data. */
 (function () {
   'use strict';
   var MR = window.MR = window.MR || {};

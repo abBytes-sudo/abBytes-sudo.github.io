@@ -56,7 +56,7 @@
   function acctLabel() { var s = NL.session(); return s ? (s.name ? s.name.split(' ')[0] : 'Account') : 'Sign in'; }
   function chrome() {
     var hd = document.createElement('header'); hd.className = 'nl-hd';
-    hd.innerHTML = '<div class="nl-bar"><b>Portfolio project by <a href="' + R + '../../index.html">Abhishek</a></b></div>' +
+    hd.innerHTML = '<div class="nl-bar"><b>Portfolio project by <a href="' + R + '../../index.html">abBytes · Infinite Systems</a></b></div>' +
       '<div class="nl-nav"><nav aria-label="Shop"><a href="' + R + 'shop.html">Shop</a><a href="' + R + 'shop.html?cat=Clothing">Clothing</a><a href="' + R + 'shop.html?cat=Shoes">Shoes</a><a href="' + R + 'shop.html?cat=Bags">Bags</a><a href="' + R + 'shop.html?cat=Accessories">Accessories</a></nav>' +
       '<button class="nl-menubtn" type="button" aria-label="Open menu" aria-expanded="false">Menu</button>' +
       '<a class="nl-logo" href="' + R + 'index.html" aria-label="Northlane, home">Northlane</a>' +
@@ -85,7 +85,7 @@
       '<div><h2 class="ft-h">Shop</h2><ul><li><a href="' + R + 'shop.html">All pieces</a></li><li><a href="' + R + 'shop.html?cat=Clothing">Clothing</a></li><li><a href="' + R + 'shop.html?cat=Shoes">Shoes</a></li><li><a href="' + R + 'shop.html?cat=Bags">Bags</a></li><li><a href="' + R + 'shop.html?cat=Accessories">Accessories</a></li></ul></div>' +
       '<div><h2 class="ft-h">Help</h2><ul><li><a href="' + R + '../orders/track.html">Track an order</a></li><li><a href="' + R + 'account.html">Your account</a></li><li><a href="' + R + 'account.html#returns">Start a return</a></li><li><a href="' + R + 'shop.html?wish=1">Saved pieces</a></li><li><button type="button" class="ft-s" data-open-search>Search</button></li></ul></div>' +
       '<div class="ft-iss"><h2 class="ft-h">This issue</h2><p class="ft-no">N°14</p><p class="ft-is">Autumn / Winter 2026<br>Twelve pieces, made in small runs</p><div class="ft-bc" aria-hidden="true">' + barcode('9770000000140') + '<span>9 770000 000140</span></div><p class="ft-nx"><b>Next</b>N°15, Spring / Summer 2027. Linen, out in February.</p></div></div>' +
-      '<div class="ft-b"><span>© Northlane · Jaipur. A portfolio project by <a href="' + R + '../../index.html">Abhishek</a>.</span><span>Photos: Unsplash. Video: Pexels.</span><a class="ft-st" href="' + R + '../orders/admin.html">Staff: back office</a></div>' +
+      '<div class="ft-b"><span>© Northlane · Jaipur. A portfolio project by <a href="' + R + '../../index.html">abBytes · Infinite Systems</a>.</span><span>Photos: Unsplash. Video: Pexels.</span><a class="ft-st" href="' + R + '../orders/admin.html">Staff: back office</a></div>' +
       '<p class="ft-sp" aria-hidden="true"><b>Northlane</b><span class="w">Issue </span>N°14<span class="w"> · Autumn / Winter 2026</span><span class="n"> · AW26</span><span class="w"> · Jaipur</span></p>';
     document.body.appendChild(ft);
     $('[data-open-search]', ft).addEventListener('click', function () { if (window.NLSearch) NLSearch.open(); });

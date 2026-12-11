@@ -53,7 +53,7 @@
   var build = $('#build');
   if (build) ['click', 'input', 'change'].forEach(function (t) { build.addEventListener(t, later); });
   addEventListener('hashchange', later);
-  d.addEventListener('DOMContentLoaded', render);
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', render); else render();
 
   /* ---- New Delhi time (IST is UTC+5:30 all year), ticking only while the section is on screen ---- */
   var tm = $('#ft-time'), hh = $('#ft-clock .ft-hh'), mh = $('#ft-clock .ft-mh'), lastM = -1, lastH = -1, turnM = 0, turnH = 0, iv = 0;

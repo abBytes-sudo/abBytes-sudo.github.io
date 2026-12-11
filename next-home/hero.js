@@ -3,7 +3,7 @@
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js'); root.classList.add('js');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, LITE = root.classList.contains('lite');
   var raf = window.requestAnimationFrame.bind(window);
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   /* ── hero text feels the hole. Each letter is its own span and leans toward the black hole when it is near, with the same spring
@@ -56,7 +56,7 @@
     return { on: !reduce, word: word, split: split, step: step, rest: rest, dirty: function () { dirty = true; } };
   })();
   if (HL.on) {
-    [].forEach.call(document.querySelectorAll('.hero .statement, .hero .role'), HL.split);
+    [].forEach.call(document.querySelectorAll('.hero .statement, .hero .role, .hero .hm-v'), HL.split);
     window.addEventListener('resize', HL.dirty); if (document.fonts && document.fonts.ready) document.fonts.ready.then(HL.dirty);
     setTimeout(HL.dirty, 1600); setTimeout(HL.dirty, 3200);      // after the opening rise has finished moving the text
   }
@@ -290,11 +290,13 @@
       }
     }
 
-    function start() { if (running || reduce || !visible || document.hidden) return; running = true; last = 0; raf(frame); }
+    function start() { if (running || reduce || LITE || !visible || document.hidden) return; running = true; last = 0; raf(frame); }
     function stop() { running = false; HL.rest(); }
     size();
-    var boot = function () { if (reduce) draw(0); else start(); };
-    if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
+    var boot = function () { if (reduce || LITE) draw(0); else start(); };
+    /* the sky starts once the page has loaded and the browser is idle, so it never competes with the first paint */
+    var idle = function () { if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 1500 }); else setTimeout(boot, 300); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
     // the drawing buffer follows the canvas's own size (it changes when the hero settles its height as the fonts arrive,
     // which no resize event reports, and the sky was then stretched and the hole drawn off the finger); a phone's
     // address bar showing or hiding fires resize without changing the canvas, and no longer rebuilds anything
@@ -311,7 +313,7 @@
       var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (bh.on) { bh.vx = bh.vx * .6 + (x - bh.x) * .4; bh.vy = bh.vy * .6 + (y - bh.y) * .4; } else { bh.vx = 0; bh.vy = 0; }
       bh.x = x; bh.y = y;
-      bh.over = !!(e.target && e.target.closest && e.target.closest('a,button'));
+      bh.over = !!(e.target && e.target.closest && e.target.closest('a:not(.hm-t),button'));
     }
     if (!reduce) {
       if (fine) hero.classList.add('bh-cursor');
@@ -365,10 +367,19 @@
       return n;
     }
     function reserve() {
-      hq.style.minHeight = ''; var max = 0;
-      // rounded up from the exact height, so a quote a fraction of a pixel taller than the rest cannot nudge the page
-      items.forEach(function (q) { render(q); max = Math.max(max, Math.ceil(hq.getBoundingClientRect().height)); });
-      render(items[idx]); hq.style.minHeight = max + 'px';
+      /* measured on an off-screen copy at the same width, so the quote on screen is never rebuilt just to be measured;
+         rounded up from the exact height, so a quote a fraction of a pixel taller than the rest cannot nudge the page */
+      var c = hq.cloneNode(true), t0 = tEl, b0 = byEl, max = 0;
+      c.removeAttribute('data-quotes'); c.setAttribute('aria-hidden', 'true'); c.classList.remove('fx');
+      c.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;animation:none;min-height:0;width:' + hq.getBoundingClientRect().width + 'px';
+      hq.parentNode.appendChild(c); tEl = c.querySelector('.hq-t'); byEl = c.querySelector('.hq-by');
+      items.forEach(function (q) { render(q); max = Math.max(max, Math.ceil(c.getBoundingClientRect().height)); });
+      tEl = t0; byEl = b0; c.parentNode.removeChild(c); hq.style.minHeight = max + 'px';
+    }
+    /* the first quote is the one the page was sent with; it takes its animated form (word spans) unseen, once the page is idle */
+    function adopt() {
+      if (tEl.querySelector('.w')) return;
+      hq.classList.add('show', 'rest'); render(items[idx]); void tEl.offsetWidth; HL.dirty();
     }
     function show(q) {
       var n = render(q);
@@ -380,6 +391,7 @@
     }
     function next() {
       if (!heroOn || document.hidden) { schedule(); return; }
+      adopt();
       var ws = tEl.querySelectorAll('.wi');
       for (var i = 0; i < ws.length; i++) ws[i].style.transitionDelay = (i * 28) + 'ms';
       byEl.style.transitionDelay = '0ms';
@@ -392,8 +404,11 @@
     var rq, rqW = window.innerWidth; window.addEventListener('resize', function () { clearTimeout(rq); rq = setTimeout(function () {
       if (window.innerWidth === rqW) return; rqW = window.innerWidth; reserve(); hq.classList.add('show'); }, 200); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { reserve(); hq.classList.add('show'); });
-    if (reduce) { hq.classList.add('show'); return; }
+    hq.classList.add('show', 'rest');       // the first quote paints with the page, as it is; the entrance starts with the second
+    var settle = function () { if ('requestIdleCallback' in window) requestIdleCallback(adopt, { timeout: 3000 }); else setTimeout(adopt, 1200); };
+    if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle, { once: true });
+    if (reduce) return;
     if ('IntersectionObserver' in window && heroEl) new IntersectionObserver(function (es) { heroOn = es[0].isIntersecting; }).observe(heroEl);
-    show(items[0]);
+    schedule();
   })();
 })();

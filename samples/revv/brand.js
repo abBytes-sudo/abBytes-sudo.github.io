@@ -18,7 +18,7 @@
     $$('a[href="listings.html?type=car"]').forEach(function (a) { if (b.deals === 'bikes') hide(a); });
     $$('.nav a[href="dealers.html"], .menu a[href="dealers.html"], .menu a[href="admin.html"], .nav a[href="for-dealers.html"], .menu a[href="for-dealers.html"]').forEach(hide);
     document.title = document.title.replace(/Revv/g, b.name);
-    $$('.credits span').forEach(function (s, i, all) { if (s === s.parentNode.lastElementChild && s.textContent.indexOf('©') === 0) s.textContent = '© ' + b.name + ', ' + b.city + '. Runs on Revv, a portfolio project by Abhishek.'; });
+    $$('.credits span').forEach(function (s, i, all) { if (s === s.parentNode.lastElementChild && s.textContent.indexOf('©') === 0) s.textContent = '© ' + b.name + ', ' + b.city + '. Runs on Revv, a portfolio project by abBytes · Infinite Systems.'; });
   }
 
   // ---------- the panel ----------

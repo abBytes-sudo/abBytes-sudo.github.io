@@ -983,6 +983,6 @@ main.flush{padding-top:0}
    with the site desk launcher while you scroll down through the text */
 @media (min-width:1280px){body .to-home{left:6px;width:44px;padding:0;justify-content:center;font-size:0;gap:0}body .to-home b{font-size:20px}}
 body.th-tuck .to-home.on{opacity:0;transform:translateY(12px);pointer-events:none}
-/* finish pass (28 Nov): on phones the top bar was one clipped line ("e projects by Abhishek  Portfolio project by Abhi");
+/* finish pass (28 Nov): on phones the top bar was one clipped line ("two credits on one clipped line");
    the way back shortens to "← Back" so the one disclosure reads whole */
 @media (max-width:560px){.demo{font-size:11px;letter-spacing:.02em;gap:10px}.demo .back-top{font-size:0;margin-right:0}.demo .back-top::before{content:'← Back';font-size:11px}}

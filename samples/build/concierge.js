@@ -1,4 +1,4 @@
-/* Brand concierge shell, Sthira copy (portfolio project by Abhishek). Puts the site desk's launcher and dialog on the page and
+/* Brand concierge shell, Sthira copy (portfolio project by abBytes · Infinite Systems). Puts the site desk's launcher and dialog on the page and
    lazy-loads the shared, rule-based Orbit engine (samples/assets/bots/) only when it is needed: on the first click, or once
    the page has been idle for 4 s. No LLM, no network calls: everything runs in this browser.
    The brand look lives in concierge.css (data-skin, scoped under .cg--st), the words in assets/bots/agents/builder.js.

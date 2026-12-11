@@ -16,7 +16,7 @@
   'use strict';
   var d = document, f = d.getElementById('cf'), sec = d.getElementById('contact');
   if (!f || !sec || !window.fetch || !window.JSON) return;            // the email address beside the form stays the way in
-  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'contact.abbytes@gmail.com', MEM = 'am-contact';
+  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'hello@infinitesystems.in', MEM = 'am-contact';
   var $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nm = $('#cf-name'), em = $('#cf-email'), ph = $('#cf-phone'), phOpt = $('#cf-phone-opt'), msg = $('#cf-msg'), msgW = $('#cf-msgw'), rew = $('#cf-rew'), more = $('#cf-more'), xb = $('#cf-xb');
@@ -65,7 +65,7 @@
   }
   came = (d.referrer && project(d.referrer)) || project(mem('am-from', undefined, true) || '');
   d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a && project(a.href)) mem('am-from', a.href, true); }, true);
-  (function () {                      // the site that first sent them here (LinkedIn, a search, GitHub), kept for this visit
+  (function () {                      // the site that first sent them here (a search, a link, a referral), kept for this visit
     var h = ''; try { h = d.referrer ? new URL(d.referrer).hostname : ''; } catch (e) { h = ''; }
     if (h && h !== location.hostname && !mem('am-ref', undefined, true)) mem('am-ref', h, true);
   })();
@@ -88,7 +88,7 @@
     if (came) s.push(came.cs ? 'I read your ' + came.name + ' case study.' : came.name + ' caught my eye.');
     if (rush()) s.push('I need it sooner than the typical timeline, so please tell me what an urgent build would take.');
     s.push((unsure ? 'Could we talk it through this week?' : 'Could you send me an estimate and a delivery plan?') + (w === 'Email' ? ' Email works best for me.' : w === 'WhatsApp' ? ' Happy to talk on WhatsApp.' : w === 'Phone' ? ' A phone call works best for me.' : ''));
-    return 'Hi Abhishek,\n\n' + s.join(' ') + (first() ? '\n\n' + first() : '');
+    return 'Hi,\n\n' + s.join(' ') + (first() ? '\n\n' + first() : '');
   }
   function grow() { msg.style.height = 'auto'; msg.style.height = Math.min(msg.scrollHeight + 4, 440) + 'px'; }
   function redraft(force) {

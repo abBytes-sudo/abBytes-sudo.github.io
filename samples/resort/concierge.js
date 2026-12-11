@@ -1,4 +1,4 @@
-/* Brand concierge shell (portfolio project by Abhishek). Puts a brand-designed launcher and dialog on the page and lazy-loads the
+/* Brand concierge shell (portfolio project by abBytes · Infinite Systems). Puts a brand-designed launcher and dialog on the page and lazy-loads the
    shared, rule-based Orbit engine (samples/assets/bots/) only when it is needed: on the first click, or once the page has
    been idle for 4 s. No LLM, no network calls: everything runs in this browser.
    The same file ships in each project folder; the brand look lives in that project's own CSS (data-skin), the words in its agent.

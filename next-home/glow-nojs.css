@@ -1,0 +1,12 @@
+/* home-glow without JavaScript: every service panel shows, the work is a plain list with what each build does, the Lab pieces are links. */
+.wb.l3h .pills{display:none}
+.wb.l3h .stage[hidden]{display:grid;margin-top:18px}
+.gl-see{display:none!important}
+.gl-f,.gl-h,.gl-cap,.gl-view{display:none!important}
+.gl-field{display:block}
+.gl-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;list-style:none;padding:0}
+.gl-tiles li,.gl-tiles li:nth-child(n){transform:none}
+.gl-sky{display:none!important}
+.wb.l3h .gx *,.wb.l3h .gx *::before,.wb.l3h .gx *::after{animation:none!important}
+.gx-3d .gx-hint{display:none}
+.gx-3d .cb.b{display:none}

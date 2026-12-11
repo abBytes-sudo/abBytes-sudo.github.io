@@ -1,4 +1,4 @@
-/* Staff desk (design sample by Abhishek). The small back office behind a website's scripted concierge: every lead the chat
+/* Staff desk (design sample by abBytes · Infinite Systems). The small back office behind a website's scripted concierge: every lead the chat
    captures, the bookings it makes, the conversations it hands over and the projects it reports on. One file, branded by a
    config (window.DESK, set by the page's *-config.js). Data lives in this browser only: the shared Orbit store
    (localStorage "orbit-*", written by samples/assets/bots/engine.js) plus this desk's own notes and statuses. */

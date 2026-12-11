@@ -23,19 +23,6 @@
   /* leads: name, what, value, stage, whose (0 = the salesperson you can view as, 1 = their colleague), source, stock item, quantity
      stock: name, on hand, capacity, reorder level, supplier, unit · invs: name, what, value, state, due day */
   var PACK = {
-    property: { n: 'Property', home: 'Listings map', def: 'pipe cal stock inv chat field rep', st: ['Enquiry', 'Site visit', 'Won'], mid: 1,
-      w: { pipe: 'Enquiries', cal: 'Site visits', stock: 'Units', book: 'Site visit', po: 'Inventory request', job: 'Key handover', free: 'available', fin: 'Visit done', won: 'Deal won', au: ['When a site visit is booked', 'When a deal is won'], ty: 'Thank you for visiting today. We will call you with the next steps.' },
-      team: { owner: ['Rhea', 'Owner'], sales: ['Arjun', 'Agent'], s2: 'Kavya', field: ['Imran', 'Site executive'], acct: ['Neha', 'Accounts'] },
-      fee: null, adv: ['Brokerage', 1],
-      leads: [['Mehra family', '3 BHK · Vasant Vihar', 360000, 0, 0, 'Website', 0, 1], ['R. Kapoor', 'Office · GK II', 210000, 0, 1, 'Referral', 4, 1], ['Anita S.', '2 BHK · Saket', 65000, 0, 0, 'WhatsApp', 1, 1], ['D. Bose', 'Plot · Gurugram', 190000, 1, 0, 'Property portal', 3, 1], ['Farah & Zaid', '3 BHK · Vasant Vihar', 340000, 1, 1, 'Walk-in', 0, 1], ['Col. Bhatia', '2 BHK · Saket', 240000, 0, 1, 'Property portal', 1, 1], ['Nisha T.', 'Shop · Hauz Khas', 120000, 0, 0, 'Instagram', 2, 1]],
-      stock: [['3 BHK, Vasant Vihar', 4, 12, 3, 'the Vasant Vihar developer', 'homes'], ['2 BHK, Saket', 9, 14, 3, 'the Saket developer', 'homes'], ['Shops, Hauz Khas', 2, 8, 2, 'the market association', 'shops'], ['Plots, Gurugram', 5, 10, 2, 'the Gurugram developer', 'plots'], ['Offices, GK II', 6, 9, 2, 'the GK II landlord', 'offices']],
-      ev: [['Farah & Zaid', 'Site visit · 3 BHK, Vasant Vihar', 0, '4:00 pm'], ['D. Bose', 'Site visit · plot, Gurugram', 1, '11:00 am']],
-      invs: [['Sharma family', 'Brokerage · 2 BHK, Saket', 65000, 'paid', -2], ['V. Nair', 'Brokerage · shop lease', 120000, 'over', -1]],
-      check: ['Keys collected', 'Walk-through done', 'Feedback noted'], night: [['Tanya G.', '2 BHK · Saket', 55000, 1], ['Mr Oberoi', 'Office · GK II', 180000, 4]],
-      bot: 'Hello! Buying or renting?', chat: [['Anita S.', 'Is the 2 BHK in Saket still available?', 'Yes, it is. Rent is ₹65,000 a month. Shall I book a visit?']],
-      qr: [['3 BHK to rent under ₹1.5 lakh', 'Four homes match, in Vasant Vihar and Saket. Shall I book a visit?', ['Sunita P.', '3 BHK · Vasant Vihar', 140000, 0], 0], ['Book a site visit for Saturday', 'Done. Saturday, 11 am is held for you.', ['Rohit A.', '2 BHK · Saket', 65000, 1], 5]],
-      pins: [['3 BHK · Vasant Vihar', '₹1.4 L a month', 24, 30], ['2 BHK · Saket', '₹65K a month', 58, 22], ['Shop · Hauz Khas', '₹1.2 L a month', 44, 54], ['Plot · Gurugram', '₹95 L', 18, 70], ['Office · GK II', '₹2.1 L a month', 74, 58]], like: ['estate', 'launch'],
-      hist: { src: { Website: [14, 2], Referral: [6, 3], WhatsApp: [11, 2], 'Property portal': [18, 1], 'Walk-in': [5, 2], Instagram: [9, 1] }, rev: [[310000, 265000], [285000, 240000], [420000, 300000], [365000, 410000], [298000, 255000], [455000, 330000], [390000, 372000]], use: [1, 2, .5, .5, 1], vis: [22, 7], team: { Arjun: [18, 84, 7], Kavya: [42, 61, 4] } } },
     build: { n: 'Construction', home: 'Projects', def: 'pipe cal stock inv field rep', st: ['Enquiry', 'Quote sent', 'Won'], mid: 0,
       w: { pipe: 'Quotes', cal: 'Site surveys', stock: 'Materials', book: 'Site survey', po: 'Purchase order', job: 'Site start', free: 'free', fin: 'Finished on site', won: 'Quote won', au: ['When a site survey is booked', 'When a quote is won'], ty: 'Today’s work on site is done. Photos are on their way to you.' },
       team: { owner: ['Kabir', 'Owner'], sales: ['Sana', 'Estimator'], s2: 'Dev', field: ['Ramesh', 'Site supervisor'], acct: ['Priti', 'Accounts'] },

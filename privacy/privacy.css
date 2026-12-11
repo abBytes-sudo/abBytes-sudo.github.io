@@ -1,0 +1,13 @@
+/* Privacy page: the case-study shell (cs.css) with one reading column. Sans only; emphasis by colour and weight. */
+.pp-hero .cs-hero-in{grid-template-columns:minmax(0,1fr)}
+.pp-hero h1{max-width:12em}
+.pp-acc{color:var(--c-acc)}
+.pp-prose{max-width:44rem}
+.pp-prose h2{margin:2.2em 0 .5em;font:700 clamp(21px,1.9vw,26px)/1.2 var(--dis);letter-spacing:-.02em;color:var(--k)}
+.pp-prose h2:first-child{margin-top:0}
+.pp-prose p{margin:0 0 1em;max-width:none}
+.pp-prose strong{font-weight:600;color:var(--k)}
+.pp-prose a{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.pp-prose a:hover{text-decoration-thickness:2px}
+.pp-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:2.4em!important}
+.pp-acts a.cs-btn{text-decoration:none}

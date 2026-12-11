@@ -12,7 +12,7 @@
   /* heading as masked lines: [{t:'html'}] -> block spans, joined by spaces so assistive tech reads words apart */
   function lines(prefix, arr) { return arr.map(function (l) { return '<span class="' + prefix + '-ln"><span class="' + prefix + '-li">' + l + '</span></span>'; }).join(' '); }
   function QH(q, ts, h2, lede) { return window.OrbitUI && OrbitUI.qh ? OrbitUI.qh(q, ts, h2, lede) : '<h2>' + esc(h2) + '</h2>'; }
-  var MAIL = 'contact.abbytes@gmail.com';
+  var MAIL = 'hello@infinitesystems.in';
   function isStatic(ctx) { return !ctx || !ctx.gsap || !ctx.animated || ctx.reduce; }
   function revealLines(ctx, root, prefix, trigger) {
     if (isStatic(ctx)) return;
@@ -80,7 +80,7 @@
     ['What if it doesn\u2019t know the answer?', 'It asks to rephrase, then offers a person. Three misses always hand over to your team.'],
     ['Does it work on WhatsApp and Instagram?', 'Yes, with your real business accounts. Pro connects both; Starter covers one channel.'],
     ['Can my team take over a chat?', 'Yes. One tap in the agent console, with the full history in view.'],
-    ['Who builds and maintains it?', 'Abhishek builds it and tunes it with you. Then your team edits the FAQ without a developer.']
+    ['Who builds and maintains it?', 'abBytes builds it and tunes it with you. Then your team edits the FAQ without a developer.']
   ];
 
   OS.faq = { mount: function (el, ctx) {

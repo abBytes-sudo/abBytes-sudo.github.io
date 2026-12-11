@@ -1,0 +1,89 @@
+/* Home, services-first (main-site/tools/services_home.py): the visible H1, the quotes as the second line, the service index in
+   the hero, "What I build" on dark under the hero, the Services dropdown and the phone menu, the footer's service links.
+   Sans only, solid colours. */
+
+/* ---- hero ---- */
+.hh1{font:600 clamp(36px,4.6vw,78px)/1.02 'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#f4f1ea;max-width:15em;text-wrap:balance;margin:0}
+.hh1 em{font-style:normal;color:#f4b556}
+.hero-row .hq{max-width:none}
+.hero-row .hq .hq-t{font-size:clamp(22px,2.3vw,38px)!important;line-height:1.16!important;max-width:18em;color:#dcd7e4}
+.hero-row .hq .hq-by{margin-top:14px}
+.hero-side .role{font-size:15px}
+.hsv{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid rgba(243,240,234,.16)}
+.hsv a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:11px 2px;border-bottom:1px solid rgba(243,240,234,.16);text-decoration:none;color:#f4f1ea;transition:padding .2s,background .2s}
+.hsv b{font:700 18px/1.2 'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.hsv span{grid-row:2;font-size:14px;line-height:1.35;color:#b9b4c4}
+.hsv i{grid-row:1/3;grid-column:2;font-style:normal;color:#f4b556;transition:transform .2s}
+.hsv a:hover{padding-left:8px;background:rgba(244,181,86,.06)}
+.hsv a:hover i{transform:translateX(3px)}
+.hsv a:focus-visible{outline:3px solid #f4b556;outline-offset:2px}
+.hero-side .btns{margin-top:20px}
+.hsv{margin-top:24px}
+@media (max-width:1023px){.hero-row{gap:30px}}
+@media (max-width:599px){.hh1{font-size:clamp(34px,10vw,46px)}.hero-row .hq .hq-t{font-size:22px!important}}
+
+/* ---- "What I build", on dark under the hero ---- */
+.whs.dk{position:relative;z-index:3;background:#0b0a0f;color:#f4f1ea;padding:clamp(56px,7vw,96px) var(--pad,clamp(18px,4vw,58px)) clamp(48px,6vw,80px);border-top:1px solid rgba(243,240,234,.12)}
+.whs.dk .whs-s{color:#c9c4d3}
+.whs.dk .whs-p{color:#f4f1ea}
+.whs.dk .btn.b{background:#f4b556;border-color:#f4b556;color:#000}
+.whs.dk .btn.b:hover{background:#fff;border-color:#fff}
+.whs.dk .whb{grid-template-columns:repeat(3,minmax(0,1fr))}
+.whs.dk .whb a{background:#13111a;color:#f4f1ea;border:1px solid rgba(243,240,234,.18)}
+.whs.dk .whb-n{color:#f4b556}
+.whs.dk .whb-d{color:#c9c4d3}
+.whs.dk .whb-t{border-top-color:rgba(243,240,234,.14)}
+.whs.dk .whb-t small{color:#9a94a8}
+.whs.dk .whb i{box-shadow:inset 0 0 0 1.5px rgba(243,240,234,.4)}
+.whs.dk .whb a:hover{background:#1a1722;border-color:#f4b556;color:#f4f1ea}
+.whs.dk .whb a:hover .whb-d{color:#ddd8e5}
+.whs.dk .whb a:focus-visible{outline-color:#f4b556}
+.whs.dk .whb li:last-child a{border-style:dashed}
+.wfor{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:22px}
+.wfor p{margin:0 6px 0 0;font:500 12px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a94a8}
+.wfor ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.wfor a{display:inline-flex;gap:8px;padding:9px 15px;border-radius:99px;border:1.5px solid rgba(243,240,234,.24);text-decoration:none;color:#f4f1ea;font-weight:600;font-size:15px;transition:border-color .2s,background .2s}
+.wfor a:hover{border-color:#f4b556;background:rgba(244,181,86,.08)}
+.wfor i{font-style:normal;color:#f4b556}
+@media (max-width:1023px){.whs.dk .whb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .whs.dk .whb{grid-template-columns:minmax(0,1fr);border-top:1px solid rgba(243,240,234,.18)}
+  .whs.dk .whb a{background:none;border:0;border-bottom:1px solid rgba(243,240,234,.14);border-radius:0}
+  .whs.dk .whb li:last-child a{border-style:none none dashed}
+  .whs.dk .whb a:hover{background:rgba(244,181,86,.05)}
+  .wfor{order:4}
+}
+
+/* ---- header: Services dropdown and the phone menu ---- */
+.top nav{align-items:center}
+.top .dd{position:relative}
+.top .dd>summary{list-style:none;display:flex;align-items:center;gap:6px;font-weight:500;font-size:16.5px;padding:8px 12px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.top .dd>summary:hover{background:rgba(255,255,255,.12)}
+.inv .top .dd>summary:hover{background:#f0eef5}
+.top .dd>summary::-webkit-details-marker,.top .menu>summary::-webkit-details-marker{display:none}
+.top .dd>summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.top .dd[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.top .dd-p{position:absolute;left:-12px;top:calc(100% + 10px);display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;width:520px;padding:20px 22px;background:#121018;color:#f4f1ea;border:1px solid rgba(243,240,234,.2);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:left}
+.top .dd-c{display:flex;flex-direction:column;gap:2px}
+.top .dd-c p{font:500 11px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a94a8;margin:2px 0 8px}
+.top .dd-c a{text-decoration:none;padding:6px 0;font-size:15.5px;font-weight:500;color:#c9c4d3;border-radius:0;background:none}
+.top .dd-c a:hover{color:#fff;background:none}
+.top .dd-c .dd-all{margin-top:6px;color:#f4b556}
+.top .menu{display:none}
+@media (max-width:760px){
+  .top .menu{display:block;margin-left:8px}
+  .top .btn{padding:7px 11px;font-size:13.5px}
+  .top .menu>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:6px 12px;border:2px solid currentColor;border-radius:99px;font-weight:600;font-size:14px;cursor:pointer}
+  .top .menu>summary::before{content:"";width:14px;height:9px;border-block:2px solid currentColor}
+  .top .menu[open]>summary{background:#f4f1ea;color:#000;border-color:#f4f1ea}
+  .top .menu-p{position:fixed;inset:60px 0 auto;max-height:calc(100svh - 60px);overflow:auto;display:grid;gap:22px;padding:22px var(--pad,18px) 30px;background:#0d0c12;color:#f4f1ea;border-bottom:1px solid rgba(243,240,234,.2)}
+  .top .menu-p .dd-c a{font-size:17px;padding:8px 0}
+}
+
+/* ---- footer ---- */
+.ft-sv a{white-space:nowrap}
+/* review fix 6: the home hero WhatsApp button carries the same green mark as the landing pages */
+.hbtn.wa{display:inline-flex;align-items:center;gap:9px}
+.hbtn.wa::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:#25d366;box-shadow:inset 0 0 0 4px #0b0a0f,0 0 0 1.5px #25d366}
+@media (max-width:760px){.whs.dk .whb-t{color:#c9c4d3}}   /* a11y_home: the light-theme row colour, on dark */
+@media (max-width:430px){.top{gap:10px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}.top .btn{padding:7px 10px;font-size:13.5px}.top .menu{margin-left:2px}.top .menu>summary{padding:6px 10px}}@media (max-width:380px){.top .menu>summary{font-size:0;gap:0;padding:9px 10px}}   /* a11y_home: header fits on small phones */

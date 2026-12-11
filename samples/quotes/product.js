@@ -1,4 +1,4 @@
-/* Studio OS product page: hero intro, pinned scroll story, role tabs. Design sample by Abhishek. */
+/* Studio OS product page: hero intro, pinned scroll story, role tabs. Design sample by abBytes · Infinite Systems. */
 (function () {
   'use strict';
   var html = document.documentElement;

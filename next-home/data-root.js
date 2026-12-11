@@ -1,5 +1,5 @@
-/* All of Abhishek's work in one list. Copied into each concept folder by site-src/lab/src/concepts (keep the three in sync).
-   cat: client | web | sys. trade: property | build | service | retail | software. img: long preview (a = height / width) or a 16:9 card. */
+/* All the work in one list. Copied into each concept folder by site-src/lab/src/concepts (keep the three in sync).
+   cat: client | web | sys. trade: build | service | retail | software. img: long preview (a = height / width) or a 16:9 card. */
 window.WORK = [
   { id: 'interp', name: 'Interiors CRM / ERP', short: 'INTERIORS ERP', type: 'CRM / ERP', kind: 'CRM / ERP', cat: 'sys', trade: 'build', status: 'Live since May 2026', card: 'card-03', href: 'projects/interiors-crm-erp.html', cta: 'Read the case study',
     blurb: 'For a design-build studio: BOQ quotes priced from a 569-item rate card and shared as one link the client can accept. A won quote becomes a project plan in one step.' },
@@ -7,18 +7,14 @@ window.WORK = [
     blurb: 'A coached-training studio’s website, rebuilt and relaunched in about 19 hours, with 27 membership plans and one next step on every page.' },
   { id: 'studio', name: 'Design-studio website', short: 'DESIGN STUDIO', type: 'WEBSITE', kind: 'Website', cat: 'web', trade: 'build', status: 'Live at buildwithsnc.com', card: 'card-06', href: 'projects/design-studio-website.html', cta: 'Read the case study',
     blurb: 'Thirty pages for a design-build studio: a 3D floor-plan cutaway on the home page, a filterable portfolio and a live palette configurator.' },
-  { id: 'ardh', name: 'Studio Ardh', short: 'STUDIO ARDH', type: 'INTERIORS', kind: 'Interior designer’s portfolio', cat: 'web', trade: 'build', status: 'Open to try · white-labelled', card: 'card-08', href: 'projects/interior-designer-portfolio.html', cta: 'Read the case study',
-    blurb: 'A portfolio site for an interior designer: a working drawing that stands up into a lit room, seven projects, 43 rooms to compare and a 3D bedroom to walk round.' },
+  { id: 'ardh', name: 'Studio Ardh', short: 'STUDIO ARDH', type: 'INTERIORS', kind: 'Interior designer’s portfolio', cat: 'web', trade: 'build', status: 'Open to try · white-labelled', card: 'card-08v2', href: 'projects/interior-designer-portfolio.html', cta: 'Read the case study',
+    blurb: 'A portfolio site for an interior designer: a drawn plan whose walls stand up into a lit room, projects rendered in 3D from their drawings, and a meeting room to walk round.' },
   { id: 'const', name: 'Constellation', short: 'CONSTELLATION', type: '3D PLANNER', kind: '3D planning tool', cat: 'sys', trade: 'software', status: 'Live · self-initiated', card: 'card-07', href: 'projects/constellation.html', cta: 'Read the case study',
     blurb: 'An interactive 3D canvas for a business plan: every initiative a star, every dependency a line of light. A plan is a network, not a list.' },
   { id: 'revv', name: 'Revv', short: 'REVV', type: 'MARKETPLACE', kind: 'Superbike & car marketplace', cat: 'web', trade: 'retail', status: 'Open to try', img: 'revv', a: 5.625, href: 'samples/revv/index.html', cta: 'Open the marketplace',
     blurb: 'A multi-dealer marketplace for pre-owned superbikes and cars: a 3D car under an X-ray inspection lens, a 150-point report, test-ride booking and dealer dashboards.' },
-  { id: 'launch', name: 'Aaranya Residences', short: 'AARANYA', type: 'PROPERTY', kind: 'Real estate launch', cat: 'web', trade: 'property', status: 'Open to try', img: 'launch', a: 5.625, href: 'samples/launch/index.html', cta: 'Open the launch',
-    blurb: 'Three towers in 3D: scroll into a tower, pull a floor out like a drawer to see which homes are free, move the sun across the day, then book a site visit.' },
   { id: 'crm', name: 'Lumen CRM Pro', short: 'LUMEN CRM PRO', type: 'CRM', kind: 'All-in-one CRM', cat: 'sys', trade: 'software', status: 'Open to try', img: 'crm', a: 1.875, href: 'samples/crm/index.html', cta: 'Open the CRM',
     blurb: 'Record pages with timelines, pipelines with GST quotes, workflow rules, a WhatsApp and email inbox, calendar and roles. Winning a deal reserves stock in Stockroom.' },
-  { id: 'estate', name: 'Fieldwise', short: 'CHAUKHAT', type: 'PROPERTY CRM', kind: 'Real estate CRM', cat: 'sys', trade: 'property', status: 'Open to try', img: 'estate', a: 1.875, href: 'samples/estate/index.html', cta: 'Open Fieldwise',
-    blurb: 'A brokerage CRM built for the field: auto-matching, calling queues, trip plans with a live field app, a verification desk and a listings map.' },
   { id: 'store', name: 'Northlane', short: 'NORTHLANE', type: 'STORE', kind: 'Clothing store', cat: 'web', trade: 'retail', status: 'Open to try', img: 'store', a: 5.625, href: 'samples/store/index.html', cta: 'Open the store',
     blurb: 'An editorial clothing store with accounts, a real checkout, reviews and size advice, run from a full back office.' },
   { id: 'watch', name: 'Ghatika', short: 'GHATIKA', type: 'WATCHES', kind: 'Watch maison', cat: 'web', trade: 'retail', status: 'Open to try', img: 'watch', a: 5.693, href: 'samples/watch/index.html', cta: 'Open the maison',

@@ -47,7 +47,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;bac
 
 /* body type up a step */
 .h2{font:700 clamp(36px,5.2vw,92px)/.96 'Inter Tight',Inter,sans-serif!important;letter-spacing:-.045em!important}
-.h2 em,.em{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.h2 em,.em{color:#f4b556;padding-right:.06em}
 .lede{font-size:clamp(19px,1.55vw,23px)}
 .prose p{font-size:clamp(18px,1.35vw,21px);line-height:1.65;color:var(--ink-2)}
 .rail-l{font-size:13px!important;letter-spacing:.18em!important}

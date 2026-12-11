@@ -1,18 +1,20 @@
 /* Concept F · Horizon, Live, Yours. The spine is concept C; the project in front of the orbit boots the real app (from E).
    Concept C · Horizon. A ray-marched, gravitationally lensed black hole (one fragment shader, no libraries). Scroll is gravity:
    projects spiral in one by one, messes orbit and can be flung in, and past the horizon everything is laid out in order. */
-(function () {
+(function startFall() {
   'use strict';
-  var d = document, root = d.documentElement, LIVE = { crm: 1, estate: 1, stockroom: 1, store: 1, resort: 1, saas: 1 }, CAT = { live: 'Runs live on this page', open: 'Open it and move through it', study: 'Case study' }, W = ['store', 'watch', 'gym', 'launch', 'revv', 'build', 'masonry', 'const', 'crm', 'estate'].map(function (id) { return window.WORK.filter(function (w) { return w.id === id; })[0]; }), N = W.length, $ = function (s) { return d.querySelector(s); };
+  // the projects come from data-root.js; if it failed to load, start once studio.js has fetched the list again
+  if (!window.WORK || !window.WORK.length) { addEventListener('work-ready', startFall, { once: true }); return; }
+  var d = document, root = d.documentElement, LIVE = { crm: 1, stockroom: 1, store: 1, resort: 1, saas: 1 }, CAT = { live: 'Runs live on this page', open: 'Open it and move through it', study: 'Case study' }, W = ['build', 'watch', 'gym', 'revv', 'masonry', 'const', 'resort', 'interior'].map(function (id) { return window.WORK.filter(function (w) { return w.id === id; })[0]; }), N = W.length, $ = function (s) { return d.querySelector(s); };
   var mobile = matchMedia('(max-width: 760px)').matches, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var clamp = function (v, a, b) { a = a || 0; b = b === undefined ? 1 : b; return v < a ? a : v > b ? b : v; }, sm = function (t) { return t * t * (3 - 2 * t); }, lerp = function (a, b, t) { return a + (b - a) * t; };
   var RISE = 100, STEP = mobile ? 50 : 56, OUT = 130, END = RISE + (N - 1) * STEP + OUT;
   var BASE = root.dataset.base || '';
   function thumb(w) { return w.img ? BASE + 'img/' + w.img + '-c.webp' : w.card ? BASE + 'img/cards/' + w.card + '.webp' : ''; }      // -c: the top of the page capture, the only part a window shows
 
-  var copy = $('#copy'); copy.addEventListener('click', function () { var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the address'; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText('contact.abbytes@gmail.com').then(done, done); else done(); });
+  var copy = $('#copy'); copy.addEventListener('click', function () { var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy the address'; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText('hello@infinitesystems.in').then(done, done); else done(); });
 
-  var cv = $('#gl'), gl = null; try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { /* no WebGL */ }
+  var cv = $('#gl'), gl = null, LITE = root.classList.contains('lite'); if (!LITE && !reduce) try { gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' }); } catch (e) { /* no WebGL */ }
   /* once the page has moved, the menu gets a solid bar, so nothing (the hero's game hint, its counter, any text) shows through it */
   function bar() { root.classList.toggle('scrd', window.scrollY > 8); } addEventListener('scroll', bar, { passive: true }); bar();
   $('#fall').style.setProperty('--len', END); var pjEl = $('#projects');
@@ -25,7 +27,10 @@
   root.classList.add('fall'); pjEl.classList.add('landed');     // the index sits under the end of the fall; see land() below
   /* until the fall has started (it waits until it is near the screen), a page opened below it, by a link or a reload, still gets the light page's menu */
   function pre() { root.classList.toggle('inv', (window.scrollY - $('#world').offsetTop) / innerHeight * 100 > END); } addEventListener('scroll', pre, { passive: true }); pre();
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); boot(); } }, { rootMargin: '70% 0px' }).observe($('#world')); else boot();   // the shader starts only when the fall is near      // let the page paint (poster and text) before compiling the shader
+  var near = function () { if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); boot(); } }, { rootMargin: '70% 0px' }).observe($('#world')); else boot(); };
+  /* and never during the first paint: it waits for the load event and an idle moment, then for the fall to come near */
+  var idle = function () { if ('requestIdleCallback' in window) requestIdleCallback(near, { timeout: 2000 }); else setTimeout(near, 400); };
+  if (d.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });   // the shader starts only when the fall is near      // let the page paint (poster and text) before compiling the shader
   function boot() {
   removeEventListener('scroll', pre);
   /* ---------- the shader: photons bent around a Schwarzschild hole (rs = 1), disk in the y = 0 plane ---------- */
@@ -57,7 +62,7 @@
 
   /* ---------- camera (kept in JS too, so DOM cards and chips sit in the same space) ---------- */
   var F = 1 / Math.tan((mobile ? 58 : 40) * Math.PI / 360), VW = 1, VH = 1, qs = 1, st = { r: 0, s: 0, o: 0, a: 1 }, tg = { r: 0, s: 0, o: 0, a: 1 }, AF = 6, ap = null, haK = -1;
-  var C = [0, 7, 34], X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, -1], SX = 0, SY = 0, TF = Math.PI / 2 + (mobile ? 0 : .6), H = {}, P = {};
+  var C = [0, 7, 34], X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, -1], SX = 0, SY = 0, TF = Math.PI / 2 + (mobile ? 0 : .6), H = window.__bhp = {}, P = {};
   /* The hand-off from the hero: while the hero scrolls away the camera is still far out (the hole is the size of the hero's own
      small one) and it sits where that one was, or just above its place in the next frame. It grows and settles as the hero's slab thins. */
   function camera() {
@@ -133,7 +138,7 @@
   }
 
   /* ---------- messes: real orbits, a little drag, and a counter ---------- */
-  var GM = 170, chips = [], count = 0, yours = [], LAB = ['leads in WhatsApp', 'bookings in a diary', 'enquiries missed at night', 'stock in a spreadsheet', '#REF!', 'missed call', 'follow up??', 'leads_FINAL_v7', 'who has this lead?', 'call back Mon', 'quote v4 final', 'paid? ask accounts', '3 BHK, asked twice', 'copy of copy', 'lost the number', 'double entry', 'reply pending', '=SUM(#N/A)', 'site visit when?', 'which sheet?'];
+  var GM = 170, chips = [], count = 0, yours = [], LAB = ['leads in WhatsApp', 'bookings in a diary', 'enquiries missed at night', 'stock in a spreadsheet', '#REF!', 'missed call', 'follow up??', 'leads_FINAL_v7', 'who has this lead?', 'call back Mon', 'quote v4 final', 'paid? ask accounts', 'which size? asked twice', 'copy of copy', 'lost the number', 'double entry', 'reply pending', '=SUM(#N/A)', 'site visit when?', 'which sheet?'];
   function seed(c) { var r = 12.5 + Math.random() * 8, a = Math.random() * 6.283, v = Math.sqrt(GM / r) * (.78 + Math.random() * .28); c.x = r * Math.cos(a); c.z = r * Math.sin(a); c.vx = Math.sin(a) * v; c.vz = -Math.cos(a) * v; c.y = Math.random() * 1.4 - .7; }
   function chip(text, me) { var el = d.createElement('span'); el.className = 'chip' + (me ? ' me' : ''); el.textContent = text; orbit.appendChild(el); var c = { el: el, me: me, text: text, drag: me ? .3 : .045, vis: true }; chips.push(c); return c; }
   /* eight messes at most, each on its own slot of two calm lanes that turn together, so they never pile up or repeat */
@@ -270,7 +275,7 @@
   }
   addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(state); } }, { passive: true });
   $('#prev').addEventListener('click', function () { go(cur - 1); }); $('#next').addEventListener('click', function () { go(cur + 1); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && using) { use(false); return; } if (using || !inOrb || e.metaKey || e.ctrlKey || e.altKey || e.target === mess) return; if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && using) { use(false); return; } if (true || using || !inOrb || e.metaKey || e.ctrlKey || e.altKey || e.target === mess) return; if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); } });
   [].forEach.call(d.querySelectorAll('a[href="#fall"]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(0); }); });
 
   /* ---------- loop ---------- */

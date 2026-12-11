@@ -2,7 +2,7 @@
    a QR code for the deployed scan route (qr.js), and the typed-code fallback. */
 (function () {
   'use strict';
-  var URL_SCAN = 'https://abbytes-sudo.github.io/samples/stockroom/index.html#/scan';
+  var URL_SCAN = 'https://infinitesystems.in/samples/stockroom/index.html#/scan';
   function init() {
     if (window.Code128) {
       [].slice.call(document.querySelectorAll('.lbl[data-code]')).forEach(function (fig) {

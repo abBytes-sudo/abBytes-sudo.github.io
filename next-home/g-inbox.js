@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var d = document, A = ['Reply', 'Book a visit', 'Assign to team', 'Spam'], K = ['→ or 1', '↑ or 2', '↓ or 3', '← or 4'], act = null;
-  var M = [['Is the 3 BHK in Vasant Vihar still available?', 0], ['What is the rent for the Saket office?', 0], ['Do you deliver to Gurugram?', 0], ['Roughly what does a modular kitchen cost?', 0], ['Are you open on Sunday?', 0], ['Is the wool coat in a medium?', 0], ['What are your membership prices?', 0],
+  var M = [['Is the corner sofa still available?', 0], ['What do you charge for a site visit?', 0], ['Do you deliver to Gurugram?', 0], ['Roughly what does a modular kitchen cost?', 0], ['Are you open on Sunday?', 0], ['Is the wool coat in a medium?', 0], ['What are your membership prices?', 0],
     ['Can we see the flat on Saturday morning?', 1], ['I’d like a free trial class this week.', 1], ['A table for four tonight at 8?', 1], ['Please send someone to measure the kitchen.', 1], ['Can I come to the site office tomorrow?', 1], ['Two rooms for the long weekend, can you hold them?', 1], ['Can I test-ride the bike on Friday?', 1],
     ['My invoice shows the wrong amount.', 2], ['The tap you fitted last week is leaking.', 2], ['I paid twice for order 1043.', 2], ['Nobody came for the 11 am visit.', 2], ['The key handover is still pending.', 2], ['My refund has not arrived.', 2], ['The site photos have not been updated in two weeks.', 2],
     ['CONGRATULATIONS!! You have won ₹25,00,000', 3], ['We do SEO. First page guaranteed, very cheap.', 3], ['Earn ₹5,000 a day from home.', 3], ['Your account is blocked. Click this link now.', 3], ['Loan approved!!! No documents needed.', 3], ['Buy 10,000 followers today.', 3], ['Dear sir kindly share your bank details for prize.', 3]];
