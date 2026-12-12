@@ -560,3 +560,7 @@ main{position:relative;z-index:1;display:block}
   .svv-v:hover .d1{transform:translateY(-4px)}
 }
 /* <<< services_home */
+
+/* footer: one left-aligned column (status, studio line, legal details, links), 12 Dec */
+.foot.ft-bar{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px}
+.ft-wl{align-items:flex-start;text-align:left;gap:3px}
