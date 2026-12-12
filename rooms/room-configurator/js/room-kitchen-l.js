@@ -18,8 +18,8 @@
   };
   var TRAY = [40, 40, 160, 148];
   var HOBU = 92;                                                     // the hob along wall D (u = L - z)
-  var CTR = [60, 95.2, 148, 126], CB = 114;                          // the breakfast counter's top, and the back of its cabinets
-  var PEND = [78, 104, 130], PZ = 110, PY = 81;
+  var CTR = [60, 95.2, 132, 126], CB = 114;                          // the breakfast counter's top, and the back of its cabinets
+  var PEND = [72, 96, 120], PZ = 110, PY = 67.5;
   var DOWN = [[40, 20], [92, 22], [140, 20], [20, 52], [20, 100], [20, 132], [176, 128], [176, 60]];
 
   function make(K, style) {
@@ -70,10 +70,10 @@
     /* ---------------- the breakfast counter: cabinets facing the kitchen, a panelled back, a waterfall top ---------------- */
     piece('counter');
     kk.at([CTR[2] - 1.6, 0, CB], [0, 0, -1], function () {
-      kk.baseRun([[0, 28.8, 'dr3'], [28.8, 56, 'do'], [56, 84.8, 'dr3']], { d: CB - CTR[1] - .8 });
+      kk.baseRun([[0, 22.4, 'dr3'], [22.4, 46.4, 'do'], [46.4, 68.8, 'dr3']], { d: CB - CTR[1] - .8 });
     });
     rbox(CTR[0] + 1.6, 0, CB - .2, CTR[2] - 1.6, CT, CB + .8, .2, M.cabBase, 6);
-    for (var x = CTR[0] + 3; x < CTR[2] - 3; x += 14.2) K.panel(x, 4, Math.min(x + 13.2, CTR[2] - 3), CT - 1.6, M.cabBase, CB + .8, [[0, 0], [0, .18], [.25, .3], [.75, .3], [1, .1], [1, 0]]);
+    for (var x = CTR[0] + 3; x < CTR[2] - 3; x += 11.2) K.panel(x, 4, Math.min(x + 10.2, CTR[2] - 3), CT - 1.6, M.cabBase, CB + .8, [[0, 0], [0, .18], [.25, .3], [.75, .3], [1, .1], [1, 0]]);
     box(CTR[0] + 1.6, 0, CB + .8, CTR[2] - 1.6, 3.6, CB + 1.2, M.black, 8, 'zZ');
     rbox(CTR[0], CT, CTR[1], CTR[2], TOP, CTR[3], .35, M.stone, 4);
     rbox(CTR[0], 0, CTR[1], CTR[0] + 1.6, CT + .2, CTR[3], .3, M.stone, 4);
@@ -132,7 +132,7 @@
     caps: { A: [[132, 0, W, 25]], B: [[W - 25, 62, W, 92]], D: [[0, L - 36, 25, L - 12]] },
     softboxes: [[[.2, .205, .215], [40, H - 3, 40], [120, 0, 0], [0, 0, 108], [0, -1, 0]],
       [[.1, .103, .108], [72, 46, 3], [36, 0, 0], [0, 40, 0], [0, 0, 1]]],
-    view: { hdr: true, chart: [[25.5, 0, 132, 25.5, 36], [-.2, 0, 25.5, 132, 36], [60.3, 95.6, 147.6, 125.7, 36]],   /* the worktops, lit per texel (tools/bake.js) */
+    view: { hdr: true, chart: [[25.5, 0, 132, 25.5, 36], [-.2, 0, 25.5, 132, 36], [60.3, 95.6, 131.6, 125.7, 36]],   /* the worktops, lit per texel (tools/bake.js) */
       exposure: 1.45, balance: [1, .985, .965], start: { yaw: 54, pitch: 38 }, centre: [96, 30, 84], entry: [176, 156], look: [40, 42, 44],
       env: [96, 56, 84], rug: null, slab: L - HOBU, glows: [] }
   };

@@ -265,7 +265,7 @@
   }
   function state() {
     busy = false; if (using) return; var hh;
-    tg.a = clamp(window.scrollY / Math.max(1, base));
+    tg.a = clamp(window.scrollY / Math.max(1, base - (window.__glS || 0)));     /* glow.js: the band's length (round 5), so the hero's approach (--ha on <html>) ends before the band instead of re-styling the page on every frame of it */
     if (tg.a <= 0) ap = null; else if (!ap && tg.a < .5) { hh = window.__hero && window.__hero.at(); ap = hh ? { x: (hh[0] - VW / 2) / VH, y: (VH / 2 - hh[1]) / VH, s: window.scrollY, h: 1 } : null; if (window.__hero) window.__hero.go(); }
     var p = (window.scrollY - base) / innerHeight * 100, o = clamp((p - RISE - (N - 1) * STEP - 20) / (OUT - 20)), on, i;
     tg.r = clamp(p / RISE); tg.s = clamp((p - RISE) / STEP, 0, N - 1); tg.o = o; on = p > RISE * .82 && o < .22; i = Math.round(tg.s);

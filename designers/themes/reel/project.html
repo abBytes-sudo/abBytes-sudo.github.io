@@ -10,7 +10,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/s56-1280.webp" imagesrcset="img/s56-800.webp 800w, img/s56-1280.webp 1280w" imagesizes="(max-aspect-ratio: 3/4) 200vw, (max-aspect-ratio: 1/1) 140vw, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="theme.css?v=rooms-1">
+<link rel="stylesheet" href="theme.css?v=rooms-3">
 <script>document.documentElement.className += ' js' + (/[?&]still=1/.test(location.search) ? ' still' : ''); setTimeout(function () { if (!window.reelReady) document.documentElement.classList.remove('js'); }, 5000);</script>
 </head>
 <body class="project">
@@ -86,6 +86,24 @@
     <span class="frame-img" data-wipe data-plx><img src="img/s57-1280.webp" srcset="img/s57-640.webp 640w, img/s57-800.webp 800w, img/s57-1100.webp 1100w, img/s57-1280.webp 1280w" sizes="100vw" width="1280" height="960" alt="The same room in daylight: sofa, divider and the table for six" loading="lazy" decoding="async"></span>
     <figcaption><span class="label">07</span><span>The whole room in daylight, stone and walnut throughout.</span></figcaption>
   </figure>
+</section>
+
+<section class="orbit" data-orbit="film/orbit/" data-frames="60" aria-labelledby="orbit-h">
+  <div class="orbit-pin">
+    <div class="orbit-head">
+      <p class="label" data-rv>Around the room</p>
+      <h2 class="sec-title" id="orbit-h" data-sp>The room from every side</h2>
+    </div>
+    <div class="orbit-grid">
+      <figure class="orbit-plan"><span class="tag label">Plan</span><img src="img/pair-domes-1000.webp" srcset="img/pair-domes-1000.webp 1000w" sizes="(max-width: 760px) 40vw, 30vw" width="1000" height="840" alt="Furniture and joinery plan of the living and dining room" loading="lazy" decoding="async"></figure>
+      <figure class="orbit-film">
+        <span class="tag label">3D</span>
+        <img class="orbit-still" src="film/orbit/30.webp" width="1280" height="720" alt="The living and dining room in 3D, seen from above with the near walls cut away" loading="lazy" decoding="async">
+        <canvas class="orbit-cv" aria-hidden="true"></canvas>
+        <figcaption class="tc">Frame <b data-orbit-fr>31</b> / 60<span class="orbit-hint"> &middot; Scroll to turn the room</span></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section class="pairs" aria-labelledby="pairs-h">
@@ -172,7 +190,7 @@
   <p class="label foot-end">&copy; 2026 Studio Ardh</p>
   <p class="foot-note" style="grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.5; color: var(--mute)">Tara Bhasin and Studio Ardh are invented for this demo. The projects, 3D renders and drawings are made by abBytes &middot; Infinite Systems.</p>
 </footer>
-<script src="theme.js?v=rooms-1" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="theme.js?v=rooms-3" defer onerror="document.documentElement.classList.remove('js')"></script>
 <script src="../preview-sync.js" defer></script>
 </body>
 </html>

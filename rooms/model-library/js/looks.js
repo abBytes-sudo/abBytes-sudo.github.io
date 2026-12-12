@@ -64,7 +64,7 @@
     var root = frame(r); if (!root) return;
     var s = S[r], a = now(r), T = LL.rooms[r], isFirst = a.key === LL.first(r);
     var look = a.theme === T[0] && a.colour === a.theme.colours[0] ? '' : a.theme.id, colour = a.colour === a.theme.colours[0] ? '' : a.colour.id;
-    var img = root.querySelector('.bv-still'), src = 'img/' + LL.stillName(r, a.theme.id, a.colour.id);
+    var img = root.querySelector('.bv-still'), src = 'img/' + LL.stillName(r, a.theme.id, a.colour.id) + (r === 'bedroom' ? '?v=20261211-bed' : '');          // the bedroom's stills were re-shot on 11 Dec
     if (img && img.getAttribute('src') !== src) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.setAttribute('src', src); }
     if (root.bedroom && root.bedroom.look) root.bedroom.look(look, s.night, colour);
     else {

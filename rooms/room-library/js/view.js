@@ -441,11 +441,13 @@
       if (L) L.forEach(function (l) { if (l.id === st) n = l.name; });
       return (R0.ui && R0.ui.tab || R0.name) + (n ? ' \u00b7 ' + n : '');
     };
+    var RL = window.RoomLoader ? window.RoomLoader(box, NAME) : null;     // loader/loader.js: the room draws itself
     function loading(small, frac) {
+      if (RL) { if (!small) RL.first('Loading 3D room\u2026 ' + Math.round((frac || 0) * 100) + '%'); else RL.swap(swapping && 'Trying ' + lookName().split(' \u00b7 ').pop() + '\u2026'); return; }
       pill.className = 'bv-load on' + (small ? ' small' : '');
       pillText.textContent = small ? 'Loading ' + lookName() + '\u2026' : 'Loading 3D room\u2026 ' + Math.round((frac || 0) * 100) + '%';
     }
-    function loaded() { pill.classList.remove('on'); }
+    function loaded() { pill.classList.remove('on'); if (RL) RL.done(); }
     say.setAttribute('aria-live', 'polite'); hint.setAttribute('aria-hidden', 'true'); ring.setAttribute('aria-hidden', 'true');
     var inBtn = button('bv-go', 'Step inside', null, function () { stepIn(); });
     var outBtn = button('bv-go', 'See the whole room', null, function () { stepOut(); });

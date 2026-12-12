@@ -1,12 +1,12 @@
 <!doctype html>
 <!-- Short version of the designers page. Shares ../page.css, ../page.js, the viewer and the room data with the full page; see ../VARIANTS.md. -->
-<html lang="en" data-theme="studio">
+<html lang="en" class="light" data-theme="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f3eee5">
-<script>(function(){var t='';try{t=new URLSearchParams(location.search).get('theme')||'';if(t==='light'||t==='dark')localStorage.setItem('abb-theme2',t);else t=localStorage.getItem('abb-theme2')||'';}catch(e){}if(t!=='dark')document.documentElement.classList.add('light');})();</script>
+<script>/* always light (owner, 11 Dec: no light/dark switch); an old stored choice is cleared */try{localStorage.removeItem('abb-theme2')}catch(e){}</script>
 <title>A portfolio your clients can walk through · abBytes · Infinite Systems</title>
 <meta name="description" content="A portfolio website for interior designers and architects, ready for clients and employers on phone and desktop, with 3D rooms they turn and restyle. ₹5,000 once, ₹0 a month, ready in 3–5 working days.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <link rel="icon" href="../img/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../img/brand/apple-touch-icon.png">
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../page.css?v=46">
+<link rel="stylesheet" href="../page.css?v=47">
 <link rel="stylesheet" href="lite.css?v=6">
 <link rel="stylesheet" href="rv.css?v=5">
 <link rel="stylesheet" href="../lite-light/auto.css?v=3">
@@ -35,7 +35,7 @@
 <header class="top"><div class="wrap">
   <a class="brand" href="/" title="Home"><img data-logo="lockup-horizontal" src="../img/brand/lockup-horizontal-light.svg" alt="abBytes · Infinite Systems" width="141" height="40"></a>
   <nav aria-label="On this page"><a href="/">Home</a><a href="#why">Why it works</a><a href="#themes">Themes</a><a href="#build">3D rooms</a><a href="#steps">How it works</a><a href="#faq">Questions</a></nav>
-  <button class="thm" type="button" data-thm aria-label="Switch to dark"></button><a class="pill l s" href="#build">Build yours</a>
+  <a class="pill l s" href="#build">Build yours</a>
 </div></header>
 <main id="top">
 
@@ -71,7 +71,7 @@
   <div class="wrap">
     <div class="lt3" data-rv>
       <div><img src="../img/r-kitchen.webp?v=16" alt="" loading="lazy" width="1400" height="1050"><b>They walk through it</b><span>Rooms they turn, restyle and see at night, instead of a PDF they skim.</span></div>
-      <div><img src="../img/p-studio.webp?v=18" alt="" loading="lazy" width="390" height="844" class="ph"><b>One link, everywhere</b><span>WhatsApp, Instagram, your CV, LinkedIn. Clients and employers open it anywhere.</span></div>
+      <div><img src="../img/p-studio.webp?v=19" alt="" loading="lazy" width="390" height="844" class="ph"><b>One link, everywhere</b><span>WhatsApp, Instagram, your CV, LinkedIn. Clients and employers open it anywhere.</span></div>
       <div><img data-logo="mark" src="../img/brand/mark-light.svg" alt="" loading="lazy" width="56" height="56" class="mk"><b>Yours, ₹0 a month</b><span>Set up in your name. No hosting bill, no subscription.</span></div>
     </div>
   </div>
@@ -86,9 +86,9 @@
     <div class="show" data-show data-rv>
       <div class="browser">
         <div class="bar"><i></i><i></i><i></i><span>yourstudio.com</span><b class="livedot" data-t-live hidden>Live</b></div>
-        <div class="view" data-t-view="desk"><img data-t-img src="../img/t-studio.webp?v=18" alt="" width="1440" height="900"><div class="tf" data-t-frame="desk"></div></div>
+        <div class="view" data-t-view="desk"><img data-t-img src="../img/t-studio.webp?v=19" alt="" width="1440" height="900"><div class="tf" data-t-frame="desk"></div></div>
       </div>
-      <div class="phone"><div class="view" data-t-view="phone"><img data-t-phone src="../img/p-studio.webp?v=18" alt="" width="390" height="844"><div class="tf" data-t-frame="phone"></div></div></div>
+      <div class="phone"><div class="view" data-t-view="phone"><img data-t-phone src="../img/p-studio.webp?v=19" alt="" width="390" height="844"><div class="tf" data-t-frame="phone"></div></div></div>
     </div>
     <div class="pvt" data-rv><div class="seg" role="group" aria-label="Preview size"><button type="button" data-pv="phone" aria-pressed="true">Phone</button><button type="button" data-pv="desk" aria-pressed="false">Desktop</button></div></div>
     <div class="capt" data-rv><b data-t-name>Studio</b><span class="ex">Example content</span><span data-t-note></span><span class="acts"><button class="pill l s" type="button" data-t-try hidden>Load it live</button><a data-t-link href="#" target="_blank" rel="noopener">Open this theme ↗</a></span></div>
@@ -118,10 +118,10 @@
           <div class="step extras"><div class="tog qrow"><span>Custom 3D room or space<small>From your renders and working drawings, or 6–10 photos</small></span><span class="p">₹5,000 each</span>
             <span class="qty" data-qty data-add="Custom 3D room" data-price="5000" data-max="10"><button type="button" aria-label="One fewer custom room">−</button><output>0</output><button type="button" aria-label="One more custom room">+</button></span></div>
           <label class="tog"><span>Building exterior from elevations<small>Up to G+4. Each floor above is ₹2,000</small></span><span class="p">₹20,000</span><input type="checkbox" data-add="Building exterior in 3D" data-price="20000" data-from></label>
-          <label class="tog"><span>Your own domain connected<small>Bought in your name; I connect it</small></span><span class="p">₹1,000</span><input type="checkbox" data-add="Own domain connected" data-price="1000"></label>
+          <label class="tog"><span>Your own domain connected<small>Bought in your name; I connect it</small></span><span class="p">₹1,000</span><input type="checkbox" data-add="Own domain connected" data-price="1000" data-nokeep></label>
           <label class="tog"><span>Matching PDF portfolio for WhatsApp</span><span class="p">₹1,500</span><input type="checkbox" data-add="PDF portfolio for WhatsApp" data-price="1500"></label>
-          <div class="tog qrow"><span>More project pages<small>10 project pages are included. Each ₹1,000 adds 10 more.</small><small class="qsum" data-qsum hidden></small></span><span class="p">₹1,000 / 10 pages</span>
-            <span class="qty" data-qty data-add="Extra 10-page pack" data-price="1000" data-max="5" data-unit="pack" data-per="10"><button type="button" aria-label="One fewer pack of 10 pages">−</button><output>0</output><button type="button" aria-label="One more pack of 10 pages">+</button></span></div>
+          <div class="tog qrow"><span>More project pages<small>Up to 10 are included. Each ₹1,000 adds 10 more.</small><small class="qsum" data-qsum hidden></small></span><span class="p">₹1,000 / 10 pages</span>
+            <span class="qty" data-qty data-add="10 more project pages" data-price="1000" data-max="5" data-unit="pack" data-per="10"><button type="button" aria-label="One fewer pack of 10 pages">−</button><output>0</output><button type="button" aria-label="One more pack of 10 pages">+</button></span></div>
           <label class="tog"><span>Theme customisation<small>Fonts, colours across every section, layout changes, logo animation</small></span><span class="p">₹5,000–10,000</span><input type="checkbox" data-add="Theme customisation" data-price="5000" data-from></label>
         </div>
         </details>
@@ -183,7 +183,7 @@
           <label>Studio or firm<input id="ef-studio" name="studio" type="text" autocomplete="organization"></label>
         </div>
         <div class="f2">
-          <label>WhatsApp number <i class="req">required</i><input id="ef-wa" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <label>Phone number <i class="req">required</i><input id="ef-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
           <label>Email <i>optional</i><input id="ef-email" name="email" type="email" autocomplete="email" inputmode="email"></label>
         </div>
         <div class="f2">
@@ -192,7 +192,7 @@
         </div>
         <label>Your 3D renders and drawings <i>optional</i><select id="ef-have" name="portfolio"><option value="">Choose one</option><option>I have renders and working drawings</option><option>I have renders, but no drawings</option><option>I will use the ready-made rooms</option><option>Not sure yet</option></select></label>
         <label>Message<textarea id="ef-msg" name="message" rows="7"></textarea></label>
-        <p class="fnote">Only your name and WhatsApp number are required. This form takes no files. When I reply, send your portfolio and resume by email.</p>
+        <p class="fnote">Only your name and phone number are required. This form takes no files. When I reply, send your portfolio and resume by email.</p>
         <button class="lnk" type="button" id="ef-rew" hidden>Rewrite it from my choices</button>
         <p class="err" id="ef-err" role="alert" hidden></p>
         <div class="send"><button class="pill w" type="submit" id="ef-send">Send my pick</button><span id="ef-st" role="status"></span></div>
@@ -256,9 +256,10 @@ window.LIBRARY_BASE = '/rooms/';
 window.THEME_DEMOS = { studio: '../themes/studio-ardh/index.html', atlas: '../themes/atlas/index.html', reel: '../themes/reel/index.html', block: '../themes/block/index.html?palette=a' };
 </script>
 <script src="../bh.js?v=46"></script>
-<script src="../rooms-all.js?v=1796991882"></script>
-<script src="../page.js?v=46"></script>
+<script src="../rooms-all.js?v=1797053214"></script>
+<script src="../page.js?v=55"></script>
 <script src="rv.js?v=6"></script>
 <script src="../fx.js?v=46" defer></script>
 </body>
 </html>
+<!-- project pages (owner, 11 Dec): 10 included, +10 a step -->

@@ -569,3 +569,46 @@ html:not(.js) .scrub { display: none; }
   .js [data-lit] .w { opacity: 1 !important; }
   .scrub { display: none; }
 }
+
+/* ==== camera-orbit films (portfolio-themes/_tools/reel-orbits/capture.js) ====
+   Film strip: each card's still is the poster; its 7 s loop fades in over it while it plays (hover on a mouse, in view
+   on a touch screen), and fades back out when it stops. Project page: the room turns with the scroll, beside its plan.
+   Reduced motion, ?still=1 or no JS: the stills only, nothing pinned. */
+.card-img { position: relative; }
+.card-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%);
+  opacity: 0; pointer-events: none; transition: opacity .7s var(--ease), scale 1.2s var(--ease); background: transparent; }
+.card-film.is-on { opacity: 1; }
+.card a:hover .card-film, .card a:focus-visible .card-film { scale: 1.04; }
+
+.orbit { position: relative; border-top: 1px solid var(--line); }
+.orbit-pin { padding: clamp(72px, 9vw, 140px) var(--pad) clamp(40px, 5vw, 72px); }
+.orbit-grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.62fr); gap: clamp(10px, 1.4vw, 20px); align-items: stretch; margin-top: clamp(24px, 3vw, 44px); }
+.orbit-plan, .orbit-film { position: relative; margin: 0; overflow: hidden; }
+.orbit-plan { display: grid; place-items: center; padding: clamp(18px, 2.4vw, 36px); background: #efefec; }
+.orbit-plan img { width: 100%; height: auto; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.orbit-film { aspect-ratio: 16 / 9; background: var(--stage); }
+.orbit-still, .orbit-cv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.orbit-cv { opacity: 0; transition: opacity .5s var(--ease); }
+.orbit-cv.is-on { opacity: 1; }
+.orbit .tag { position: absolute; left: 16px; top: 14px; z-index: 1; }
+.orbit-plan .tag { color: rgba(11, 11, 12, .7); }
+.orbit-film .tag { color: #fff; text-shadow: 0 0 12px rgba(0, 0, 0, .6); }
+.orbit-film figcaption { position: absolute; left: 16px; bottom: 12px; z-index: 1; color: rgba(255, 255, 255, .72); }
+.orbit-film figcaption b { color: #fff; }
+.orbit-hint { display: none; }
+/* pinned while the scroll turns the room: motion allowed and the script running */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.still) .orbit { height: 280vh; }
+  .js:not(.still) .orbit-pin { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center;
+    padding-top: clamp(64px, 9vh, 104px); padding-bottom: clamp(20px, 4vh, 44px); }
+  .js:not(.still) .orbit-grid { min-height: 0; }
+  .js:not(.still) .orbit-hint { display: inline; }
+}
+@media (max-width: 760px) {
+  .orbit-grid { grid-template-columns: minmax(0, 1fr); }
+  .orbit-plan { order: 2; padding: 30px 14px 12px; }
+  .orbit-plan img { height: 24vh; width: auto; max-width: 100%; }          /* a set height: no shift when it loads */
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-film { display: none; }
+}

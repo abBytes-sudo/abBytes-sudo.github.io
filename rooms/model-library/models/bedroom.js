@@ -19,8 +19,10 @@
   var FRIEZE = [98, 112];                     // the fluted band under the lit edge of the ceiling
   var ARCH = [14, 56, 94, 13];                 // the opening in the inner wall: z0, z1, top, corner radius
   var BED = [80, 6];                           // centre of the bed's width, and its head
-  var FAN = [80, 96];
-  var DOWN = [[22, 150], [140, 150], [22, 40], [188, 30], [188, 100], [188, 160]];
+  var FAN = [80, 47];                         // over the middle of the bed
+  /* downlights on a setting-out grid: two rows of two, symmetrical about the bed's centre line (x 80) and clear of the fan's
+     sweep, and two on the centre line of the wardrobe walk-through */
+  var DOWN = [[24, 112], [136, 112], [24, 152], [136, 152], [181, 40], [181, 110]];
 
   function make(K, F) {
     F = F || {};                                       // a look's furniture choices (models/looks.js): head, pend
@@ -92,10 +94,12 @@
     }
 
     /* ---------------- walls ---------------- */
-    var WIN = [50, 0, 140, 100];
+    var WIN = [50, 0, 140, 92];                       // head +2337, under the curtain track and the frieze
     var DETAIL = {
       A: function () {                                 // the bed wall: three moulded panels, four small prints
-        plane([0, 0, 0], [W, 0, 0], [0, H, 0], M.sagewall, 3);
+        plane([0, 0, 0], [IN1, 0, 0], [0, H, 0], M.sagewall, 3);
+        /* the passage end of the wall (x 166 to 220) goes down with the inner wall (group atB, world axes: wall A's are the same), so the cut-away never shows the passage */
+        group('atB'); plane([IN1, 0, 0], [W - IN1, 0, 0], [0, H, 0], M.sagewall, 3); group('wallA');
         skirting(0, IN, M.trim);
         frieze(0, IN);
         panel(44, 50, 116, 92); panel(9, 30, 37, 92); panel(123, 30, 151, 92);
@@ -129,13 +133,14 @@
 
     /* ---------------- floor ---------------- */
     group('floor');
-    plane([0, 0, L], [W, 0, 0], [0, 0, -L], M.marbleC, 4);
+    plane([0, 0, L], [IN1, 0, 0], [0, 0, -L], M.marbleC, 4);
+    group('atB'); plane([IN1, 0, L], [W - IN1, 0, 0], [0, 0, -L], M.marbleC, 4);      // the passage floor: it goes down with the inner wall
 
     /* ---------------- free-standing things ---------------- */
     group('furn');
     /* the rug: cream with a brown lattice, fringed at the ends */
     var RUG = [30, 52, 130, 170];
-    plane([RUG[0], .5, RUG[3]], [RUG[2] - RUG[0], 0, 0], [0, 0, RUG[1] - RUG[3]], M.tex, 4, function (s, t) { return pic('rugB')(t, s); });
+    plane([RUG[0], .5, RUG[3]], [RUG[2] - RUG[0], 0, 0], [0, 0, RUG[1] - RUG[3]], M.rugTex, 4, function (s, t) { return pic('rugB')(t, s); });
     box(RUG[0], 0, RUG[1], RUG[2], .5, RUG[3], M.cushBeige, 8, 'yY');
 
     /* the bed: cane headboard in an oak frame, a bent oak rail over it, oak base, quilted white cover and a sage throw */
@@ -197,33 +202,26 @@
     /* the bench at the foot: a sage herringbone cushion with oat sides on a slim oak frame */
     var BE = [bx - 30, bz + 92, bx + 30, bz + 108];
     rbox(BE[0] + .4, 13.6, BE[1] + .4, BE[2] - .4, 19, BE[3] - .4, 2.2, M.oat, 3);
-    plane([BE[0] + 1.6, 19.02, BE[3] - 1.6], [BE[2] - BE[0] - 3.2, 0, 0], [0, 0, -(BE[3] - BE[1] - 3.2)], M.tex, 3, pic('bench'));
+    plane([BE[0] + 1.6, 19.02, BE[3] - 1.6], [BE[2] - BE[0] - 3.2, 0, 0], [0, 0, -(BE[3] - BE[1] - 3.2)], M.benchTex, 3, pic('bench'));
     [[BE[0] + 1, BE[1] + 1], [BE[2] - 1, BE[1] + 1], [BE[0] + 1, BE[3] - 1], [BE[2] - 1, BE[3] - 1], [bx, BE[1] + 1], [bx, BE[3] - 1]].forEach(function (p) { box(p[0] - .5, 0, p[1] - .5, p[0] + .5, 13.6, p[1] + .5, M.oak, 6); });
     box(BE[0] + .5, 12.6, BE[1] + .5, BE[2] - .5, 13.6, BE[1] + 1.5, M.oak, 6); box(BE[0] + .5, 12.6, BE[3] - 1.5, BE[2] - .5, 13.6, BE[3] - .5, M.oak, 6);
     box(BE[0] + .5, 3, BE[1] + .5, BE[2] - .5, 3.8, BE[1] + 1.5, M.oak, 6); box(BE[0] + .5, 3, BE[3] - 1.5, BE[2] - .5, 3.8, BE[3] - .5, M.oak, 6);
 
-    /* plants: white flowers by the window, a monstera by the arch, a tall dracaena in the near corner */
+    /* plants: white flowers by the window, 200 off wall D (clear of the curtain's stack-back) and past the bedside chest's drawers; a tall dracaena by the chest */
     function potPlant(x, z, r, h, m) { lathe(x, z, [[0, 0], [r * .8, 0], [r, h * .3], [r, h], [r - .6, h], [r - .6, h - 1], [0, h - 1]], 22, m); }
-    potPlant(10, 34, 8, 13, M.potdark);
+    potPlant(15, 48, 7, 13, M.potdark);
     var fr = K.rng(11);
-    for (i = 0; i < 26; i++) K.ellipsoid(10 + (fr() - .5) * 16, 16 + fr() * 22, 34 + (fr() - .5) * 16, 3.2, 2.6, 3.2, i % 3 ? M.leaf : M.bedding, 8, 6, [i + 3, .3]);
-    for (i = 0; i < 9; i++) K.ellipsoid(10 + (fr() - .5) * 14, 30 + fr() * 10, 34 + (fr() - .5) * 14, 3.6, 3, 3.6, M.bedding, 10, 7, [i + 40, .28]);
-    potPlant(148, 66, 8, 12, M.pot);
-    var mr = K.rng(23);
-    for (i = 0; i < 9; i++) (function (a, h) {
-      var base = [148, 12, 66], tip = [148 + Math.cos(a) * 12, 12 + h, 66 + Math.sin(a) * 12];
-      tube(function (s) { return [lerp(base[0], tip[0], s), lerp(base[1], tip[1], s) + 3 * Math.sin(PI * s), lerp(base[2], tip[2], s)]; }, .3, 8, 5, M.leaf);
-      var dir = [Math.cos(a), 0, Math.sin(a)];
-      K.blade(tip, [tip[0] + dir[0] * 14, tip[1] - 4, tip[2] + dir[2] * 14], 6, 3, M.leaf, 8, .15);
-    })(i / 9 * 2 * PI + mr(), 20 + mr() * 30);
-    lathe(150, 166, [[0, 0], [8, 0], [8.4, 14], [7.8, 15], [0, 15]], 22, M.pot);
+    for (i = 0; i < 26; i++) K.ellipsoid(15 + (fr() - .5) * 10, 16 + fr() * 22, 48 + (fr() - .5) * 14, 3.2, 2.6, 3.2, i % 3 ? M.leaf : M.bedding, 8, 6, [i + 3, .3]);
+    for (i = 0; i < 9; i++) K.ellipsoid(15 + (fr() - .5) * 9, 30 + fr() * 10, 48 + (fr() - .5) * 12, 3.6, 3, 3.6, M.bedding, 10, 7, [i + 40, .28]);
+    var DR = [151, 140];                          // the dracaena: by the chest on the inner wall, clear of the door's swing and the hero's view
+    lathe(DR[0], DR[1], [[0, 0], [8, 0], [8.4, 14], [7.8, 15], [0, 15]], 22, M.pot);
     var dr = K.rng(31);
     [[0, 0, 62], [2, 1, 48]].forEach(function (cane, c) {
-      var top = [150 + cane[0], cane[2], 166 + cane[1]];
-      tube(function (s) { return [150 + cane[0] * s, 15 + (top[1] - 15) * s, 166 + cane[1] * s]; }, 1, 10, 6, M.trunk);
+      var top = [DR[0] + cane[0], cane[2], DR[1] - cane[1]];
+      tube(function (s) { return [DR[0] + cane[0] * s, 15 + (top[1] - 15) * s, DR[1] - cane[1] * s]; }, 1, 10, 6, M.trunk);
       for (var b = 0; b < 26; b++) {
         var a = dr() * 2 * PI, up = .2 + dr() * 1.1, l = 10 + dr() * 8;
-        K.blade([top[0], top[1] - dr() * 6, top[2]], [top[0] + Math.cos(a) * l, top[1] + up * l * .7, top[2] + Math.sin(a) * l], .8, 2.5, M.leaf, 5, .2);
+        K.blade([top[0], top[1] - dr() * 6, top[2]], [Math.min(IN - 2, Math.max(3, top[0] + Math.cos(a) * l)), top[1] + up * l * .7, Math.min(L - 2, top[2] + Math.sin(a) * l)], .8, 2.5, M.leaf, 5, .2);   // kept inside the walls
       }
     });
 
@@ -291,29 +289,32 @@
     });
     within(frameOf([IN1, 0, L], [0, 0, -1], [0, 1, 0], [1, 0, 0]), function () { skirting(0, L - A1, M.trim); skirting(L - A0, L, M.trim); });
 
-    /* the oak chest of drawers under the painting, a glass globe lamp on it */
-    var CX0 = 140, CZ0 = 74, CZ1 = 136;
+    /* the oak chest of drawers under the painting, a glass globe lamp on it: 450 deep and 914 long, set past the foot of the
+       bed so the bed's side keeps 1041 clear its whole length and the door's swing clears its corner by 615 */
+    var CX0 = IN - 17.7, CZ0 = 92, CZ1 = 128, CP = (CZ1 - CZ0 - 2) / 2;
     rbox(CX0, 6, CZ0, IN, 33, CZ1, .5, M.oak, 5);
     rbox(CX0 - .6, 33, CZ0 - .6, IN, 34.4, CZ1 + .6, .4, M.oak, 5);
     [[CX0 + 1.5, CZ0 + 1.5], [CX0 + 1.5, CZ1 - 1.5], [IN - 2, CZ0 + 1.5], [IN - 2, CZ1 - 1.5]].forEach(function (p) { lathe(p[0], p[1], [[0, 0], [.7, 0], [1, 6], [0, 6]], 8, M.oak); });
     for (var r = 0; r < 3; r++) for (var c = 0; c < 2; c++) {
-      var z0 = CZ0 + 1 + c * 30, y0 = 7 + r * 8.7;
-      rbox(CX0 - .5, y0 + .25, z0 + .25, CX0 + .5, y0 + 8.45, z0 + 29.75, .35, M.oak, 6);
-      lathe(CX0 - .9, z0 + 15, [[0, y0 + 3.6], [.5, y0 + 3.7], [.5, y0 + 4.9], [0, y0 + 5]], 8, M.brass);
+      var z0 = CZ0 + 1 + c * CP, y0 = 7 + r * 8.7;
+      rbox(CX0 - .5, y0 + .25, z0 + .25, CX0 + .5, y0 + 8.45, z0 + CP - .25, .35, M.oak, 6);
+      lathe(CX0 - .9, z0 + CP / 2, [[0, y0 + 3.6], [.5, y0 + 3.7], [.5, y0 + 4.9], [0, y0 + 5]], 8, M.brass);
     }
-    lathe(150, 84, [[0, 34.4], [1.6, 34.5], [1.6, 36], [0, 36]], 12, M.brass);
-    K.ellipsoid(150, 40.4, 84, 4.6, 4.6, 4.6, M.glass, 18, 12);
+    lathe(151, CZ0 + 7, [[0, 34.4], [1.6, 34.5], [1.6, 36], [0, 36]], 12, M.brass);
+    K.ellipsoid(151, 40.4, CZ0 + 7, 4.6, 4.6, 4.6, M.glass, 18, 12);
 
-    /* the wardrobes along the far wall: cane panels in oak frames, lofts over, brass pulls */
+    /* the wardrobes along the far wall: cane panels in oak frames, lofts over. The doors slide on a twin track (the walk-through
+       is 720 clear): doors 1, 3, 5, 7 on the outer track with brass bar pulls, 2, 4, 6 on the inner track, 1 in back, with flush pulls */
     var WX = W - 24;
     box(WX, 0, 0, W, 2, L - 40, M.walnut, 8);
     for (var z = 2, n = 0; z + 18 <= L - 42; z += 18.5, n++) {
-      box(WX - .6, 2, z, WX, 92, z + 18, M.oak, 8, 'X');
-      plane([WX - .65, 7, z + 3], [0, 0, 12], [0, 80, 0], M.cane, 2);
+      var back = n % 2 ? 1 : 0, hz = n % 2 ? z + 2.4 : z + 15.6;
+      box(WX - .6 + back, 2, z, WX + back, 92, z + 18, M.oak, 8, 'X');
+      plane([WX - .65 + back, 7, z + 3], [0, 0, 12], [0, 80, 0], M.cane, 2);
       box(WX - .8, 92.5, z, WX, 112, z + 18, M.oak, 8, 'X');
       plane([WX - .85, 95.5, z + 3], [0, 0, 12], [0, 13.5, 0], M.cane, 2);
-      var hz = n % 2 ? z + 2.4 : z + 15.6;
-      box(WX - 2, 40, hz - .3, WX - .6, 56, hz + .3, M.brass, 4);
+      if (back) box(WX - .66 + back, 44, hz - .35, WX - .5 + back, 52, hz + .35, M.black, 4, 'X');          // a flush finger pull
+      else box(WX - 2, 40, hz - .3, WX - .6, 56, hz + .3, M.brass, 4);
     }
     box(WX, 112, 0, W, H, L - 40, M.sagewall, 8);
 
@@ -346,15 +347,20 @@
       surf(range(16), [0, 1], function (s, t) { var th = s * 2 * PI, rr = t ? 1.5 : 0; return [p[0] + rr * Math.cos(th), H - .1, p[1] + rr * Math.sin(th)]; }, M.downlight, { n: function () { return [0, -1, 0]; } });
       surf(range(16), [0, 1], function (s, t) { var th = s * 2 * PI, rr = t ? 2.4 : 1.5; return [p[0] + rr * Math.cos(th), H - .15, p[1] + rr * Math.sin(th)]; }, M.black, { n: function () { return [0, -1, 0]; } });
     });
-    /* the ceiling fan: a black motor, five walnut blades */
-    var F = FAN;
-    lathe(F[0], F[1], [[0, H], [3.4, H - .1], [3.4, H - 2], [.7, H - 3], [.7, 107], [0, 107]], 14, M.black);
-    lathe(F[0], F[1], [[0, 107], [5.6, 106.6], [6, 104.6], [5, 102.6], [2.6, 101.6], [0, 101.4]], 20, M.black);
-    lathe(F[0], F[1], [[0, 101.3], [2, 101.3]], 14, M.glass);
-    for (i = 0; i < 5; i++) within(yawFrame(F[0], 104.6, F[1], i / 5 * 2 * PI + .4), function () {
-      box(3, -.6, -1, 9, .2, 1, M.black, 4);
-      within(frameOf([0, 0, 0], [1, 0, 0], [0, Math.cos(.12), Math.sin(.12)], [0, -Math.sin(.12), Math.cos(.12)]), function () { rbox(8, -.3, -2.9, 29, .3, 2.9, .3, M.walnut, 4); });
-    });
+    /* the ceiling fan, over the middle of the bed: a slim brushed-brass hub on a short brass rod, three pale-oak blades, a flush
+       opal LED disc under the hub; sweep 1320 */
+    var F = FAN, HUB = 110.6;
+    lathe(F[0], F[1], [[0, H], [2.6, H - .05], [2.6, H - .5], [2.2, H - 1], [.45, H - 1.2], [0, H - 1.2]], 20, M.brass);
+    lathe(F[0], F[1], [[.42, H - 1.2], [.42, HUB + 1.6]], 10, M.brass);
+    lathe(F[0], F[1], [[0, HUB + 1.9], [.9, HUB + 1.9], [3.9, HUB + 1.2], [4.4, HUB + .2], [4.4, HUB - .5], [4, HUB - .8], [0, HUB - .8]], 28, M.brass);
+    lathe(F[0], F[1], [[0, HUB - .85], [3.7, HUB - .85]], 28, M.shade);
+    for (i = 0; i < 3; i++) (function (a) {
+      var ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(.1), st = Math.sin(.1);   // one frame: turned by a, the blade pitched .1 about its length
+      within(yawFrame(F[0], HUB, F[1], a), function () { box(3.6, -.25, -.7, 7.4, .2, .7, M.brass, 4); });
+      within(frameOf([F[0], HUB, F[1]], [ca, 0, -sa], [st * sa, ct, st * ca], [ct * sa, -st, ct * ca]), function () {
+        rbox(6.6, -.22, -1.9, 26, .22, 1.9, .2, M.oak, 4);   // a slim pale-oak blade, 97 wide
+      });
+    })(i / 3 * 2 * PI + .35);
   }
 
   /* ================= the shell the other themes share ================= */
@@ -672,6 +678,7 @@
       lathe(x, z, [[0, y - 1.5], [.9, y - 1.2], [.9, y + 1.5], [0, y + 1.8]], 8, M.bulb);
     }
     JA.LANTERNS.forEach(function (l) { lantern(l[0], l[1], l[2], l[3], l[4]); });
+    if (F.hero === 'lantern') lantern(80, 86, 116, 17, 18);          // the hero: one oversized ribbed paper lantern over the foot of the bed
 
     /* a paper floor lamp by the window: a black foot and stem, a tall paper shade */
     (function (x, z) {
@@ -1170,6 +1177,23 @@
     softboxes: [[[.30, .29, .26], [10, H - 2, 30], [140, 0, 0], [0, 0, 130], [0, -1, 0]], [[.40, .37, .32], [IN1 + 2, H - 2, 4], [W - IN1 - 30, 0, 0], [0, 0, L - 8], [0, -1, 0]]],
     view: {
       exposure: 2.0, balance: [1.0, .99, .97], fill: 1.12,
+      /* the finishing pipeline, in preview: only with ?hdr=1 until it is reviewed (models/view.js) */
+      hdr: {
+        preview: true,
+        layers: [],          // look keys whose layered light is baked (tools/work/bake-bedroom.sh adds each as it lands)
+        flags: { japandi: { hero: 'lantern' } },          // pieces the pipeline's model adds (its layered light is baked with them)
+        tone: { exposure: 1.8, balance: [.95, .99, 1.06], saturation: 1.1 },
+        night: { tone: { exposure: 2, knee: .36, grade: .9, vignette: .3, balance: [1, .97, .96] }, pool: 2.2 },
+        kinds: { '*': { boucle: 'boucle' }, panelled: { marbleC: 'stonefloorQ', sagewall: 'limewash', mint: 'velvet', rugTex: 'texTint', benchTex: 'texTint' },
+          japandi: { boardA: 'boardsX', boardB: 'boardsX', boardC: 'boardsX' }, walnut: { boardA: 'boardsX', boardB: 'boardsX', boardC: 'boardsX' },
+          deco: { boardA: 'boardsU', boardB: 'boardsV', boardC: 'boardsU' } },
+        /* the panelled default, deepened: a deep sage limewash, a cognac velvet throw and bench in place of the mint */
+        albedo: { 'sage-oak': { sagewall: [.19, .25, .19], mint: [.30, .11, .04], cushBeige: [.42, .30, .19], trim: [.74, .70, .62],
+          rugTex: [.46, .36, .27], benchTex: [.62, .27, .11] },
+          /* walnut: the greige boards smoked to a deep oak */
+          walnut: { boardA: [.30, .20, .12], boardB: [.25, .165, .10], boardC: [.34, .23, .14] },
+          'walnut-stone-bronze': { boardA: [.30, .20, .12], boardB: [.25, .165, .10], boardC: [.34, .23, .14] } }
+      },
       start: { yaw: -56 * PI / 180, pitch: 40 * PI / 180 },
       centre: [W / 2, 30, L / 2],
       entry: [40, 150], look: [90, 40, 10],

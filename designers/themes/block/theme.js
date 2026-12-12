@@ -20,7 +20,8 @@ var FORM_SUBJECT = 'New enquiry from the website';
    What is in here:
    1 colourways   2 phone menu   3 things that appear on scroll, parallax, progress
    4 hero switcher   5 the hero's line model   6 pointer: light, tilt, label
-   7 drawing tabs   8 the 3D room slot   9 the enquiry form                    */
+   7 drawing tabs   8 the 3D room slot   9 the enquiry form
+   10 the band of names   11 the numbers                                       */
 
 (function () {
   'use strict';
@@ -168,7 +169,8 @@ var FORM_SUBJECT = 'New enquiry from the website';
       }
       nums.forEach(function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
       caps.forEach(function (c, n) { c.hidden = n !== i; });
-      words.forEach(function (w, n) { w.classList.toggle('is-on', n === i); });
+      /* the headline: the word going out is crushed while the next one lands (theme.css, "letter mass") */
+      words.forEach(function (w, n) { w.classList.toggle('is-on', n === i); w.classList.toggle('is-out', n === at && !calm); });
       at = i;
       if (heroModel) heroModel.to(i);
     };
@@ -183,12 +185,6 @@ var FORM_SUBJECT = 'New enquiry from the website';
     var pick = function (i) { stopped = true; pause(); show(i); };
 
     nums.forEach(function (b, i) { b.addEventListener('click', function () { pick(i); }); });
-    words.forEach(function (w, i) {
-      w.addEventListener('click', function () { pick(i); });
-      /* a mouse passing over a word shows its photograph, and the show carries on when it leaves */
-      w.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; pause(); show(i); } });
-      w.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { held = false; play(); } });
-    });
     var sw = hero.querySelector('.switch');
     if (sw) {
       sw.addEventListener('pointerenter', function () { held = true; pause(); });
@@ -205,9 +201,12 @@ var FORM_SUBJECT = 'New enquiry from the website';
   }
 
   /* 5. The hero's line model ---------------------------------------------- */
-  /* Seven boxes on a slab, drawn as lines on one canvas. Each kind of space is a
-     different arrangement of the same seven boxes, so they slide from one to the next.
-     A box is [centre x, centre z, width, depth, height, lift]; the slab is 10 by 8. */
+  /* Boxes on a slab, drawn as lines on one canvas. Each word of the headline carries
+     its room in data-room: the room of that word's slide, from the room's own floor plan
+     (written by the build): [slab, back wall, side wall, rug, then the largest pieces].
+     Every room has the same number of boxes, so one slides into the next, walls and all,
+     in time with the word. A box is [centre x, centre z, width, depth, height, lift];
+     a room fits 10 by 8. Without data-room, the arrangements below are used. */
   var LAYOUTS = [
     /* living: a sofa and its return, a table on a rug, an armchair, a lamp */
     [[-1, -2.3, 4.4, 1.3, .9, 0], [-3.5, -.5, 1.3, 2.4, .9, 0], [-.6, .3, 2, 1.2, .45, 0], [-.8, .1, 5.6, 3.8, .05, 0], [2.7, .7, 1.3, 1.3, .9, 0], [3.9, -2.9, .6, .6, 2.3, 0], [.6, 3.1, 3.2, .5, .6, 0]],
@@ -219,13 +218,20 @@ var FORM_SUBJECT = 'New enquiry from the website';
     [[-.9, 0, 6, 1.8, .76, 0], [-.9, -3.55, 3.4, .16, 1.7, .9], [3.9, -.6, .8, 4, .8, 0], [-.9, 0, 7.4, 3.8, .05, 0], [2.6, 3, 2.3, 1, .76, 0], [-.9, 0, 5, .22, .1, 2.3], [-3.9, 3, 1.4, 1.4, .45, 0]]
   ];
   var SHELL = [[0, 0, 10, 8, .2, -.2], [0, -3.9, 10, .2, 3, 0], [-4.9, 0, .2, 8, 3, 0]];   /* slab, back wall, side wall */
+  /* the rooms of the headline's words, or the built-in arrangements in the same shape */
+  var ROOMS = all('.say[data-room]').map(function (w) {
+    try { return JSON.parse(w.getAttribute('data-room')); } catch (e) { return null; }
+  });
+  if (!ROOMS.length || ROOMS.some(function (r) { return !r || r.length !== ROOMS[0].length; })) {
+    ROOMS = LAYOUTS.map(function (l) { return SHELL.concat(l); });
+  }
 
   function lineModel(canvas) {
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return null;
     var host = canvas.parentNode;
     var W = 0, H = 0, dpr = 1, ink = '#000';
-    var from = LAYOUTS[0], goal = LAYOUTS[0], t0 = -1e9, DUR = 1150;
+    var from = ROOMS[0], goal = ROOMS[0], t0 = -1e9, DUR = 1250;
     var px = 0, py = 0, tx = 0, ty = 0, running = false, visible = true, skip = false;
 
     function size() {
@@ -271,25 +277,29 @@ var FORM_SUBJECT = 'New enquiry from the website';
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineJoin = 'round';
       var soft = small ? .34 : 1;
-
-      /* the slab, ruled like a floor plan */
-      ctx.lineWidth = 1 * dpr; ctx.globalAlpha = .16 * soft;
-      ctx.beginPath();
-      for (var gx = -5; gx <= 5; gx++) { var a1 = P(gx, 0, -4), a2 = P(gx, 0, 4); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); }
-      for (var gz = -4; gz <= 4; gz++) { var b1 = P(-5, 0, gz), b2 = P(5, 0, gz); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(b2[0], b2[1]); }
-      ctx.stroke();
-      ctx.lineWidth = 1.2 * dpr;
-      box(SHELL[0], .5 * soft, 0);
-      box(SHELL[1], .3 * soft, .035 * soft);
-      box(SHELL[2], .3 * soft, .035 * soft);
-
-      /* the seven boxes, part-way between two arrangements */
-      ctx.lineWidth = 1.5 * dpr;
+      /* every box part-way between two rooms */
+      var now3 = [];
       for (var n = 0; n < goal.length; n++) {
         var f = from[n], g = goal[n], b = [];
         for (var q = 0; q < 6; q++) b[q] = f[q] + (g[q] - f[q]) * k;
-        box(b, .92 * soft, .1 * soft);
+        now3.push(b);
       }
+
+      /* the slab, ruled like a floor plan: ten by eight squares, whatever its size */
+      var sw2 = now3[0][2] / 2, sd2 = now3[0][3] / 2;
+      ctx.lineWidth = 1 * dpr; ctx.globalAlpha = .16 * soft;
+      ctx.beginPath();
+      for (var gx = 0; gx <= 10; gx++) { var xx = -sw2 + gx * sw2 / 5, a1 = P(xx, 0, -sd2), a2 = P(xx, 0, sd2); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); }
+      for (var gz = 0; gz <= 8; gz++) { var zz = -sd2 + gz * sd2 / 4, b1 = P(-sw2, 0, zz), b2 = P(sw2, 0, zz); ctx.moveTo(b1[0], b1[1]); ctx.lineTo(b2[0], b2[1]); }
+      ctx.stroke();
+      ctx.lineWidth = 1.2 * dpr;
+      box(now3[0], .5 * soft, 0);
+      box(now3[1], .3 * soft, .035 * soft);
+      box(now3[2], .3 * soft, .035 * soft);
+
+      /* the rug and the pieces */
+      ctx.lineWidth = 1.5 * dpr;
+      for (var m = 3; m < now3.length; m++) box(now3[m], (m === 3 ? .5 : .92) * soft, (m === 3 ? .05 : .1) * soft);
       ctx.globalAlpha = 1;
       return k < 1;
     }
@@ -328,7 +338,7 @@ var FORM_SUBJECT = 'New enquiry from the website';
         var k = clamp((now - t0) / DUR, 0, 1);
         /* start from wherever the boxes are now */
         from = goal.map(function (g, n) { return g.map(function (v, q) { return from[n][q] + (v - from[n][q]) * k; }); });
-        goal = LAYOUTS[i % LAYOUTS.length];
+        goal = ROOMS[i % ROOMS.length];
         t0 = calm ? -1e9 : now;
         if (calm) { from = goal; draw(1e9); }
       }
@@ -704,5 +714,57 @@ var FORM_SUBJECT = 'New enquiry from the website';
     });
 
     go(0, false);
+  });
+
+  /* Nothing below the hero moves before the visitor has scrolled once. */
+  var scrolled = window.scrollY > 0, onScrolled = [];
+  if (!scrolled) {
+    window.addEventListener('scroll', function first() {
+      window.removeEventListener('scroll', first);
+      scrolled = true;
+      onScrolled.forEach(function (fn) { fn(); });
+    }, { passive: true });
+  }
+
+  /* 10. The band of names ------------------------------------------------- */
+  /* theme.css runs it (and holds it on hover or focus); this only says when: after
+     the first scroll, and while it is on screen. Its speed is set from its length. */
+  all('[data-tick]').forEach(function (band) {
+    if (calm || !hasIO) return;
+    var run = band.querySelector('.tick__run'), set = band.querySelector('.tick__set');
+    var seen = false;
+    if (set) band.style.setProperty('--dur', Math.max(40, Math.round(set.offsetWidth / 95)) + 's');
+    var go = function () { band.classList.toggle('is-run', seen && scrolled); };
+    new IntersectionObserver(function (en) { seen = en[0].isIntersecting; go(); }).observe(band);
+    onScrolled.push(go);
+    doc.addEventListener('visibilitychange', function () { if (run) run.style.animationPlayState = doc.hidden ? 'paused' : ''; });
+  });
+
+  /* 11. The numbers ------------------------------------------------------- */
+  /* True counts, written in the page by the build. They count up from 00 once, the
+     first time the row is on screen after a scroll; with reduced motion they just stand. */
+  all('[data-stats]').forEach(function (row) {
+    if (calm || !hasIO) return;
+    var cells = all('[data-count]', row);
+    var pad = function (v) { return (v < 10 ? '0' : '') + v; };
+    cells.forEach(function (c) { c.textContent = '00'; });
+    var done = false, seen = false;
+    var count = function () {
+      if (done || !seen || !scrolled) return;
+      done = true; watch.disconnect();
+      var t0 = window.performance.now();
+      cells.forEach(function (c, i) {
+        var to = +c.getAttribute('data-count'), delay = i * 110, dur = 1100 + to * 6;
+        (function tick(now) {
+          var k = clamp((now - t0 - delay) / dur, 0, 1);
+          c.textContent = pad(Math.round(to * (1 - Math.pow(1 - k, 4))));
+          if (k < 1) window.requestAnimationFrame(tick);
+          else c.parentNode.classList.add('is-landed');
+        })(t0);
+      });
+    };
+    var watch = new IntersectionObserver(function (en) { seen = en[0].isIntersecting; count(); }, { threshold: .35 });
+    watch.observe(row);
+    onScrolled.push(count);
   });
 })();

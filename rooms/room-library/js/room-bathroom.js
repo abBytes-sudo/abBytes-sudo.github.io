@@ -33,7 +33,7 @@
       piece('shower');
       K.glassPanel(SHOWER.x1, 1, SHOWER.x1, SHOWER.z1, 0, 84, { frame: o.frame, channel: true, m: o.frameM, clamps: o.frame ? null : [[8, 40], [8, 72]] });
       piece('shower-return');
-      K.glassPanel(SHOWER.x1 + .2, SHOWER.z1, 24, SHOWER.z1, 0, 84, { frame: o.frame, channel: true, m: o.frameM, clamps: o.frame ? null : [[2.5, 30], [2.5, 62]] });
+      K.glassPanel(SHOWER.x1 + .2, SHOWER.z1, 29, SHOWER.z1, 0, 84, { frame: o.frame, channel: true, m: o.frameM, clamps: o.frame ? null : [[2.5, 30], [2.5, 62]] });
       box(5.4, 0, 6, 8.6, .12, 42, M.metal, 6, 'y');                                  // a slotted linear drain along the niche wall
       box(5.8, .12, 6.4, 8.2, .15, 41.6, M.black, 6, 'y');
       [6.6, 7.4].forEach(function (x) { box(x - .13, .15, 6.6, x + .13, .2, 41.4, M.metal, 8, 'y'); });
@@ -45,12 +45,12 @@
     }
     /* the side wall of the shower is boxed out 4 in, with a lit niche */
     function showerNiche(m, lining, set) {
-      K.boxWall(L - SHOWER.z1, L, 0, H, 4, m, [{ u0: L - 40, u1: L - 14, y0: 40, y1: 56, led: true, m: lining === undefined ? m : lining }], { ends: 'left', top: false, step: 2 });
+      K.boxWall(L - SHOWER.z1, L, 0, H, 4, m, [{ u0: L - 42, u1: L - 22, y0: 52, y1: 68, led: true, m: lining === undefined ? m : lining }], { ends: 'left', top: false, step: 2 });
       K.reseed(29);
-      if (set === 1) { K.bottle(L - 34, 2.2, 40.05, 7.5, 1.2, M.black, 0); K.bottle(L - 30.4, 2.2, 40.05, 7.5, 1.2, M.black, 0); K.folded(L - 24, .8, L - 17, 3.4, 40.05, 1, M.fabric); }
-      else if (set === 2) { K.bottle(L - 35, 2.2, 40.05, 6, 1.4, M.pot, 1); K.bottle(L - 30.5, 2, 40.05, 7, 1.25, M.ceramic, 0); K.bush(L - 21, 2.2, 40.05, 1.5, 2.2, 5, 5, 3, M.ceramic); }
-      else if (set === 3) { K.bottle(L - 34, 2.2, 40.05, 7, 1.25, M.metal, 0); K.bottle(L - 29.5, 2, 40.05, 4.6, 1.5, M.black, 1); K.candle(L - 21, 2.2, 40.05, 2.6, 1.4); }
-      else { K.bottle(L - 35, 2.2, 40.05, 7, 1.25, M.sanitary, 0); K.bottle(L - 31, 2, 40.05, 5.5, 1.2, M.ceramic, 1); K.bottle(L - 22, 2.2, 40.05, 2.6, 1.6, M.ceramic, 2); }
+      if (set === 1) { K.bottle(L - 37.38, 2.2, 52.05, 7.5, 1.2, M.black, 0); K.bottle(L - 34.62, 2.2, 52.05, 7.5, 1.2, M.black, 0); K.folded(L - 29.69, .8, L - 24.31, 3.4, 52.05, 1, M.fabric); }
+      else if (set === 2) { K.bottle(L - 38.15, 2.2, 52.05, 6, 1.4, M.pot, 1); K.bottle(L - 34.69, 2, 52.05, 7, 1.25, M.ceramic, 0); K.bush(L - 27.38, 2.2, 52.05, 1.5, 2.2, 5, 5, 3, M.ceramic); }
+      else if (set === 3) { K.bottle(L - 37.38, 2.2, 52.05, 7, 1.25, M.metal, 0); K.bottle(L - 33.92, 2, 52.05, 4.6, 1.5, M.black, 1); K.candle(L - 27.38, 2.2, 52.05, 2.6, 1.4); }
+      else { K.bottle(L - 38.15, 2.2, 52.05, 7, 1.25, M.sanitary, 0); K.bottle(L - 35.08, 2, 52.05, 5.5, 1.2, M.ceramic, 1); K.bottle(L - 28.15, 2.2, 52.05, 2.6, 1.6, M.ceramic, 2); }
     }
     /* the WC on a ledge that hides its cistern, along the west wall: wall D axes, u = 120 - z */
     function wcZone(o) {

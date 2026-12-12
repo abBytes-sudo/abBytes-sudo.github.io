@@ -375,7 +375,7 @@
       if (swapping === st) return;
       swapping = st;
       var nm = look.name || 'the new look';
-      pillT = setTimeout(function () { if (swapping === st) loading('Loading ' + nm + '\u2026', true); }, 120);
+      pillT = setTimeout(function () { if (swapping === st) loading('Trying ' + nm + '\u2026', true); }, RL ? 0 : 120);
       load(id, lightUrl, st).then(function (got) {
         if (swapping !== st || !ready) return;
         swapping = null;
@@ -448,8 +448,10 @@
     var pill = el('div', 'bv-load'), pillTxt = el('span'), pillT = 0;
     pill.setAttribute('role', 'status'); pill.setAttribute('aria-live', 'polite');
     pill.appendChild(el('i')); pill.appendChild(pillTxt);
+    var RL = window.RoomLoader ? window.RoomLoader(box, NAME) : null;     // loader/loader.js: the room draws itself
     function loading(text, corner, quiet) {
       clearTimeout(pillT);
+      if (RL) { if (text === null || quiet) RL.done(); else if (corner) RL.swap(text); else RL.first(text); if (!quiet) return; }
       if (text === null) { pill.classList.remove('on'); pillT = setTimeout(function () { pill.className = 'bv-load'; }, 320); return; }
       pillTxt.textContent = text;
       pill.className = 'bv-load on' + (corner ? ' is-corner' : '') + (quiet ? ' is-still' : '');

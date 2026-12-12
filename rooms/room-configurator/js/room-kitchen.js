@@ -24,6 +24,8 @@
   var ISL = [72, 74, 174, 114], ISB = 100;                             // the island's top, and where its cabinets end on the stool side
   var PEND = [95, 123, 151], PZ = 92, PY = 68;                         // the pendants: x, z, rim height
   var DOWN = [[34, 26], [100, 26], [136, 26], [206, 26], [207, 72], [207, 112], [60, 172], [120, 172], [180, 172], [20, 84], [20, 132], [226, 160]];
+  /* downlights up in the tray, a ring round the island: over the aisle, the stool side and either end */
+  var TRAY_DOWN = [[64, 52], [122, 52], [180, 52], [52, 94], [194, 94], [64, 136], [122, 136], [180, 136]];
 
   function make(K, style) {
     var M = K.M, box = K.box, rbox = K.rbox, lathe = K.lathe, tube = K.tube, plane = K.plane, surf = K.surf, range = K.range,
@@ -337,6 +339,7 @@
 
     /* ---------------- ceiling ---------------- */
     kk.ceiling(W, L, H, HC, [40, 40, 200, 154], DOWN);
+    TRAY_DOWN.forEach(function (p) { disk(p[0], p[1], 0, 1.3, H - .12, M.downlight, false); disk(p[0], p[1], 1.3, 2.2, H - .2, M.metal, false); });
     /* a backing just above the border so its seams with the tray's lip never show the cove's glow */
     [[0, 0, W, 40.3], [0, 153.7, W, L], [0, 0, 40.3, L], [199.7, 0, W, L]].forEach(function (q) {
       plane([q[0], HC + .06, q[1]], [q[2] - q[0], 0, 0], [0, 0, q[3] - q[1]], M.trim, 12);
@@ -349,6 +352,7 @@
   ];
   PEND.forEach(function (x) { GLOWS.push([x, PY + 3, PZ, 15, .15, null]); });
   DOWN.forEach(function (p) { GLOWS.push([p[0], HC - .5, p[1], 5, .3, 'ceil']); });
+  TRAY_DOWN.forEach(function (p) { GLOWS.push([p[0], H - .5, p[1], 5, .3, 'ceil']); });
 
   var spec = {
     id: 'kitchen', name: 'Kitchen', WALLS: WALLS, size: [W, L], H: H, Hc: HC, make: make, styles: ['warm-wood', 'black-stone', 'white-marble', 'sage-oak'], daynight: true,
@@ -357,14 +361,18 @@
     tall: { tallA: 'A', tallB: 'B' },
     caps: { B: [[W - TD, 0, W, TZ + 1]] }, keepCut: { tallB: 1 },
     softboxes: [
-      [[.2, .205, .215], [40, H - 3, 40], [160, 0, 0], [0, 0, 114], [0, -1, 0]],
-      [[.1, .103, .108], [3, 24, 32], [0, 0, 150], [0, 70, 0], [1, 0, 0]]
+      [[.29, .297, .31], [40, H - 3, 40], [160, 0, 0], [0, 0, 114], [0, -1, 0]],
+      [[.15, .155, .162], [3, 24, 32], [0, 0, 150], [0, 70, 0], [1, 0, 0]],
+      /* the open floor and the far corner: a soft fill from the door side, toward wall D and the plant */
+      [[.09, .092, .096], [200, 12, 186], [0, 0, -60], [0, 72, 0], [-1, 0, 0]]
     ],
+    /* the lamps, brighter than the kit's: the strips and the tray cove, and the dome pendants */
+    emit: { cove: [9.3, 6.6, 3.3], shade: [1.65, 1.25, .72], bulb: [39, 27, 13] },
     view: {
       hdr: true,
       chart: [[0, 0, RUN, DEEP + 1, TOP], [ISL[0], ISL[1], ISL[2], ISL[3], TOP]],   // the worktops, lit per texel (tools/bake.js)
       finish: {
-        ao: .85, lamp: .42, soft: 260, grade: [.2, 1.06], vignette: .3, tray: [35, 35, 205, 159],
+        ao: .85, lamp: .5, soft: 260, nightFill: .075, grade: [.2, 1.06], vignette: .3, tray: [35, 35, 205, 159],
         boxes: [
           [[0, 4.3, 0], [RUN - .4, CT + 1.2, DEEP - .5]], [[0, 0, 0], [RUN - .4, 4.3, DEEP - 3.2]],            // the run, its toe kick
           [[W - TD + .6, 0, 0], [W, HC, TZ - .5]],                                                              // the tall units
@@ -378,15 +386,16 @@
         casters: [[[78, 54, 0], [120, HC, 14]], [[150, 64, 0], [192, 82, 19.5]], [[158, 82, 0], [184, HC, 13]], [[124, 62, .9], [147, 63.5, 10.4]], [[124, 82, .9], [147, 83.5, 10.4]],
           [[195, 62, .9], [RUN - 2, 63.5, 10.4]], [[195, 82, .9], [RUN - 2, 83.5, 10.4]]],
         spots: DOWN.map(function (d) { return [d[0], HC - .3, d[1], 1500, .6, .88, d[1] < 30 ? 1 : 0]; })
+          .concat(TRAY_DOWN.map(function (d) { return [d[0], H - .3, d[1], 1500, .6, .88, 0]; }))
           .concat([[HOB - 10, 63.6, 10, 420, .3, .7, 0], [HOB + 10, 63.6, 10, 420, .3, .7, 0]])
-          .concat(PEND.map(function (x) { return [x, PY + 1.5, PZ, 420, .05, .55, 0]; })),
-        lines: [[80, 53.8, 3.6, 118, 53.8, 3.6, 4],
-          [124.8, 61.9, 2.75, 146.2, 61.9, 2.75, 3], [124.8, 81.9, 2.75, 146.2, 81.9, 2.75, 3],
-          [195.8, 61.9, 2.75, RUN - 2.8, 61.9, 2.75, 3], [195.8, 81.9, 2.75, RUN - 2.8, 81.9, 2.75, 3],
-          [1, 3.9, 22.95, RUN - 1, 3.9, 22.95, 1.5], [ISL[0] + 2.6, 3.9, 78.05, ISL[2] - 2.6, 3.9, 78.05, 1.5]],
+          .concat(PEND.map(function (x) { return [x, PY + 1.5, PZ, 560, .05, .55, 0]; })),
+        lines: [[80, 53.8, 3.6, 118, 53.8, 3.6, 6],
+          [124.8, 61.9, 2.75, 146.2, 61.9, 2.75, 4.5], [124.8, 81.9, 2.75, 146.2, 81.9, 2.75, 4.5],
+          [195.8, 61.9, 2.75, RUN - 2.8, 61.9, 2.75, 4.5], [195.8, 81.9, 2.75, RUN - 2.8, 81.9, 2.75, 4.5],
+          [1, 3.9, 22.95, RUN - 1, 3.9, 22.95, 2.5], [ISL[0] + 2.6, 3.9, 78.05, ISL[2] - 2.6, 3.9, 78.05, 2.5]],
         blobs: PEND.map(function (x, i) { return [x + (i - 1) * 2, 125, 12, .3]; })
       },
-      exposure: 1.45, balance: [1.0, .985, .965],
+      exposure: 1.45, nightLift: 1.1, balance: [1.0, .985, .965],
       start: { yaw: -36, pitch: 38 }, centre: [120, 30, 96],
       entry: [44, 180], look: [150, 38, 20],
       env: [120, 56, 120], rug: null, slab: HOB + .9,

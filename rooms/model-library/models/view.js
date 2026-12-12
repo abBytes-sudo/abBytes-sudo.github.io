@@ -368,19 +368,22 @@
     [spin, pillText, pillPct].forEach(function (e) { pill.appendChild(e); });
     box.appendChild(pill); box.appendChild(note);
     var loading = '', pct = 0, wanted = [], switchText = '', old = null, fading = false;
+    var RL = window.RoomLoader ? window.RoomLoader(box, NAME) : null;     // loader/loader.js: the room draws itself
     function percent() {
       if (loading !== 'first') return;
       pct = Math.max(pct, Math.min(99, Math.round(received(wanted) * 100)));
       pillPct.textContent = pct ? pct + '%' : '';
+      if (RL) RL.first(pillText.textContent + ' ' + pillPct.textContent);
     }
     watchers.push(percent);
     function showLoad(kind, text) {
       loading = kind; pct = 0; pillPct.textContent = '';
       pillText.textContent = text;
-      pill.className = 'bv-load on ' + (kind === 'first' ? 'is-first' : 'is-switch');
       note.classList.remove('on');
+      if (RL) { if (kind === 'first') RL.first(text); else RL.swap(/ by (day|night)$/.test(switchText) ? 'Changing the light\u2026' : switchText && 'Trying ' + switchText + '\u2026'); return; }
+      pill.className = 'bv-load on ' + (kind === 'first' ? 'is-first' : 'is-switch');
     }
-    function hideLoad() { loading = ''; pill.classList.remove('on'); }
+    function hideLoad() { loading = ''; pill.classList.remove('on'); if (RL) RL.done(); }
     /* what a switch is called on the pill: the theme if that changed, else the colour, else the time of day */
     function nameOf(a, night, c, was) {
       var LL = window.LibLooks, now = LL && LL.resolve(key, a, c), then = LL && LL.resolve(key, was[0], was[2]);
@@ -1391,7 +1394,7 @@
         var a = id || '', b = night ? '1' : '', c = colour || '';
         if (lookNow() === a && (root.getAttribute('data-night') || '') === b && colourNow() === c) return;
         switchText = nameOf(a, !!night, c, [lookNow(), nightNow(), colourNow()]);
-        if (busy && loading === 'switch') pillText.textContent = 'Loading ' + (switchText || NAME) + '\u2026';
+        if (busy && loading === 'switch') showLoad('switch', 'Loading ' + (switchText || NAME) + '\u2026');
         if (c) root.setAttribute('data-colour', c); else root.removeAttribute('data-colour');
         if (a) root.setAttribute('data-look', a); else root.removeAttribute('data-look');
         if (b) root.setAttribute('data-night', b); else root.removeAttribute('data-night');

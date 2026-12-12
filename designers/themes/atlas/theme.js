@@ -4,7 +4,9 @@
      2. small tools: rolling digits, type that thickens under the cursor
      3. the sheet: the measured grid behind the index, bending under the cursor
      4. the index: rows, the picture that changes tile by tile, readouts, turning its own pages
-     5. the project page: the lead picture as a floating sheet, the glass over photographs
+        (each row's plan draws itself in CSS when the row is showing, hovered or focused)
+     5. the project page: the lead picture as a floating sheet, the glass over photographs,
+        the drawing set that unfolds one sheet at a time, and the plan that draws itself
      6. things that arrive on scroll, the reading line, the scroll rail, cards that lean
      7. the 3D room: one frame from the room library, loaded only when asked for
    No libraries. Everything heavy waits until it is needed. With reduced motion
@@ -286,6 +288,7 @@ var LIBRARY_BASE = '/rooms/';
     var imgs = all('.plate__stack img', hero);
     var plate = one('.plate', hero), stack = one('.plate__stack', hero), plateLink = one('.plate__link', hero);
     var textEl = one('[data-plate-text]', hero), tagEl = one('[data-plate-tag]', hero), coordEl = one('[data-plate-coord]', hero);
+    var countsEl = one('[data-plate-counts]', hero);
     var links = all('[data-plate-link]', hero), pauseBtn = one('[data-plate-pause]', hero);
     var setN = makeOdo(one('[data-plate-n]', hero)), setBig = makeOdo(one('[data-plate-big]', hero));
     var total = rows.length, current = 0, z = 1;
@@ -437,6 +440,7 @@ var LIBRARY_BASE = '/rooms/';
       setN(pad(i + 1)); setBig(pad(i + 1));
       if (textEl) { textEl.setAttribute('aria-live', via === 'auto' ? 'off' : 'polite'); textEl.textContent = row.dataset.cap || ''; }
       setTag(row, i); setCoord(row);
+      if (countsEl) countsEl.textContent = row.dataset.counts || '';
       links.forEach(function (a) { a.href = row.href; });
     }
 
@@ -576,6 +580,98 @@ var LIBRARY_BASE = '/rooms/';
       img.addEventListener('pointerleave', off);
     });
     win.addEventListener('scroll', off, { passive: true });
+  })();
+
+  /* The drawing set. Every sheet is an A3 sheet in four quarters, folded twice down to A5: the left half over the
+     right (rotateY on the left quarters), then the top over the bottom (rotateX on the top half). They lie in a pile;
+     as the section scrolls past, each one in turn comes off the pile, opens its top, then its left, and lies open
+     on the sheets before it. Backs and shading are set here from the fold angles; nothing runs off screen.
+     With reduced motion (or no script) the sheets lie open in a grid, and the plan is already drawn. */
+  var set = one('[data-set]');
+  if (set) (function () {
+    var plates = all('[data-pl]', set), lis = all('[data-set-li]', set), nEl = one('[data-set-n]', set);
+    var track = one('.set__track', set), pin = one('.set__pin', set), box = one('.set__box', set), pile = one('.set__pile', set);
+    var N = plates.length;
+    if (!N || !track || !box) return;
+    var live = !calm && getComputedStyle(pin).position === 'sticky';
+    if (!live) return;                                   /* the grid: nothing to do */
+    set.classList.add('set--live');
+    var JIT = [-0.5, 0.35, -0.2, 0.45, -0.35, 0.25, -0.3, 0.4];
+    var P = plates.map(function (el, k) {
+      function q(n) { var e = one('.pl__q--' + n, el); return { el: e, f: one('.pl__f', e), b: one('.pl__b', e) }; }
+      return { el: el, t: one('.pl__h--t', el), tl: q('tl'), tr: q('tr'), bl: q('bl'), br: q('br'), art: one('[data-plan]', el), s: -1, z: -1, k: k };
+    });
+    /* each sheet takes one step of the scroll to open; the plan plate stays open longer, so it can draw itself */
+    var HOLD = 1.2, starts = [], total = 0;
+    P.forEach(function (o) { starts.push(total); total += 1 + (o.art ? HOLD : 0); });
+    total += 0.3;
+    var G = { w: 0, h: 0, px: 0, py: 0, pk: 0.5, pp: 2000 }, near = false, cur = -1;
+
+    function measure() {
+      var b = box.getBoundingClientRect(), p = pile && pile.getBoundingClientRect();
+      G.w = b.width; G.h = b.height; G.pp = Math.round(b.width * 2.2);
+      if (p && p.width) { G.px = p.left - b.left; G.py = p.top - b.top; G.pk = p.width / (b.width / 2); }
+      else { G.px = b.width / 2; G.py = b.height / 2; G.pk = 1; }
+      P.forEach(function (o) { o.s = -1; });
+    }
+    function face(q, back, hide) {
+      q.f.style.visibility = hide || back ? 'hidden' : 'visible';
+      q.b.style.visibility = hide || !back ? 'hidden' : 'visible';
+    }
+    function seg(s, a, b) { return ease(clamp((s - a) / (b - a), 0, 1)); }
+    function draw(o, s, depth) {
+      var m = seg(s, 0, 0.3), t1 = seg(s, 0.22, 0.56), t2 = seg(s, 0.52, 0.9);
+      var aT = 180 * (1 - t1), aL = 180 * (1 - t2), rad = Math.PI / 180;
+      var off = (1 - m) * depth, k = G.pk + (1 - G.pk) * m;
+      var rot = (JIT[o.k % JIT.length] * 1.6 * (1 - m)).toFixed(3);   /* askew on the pile, square once on the desk */
+      var tx = (G.px - G.w / 2) * (1 - m) + off * 1.5, ty = (G.py - G.h / 2) * (1 - m) + off * 2.5;
+      o.el.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ') rotate(' + rot + 'deg)';
+      o.t.style.transform = 'perspective(' + G.pp + 'px) rotateX(' + (-aT).toFixed(2) + 'deg)';
+      o.tl.el.style.transform = o.bl.el.style.transform = 'perspective(' + G.pp + 'px) rotateY(' + aL.toFixed(2) + 'deg)';
+      face(o.tr, aT > 90, false);
+      face(o.tl, aL > 90, aT > 90);
+      face(o.bl, aL > 90, false);
+      var sT = Math.sin(aT * rad) * 0.42, sL = Math.sin(aL * rad) * 0.42;
+      o.tr.el.style.setProperty('--sT', sT.toFixed(3)); o.tl.el.style.setProperty('--sT', sT.toFixed(3));
+      o.tl.el.style.setProperty('--sL', sL.toFixed(3)); o.bl.el.style.setProperty('--sL', sL.toFixed(3));
+      o.br.el.style.setProperty('--sT', (aT < 178 ? Math.sin(aT * rad) * 0.3 : 0).toFixed(3));
+      o.el.style.setProperty('--cr', t2.toFixed(3));
+      var open = t2 >= 1;
+      o.el.classList.toggle('is-open', open);
+      if (open && o.art && !o.art.classList.contains('is-drawn')) o.art.classList.add('is-drawn');
+    }
+    function place() {
+      if (!near || !G.w) return;
+      var r = track.getBoundingClientRect(), D = r.height - pin.offsetHeight;
+      var bar = parseFloat(getComputedStyle(root).scrollPaddingTop) || 64;
+      var p = D > 0 ? clamp((bar - r.top) / D, 0, 1) * total : total, c = 0, top = N;
+      for (var i = 0; i < N; i++) { if (p >= starts[i]) c = i; if (top === N && p <= starts[i]) top = i; }
+      P.forEach(function (o, k) {
+        var s = clamp(p - starts[k], 0, 1), depth = Math.max(0, k - top);
+        var z = s > 0 ? 200 + k : 100 - k;
+        if (z !== o.z) { o.z = z; o.el.style.zIndex = z; }
+        if (s === o.s && s > 0) return;
+        o.s = s;
+        draw(o, s, depth);
+      });
+      if (c !== cur) {
+        cur = c;
+        lis.forEach(function (li, i) { li.classList.toggle('is-on', i === c); });
+        if (nEl) nEl.textContent = pad(c + 1);
+      }
+    }
+    measure(); place();
+    onFrame.push(function () {
+      var b = box.getBoundingClientRect();
+      if (Math.abs(b.width - G.w) > 1 || Math.abs(b.height - G.h) > 1) measure();
+      place();
+    });
+    if ('IntersectionObserver' in win) {
+      new IntersectionObserver(function (es) {
+        near = es[es.length - 1].isIntersecting;
+        if (near) { measure(); place(); }
+      }, { rootMargin: '200px 0px' }).observe(set);
+    } else { near = true; }
   })();
 
   /* ---- 6. Arriving on scroll, reading line, rail, leaning cards ---------- */

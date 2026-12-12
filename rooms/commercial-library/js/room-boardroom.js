@@ -26,6 +26,7 @@
   var DOWN = [[22, 40], [22, 104], [22, 208], [22, 272], [170, 60], [170, 156], [170, 252], [48, 336], [144, 336]];
 
   function make(K, style) {
+    CX = (style || STYLES[0]) === 'stone' ? 102 : 96;                    // Stone's narrower table sits 6 in toward the windows: 900 clear behind the chairs each side
     var M = K.M, box = K.box, rbox = K.rbox, tube = K.tube, plane = K.plane, piece = K.piece, group = K.group, put = K.put, inGroup = K.inGroup;
     var glows = [];
     var glow = function (x, y, z, r, k, tag) { glows.push([x, y, z, r, k, tag || null]); };
@@ -200,7 +201,7 @@
         K.orb(12.5 * c, 1, 12.5 * sn, .95, M.metal, 8);
       })(PI / 4 + i * PI / 2);
     }
-    var OVAL = { a: 36, b: 96, n: 2.4 };                               // the table and the light above it: half width, half length, squareness
+    var OVAL = { a: 27, b: 96, n: 2.4 };                               // the table (1372 × 4877) and the light above it: half width, half length, squareness
     var ovalX = function (dz) { return OVAL.a * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(dz) / OVAL.b, OVAL.n)), 1 / OVAL.n); };
     var LEDGE = [34, 300];                                             // the ledge along the feature wall, along z (22 ft)
     ST.stone = {
@@ -264,7 +265,7 @@
         group('furn');
         piece('table', 'round');
         K.ovalSlab(CX, CZ, OVAL.a, OVAL.b, OVAL.n, 27.6, 30, M.stone);
-        [CZ - 50, CZ + 50].forEach(function (z) { K.lathe(CX, z, [[0, 0], [17, 0], [17, .4], [16.6, .8], [16.6, 27.2], [17, 27.6], [0, 27.6]], 40, M.stone, { step: 99 }); });
+        [CZ - 50, CZ + 50].forEach(function (z) { K.lathe(CX, z, [[0, 0], [12, 0], [12, .4], [11.6, .8], [11.6, 27.2], [12, 27.6], [0, 27.6]], 40, M.stone, { step: 99 }); });          // Ø 610 drums: 381 knee room under the edge
         place(around([-72, -36, 0, 36, 72], function (dz) { return ovalX(dz) + 14; }, OVAL.b + 13), function () { shellChair(); arms(24.5, 10.6, M.metal, M.c2); });
         /* two 6 ft plaster columns washing light up the corners by the screen */
         [[16, 22], [W - 16, 22]].forEach(function (p) {

@@ -807,6 +807,211 @@ a.contact__row:hover .ar { transform: translateX(0.3em); }
 .pairs__label { grid-column: 1 / -1; margin-bottom: 1.75rem; }
 
 /* ==========================================================================
+   Plans. Each project's plan is a small line drawing (img/plans/, inlined by
+   _tools/selfbuilt-atlas.py): walls, doors and windows, furniture outlines.
+   Every path carries pathLength="1", so it draws in with stroke-dashoffset.
+   ========================================================================== */
+.plan { display: block; width: 100%; height: 100%; overflow: visible; }
+.plan path, .pt path { vector-effect: non-scaling-stroke; }
+.plan .pl-w { stroke-width: 1.1px; }
+.plan .pl-o { stroke-width: 0.75px; }
+.plan .pl-f { stroke-width: 0.6px; }
+.plan .pl-r { stroke-width: 0.5px; stroke-dasharray: 2 2.5; opacity: 0.55; }
+
+/* Beside each index row. Phones: always there, at the end of a two-line row. */
+.index__m { display: contents; }
+.index__plan { display: none; pointer-events: none; }
+@media (max-width: 47.99rem) {
+  .index__row { grid-template-columns: 1.875rem minmax(0, 1fr) 3.5rem; column-gap: 0.5rem; row-gap: 0.15rem; padding-block: 0.7rem; }
+  .index__m { display: block; grid-column: 2; grid-row: 2; font-size: 0.75rem; color: var(--ink-2); }
+  .index__plan { display: block; grid-column: 3; grid-row: 1 / span 2; align-self: center; height: 2.6rem; }
+}
+/* Wider screens: the plan takes the place of type and place (the plate's readout says both) on the row that is
+   showing, hovered or focused, and draws itself in. On touch screens it simply appears. */
+@media (min-width: 48rem) {
+  .index__plan { display: block; position: absolute; right: 0; top: 50%; translate: 0 -50%; height: 2.75rem; width: 11rem; }
+  .index__k, .index__p { transition: opacity 0.3s, translate 0.45s var(--ease); }
+  .index__plan path[pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.35s ease; }
+  .index__plan .pl-r { opacity: 0; transition: opacity 0.3s; }
+  .index__row.is-active .index__k, .index__row.is-active .index__p,
+  .index__row:hover .index__k, .index__row:hover .index__p,
+  .index__row:focus-visible .index__k, .index__row:focus-visible .index__p { opacity: 0; translate: 0 -0.35rem; }
+  .index__row.is-active .index__plan path[pathLength], .index__row:hover .index__plan path[pathLength],
+  .index__row:focus-visible .index__plan path[pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s var(--ease); }
+  .index__row.is-active .index__plan .pl-o, .index__row:hover .index__plan .pl-o, .index__row:focus-visible .index__plan .pl-o { transition-delay: 0.18s; }
+  .index__row.is-active .index__plan .pl-f, .index__row:hover .index__plan .pl-f, .index__row:focus-visible .index__plan .pl-f { transition-duration: 1.3s; transition-delay: 0.32s; }
+  .index__row.is-active .index__plan .pl-r, .index__row:hover .index__plan .pl-r, .index__row:focus-visible .index__plan .pl-r { opacity: 0.55; transition-delay: 0.6s; }
+}
+@media (min-width: 48rem) and (hover: none) {
+  .index__plan path[pathLength], .index__plan .pl-r, .index__k, .index__p { transition: none !important; }
+}
+@media (min-width: 60rem) { .index__plan { width: 6rem; height: 2.5rem; } }
+@media (min-width: 75rem) { .index__plan { width: 12.75rem; height: 2.875rem; } }
+
+/* The plate's third readout: true counts for the project that is showing */
+.plate__counts { position: absolute; left: 2.375rem; top: 2.75rem; opacity: 0.8; }
+@media (max-width: 47.99rem) { .plate__coord { display: none; } }   /* phones: the counts take the second readout's place */
+
+/* ==========================================================================
+   The drawing set (project page). Static by default: the sheets lie open in a
+   grid. With the script and motion allowed it becomes a pinned desk: a pile of
+   sheets folded to A5, opened one at a time as the page scrolls (theme.js).
+   ========================================================================== */
+.set { border-top: 1px solid var(--rule); padding-block: clamp(3.5rem, 8.5vw, 8rem); --back: #eef0f4; }
+.set__pin { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+.set__top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.set__count { color: var(--ink-2); display: none; }   /* shown only while the sheets open one by one */
+.set__count b { color: var(--brand); font-weight: 500; }
+.set__h { margin-top: 1.5rem; max-width: 13em; }
+.set__say { margin-top: 1rem; color: var(--ink-2); font-size: 0.9375rem; max-width: 24rem; }
+.set__list { margin-top: 1.75rem; border-top: 1px solid var(--ink); }
+.set__li {
+  display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: baseline;
+  padding: 0.55rem 0; border-bottom: 1px solid var(--rule); font-size: 0.875rem; color: var(--ink-2);
+  transition: color 0.3s;
+}
+.set__no { font-size: 0.75rem; font-weight: 500; transition: color 0.3s; }
+.set__nm { color: var(--ink); font-weight: 500; letter-spacing: -0.01em; }
+.set__lk { font-size: 0.75rem; text-align: right; }
+.set__pile { display: none; }
+.set__box { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem) var(--gap); }
+@media (min-width: 48rem) { .set__box { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) {
+  .set__pin { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+  .set__text { grid-column: 1 / span 4; }
+  .set__desk { grid-column: 5 / -1; }
+}
+
+/* One sheet: four quarters, each with its printed face and the back of the paper */
+.pl { position: relative; aspect-ratio: 1600 / 1131; background: #fff; box-shadow: 0 0 0 1px var(--rule); }
+.pl__h { position: absolute; left: 0; right: 0; height: 50%; z-index: 0; }
+.pl__h--b { bottom: 0; }
+.pl__h--t { top: 0; transform-origin: 50% 100%; }
+.pl__q { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 0; }   /* each its own layer: shading stays inside */
+.pl__q--tl, .pl__q--bl { left: 0; transform-origin: 100% 50%; }
+.pl__q--tr, .pl__q--br { left: 50%; }
+.pl__f, .pl__b { position: absolute; inset: 0; overflow: hidden; }
+.pl__f { background: #fff; }
+.pl__f img { position: absolute; width: 200%; height: 200%; max-width: none; }
+.pl__q--tl img { left: 0; top: 0; }
+.pl__q--tr img { left: -100%; top: 0; }
+.pl__q--bl img { left: 0; top: -100%; }
+.pl__q--br img { left: -100%; top: -100%; }
+.pl__b { display: none; }
+
+/* The plan plate: drawn by the page over a blank sheet, with the room's render under the lines */
+.pl__art { position: absolute; inset: 0; z-index: 2; background: #fff; }
+.pl__art .pt { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.pl__render { position: absolute; overflow: hidden; }
+.pl__render img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pt text { font-family: var(--font-sans); }
+.pt .pt-m { font-family: var(--font-mono); }
+.pt .pt-g { fill: var(--ink-2); }
+.pt-fr { stroke-width: 1px; }
+.pt-tb, .pt-dm { stroke-width: 0.6px; }
+.pt .pl-w { stroke-width: 1.4px; opacity: 0.8; }
+.pt .pl-o { stroke-width: 0.9px; opacity: 0.75; }
+.pt .pl-f { stroke-width: 0.75px; opacity: 0.45; }
+.pt .pl-r { stroke-width: 0.6px; stroke-dasharray: 3 3; opacity: 0.35; }
+.pt-po { fill-opacity: 0.1; opacity: 0.6; }
+
+/* ---- The pinned desk ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.calm) .set { padding-block: clamp(3rem, 6vw, 5rem) 0; }
+  html.js:not(.calm) .set__count { display: inline; }
+  html.js:not(.calm) .set__track { position: relative; height: calc(100vh - var(--bar) + var(--n, 8) * 40vh); height: calc(100svh - var(--bar) + var(--n, 8) * 40svh); }
+  html.js:not(.calm) .set__pin {
+    position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar));
+    align-content: center; row-gap: 1.25rem;
+  }
+  html.js:not(.calm) .set__box {
+    position: relative; display: block; aspect-ratio: 1600 / 1131; margin-inline: auto;
+    width: min(100%, calc((100vh - var(--bar) - 6rem) * 1.4142));
+  }
+  /* where the sheets will lie: a dashed A3 outline on the desk */
+  html.js:not(.calm) .set__box::before {
+    content: "A3 · 420 × 297"; position: absolute; inset: 0; padding: 0.6rem 0.75rem;
+    border: 1px dashed #c4c7cf; color: var(--ink-3);
+    font: 500 0.625rem/1 var(--font-mono); letter-spacing: 0.06em;
+  }
+  html.js:not(.calm) .set__pile { display: block; width: min(100%, 15rem); aspect-ratio: 1600 / 1131; margin-top: 2rem; }
+  html.js:not(.calm) .pl { position: absolute; inset: 0; background: none; box-shadow: none; transform-origin: 50% 50%; will-change: transform; }
+  html.js:not(.calm) .pl__h--t, html.js:not(.calm) .pl__q--tl, html.js:not(.calm) .pl__q--bl { will-change: transform; }
+  /* the outer edge of the paper, quarter by quarter, so the folds stay clean */
+  html.js:not(.calm) .pl__q--tl .pl__f { box-shadow: inset 1px 1px 0 rgba(11, 11, 12, 0.14); }
+  html.js:not(.calm) .pl__q--tr .pl__f { box-shadow: inset -1px 1px 0 rgba(11, 11, 12, 0.14); }
+  html.js:not(.calm) .pl__q--bl .pl__f { box-shadow: inset 1px -1px 0 rgba(11, 11, 12, 0.14); }
+  html.js:not(.calm) .pl__q--br .pl__f { box-shadow: inset -1px -1px 0 rgba(11, 11, 12, 0.14), 0 1px 3px rgba(11, 11, 12, 0.06); }
+  html.js:not(.calm) .pl__b {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 0.15rem; padding: 7% 8%;
+    background: var(--back); box-shadow: inset 0 0 0 1px rgba(11, 11, 12, 0.12), 0 1px 3px rgba(11, 11, 12, 0.08);
+    visibility: hidden;
+  }
+  html.js:not(.calm) .pl__q--tl .pl__b, html.js:not(.calm) .pl__q--bl .pl__b { transform: scaleX(-1); }
+  html.js:not(.calm) .pl__q--tr .pl__b { transform: scaleY(-1); }
+  /* soft shading on a quarter while it is turned: --sT for the top fold, --sL for the left one (set by theme.js) */
+  html.js:not(.calm) .pl__q::before, html.js:not(.calm) .pl__q::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  }
+  html.js:not(.calm) .pl__q--tr::before, html.js:not(.calm) .pl__q--tl::before {
+    background: linear-gradient(to bottom, rgba(11, 11, 12, 0.05), rgba(11, 11, 12, 0.6)); opacity: var(--sT, 0);
+  }
+  html.js:not(.calm) .pl__q--br::before { background: linear-gradient(to bottom, rgba(11, 11, 12, 0.5), rgba(11, 11, 12, 0) 55%); opacity: var(--sT, 0); }
+  html.js:not(.calm) .pl__q--tl::after, html.js:not(.calm) .pl__q--bl::after {
+    background: linear-gradient(to right, rgba(11, 11, 12, 0.05), rgba(11, 11, 12, 0.6)); opacity: var(--sL, 0);
+  }
+  /* the creases an opened sheet keeps */
+  html.js:not(.calm) .pl::after {
+    content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: calc(var(--cr, 0) * 0.5);
+    background:
+      linear-gradient(to right, transparent calc(50% - 1px), rgba(11, 11, 12, 0.07) calc(50% - 1px), rgba(255, 255, 255, 0.9) 50%, transparent calc(50% + 1px)),
+      linear-gradient(to bottom, transparent calc(50% - 1px), rgba(11, 11, 12, 0.07) calc(50% - 1px), rgba(255, 255, 255, 0.9) 50%, transparent calc(50% + 1px));
+  }
+  html.js:not(.calm) .pl__studio { font-size: 0.5625rem; color: var(--ink-2); margin-bottom: auto; }
+  html.js:not(.calm) .pl__no { font-size: clamp(1.25rem, 2.6vw, 2.25rem); line-height: 1; font-weight: 500; letter-spacing: -0.04em; }
+  html.js:not(.calm) .pl__nm { font-size: clamp(0.75rem, 1.1vw, 0.9375rem); font-weight: 500; line-height: 1.2; }
+  html.js:not(.calm) .pl__lk { font-size: clamp(0.625rem, 0.85vw, 0.75rem); color: var(--ink-2); line-height: 1.2; }
+
+  /* the plan plate shows its drawing only when it lies open; the first time, it draws itself */
+  html.js:not(.calm) .set--live .pl__art { opacity: 0; transition: opacity 0.35s ease; }
+  html.js:not(.calm) .set--live .pl.is-open .pl__art { opacity: 1; }
+  html.js:not(.calm) .set--live .pl__art .pt [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  html.js:not(.calm) .set--live .pl__art .pt .pl-w, html.js:not(.calm) .set--live .pl__art .pt .pl-o,
+  html.js:not(.calm) .set--live .pl__art .pt .pl-f { opacity: 1; }
+  html.js:not(.calm) .set--live .pl__art .pt-tx, html.js:not(.calm) .set--live .pl__art .pl-r,
+  html.js:not(.calm) .set--live .pl__art .pt-po, html.js:not(.calm) .set--live .pl__art .pl__render img { opacity: 0; }
+  html.js:not(.calm) .set--live .pl__art .pl__soft { transform: scale(1.08); }
+  html.js:not(.calm) .set--live .pl__art .pl__sharp { transform: scale(1.04); }
+
+  html.js:not(.calm) .set--live .is-drawn .pt [pathLength] { stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s var(--ease); }
+  html.js:not(.calm) .set--live .is-drawn .pt .pt-tb { transition-delay: 0.3s; }
+  html.js:not(.calm) .set--live .is-drawn .pt .pl-w { transition: stroke-dashoffset 1.7s var(--ease) 0.45s, opacity 1.4s ease 4s; opacity: 0.8; }
+  html.js:not(.calm) .set--live .is-drawn .pt .pl-o { transition: stroke-dashoffset 1.1s var(--ease) 1.4s, opacity 1.4s ease 4s; opacity: 0.75; }
+  html.js:not(.calm) .set--live .is-drawn .pt .pl-f { transition: stroke-dashoffset 2s var(--ease) 1.6s, opacity 1.4s ease 4s; opacity: 0.45; }
+  html.js:not(.calm) .set--live .is-drawn .pt .pt-dm { transition-delay: 2.1s; }
+  html.js:not(.calm) .set--live .is-drawn .pt-tx { opacity: 1; transition: opacity 0.9s ease 0.7s; }
+  html.js:not(.calm) .set--live .is-drawn .pl-r { opacity: 0.35; transition: opacity 0.8s ease 2.6s; }
+  html.js:not(.calm) .set--live .is-drawn .pt-po { opacity: 0.6; transition: opacity 0.9s ease 1.9s; }
+  html.js:not(.calm) .set--live .is-drawn .pl__render .pl__soft { opacity: 1; transform: scale(1.02); transition: opacity 1s ease 3.1s, transform 2.2s var(--ease) 3.1s; }
+  html.js:not(.calm) .set--live .is-drawn .pl__render .pl__sharp { opacity: 1; transform: scale(1); transition: opacity 1.5s ease 3.7s, transform 2.4s var(--ease) 3.6s; }
+
+  /* The pinned desk on phones: one line of the list (the sheet that is open), the pile above the desk */
+  @media (max-width: 59.99rem) {
+    html.js:not(.calm) .set__say { display: none; }
+    html.js:not(.calm) .set__h { margin-top: 1rem; font-size: 1.375rem; }
+    html.js:not(.calm) .set__list { margin-top: 1rem; }
+    html.js:not(.calm) .set__li:not(.is-on) { display: none; }
+    html.js:not(.calm) .set__pile { width: 9rem; margin-top: 1.25rem; }
+    html.js:not(.calm) .set__box { width: min(100%, calc((100vh - var(--bar) - 21rem) * 1.4142)); }
+  }
+  @media (min-width: 60rem) {
+    html.js:not(.calm) .set__text { align-self: center; }
+    html.js:not(.calm) .set__li.is-on { color: var(--ink); }
+    html.js:not(.calm) .set__li.is-on .set__no { color: var(--brand); }
+  }
+}
+
+/* ==========================================================================
    Motion that theme.js switches on. Nothing here hides content unless the
    script has started (.ready) and the visitor has not asked for less motion.
    ========================================================================== */

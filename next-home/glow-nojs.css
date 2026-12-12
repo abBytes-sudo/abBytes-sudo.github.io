@@ -1,5 +1,5 @@
 /* home-glow without JavaScript: every service panel shows, the work is a plain list with what each build does, the Lab pieces are links. */
-.wb.l3h .pills{display:none}
+.wb.l3h .gl-need{display:none}
 .wb.l3h .stage[hidden]{display:grid;margin-top:18px}
 .gl-see{display:none!important}
 .gl-f,.gl-h,.gl-cap,.gl-view{display:none!important}

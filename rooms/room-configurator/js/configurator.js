@@ -664,7 +664,7 @@
     if (base === X.looks[0].id || !im) return;
     var was = im.getAttribute('src');
     im.onerror = function () { im.onerror = null; im.src = was; };
-    im.src = 'img/still-' + id + '-' + base + '.webp';
+    im.src = 'img/still-' + id + '-' + base + '.webp' + (/^kitchen-(l|island)$/.test(id) ? '?v=2' : '');   /* re-shot 11 Dec: new cache key */
   });
   show('');
   document.documentElement.classList.add('cf-js');

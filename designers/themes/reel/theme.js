@@ -664,5 +664,102 @@ var LIBRARY_BASE = '/rooms/';
     measure();
   })();
 
+
+  /* ==================================================================== camera-orbit films
+     (made by portfolio-themes/_tools/reel-orbits/capture.js; the pages say where they are)
+     Nothing is fetched before the visitor first scrolls, taps or presses a key. Reduced motion or ?still=1: stills only. */
+  var armed = false, onArm = [];
+  function arm() { if (armed) return; armed = true; onArm.forEach(function (f) { f(); }); }
+  ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (t) { W.addEventListener(t, arm, { once: true, passive: true }); });
+
+  /* the film strip: a card's loop plays on hover or focus (mouse), or while most of it is in view (touch screens);
+     its sources are added the first time it is wanted, and it pauses as soon as it is not */
+  (function () {
+    var vids = all('video[data-film]');
+    if (!vids.length || !('IntersectionObserver' in W)) return;
+    function load(v) {
+      if (v.getAttribute('data-on')) return;
+      v.setAttribute('data-on', '');
+      [['mp4', 'video/mp4']].forEach(function (t) {
+        var s = d.createElement('source'); s.src = v.getAttribute('data-film') + '.' + t[0]; s.type = t[1]; v.appendChild(s);
+      });
+      v.load();
+    }
+    function play(v) {
+      if (calm() || !armed || d.hidden) return;
+      load(v); v.muted = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function stop(v) { if (!v.paused) v.pause(); v.classList.remove('is-on'); }
+    function want(v) { return fineQ.matches ? v.__hover : v.__seen; }
+    vids.forEach(function (v) {
+      var a = v.closest('a');
+      v.addEventListener('playing', function () { if (want(v)) v.classList.add('is-on'); else stop(v); });
+      function on() { v.__hover = true; arm(); if (fineQ.matches && v.__seen) play(v); }
+      function off() { v.__hover = false; if (fineQ.matches) stop(v); }
+      a.addEventListener('mouseenter', on); a.addEventListener('mouseleave', off);
+      a.addEventListener('focus', on); a.addEventListener('blur', off);
+    });
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        var v = e.target.querySelector('video[data-film]');
+        v.__seen = e.isIntersecting && e.intersectionRatio >= .55;
+        if (!v.__seen) stop(v); else if (want(v)) play(v);
+      });
+    }, { threshold: [0, .55, .8] });
+    vids.forEach(function (v) { io.observe(v.closest('.card')); });
+    onArm.push(function () { vids.forEach(function (v) { if (want(v)) play(v); }); });
+    d.addEventListener('visibilitychange', function () { vids.forEach(function (v) { if (d.hidden) stop(v); else if (want(v)) play(v); }); });
+    function quiet() { if (calm()) vids.forEach(stop); }
+    if (reduceQ.addEventListener) reduceQ.addEventListener('change', quiet);
+  })();
+
+  /* the project page: the room turns as the page scrolls past it (frames drawn on a canvas over the still) */
+  (function () {
+    var sec = d.querySelector('[data-orbit]');
+    if (!sec || calm() || !('IntersectionObserver' in W)) return;
+    var cv = sec.querySelector('.orbit-cv'), frEl = sec.querySelector('[data-orbit-fr]');
+    var n = +sec.getAttribute('data-frames'), base = sec.getAttribute('data-orbit');
+    var ctx = cv.getContext('2d'), pics = [], got = [], cur = -1, near = false, started = false, queued = false;
+    function start() {
+      if (started || !near || !armed) return;
+      started = true;
+      var order = [], step, i;                         /* a rough sweep first, then the frames between */
+      [12, 6, 3, 1].forEach(function (s) { for (i = 0; i < n; i += s) if (order.indexOf(i) < 0) order.push(i); });
+      if (order.indexOf(n - 1) < 0) order.splice(1, 0, n - 1);
+      var next = 0;
+      function one() {
+        if (next >= order.length) return;
+        var k = order[next++], im = new Image();
+        im.decoding = 'async';
+        im.onload = function () { pics[k] = im; got[k] = true; ask(); one(); };
+        im.onerror = one;
+        im.src = base + two(k) + '.webp';
+      }
+      for (step = 0; step < 4; step++) one();
+    }
+    function at() {
+      var r = sec.getBoundingClientRect(), vh = W.innerHeight;
+      return Math.round(clamp(-r.top / Math.max(1, r.height - vh), 0, 1) * (n - 1));
+    }
+    function nearest(k) { for (var o = 0; o < n; o++) { if (got[k - o]) return k - o; if (got[k + o]) return k + o; } return -1; }
+    function size() {
+      var w = Math.min(1280, Math.round(cv.clientWidth * Math.min(W.devicePixelRatio || 1, 2)));
+      if (w && cv.width !== w) { cv.width = w; cv.height = Math.round(w * 9 / 16); cur = -1; }
+    }
+    function draw() {
+      queued = false; size();
+      var k = nearest(at());
+      if (k < 0 || k === cur) return;
+      cur = k; ctx.drawImage(pics[k], 0, 0, cv.width, cv.height);
+      cv.classList.add('is-on'); frEl.textContent = two(k + 1);
+    }
+    function ask() { if (near && !queued) { queued = true; raf(draw); } }
+    new IntersectionObserver(function (en) { near = en[en.length - 1].isIntersecting; start(); ask(); }, { rootMargin: '100% 0px' }).observe(sec);
+    onArm.push(start);
+    W.addEventListener('scroll', ask, { passive: true });
+    W.addEventListener('resize', ask);
+  })();
+
   wake();
 })();

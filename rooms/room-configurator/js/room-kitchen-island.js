@@ -20,7 +20,7 @@
   var TRAY = [48, 100, 214, 206];
   var HOBX = 159;
   var ISL = [72, 118, 192, 160], IB = 144;                           // the island's top, and the back of its cabinets
-  var PEND = [100, 132, 164], PY = 62;
+  var PEND = [100, 132, 164], PY = 67.5;
   var DOWN = [[30, 40], [100, 40], [200, 40], [240, 100], [240, 150], [240, 190], [24, 104], [24, 168], [132, 214]];
 
   function make(K, style) {

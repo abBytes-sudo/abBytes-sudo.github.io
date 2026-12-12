@@ -84,9 +84,10 @@
       }, M.curtain, { out: function () { return [0, 0, 1]; } });
     }
     /* olive trees in white pots, a plinth or two, and a palm in the far corner */
+    var OLIVE_POT = [[0, 0], [8, 0], [9, 4], [9, 15], [8.2, 16], [7.6, 16], [7.6, 14.5], [0, 14.5]];
     function olive(x, z, h, seed, pot) {
       var r = K.rng(seed);
-      lathe(x, z, pot || [[0, 0], [8, 0], [9, 4], [9, 15], [8.2, 16], [7.6, 16], [7.6, 14.5], [0, 14.5]], 22, M.pot);
+      if (pot !== false) lathe(x, z, pot || OLIVE_POT, 22, M.pot);          // pot false: the tree alone (its pot drawn by the caller)
       var tips = [];
       for (var s = 0; s < 3; s++) (function (k) {
         var ph = r() * 6, lean = [r() * 8 - 4, r() * 8 - 4];
@@ -106,11 +107,11 @@
       });
       K.foliage(ends, 10.5, 46, seed + 100, M.olive, M.trunk);
     }
-    function palm(x, z, seed) {
+    function palm(x, z, seed, fan) {                  // fan [a0, a1]: the fronds spread over that arc only (a palm in a corner, fanned into the room)
       var r = K.rng(seed);
       lathe(x, z, [[0, 0], [7.5, 0], [8.5, 14], [8, 15], [0, 15]], 20, M.potdark);
       for (var f = 0; f < 13; f++) {
-        var a = f / 13 * 2 * PI + r() * .4, rise = 24 + r() * 46, reach = 14 + r() * 12, base = [x, 15, z];
+        var a = fan ? fan[0] + (fan[1] - fan[0]) * (f + r()) / 13 : f / 13 * 2 * PI + r() * .4, rise = 24 + r() * 46, reach = 14 + r() * 12, base = [x, 15, z];
         var mid = function (s) { return [x + Math.cos(a) * reach * s, 15 + rise * Math.sin(s * PI * .62) + 8 * s, z + Math.sin(a) * reach * s]; };
         tube(mid, function (s) { return .4 * (1 - .7 * s); }, 14, 5, M.trunk);
         for (var l = 2; l < 14; l++) {
@@ -312,7 +313,7 @@
         if (arms[1]) rbox(len - 6, 3, 0, len + 1, 25, depth, 3, M.sofa, 5);
       });
     }
-    sofaRun(frameOf([0, 0, 146], [0, 0, -1], [0, 1, 0], [1, 0, 0]), 102, 38, [true, false]);
+    sofaRun(frameOf([0, 0, 140], [0, 0, -1], [0, 1, 0], [1, 0, 0]), 96, 38, [true, false]);          // ends at z 141, clear of door C2's swing (hinged at x 56)
     sofaRun(frameOf([38, 0, 44], [1, 0, 0], [0, 1, 0], [0, 0, 1]), 80, 38, [false, true]);
     /* cushions: knotted brown, olive and oatmeal */
     X.cush(20.6, 30.6, 136, 'E', 9, 8, 3.6, M.cushBrown, .05);                // stood up against the back cushions
@@ -348,7 +349,7 @@
     lathe(124, 92, [[0, 22.2], [3.5, 22.3], [4.2, 25], [3.4, 28], [1.6, 29], [0, 29]], 16, M.ceramic);
     for (i = 0; i < 9; i++) K.ellipsoid(124 + Math.cos(i * 2.4) * 2.6, 30 + (i % 3) * 1.2, 92 + Math.sin(i * 2.4) * 2.6, 2.4, 1.8, 2.4, M.bedding, 10, 6);
 
-    /* a rust velvet tub chair angled to the sofa, a boucle pouf and a drum side table */
+    /* a rust velvet tub chair angled to the sofa and a boucle pouf */
     (function (x, z, a) {                              // centred on (x, z), its front turned to face along yaw a
       var X = [Math.cos(a), 0, -Math.sin(a)], Z = [Math.sin(a), 0, Math.cos(a)];
       within(frameOf([x - 16 * X[0] - 15.5 * Z[0], 0, z - 16 * X[2] - 15.5 * Z[2]], X, [0, 1, 0], Z), function () {
@@ -363,18 +364,18 @@
       });
     })(76, 150, -2.62);
     lathe(60, 128, [[0, 0], [9.5, 0], [10.5, 3], [11, 8], [10.2, 13], [7, 15.2], [0, 15.6]], 28, M.boucle);
-    lathe(104, 160, [[0, 0], [8, 0], [8, 19.4], [7.6, 20], [0, 20]], 28, M.walnut);
-    lathe(104, 160, [[0, 20], [2.2, 20.1], [2.6, 23], [1.6, 27], [.8, 28], [0, 28]], 14, M.terracotta);
 
-    /* olive trees in white pots, a plinth or two, and a palm in the far corner */
-    var POT = [[0, 0], [7, 0], [8, 3], [8, 13], [7, 14], [0, 14]];
-    if (F.plants === 'palm') { palm(18, 160, 11); olive(38, 168, 52, 9, POT); }                    // a palm leads, a small olive beside it
-    else if (F.plants === 'grove') { olive(14, 158, 82, 31); olive(34, 168, 66, 44, POT); olive(52, 166, 44, 58, POT); }   // three olives, stepped
-    else if (F.plants === 'tall') { olive(16, 160, 88, 17); }                                       // one tall tree on its own
-    else { olive(16, 160, 74, 5); olive(36, 168, 60, 9, POT); }
-    box(8, 0, 136, 22, 22, 150, M.pot, 6); K.ellipsoid(15, 26.8, 143, 4.6, 4.6, 4.6, M.chrome, 18, 12);
-    box(24, 0, 142, 34, 14, 152, M.pot, 6); lathe(29, 147, [[0, 14], [2.2, 14.1], [2.6, 17], [1.2, 20], [0, 20]], 14, M.brass);
-    if (F.plants === 'palm') olive(14, 18, 72, 3); else palm(14, 18, 3);
+    /* one tree, tight in the corner, kept narrow: its crown is squashed about the trunk, across x (CK) and z (CKZ), so no leaf
+       passes x 19 and door C2 (x 20 to 56) swings clear; the pot stays round. The palm looks keep their palm in the far corner. */
+    var CT = [10, 162], CK = .45, CKZ = .6;          // and along z, so it stays off wall C (z 176)
+    lathe(CT[0], CT[1], [[0, 0], [8, 0], [9, 4], [9, 15], [8.2, 16], [7.6, 16], [7.6, 14.5], [0, 14.5]], 22, M.pot);      // the olive's own pot
+    K.within(K.frameOf([CT[0], 0, CT[1]], [CK, 0, 0], [0, 1, 0], [0, 0, CKZ]), function () {
+      if (F.plants === 'grove') olive(0, 0, 82, 31, false);
+      else if (F.plants === 'tall') olive(0, 0, 88, 17, false);
+      else if (F.plants === 'palm') olive(0, 0, 78, 11, false);
+      else olive(0, 0, 74, 5, false);
+    });
+    palm(14, 18, F.plants === 'palm' ? 11 : 3, [0, PI / 2]);           // fanned into the room: no frond crosses wall A or D
 
     /* ---------------- dining ---------------- */
     /* table: pale oak top, two broad rounded legs */
@@ -453,8 +454,8 @@
     lathe(ARC(1)[0], ARC(1)[2], [[0, ARC(1)[1] - 5], [.9, ARC(1)[1] - 4.6], [.9, ARC(1)[1] - 1.4], [0, ARC(1)[1] - 1]], 8, M.bulb);
     }
 
-    /* the plant by the corridor doors */
-    olive(232, 14, 70, 21);
+    /* the plant between the window and the first corridor door, clear of its doorway */
+    olive(176, 14, 70, 21);
 
     /* ---------------- against the walls (they go down with their wall) ---------------- */
     group('atA');

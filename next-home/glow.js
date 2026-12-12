@@ -1,7 +1,7 @@
-/* The home page's journey (round 4): the service chips auto-advance (pausing for the visitor) and each panel's preview plays its own
-   loop; the light card falls into f.js's black hole while the projects keep rolling round it; the deep field; the chapter rail.
+/* The home page's journey (round 5): the "What I build" card pins and the scroll steps through its service panels (chips and
+   progress line follow; a chip scrolls to its panel), each panel's preview playing its own loop; then, scrolling on, the light card falls into f.js's black hole while the projects keep rolling round it; the deep field; the chapter rail.
    One WebGL canvas stays f.js's. This file moves DOM cards (transform/opacity only), runs one rAF loop only while the ring is on screen,
-   and loads a Lab iframe only on tap. Reduced motion: nothing auto-rotates or loops, and the card doesn't fall (a crossfade instead). */
+   and loads a Lab iframe only on tap. Reduced motion: no pinning; the panels stack as a plain list of stills and the card doesn't fall. */
 (function () {
   'use strict';
   var d = document, root = d.documentElement, body = d.body, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, mob = matchMedia('(max-width: 760px)');
@@ -9,8 +9,10 @@
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; }, sm = function (t) { return t * t * (3 - 2 * t); }, now = function () { return performance.now(); };
   body.classList.add(reduce ? 'gl-still' : 'gl-orb');
 
-  /* ---------- 01 · the service chips: auto-advance (pausing for the visitor); the panel deals in and its preview plays ---------- */
-  var tabs = $$('.l3h [role="tab"]'), need = $('.gl-need'), svc = $('#services'), curTab = 0, autoTab = !reduce && tabs.length > 1, tabTimer = 0, TAB_MS = 6000, svcOn = false;
+  /* ---------- 01 · What I build: the card pins and the scroll steps through the panels; each panel deals in and its preview plays ---------- */
+  var tabs = $$('.l3h [role="tab"]'), need = $('.gl-need'), svc = $('#services'), curTab = 0, svcOn = false, pills = $('.l3h .pills');
+  var panels = tabs.map(function (t) { return d.getElementById(t.getAttribute('aria-controls')); });
+  var pb = d.createElement('span'); pb.className = 'gl-pb'; pb.setAttribute('aria-hidden', 'true'); if (tabs[0]) tabs[0].appendChild(pb);
   function countIn(panel) {
     if (reduce) return;
     $$('#' + panel.id + ' .facts span').forEach(function (s) {
@@ -26,25 +28,33 @@
   function tab(i, focus) {
     if (i === curTab && !focus) return;
     tabs.forEach(function (t, j) { var on = i === j; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; d.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
-    curTab = i; var p = d.getElementById(tabs[i].getAttribute('aria-controls'));
-    if (!reduce) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); countIn(p); }
+    curTab = i; tabs[i].appendChild(pb); var p = d.getElementById(tabs[i].getAttribute('aria-controls'));
+    if (!reduce) { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); if (!FI.S) countIn(p); }   // on the scroll the figures just show: no per-frame text changes
     if (focus) tabs[i].focus();
+    if (pills && pills.scrollWidth > pills.clientWidth + 2) {          // phone: keep the current chip in view in its row (never scrolls the page)
+      var b = tabs[i], x = b.offsetLeft - (pills.clientWidth - b.offsetWidth) / 2;
+      if (pills.scrollTo) pills.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); else pills.scrollLeft = x;
+    }
     play();
   }
-  /* auto-advance with a progress underline; it pauses while the pointer is over the band or focus is inside it, and starts again
-     after 6 s without a touch, click or key */
-  var bandHold = false, lastPoke = 0, IDLE = 6000;
-  function armTab() {
-    clearTimeout(tabTimer);
-    var wait = lastPoke + IDLE - Date.now(), run = autoTab && svcOn && !bandHold && wait <= 0;
-    if (need && !run) need.classList.remove('auto');
-    if (!autoTab || !svcOn || bandHold) return;
-    if (wait > 0) { tabTimer = setTimeout(armTab, wait + 30); return; }
-    need.classList.add('auto');
-    tabTimer = setTimeout(function () { tab((curTab + 1) % tabs.length); need.classList.remove('auto'); void need.offsetWidth; armTab(); }, TAB_MS);
+  /* the scroll drives the panels: band(u) gets the pinned distance u (px), steps the chips and sets the progress line (--bp) */
+  var jump = null;                                                     // a chip's smooth scroll: the panels in between don't flash past
+  function band(u) {
+    if (!FI.S || !tabs.length) return;
+    var n = tabs.length, f = Math.max(0, Math.min(u / FI.step, n - .0001)), i = Math.floor(f);
+    if (jump) { if (Math.abs(scrollY - jump.y) < 6 || now() > jump.t) jump = null; else return; }
+    if (i !== curTab) tab(i);
+    var bp = u < 0 ? '0' : (f - i).toFixed(3);
+    if (bp !== band.bp) { band.bp = bp; pb.style.transform = 'scaleX(' + bp + ')'; }
   }
-  function poke() { lastPoke = Date.now(); armTab(); }
-  function stopTab() { poke(); }
+  function goTab(i, focus) {                                           // a chip: scroll to that panel's stretch of the pinned band
+    tab(i, focus);
+    if (!FI.S) return;
+    var y = Math.round(FI.w.getBoundingClientRect().top + scrollY - FI.top + (i + .3) * FI.step);
+    jump = { y: y, t: now() + 1500 }; band.bp = '0.300'; pb.style.transform = 'scaleX(.3)';
+    scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function stopTab() {}
   /* the showing panel's own loop (panels.css) runs only while the band is on screen and the card is not falling */
   var playing = null;
   function play() {
@@ -60,10 +70,10 @@
     if (!pv) return;
     if (pv._t) { pv._t.kick(); return; }
     var n = +pv.getAttribute('data-n'), src = pv.getAttribute('data-sprite'), L = pv.querySelectorAll('.gx-t'), a = L[0], b = L[1];
-    var pos = 0, dir = 1, drag = null, rest = 0, raf = 0, t0 = 0, ready = false;
+    var pos = 0, dir = 1, drag = null, rest = 0, raf = 0, t0 = 0, ready = false, fh = 0;
     function draw() {
       var f = Math.floor(pos), g = Math.min(f + 1, n - 1);
-      a.style.backgroundPosition = '0 ' + (f / (n - 1) * 100) + '%'; b.style.backgroundPosition = '0 ' + (g / (n - 1) * 100) + '%'; b.style.opacity = (pos - f).toFixed(3);
+      a.style.transform = 'translate3d(0,' + (-f * fh) + 'px,0)'; b.style.transform = 'translate3d(0,' + (-g * fh) + 'px,0)'; b.style.opacity = (pos - f).toFixed(3);
     }
     function loop(ts) {
       raf = 0;
@@ -73,15 +83,16 @@
       draw(); raf = requestAnimationFrame(loop);
     }
     function fit() {        // cover the panel like the poster does (object-fit: cover), frames are 16:10
-      var r = pv.getBoundingClientRect(), w = Math.max(r.width, r.height * 1.6), h = w / 1.6;
-      [a, b].forEach(function (e) { e.style.width = w + 'px'; e.style.height = h + 'px'; e.style.left = (r.width - w) / 2 + 'px'; e.style.top = (r.height - h) / 2 + 'px'; });
+      var r = { width: pv.offsetWidth, height: pv.offsetHeight }, w = Math.max(r.width, r.height * 1.6), h = w / 1.6;   // layout size: the panel may be mid deal-in (scaled)
+      fh = h; [a, b].forEach(function (e) { e.style.width = w + 'px'; e.style.height = h * n + 'px'; e.style.left = (r.width - w) / 2 + 'px'; e.style.top = (r.height - h) / 2 + 'px'; });
+      if (ready) draw();
     }
     addEventListener('resize', function () { if (ready) fit(); });
     function kick() { if (ready) fit(); if (!raf) { t0 = 0; raf = requestAnimationFrame(loop); } }
     pv._t = { kick: kick };
     var im = new Image();
     im.onload = function () {
-      [a, b].forEach(function (e) { e.style.backgroundImage = 'url("' + src + '")'; e.style.backgroundSize = '100% ' + (n * 100) + '%'; });
+      [a, b].forEach(function (e) { e.style.backgroundImage = 'url("' + src + '")'; });
       ready = true; fit(); draw(); pv.classList.add('ready'); kick();
     };
     im.src = src;
@@ -98,21 +109,28 @@
     pv.addEventListener('pointerup', up); pv.addEventListener('pointercancel', up);
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { poke(); tab(i); play(); });
+    t.addEventListener('click', function () { goTab(i); });
     t.addEventListener('keydown', function (e) {
       var n = tabs.length, j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i - 1 + n) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
-      if (j >= 0) { e.preventDefault(); poke(); tab(j, true); play(); }
+      if (j >= 0) { e.preventDefault(); goTab(j, true); }
     });
   });
   if (svc && need) {
-    svc.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { bandHold = true; armTab(); } });
-    svc.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { bandHold = false; poke(); } });
-    svc.addEventListener('focusin', function (e) { var t = e.target; try { if (!t.matches(':focus-visible')) return; } catch (x) { /* old browsers: treat as keyboard */ } bandHold = true; armTab(); });   // keyboard focus only: a tap or click leaves focus on the chip
-    svc.addEventListener('focusout', function (e) { if (!svc.contains(e.relatedTarget)) { bandHold = false; poke(); } });
-    svc.addEventListener('pointerdown', poke);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-      svcOn = es[0].isIntersecting; armTab(); play();
-    }, { threshold: .35 }).observe(svc);
+    if (reduce) {                                                      // reduced motion: every panel shows, one after another, as stills
+      panels.forEach(function (p) { p.hidden = false; p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); turnIn(p); });
+      svc.classList.add('gl-list');
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { svcOn = es[0].isIntersecting; play(); }, { threshold: .2 }).observe(svc);
+      // before the band arrives: fetch and decode every panel's pictures (and the turntable), so a panel change never waits on them
+      var warm = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        warm.disconnect();
+        $$('.l3h .stage img').forEach(function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+        $$('.l3h .gx-3d[data-sprite]').forEach(function (pv) { var im = new Image(); im.src = pv.getAttribute('data-sprite'); if (im.decode) im.decode().catch(function () {}); });
+      }, { rootMargin: '150% 0px' });
+      warm.observe(svc);
+    }
     // a little depth on the preview: the cards drift with the pointer (transform only)
     if (!reduce) $$('.l3h .stage .pv').forEach(function (pv) {
       pv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = pv.getBoundingClientRect(); pv.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3)); pv.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3)); });
@@ -144,11 +162,13 @@
     geo = { W: W, H: H, cx: W * (m ? .5 : .62), cy: H * (m ? .39 : .41), rx: m ? W * .31 : Math.min(W * .26, 400), ry: m ? H * .08 : H * .18, cw: m ? W * .6 : Math.min(370, W * .25),
             hx: W * (m ? .507 : .625), hy: H * (m ? .293 : .31), hr: m ? W * .3 : H * .19 };
     st.style.setProperty('--cw', geo.cw + 'px');
-    if (FI.w) { FI.hs = svc.offsetHeight; FI.L = FI.sp.offsetHeight || H; FI.top = FI.hs < H ? Math.max(64, (H - FI.hs) / 2) : H - FI.hs; /* a short card settles centred before it falls; a tall one once its last row is in view */ svc.style.top = FI.top + 'px'; }
+    if (FI.w) fit(W, H, m);
   }
   function layout() {
     if (!geo.W) measure();
     var g = geo, n = list.length, t = reduce ? .5 : prog();
+    if (t === 0 && layout.z && !reduce) return;                   // still above the ring: it was laid out at its start already
+    layout.z = t === 0;
     if (reduce) { var i0 = Math.max(cur, 0); if (i0 !== cur) show(i0); return; }
     var out = sm(clamp((t - END) / (1 - END)));
     sf = clamp(t / END) * Math.max(n - 1, 0);
@@ -167,11 +187,33 @@
   }
 
   /* the fall-in: k runs 0 → 1 over the pinned stretch below the card. Scale, turn, a slight stretch along the orbit, then gone into the core. */
-  var FI = { w: $('#gl-in'), sp: $('.gl-sp'), cream: $('.gl-cream'), disk: $('.gl-disk'), rim: $('.gl-rim'), gl: $('#gl'), rad: -1, live: null, k: -1 }, spin = 0;
+  /* the pinned card fits the screen: one stage height for every panel (--sth; on phones the preview takes what the text leaves),
+     compacted (.gl-t1, then .gl-t2) when the screen is short. Too short even then (a phone on its side): no band, the chips switch panels. */
+  function fit(W, H, m) {
+    if (FI.fw === W && Math.abs(FI.fh - H) < 140) { FI.top = FI.hs < H ? Math.max(64, (H - FI.hs) / 2) : H - FI.hs; svc.style.top = FI.top + 'px'; return; }   // a phone's address bar coming and going: the band stays as it is
+    FI.fw = W; FI.fh = H;
+    var cs = svc.classList, vis = panels[curTab], ok = false, sth = 0, pad = 0, lvl;
+    for (lvl = 0; lvl < 3 && !ok; lvl++) {
+      cs.toggle('gl-t1', lvl > 0); cs.toggle('gl-t2', lvl > 1); svc.style.removeProperty('--sth'); svc.style.removeProperty('--pvh'); cs.toggle('gl-fit', false);
+      var stk = getComputedStyle(vis).gridTemplateColumns.split(' ').length < 2, txt = 0, nat = 0;
+      cs.toggle('gl-stk', stk);
+      panels.forEach(function (p) { var h = p.hidden; p.hidden = false; nat = Math.max(nat, p.offsetHeight); txt = Math.max(txt, p.querySelector('.txt').offsetHeight); p.hidden = h; });
+      var pv = vis.querySelector('.pv').offsetHeight, tx = vis.querySelector('.txt').offsetHeight;
+      pad = vis.offsetHeight - (stk ? pv + tx : Math.max(pv, tx));
+      sth = Math.min(nat, H - 76 - (svc.offsetHeight - vis.offsetHeight));
+      ok = stk ? sth - pad - txt >= (H < 700 ? 110 : 150) : sth - pad >= txt;
+    }
+    if (!ok) { cs.toggle('gl-t1', false); cs.toggle('gl-t2', false); cs.toggle('gl-stk', false); FI.S = 0; }
+    else { cs.toggle('gl-fit', true); svc.style.setProperty('--sth', sth + 'px'); if (!cs.contains('gl-stk')) svc.style.setProperty('--pvh', (sth - pad) + 'px'); FI.step = Math.round(H * (m ? .8 : .85)); FI.S = tabs.length * FI.step; }
+    FI.L = Math.round(H * (m ? .75 : 1)); FI.sp.style.height = (FI.L + FI.S) + 'px'; window.__glS = FI.S;   // f.js: the hero's approach ends where the band starts
+    FI.hs = svc.offsetHeight; FI.top = FI.hs < H ? Math.max(64, (H - FI.hs) / 2) : H - FI.hs; svc.style.top = FI.top + 'px';   /* centred below the menu; a tall card (no band) settles once its last row is in view */
+  }
+  var FI = { w: $('#gl-in'), S: 0, step: 1, fw: 0, fh: 0, sp: $('.gl-sp'), cream: $('.gl-cream'), disk: $('.gl-disk'), rim: $('.gl-rim'), gl: $('#gl'), rad: -1, live: null, k: -1 }, spin = 0;
   function fall(dt) {
     if (!FI.w || reduce) return;
     if (!geo.W) measure();
-    var g = geo, H = innerHeight, r = FI.w.getBoundingClientRect(), k = clamp((FI.top - r.top) / FI.L), t = prog();
+    var g = geo, H = innerHeight, r = FI.w.getBoundingClientRect(), u = FI.top - r.top, k = clamp((u - FI.S) / FI.L), t = prog();
+    band(u);
     if (k <= 0 && FI.k <= 0 && FI.k !== -1) return;                   // still reading the card: nothing to move
     FI.k = k;
     play();
@@ -212,7 +254,7 @@
   function toStart() { var r = track.getBoundingClientRect(), h = r.height - innerHeight; scrollTo({ top: r.top + scrollY + (reduce ? 0 : (T0 + .01) * h), behavior: reduce ? 'auto' : 'smooth' }); }
   function filter(k) {
     st.classList.add('gl-anim'); pick(k); off = -sf; pos = Math.round(pos); setTimeout(function () { st.classList.remove('gl-anim'); }, 850);
-    if (reduce) show(0); else { pause(4000); layout(); wake(); }
+    if (reduce) show(0); else { pause(4000); layout.z = false; layout(); wake(); }
   }
   if (st && track) {
     pick('all');                                                      // measured on first use, so the page load does no layout work for it
@@ -270,7 +312,8 @@
   }
   var busy = false;
   addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(function () { busy = false; frame(); }); } }, { passive: true });
-  addEventListener('resize', function () { if (st) { measure(); FI.rad = -1; FI.k = -1; } frame(); }); if (mob.addEventListener) mob.addEventListener('change', function () { if (st) { measure(); FI.k = -1; } frame(); });
+  addEventListener('resize', function () { if (st) { measure(); FI.rad = -1; FI.k = -1; layout.z = false; } frame(); });
+  if (st && FI.w && !reduce) measure();                                // size the band now: the page below it is laid out once, before anyone scrolls there if (mob.addEventListener) mob.addEventListener('change', function () { if (st) { measure(); FI.k = -1; } frame(); });
   new MutationObserver(fixInv).observe(root, { attributes: true, attributeFilter: ['class'] });
   if (scrollY > 0) requestAnimationFrame(frame);                      // at the top nothing of this is on screen yet: the first scroll does it
 })();

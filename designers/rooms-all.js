@@ -55,9 +55,9 @@ window.MODELS = [
   { group: 'kitchen', name: 'Parallel kitchen with utility', line: 'Two facing runs, a utility behind reeded glass',
     still: CFG + 'img/still-kitchen-parallel.webp', open: CFG + '#room=kitchen-parallel', status: 'ready', looks: kitchenLooks('kitchen-parallel') },
   { group: 'kitchen', name: 'L-shaped kitchen with breakfast counter', line: 'Magic corner, OTG tower, hob and chimney',
-    still: CFG + 'img/still-kitchen-l.webp', open: CFG + '#room=kitchen-l', status: 'ready', looks: kitchenLooks('kitchen-l') },
+    still: CFG + 'img/still-kitchen-l.webp?v=2', open: CFG + '#room=kitchen-l', status: 'ready', looks: kitchenLooks('kitchen-l') },
   { group: 'kitchen', name: 'Large island kitchen, wet and dry', line: 'Wet kitchen behind steel glass, coffee niche',
-    still: CFG + 'img/still-kitchen-island.webp', open: CFG + '#room=kitchen-island', status: 'ready', looks: kitchenLooks('kitchen-island') },
+    still: CFG + 'img/still-kitchen-island.webp?v=2', open: CFG + '#room=kitchen-island', status: 'ready', looks: kitchenLooks('kitchen-island') },
 
   { group: 'more', name: 'Study', line: 'Bookshelves both sides, desk for two',
     still: '../model-library/img/still-study-700.webp', open: '../model-library/#study', status: 'ready',
