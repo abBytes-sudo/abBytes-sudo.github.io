@@ -82,10 +82,11 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0}
 
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(64px,8vw,120px)}
 .mono{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;border-radius:6px;background:#2a2118;color:#f4b556;font-weight:600;letter-spacing:.04em;font-size:clamp(72px,10vw,150px)}
+.about figure,.about-p figure{margin:0}.about figure img,.about-p figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
 .about h2{font-size:clamp(30px,3vw,46px);margin-bottom:18px}
 .about p{color:#3a342b}
 .more{font-weight:600;text-underline-offset:5px}
-@media (max-width:760px){.about{grid-template-columns:1fr}}
+@media (max-width:760px){.about{grid-template-columns:1fr}.about figure{max-width:420px}}
 .reach{background:#e8dfcf;padding:clamp(64px,8vw,110px) 0}
 .reach p{font-size:19px;margin:12px 0 26px;color:#3a342b}
 
