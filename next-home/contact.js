@@ -16,7 +16,7 @@
   'use strict';
   var d = document, f = d.getElementById('cf'), sec = d.getElementById('contact');
   if (!f || !sec || !window.fetch || !window.JSON) return;            // the email address beside the form stays the way in
-  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'hello@infinitesystems.in', MEM = 'am-contact';
+  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'contact@infinitesystems.store', MEM = 'am-contact';
   var $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nm = $('#cf-name'), em = $('#cf-email'), ph = $('#cf-phone'), phOpt = $('#cf-phone-opt'), msg = $('#cf-msg'), msgW = $('#cf-msgw'), rew = $('#cf-rew'), more = $('#cf-more'), xb = $('#cf-xb');

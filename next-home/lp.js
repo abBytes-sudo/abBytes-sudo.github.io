@@ -3,7 +3,7 @@
    Ad-link values (utm_source, utm_medium, utm_campaign) are kept for the visit and sent with the enquiry. */
 (function () {
   var d = document, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
-  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'hello@infinitesystems.in';
+  var KEY = '32d1d6ab-19cf-4e28-8221-fc94f1af2625', API = 'https://api.web3forms.com/submit', MAIL = 'contact@infinitesystems.store';
 
   // menus: one open at a time, close on outside tap, Escape or a link
   var menus = $$('details.dd, details.menu');
