@@ -216,3 +216,6 @@
 }
 #contact .cf-urg{margin-left:8px}
 @media (max-width:560px){#contact .cf-urg{margin-left:0}}
+
+/* the second address, under the first one (26 Dec 2026) */
+#contact .ft-l .mail.mail2{display:table;margin-top:10px;font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:0;color:inherit}
